@@ -1,0 +1,153 @@
+﻿
+@{
+    ViewBag.Title = "ManageCOLOUR";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+
+<div class="container-sm mt-4 m-12">
+    <div class="d-flex justify-content-center">
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <div class="card-header ">
+                    <h4>COLOUR MASTER</h4>
+                </div>
+                <div class="card-body">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <lable class="form-label">Colour Name</lable>
+                            <div class="col-md-10">
+                                <input type="text" class="form-control" oninput="GetColourByCondition()" onblur="HideUL()" id="txtcolour" placeholder="Enter Your Colour Name" />
+                                <ul id="autocomplete-results" class="autocomplete-list hidden"></ul>
+                            </div>
+                        </div>
+                        <div class="form-group mt-3">
+                            <lable class="form-label">Active</lable>
+                            <div class="col-md-10">
+                                <div class="form-check form-switch mt-2 mx-2">
+                                    <input type="checkbox" class="form-check-input form-control" id="txtActive" />
+                                </div>
+                            </div>
+                            <input type="hidden" id="hdnid" />
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <div class="d-flex justify-content-end text-right">
+                                <input id="btnsubmit" type="button" value="Save" onclick="ManageColourData();" style="background-color: #12A1D1;" class="btn mx-2 text-white" />
+                                <a href="/Colour/ViewColour" class="btn ml-2 text-white" style="background-color: #12A1D1;">Back</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        var ColourID = urlParams.get("ID");
+        if (ColourID != null) {
+            SetData(ColourID);
+        }
+        else {
+            $('#txtActive').prop('checked', true);
+        }
+    });
+
+    function GetColourByCondition() {
+        $("#autocomplete-results").empty();
+        var colour = $('#txtcolour').val();
+        if (colour.length > 2) {
+            $.ajax({
+                url: "/Colour/GetColourByCondition",
+                data: { colour: colour },
+                dataType: "json",
+                type: "Post",
+                success: function (res) {
+                    var ColourData = [];
+                    var Data = JSON.parse(res);
+                    $.each(Data, function (i, v) {
+                        ColourData.push(v.NAME);
+                    });
+                    $("#autocomplete-results").empty();
+                    if (ColourData.length > 0) {
+                        ColourData.forEach(function (item) {
+                            var listItem = `<li class="result-item">${item}</li>`;
+                            $("#autocomplete-results").append(listItem);
+                        });
+                        $("#autocomplete-results").show();
+                    }
+
+                },
+            });
+        }
+    }
+
+    function HideUL() {
+        $("#autocomplete-results").hide();
+    }
+
+    function ManageColourData() {
+        var Colour = $('#txtcolour').val();
+        if (!Colour) {
+            $('#txtcolour').focus();
+            return AlertSwal('Please Fill Colour Fields !!');
+        }
+        var obj = {
+            Colour: Colour,
+            Active: $('#txtActive').is(':checked') ? 1 : 0,
+            ColourId: $('#hdnid').val(),
+        }
+        $.ajax({
+            url: "/Colour/ManageColourData",
+            datatype: "json",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                if (res == "Successfully Inserted !!") {
+                    SavedAlertSwalWitFunction(res, '/Colour/ViewColour');
+                }
+                else if (res == "Colour Updated Successfully !!") {
+                    SavedAlertSwalWitFunction(res, '/Colour/ViewColour');
+                }
+                else if (res == "Already Exists!!") {
+                    AlertSwal(res);
+                }
+                else {
+                    AlertSwal(res);
+                }
+            },
+            error: function () {
+                alert("Error in saving data.");
+            }
+        })
+    }
+
+    function SetData(ColourID) {
+        $.ajax({
+            url: "/Colour/GetEditColourData",
+            datatype: "json",
+            type: "POST",
+            data: { ColourID: ColourID },
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#txtcolour').val(v.NAME);
+                    $('#hdnid').val(v.id);
+                    if (v.Active != '0') {
+                        $('#txtActive').prop('checked', true);
+                    } else {
+                        $('#txtActive').prop('checked', false);
+                    }
+                    $('#txtcolour').attr("disabled", "disabled");
+                    $('#btnsubmit').val('Update');
+                })
+
+            }
+
+        });
+    }
+</script>

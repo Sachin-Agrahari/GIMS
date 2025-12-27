@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Help</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/Boot/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="Resources/Style/HelpModal.css">
+    <script src="js/boot/JQuery.js"></script>
+    <script src="js/boot/bootstrap.min.js"></script>
+</head>
+<body>
+<div id="surround">	
+<div class="row">
+                            <div id="first-column" class="col-xs-12 col-sm-4 col-md-4 col-lg-4" style="position:sticky; top:0;">
+                                <p class="left-header bg-primary">Help Index</p>
+                                <input id="searchfield" placeholder="Search (Enter a valid search term)"></input>
+                                <button type="button" id="clear" class="btn btn-danger btn-sm" onclick="ClearFields();">Clear</button>
+                                <ul id="data">
+                                	<li>
+								    <a href="#2" onclick='swap_styleImage();changeImage0();'>Buyer Order Window Functionality</a>
+								  </li>
+								  <li><a id ="mainlink1" href="#"><u>New Buyer Order<span class="caret"></span></u></a>
+								  	<ul class="children" id="ul-nav-drop">
+								  	
+								      <li><a href="#" id="order_Buyer">Order & Buyer</a></li>
+								      <li><a href="#" id="style_Fabric">Style & Fabric</a></li>
+								      <li><a href="#" id="cuttingAverage">Cutting Average</a></li>
+								      <li><a href="#" id="delivery_Tna">Delivery & TNA</a></li>
+								      <li><a href="#" id="fob_Payment">FOB & Payment</a></li>
+								      <li><a href="#" id="budgeted">Budgeted</a></li>
+								      <li><a href="#" id="bom1">BOM (Bill of Material)</a></li>
+								    </ul></li>
+								  <li>
+								    <a id="mainlink2" href="#"><u>Option Button Functionality<span class="caret"></span></u></a>
+								    <ul class="children" id="ul-nav-drop">
+								    
+								      <li><a href="#" id="editOrder">Edit Order</a></li>
+								      <li><a href="#" id="orderBreakup">Order Breakup</a></li>
+								      <li><a href="#" id="sizeBreakup">Size Breakup</a></li>
+								      <li><a href="#" id="summaryReport">Summary Report</a></li>
+								      <li><a href="#" id="detailReport">Detail Report</a></li>
+								      <li><a href="#" id="budgeting">Budgeting</a></li>
+								      <li><a href="#" id="bom2">BOM(Bill Of Material)</a></li>
+								      <li><a href="#" id="statusUpdation">Status Updation</a></li>
+								    </ul>
+								  </li>
+								</ul>
+								<div id="searchresult-div">
+								  <ul id="searchresult"></ul></div>
+                            	</div>
+                            <div id="second-column" class="col-xs-12 col-sm-8 col-md-8 col-lg-8">
+                            	<!--<button type="submit" class="btn btn-danger btn-default pull-right" data-dismiss="modal" style="margin-left:5px;"><b>X</b></button>-->
+                            	<button type="button" id="Print" class="btn btn-primary btn-default pull-right" onclick="helpPrint();">Print</button>
+                                <label for="checkbox" class="pull-left">
+                                <input type="checkbox" id="checkbox" class="pull-left">
+                            	<img id="triangle" src="Resources/Img/triangle.png" class=" pull-left toggle" style="cursor: pointer;" />
+                                </label>
+                                <button type="button" id="Home" class="btn btn-primary btn-default pull-left" style="margin-left:5px;" onclick="swap_Home();">Home</button>
+                                <br>
+                                <br>
+                                <div id="switchdiv" style="height:700px; overflow-y: scroll;">
+                                    <h3 id="helpTopic" style="font-weight: bold;text-decoration: underline;">Help</h3>
+                                <a class="pop" id="pop" href="#">
+                                <img id="scrImg" src="Resources/Img/Home.jpg" alt="Screenshot of Topic" />
+                                </a>
+                                <a class="pop" id="pop" href="#">
+                                <img id="displayScr" src="" alt="Screenshot of Topic" />
+                                </a>
+                                <br>
+                                <br>
+                                <div id="topicContent" style="white-space: pre-wrap; font-family: Helvetica !important;">Detailed Help regarding all the available functionalities in the buyer order tab.
+                                </div>
+                                <br>
+                                
+                                </div>
+                                
+                                <div id="maindiv"  style="display:none;">
+                                    <div id="maindivone" style="height:700px; overflow-y: scroll;">
+                                        <div id="newbuyerorderscroll1">
+                                        <h3><b><u>New Buyer Order</u></b></h3>
+                                        <p><h3><b><u>Order & Buyer</u></b></h3>
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" style="width:45%;" src="Resources/Img/New_Buyer_Order/newBuyerOrder1a.jpg"/></a>
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" style="width:45%;" src="Resources/Img/New_Buyer_Order/newBuyerOrder1b.jpg"/></a>
+                                        <p>Order & Buyer tab contains the following fields: <br><br><b>Order Type: </b>it can either be projected or confirmed, confirmed should only be selected when all the details are agreed upon by the customer. If <b>'Projected'</b> radio button is selected the 'Cutting Avg' and 'Budgeted' Tabs will not be available to the user and the user will not able to enter certain details of the buyer order that help us to allocate the final budget for that order. In case <b>'Confirmed'</b> radio button is selected then only the 'Cutting Avg' and 'Budgeted' Tabs will be available to the user and every detail can be confirmed and entered by the user for creation of a complete buyer order. <br><br><b>Order Date: </b>is the date on which the order is placed by the customer.<br><b>Buyer: </b>The name of the buyer has to be entered here. <br><b>Brand: </b>The name of the brand that is placing the order <br><b>Division: </b>name of the division of the brand that is handling the order.<br><b>Season: </b>the season for which the order is placed. <br><b>Garment Description/standard SMV: </b>is used to enter the type of garment for example Dress,coat, bottom etcetra/ Standard Minute Value is the time taken for the production of 1 unit of that particular item. <br><b>BOM premises: </b>The name of the premises where the bill of material is conceived. <br><b>Main Style/Style: </b>is used to enter the style number. <br><b>Style Type: </b>can be missy, mama, petite, tall or curvy. <br><b>Quantity: </b>the quantity for each style number. <br><b>Quantity type: </b>it can either be pieces or set.</p>    
+                                        </p>
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/New_Buyer_Order/newBuyerOrder1c.jpg"/></a>
+                                        <p>When a new style is entered by the user while creating a new buyer order a dialog box pop up asking the user "Are you sure to add new style?". If the user selects yes then the style is stored in the database or the user can click on close to avoid storing a new style.</p>
+                                    	</div>
+                                    </div>
+                                    <div id="maindivtwo" style="height:650px; overflow-y: scroll;">
+                                        
+                                        <h3><b><u>Option Button Functionality</u></b></h3>
+                                        <div id="optionbuttonscroll1">
+                                        <h3><b><u>Edit Order</u></b></h3>
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/OptionButton.jpg"/></a>
+                                        <p>Used to Edit all the detals of a buyer order.<br><br>Similar to entering a new buyer order, but in this case previous details will be filled in all the fields and the user will be able to change them in all the 7 tabs.<br><br><b>The 7 tabs for editing buyer order are:</b><br>
+                                        Order & Buyer, Style & Fabric, Cutting Avg.(Average), Delivery and TNA(Time and Action), FOB(Free on Board) & Payment, Budgeted and BOM.
+                                        </p>
+                                    	</div>
+                                    </div>
+                                </div>
+                                <div id="hidediv" style="display: none;">
+                                    <div id="newbuyerorderscroll2image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/New_Buyer_Order/newBuyerOrder2.jpg"/></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll2title">
+                                    </div>
+                                    <div id="newbuyerorderscroll2content">
+                                    </div>
+                                    <div id="newbuyerorderscroll3imagea">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/New_Buyer_Order/newBuyerOrder3a.jpg"/></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll3imageb">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/New_Buyer_Order/newBuyerOrder3b.jpg"/></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll3title">
+                                    </div>
+                                    <div id="newbuyerorderscroll3contenta">
+                                    </div>
+                                    <div id="newbuyerorderscroll3contentb">
+                                    </div>
+                                    <div id="newbuyerorderscroll4image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/New_Buyer_Order/newBuyerOrder4.jpg"/></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll4title">
+                                    </div>
+                                    <div id="newbuyerorderscroll4content">
+                                    </div>
+                                    <div id="newbuyerorderscroll5image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/New_Buyer_Order/newBuyerOrder5.jpg"/></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll5title">
+                                    </div>
+                                    <div id="newbuyerorderscroll5content">
+                                    </div>
+                                    <div id="newbuyerorderscroll6image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/New_Buyer_Order/newBuyerOrder6.jpg"/></a>
+                                        <a class="pop" id="pop" href="#"><img id="imga" src="Resources/Img/New_buyer_Order/newBuyerOrder6a.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="imgb" src="Resources/Img/New_buyer_Order/newBuyerOrder6b.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="imgc" src="Resources/Img/New_buyer_Order/newBuyerOrder6c.jpg" /></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll6title">
+                                    </div>
+                                    <div id="newbuyerorderscroll6content">
+                                    </div>
+                                    <div id="newbuyerorderscroll7imagea">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/BOM_detail.jpg"/></a>
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/BOM_detail2.jpg"/></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll7imageb">
+                                        <a class="pop" id="pop" href="#"><img id="img8" src="Resources/Img/Option_Button/BOM_detaila.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img9" src="Resources/Img/Option_Button/BOM_detailb.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img10" src="Resources/Img/Option_Button/BOM_detailc.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img11" src="Resources/Img/Option_Button/BOM_detaild.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img12" src="Resources/Img/Option_Button/BOM_detaile.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img13" src="Resources/Img/Option_Button/BOM_detailf.jpg" /></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll7imagec">
+                                        <a class="pop" id="pop" href="#"><img id="img14" src="Resources/Img/Option_Button/BOM_detailg1.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img15" src="Resources/Img/Option_Button/BOM_detailg.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img16" src="Resources/Img/Option_Button/BOM_detailh.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img17" src="Resources/Img/Option_Button/BOM_detaili.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img18" src="Resources/Img/Option_Button/BOM_detailj.jpg" /></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll7imaged">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/BOM_detailk.jpg" /></a>
+                                    </div>
+                                    <div id="newbuyerorderscroll7title">
+                                    </div>
+                                    <div id="newbuyerorderscroll7contenta">
+                                    </div>
+                                    <div id="newbuyerorderscroll7contentb">
+                                    </div>
+                                    <div id="newbuyerorderscroll7contentc">
+                                    </div>
+                                    <div id="newbuyerorderscroll7contentd">
+                                    </div>
+                                    <div id="optionbuttonscroll2title">
+                                    </div>
+                                    <div id="optionbuttonscroll2image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/OrderBreakup.jpg"/></a>
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/OrderBreakupForm.jpg"/></a>
+                                    </div>
+                                    
+                                    <div id="optionbuttonscroll2content">
+                                    </div>
+                                    <div id="optionbuttonscroll3title">
+                                    </div>
+                                    <div id="optionbuttonscroll3image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/sizeBreakup_detail.jpg"/></a>
+                                    </div>
+                                    
+                                    <div id="optionbuttonscroll3content">
+                                    </div>
+                                    <div id="optionbuttonscroll4title">
+                                    </div>
+                                    <div id="optionbuttonscroll4image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/summaryReport_detail.jpg"/></a>
+                                    </div>
+                                    
+                                    <div id="optionbuttonscroll4content">
+                                    </div>
+                                    <div id="optionbuttonscroll5title">
+                                    </div>
+                                    <div id="optionbuttonscroll5image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/detailReport_detail.jpg"/></a>
+                                    </div>
+                                    <div id="optionbuttonscroll5content">
+                                    </div>
+                                    <div id="optionbuttonscroll6title">
+                                    </div>
+                                    <div id="optionbuttonscroll6imagea">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/budget_detail.jpg"/></a>
+                                    </div>
+                                    <div id="optionbuttonscroll6imageb">
+                                        <a class="pop" id="pop" href="#"><img id="img1" src="Resources/Img/Option_Button/budget_detailb.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img2" src="Resources/Img/Option_Button/budget_detailc.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img3" src="Resources/Img/Option_Button/budget_detaild.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img4" src="Resources/Img/Option_Button/budget_detaile.jpg" /></a>
+                                    </div>
+                                    <div id="optionbuttonscroll6imagec">
+                                        <a class="pop" id="pop" href="#"><img id="img5" src="Resources/Img/Option_Button/budget_detailf.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img6" src="Resources/Img/Option_Button/budget_detail_report1.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img7" src="Resources/Img/Option_Button/budget_detail_report1b.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img7" src="Resources/Img/Option_Button/budget_detail_report2.jpg" /></a>
+                                    </div>   
+                                    <div id="optionbuttonscroll6contenta">
+                                    </div>
+                                    <div id="optionbuttonscroll6contentb">
+                                    </div>
+                                    <div id="optionbuttonscroll6contentc">
+                                    </div>
+                                    <div id="optionbuttonscroll7title">
+                                    </div>
+                                    <div id="optionbuttonscroll7imagea">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/BOM_detail.jpg"/></a>
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/BOM_detail2.jpg"/></a>
+                                    </div>
+                                    <div id="optionbuttonscroll7imageb">
+                                        <a class="pop" id="pop" href="#"><img id="img8" src="Resources/Img/Option_Button/BOM_detaila.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img9" src="Resources/Img/Option_Button/BOM_detailb.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img10" src="Resources/Img/Option_Button/BOM_detailc.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img11" src="Resources/Img/Option_Button/BOM_detaild.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img12" src="Resources/Img/Option_Button/BOM_detaile.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img13" src="Resources/Img/Option_Button/BOM_detailf.jpg" /></a>
+                                    </div>
+                                    <div id="optionbuttonscroll7imagec">
+                                        <a class="pop" id="pop" href="#"><img id="img14" src="Resources/Img/Option_Button/BOM_detailg1.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img15" src="Resources/Img/Option_Button/BOM_detailg.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img16" src="Resources/Img/Option_Button/BOM_detailh.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img17" src="Resources/Img/Option_Button/BOM_detaili.jpg" /></a>
+                                        <a class="pop" id="pop" href="#"><img id="img18" src="Resources/Img/Option_Button/BOM_detailj.jpg" /></a>
+                                    </div>
+                                     <div id="optionbuttonscroll7imaged">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/BOM_detailk.jpg" /></a>
+                                    </div>        
+                                    <div id="optionbuttonscroll7contenta">
+                                    </div>
+                                    <div id="optionbuttonscroll7contentb">
+                                    </div>
+                                    <div id="optionbuttonscroll7contentc">
+                                    </div>
+                                    <div id="optionbuttonscroll7contentd">
+                                    </div>
+                                    <div id="optionbuttonscroll8title">
+                                    </div>
+                                    <div id="optionbuttonscroll8image">
+                                        <a class="pop" id="pop" href="#"><img id="scrollImg" src="Resources/Img/Option_Button/statusUpdate_detail.jpg"/></a>
+                                    </div>
+                                    
+                                    <div id="optionbuttonscroll8content">
+                                    </div>   
+                                    </div>    
+                                </div>
+                        </div>
+                    </div>
+                        <!--<div class="modal-footer" style="text-align: center;">
+                    	<span>© Richa Group. All Rights Reserved.</span>
+                        <button type="submit" class="btn btn-danger btn-default pull-right" data-dismiss="modal"> Close</button>-->
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="imagemodal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" style="width: 95vw; height:80vh;">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" id="image-close" class="close close-modal" data-dismiss="modal">CLOSE</button>
+                    <img src="" class="imagepreview" style="width: 90vw; height: 80vh;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script type="text/javascript" src="Resources/Js/HelpModal.js"></script>
+<script src="Resources/Js/Helpsearch.js"></script>
+</html>

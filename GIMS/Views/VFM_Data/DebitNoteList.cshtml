@@ -1,0 +1,168 @@
+﻿@{
+    Layout = null;
+    ViewBag.Title = "Employee Search";
+}
+
+@Styles.Render("~/bundles/css")
+@Styles.Render("~/bundles/DataTable")
+
+@Scripts.Render("~/bundles/modernizr")
+
+<style>
+    .width-150 {
+        width: 150px;
+    }
+
+    .text-wrap {
+        white-space: normal;
+    }
+
+
+    .modal-dialog {
+        margin-top: 0;
+        margin-bottom: 0;
+        height: 100vh;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -webkit-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-pack: center;
+        -webkit-justify-content: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+    }
+
+    .modal.fade .modal-dialog {
+        -webkit-transform: translate(0, -100%);
+        transform: translate(0, -100%);
+    }
+
+    .modal.in .modal-dialog {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+    }
+
+    .dataTables_filter, .dataTables_info {
+        display: none;
+    }
+
+    .ui-dialog {
+        max-width: 1200px;
+    }
+
+    table.dataTable {
+        font-size: 1em;
+    }
+
+        table.dataTable thead th {
+            vertical-align: top;
+        }
+
+        table.dataTable.compact thead th, table.dataTable.compact thead td {
+            padding: 4px 4px 4px 4px;
+            padding-top: 4px;
+            padding-right: 4px;
+            padding-bottom: 4px;
+            padding-left: 4px;
+        }
+</style>
+
+<div class="modal fade" id="ModalEmployeeSearch">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="gridSystemModalLabel">Debit Note </h4>
+
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 form-group" style="overflow-x: auto; width: 880px; min-height: 250px; min-height: 400px;">
+                        <table id="tblDebitNote" class="table table-striped table-bordered compact stripe" style="width:1000px">
+                            <thead>
+                                <tr>
+                                    <th style="vertical-align: top;">Party</th>
+                                    <th style='vertical-align: top;'>Invoice No.</th>
+                                    <th style='vertical-align: top;'>Invoice Date</th>
+                                    <th style='vertical-align: top;'>Challan/ Bill#</th>
+                                    <th style='vertical-align: top;'>Challan/ Bill Dt</th>
+                                    <th style='text-align: right; vertical-align: top;'>Amount</th>
+                                    <th style='vertical-align: top;'>VOUCHER NO</th>
+                                    <th style='vertical-align: top;'>COMPNO</th>
+                                    <th style='vertical-align: top;'>TC</th>
+                                    <th style='vertical-align: top;'>VOUCHER_DT</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>                       
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/JSDataTable")
+@Scripts.Render("~/bundles/JSModelPopup")
+
+
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        var oTableEmployeeSearch = "";
+
+        oTableEmployeeSearch = $("#tblDebitNote").dataTable({
+            "bRetrieve": true,
+            "bProcessing": true,
+            "sAjaxSource": "/VFM_Data/DebitNoteListData?PartyName=@ViewBag.PartyName",
+            "bPaginate": false,
+            "scrollY": "400px",
+            "scrollX": "400px",
+            "scrollCollapse": true,
+            columnDefs: [
+                  { targets: [5], className: "text-right" },
+            ],
+            "aoColumns": [
+                {}, {}, {}, {}, {}, {}, {}, {}, {}, {}],
+            "destroy": true,
+            'processing': true,
+            'language': {
+                'loadingRecords': '&nbsp;',
+                'processing': 'Loading...'
+            }
+
+        });
+
+        $("#tblDebitNote").DataTable().columns.adjust().draw();
+
+
+
+    });
+
+    @*function RebindEmployeeSearchData() {
+        //oSettings.sAjaxSource?
+        $("#tbEmployeeSearch").DataTable().rows().remove().draw();
+        var EmpStatus = $("#ddlEmployeeSearchStatus").find("option:selected").val();
+        var Search = $("#txtAllEmpSearch").val();
+        $('#tbEmployeeSearch').DataTable().ajax.url("/Master/EmployeeData?Search=" + Search + "&EmployeeStatus=" + EmpStatus + "&Type=@ViewBag.Type").load();
+    }*@
+
+
+
+</script>

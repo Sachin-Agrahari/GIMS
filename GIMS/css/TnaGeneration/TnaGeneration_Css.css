@@ -1,0 +1,187 @@
+﻿body {
+}
+
+.lblTnaGen {
+    font-family: Calibri;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.DDLOp {
+    border: 1px solid Grey;
+}
+
+.txtTna {
+    border: 1px solid Grey;
+}
+
+.ButtonNormal {
+    background: #3498db;
+    border-radius: 6px;
+    font-family: Arial;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+    width: 56px;
+    height: 34px;
+}
+
+
+.BtnActive {
+    background: #ff6a00;
+    border-radius: 6px;
+    font-family: Arial;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+    width: 56px;
+    height: 34px;
+}
+
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #a79f9f;
+    width: 120px;
+    height: 18px;
+    height: 20px;
+}
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 99px;
+        padding: 0px;
+        font-size: 12px;
+        border: none;
+        height: 21px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 12px;
+        border: none;
+        width: 120px;
+        font-family: Calibri;
+        margin: 0;
+        height: 20px;
+    }
+
+
+
+#jqgh_OparationBreak_DDLParts {
+    text-align: left !important;
+}
+
+#jqgh_OparationBreak_DDLOperation {
+    text-align: left !important;
+}
+
+#jqgh_OparationBreak_DDLMacType {
+    text-align: left !important;
+}
+
+#jqgh_OparationBreak_DDLSPLAttach {
+    text-align: left !important;
+}
+
+#jqgh_OparationBreak_SMV {
+    text-align: right !important;
+}
+
+#jqgh_OparationBreak_Req_Machine {
+    text-align: right !important;
+}
+
+#jqgh_OparationBreak_Act_Machine {
+    text-align: right !important;
+}
+
+#jqgh_OparationBreak_Req_Man {
+    text-align: right !important;
+}
+
+#jqgh_OparationBreak_Manual_SMV {
+    text-align: right !important;
+}
+
+#jqgh_OparationBreak_Act_Man {
+    text-align: right !important;
+}
+
+#jqgh_OparationBreak_Pot_Cap {
+    text-align: right !important;
+}
+
+#jqgh_OparationBreak_SPLAttach_Code {
+    text-align: right !important;
+}
+
+
+label.custom-select {
+    position: relative;
+    display: inline-block;
+}
+
+.custom-select select {
+    border-style: solid;
+    height: 22px;
+    font-size: 13px;
+    padding-top: 0px;
+    border: 1px solid #a79f9f;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-select .txtUnit {
+    border-style: solid;
+    height: 22px;
+    font-size: 13px;
+    padding-top: 0px;
+    border: 1px solid #a79f9f;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-select:after {
+    content: "▼";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    font-size: 55%;
+    line-height: 23px;
+    padding: 0 5.5px;
+    background: #3498db;
+    color: white;
+    pointer-events: none;
+    -webkit-border-radius: 0 6px 6px 0;
+    -moz-border-radius: 0 6px 6px 0;
+    border-radius: 0 0px 0px 0;
+}
+
+.tableshadow {
+    box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -webkit-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -moz-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -o-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+}
+
+#wait {
+    text-align:center;
+    display:none;
+    width:200px;
+    height:89px;
+    border:0px solid black;
+    position:absolute;
+    top:50%;
+    left:50%;
+    padding:2px;
+'
+}

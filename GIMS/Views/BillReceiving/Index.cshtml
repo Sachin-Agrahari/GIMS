@@ -1,0 +1,311 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Receive</title>
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist//css/bootstrap.min.css?v=@DateTime.Now">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/jquery-ui.css?v=@DateTime.Now">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid.css?v=@DateTime.Now">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid-bootstrap.css?v=@DateTime.Now">
+    <link rel="stylesheet"
+          href="~/Bundle_JS/Bootstrap/selectize.js-master/selectize.js-master/dist/css/selectize.bootstrap5.css?v=@DateTime.Now">
+     
+
+    <link href="~/JS/CommnUserControl/igCombo/infragistics.theme.css?v=@DateTime.Now" rel="stylesheet" />
+    <link href="~/JS/CommnUserControl/igCombo/infragistics.css?v=@DateTime.Now" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/Bundle_JS/Pages/Bill_Receiving/Bill_Receiving.css?v=@DateTime.Now">
+
+
+</head>
+
+<body>
+
+    <input type="hidden" id="hdCompCode" />
+    <section id="billReceivingActionSection">
+        <div class="container-fluid d-flex justify-content-between align-items-center gap-2 ">
+            <!-- <h3 class="text-center">Bill Receive</h3> -->
+            <div class="col-lg-2 my-1 addModeRecvNo" style="height: 65px">
+                <label for="generatedGrnNo" class="col-lg-12">Receive No.</label>
+                <input class="col-lg-10 dropdown" name="" id="generatedGrnNo"></input>
+            </div>
+            <div class="col-lg-2 my-1 d-none EditModeRecvNo position-relative" id="recevNo" style="height: 65px">
+
+                <label for="recvNo" class="col-lg-12">
+                    Receive No.  <span class="blinkd-inp">
+                    </span>
+                </label>
+                <input class="col-lg-10 dropdown" name="" id="recvNo"></input>
+            </div>
+            <div id="pageModeTag">Add Mode</div>
+            <div>
+                <button type="button" class="dataAddBtn my-2 saveDB " id="newBill">New</button>
+                <button type="button" class="dataAddBtn my-2 " id="openEditRecvNo">Open</button>
+                <button type="button" class="dataAddBtn my-2" id="postDataBtn">Save</button>
+            </div>
+        </div>
+        <div class="container-fluid main">
+
+            <div class="row p-0 m-0">
+                <!-- <div class="col-lg-2">
+                    <label for="recvNo" class="col-lg-12">Generated Grn No.</label>
+                    <input class="col-lg-10 dropdown" name="" id="genGrnNo">
+                </div> -->
+
+                <div class="col-lg-2">
+                    <label for="recvDate" class="col-lg-12">Receive Date</label>
+                    <input type="text" size="30" class="col-lg-10 dropdown" name="" id="recvDate">
+                </div>
+                <div class="col-lg-4" id="recevPartyDrop">
+                    <label for="partyName" class="col-lg-12">Party Name</label>
+                    <!-- <select class="col-lg-11 dropdown" name="" id="partyName"></select> -->
+                    <input class="col-lg-11 " name="" id="partyName">
+                </div>
+
+                <div class="col-lg-2 ">
+                    <div>
+                        <label for="billType" class="col-lg-12">Bill Type</label>
+                        <!-- <select class="col-lg-10 dropdown" name="" id="billType"></select> -->
+                        <input class="col-lg-10" name="" id="billType">
+                    </div>
+                </div>
+                <div class="col-lg-2" id="billItemTypeContainer">
+                    <div>
+                        <label for="billItemType" class="col-lg-12">Type</label>
+                        <!-- <select class="col-lg-10 dropdown" name="" id="billType"></select> -->
+                        <input class="col-lg-10 dropdown" name="" id="billItemType">
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <label for="billType" class="col-lg-12">Invoice Type</label>
+                    <div class="row invoice-type-box">
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <label for="exportInv" class="col-lg-10 text-start invTypeLabel">Export Inv</label>
+                                <input checked type="radio" class="col-lg-2" name="invoice" id="exportInv"
+                                       value="exportInvoice">
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <label for="importInv" class="col-lg-10 text-center invTypeLabel">Import Inv</label>
+                                <input type="radio" name="invoice" id="importInv" class="col-lg-2" value="importInvoice">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="my-1">
+            <div class="w-100 d-flex justify-content-end  gap-2" style="height: 50px !important">
+                <button type="button" class="dataAddBtn my-2 d-none" id="awbDetailBtn">Add AWB Details</button>
+
+                <button type="button" class="dataAddBtn my-2 addingDataRowBtn">Add Row</button>
+            </div>
+
+            <table id="recvDataGrid"></table>
+            <div id="recvDataGridPager"></div>
+        </div>
+
+    </section>
+
+    <div id="receivingDataModal"></div>
+
+    <div class="container-fluid billRevMainContainer " id="billDetailInput">
+        <div class="container-fluid billInputContainer">
+            <div class="d-flex justify-content-end  "><img src="./multiply.png" alt="" class="close-btn"></div>
+            <div class="d-flex justify-content-between align-items-center">
+                <h4>
+                    Bill Receiving Details
+                </h4>
+                <span><img style="height: 20px;width:20px;object-fit:contain;cursor:pointer" id="closeBillInputContainer" src="~/images/assets/multiply.png"></span>
+            </div>
+
+            <div class="row modal-fields ">
+                <div class="col-lg-3 my-3">
+                    <label for="mBillNo">Bill No.</label>
+                    <input class="dropdown" type="text" autocomplete="off" id="mBillNo" value="">
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label for="mBillDate">Bill Date</label>
+                    <input class="dropdown" id="mBillDate" autocomplete="off" type="text" value=""
+                           pattern="\d{1,2}/\d{1,2}/\d{4}">
+                </div>
+                <div class="col-lg-3 my-3 ciType">
+                    <label for="mCIType">CIType</label>
+                    <select class="dropdown" id="mCIType" autocomplete="off" type="text" value=""></select>
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label>Bill Amount</label>
+                    <input class="dropdown number-inp text-end" type="text" id="mBillAmt" autocomplete="off"
+                          >
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label>Debit Amount </label>
+                    <div class="input-group mb-3">
+                        <input class="form-control number-inp" type="text" id="mDebitAmt" autocomplete="off"   aria-describedby="basic-addon2"/>                        
+                        <span class="input-group-text"  id="debitNoteOpnBtn">
+                                <img src="~/images/assets/edit.png" style="height: 25px; width:25px; object-fit:contain; cursor:pointer" />
+                        </span>
+                    </div>
+
+                </div>
+                <div class="col-lg-3 my-3 vendor">
+                    <label for="vendorName" class="col-lg-12">Vendor</label>
+                    <select class="col-lg-11 dropdown " name="" id="vendorName"></select>
+                </div>
+                <div class="col-lg-3 my-3 report d-none">
+                    <label for="reportNoInp" class="col-lg-12">Report No.</label>
+                    <input class="col-lg-11 dropdown" type="text" name="" id="reportNoInp">
+                </div>
+                <div class="col-lg-3 my-3 report d-none">
+                    <label for="reportDt" class="col-lg-12">Report Date.</label>
+                    <input class="col-lg-11 dropdown " type="text" name="" id="reportDt">
+                </div>
+                <!--<div class="col-lg-3 my-3 fromDt">
+                    <label for="fromDate" class="col-lg-12">From Date</label>
+                    <input class="col-lg-11 dropdown" name="" id="fromDate" value=""
+                           pattern="\d{1,2}/\d{1,2}/\d{4}">
+                </div>
+
+                <div class="col-lg-3 my-3 toDt">
+                    <label for="toDate" class="col-lg-12">To Date</label>
+                    <input class="col-lg-11 dropdown" name="" id="toDate" value="" pattern="\d{1,2}/\d{1,2}/\d{4}">
+                </div>-->
+
+                <div class="col-lg-3 my-3 cgrNo">
+                    <div class="d-flex justify-content-start align-items-center  w-100">
+                        <label class="w-auto" for="mCIGRNNO">CI/GRN NO.</label>
+                        <span class="d-inline-block">
+                            (
+                            <label class="d-inline" style="text-decoration:underline" for="fromDate" id="fromDateLabel">
+                            </label>
+                            <input style="width:0" class="w-0 opacity-0" name="" id="fromDate" value=""
+                                   pattern="\d{1,2}/\d{1,2}/\d{4}">
+                        </span>
+                        <span class="d-inline-block">To</span>
+                        <span class="d-inline-block">
+                            <label class="d-inline" style="text-decoration:underline" for="toDate"  id="toDateLabel">
+                            </label>
+                            <input style="width:0" class="w-0 opacity-0"  id="toDate"  />
+                            )
+                        </span>
+                    </div>
+
+                    <select class="dropdown" id="mCIGRNNO" autocomplete="off" value=""></select>
+                </div>
+                <div class="col-lg-3 my-3 cgrnDt">
+                    <label for="mCIGRNDATE">CI/GRN Date</label>
+                    <input class="dropdown" id="mCIGRNDATE" autocomplete="off" type="text" value=""
+                           pattern="\d{1,2}/\d{1,2}/\d{4}">
+                </div>
+                <div class="col-lg-3 my-3 piN">
+                    <label for="mPINO">PINO.</label>
+                    <input class="dropdown" id="mPINO" autocomplete="off" type="text" value="">
+                </div>
+                <div class="col-lg-3 my-3 expInvN">
+                    <label for="mExportInvNo">Export Inv. No.</label>
+                    <select class="dropdown" id="mExportInvNo" autocomplete="off"></select>
+                </div>
+                <div class="col-lg-3 my-3 expInvDt">
+                    <label for="mExportInvDate">Export Inv. Date</label>
+                    <input class="dropdown" id="mExportInvDate" autocomplete="off" type="text" value="">
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label for="mPremises">Premises</label>
+                    <select class="dropdown" name="" id="mPremises" autocomplete="off"></select>
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label for="mBuyer">Buyer</label>
+                    <select disabled class="dropdown" id="mBuyer" autocomplete="off" name="Buyer"></select>
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label for="mStyleNo">Style No.</label>
+                    <select disabled class="dropdown" name="" id="mStyleNo" autocomplete="off"></select>
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label for="mKeyNo">Key No.</label>
+                    <select disabled class="dropdown" name="" id="mKeyNo" autocomplete="off"></select>
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label for="mMerchantName">Merchant Name</label>
+                    <input class="dropdown" type="text" id="mMerchantName" autocomplete="off" value="">
+                </div>
+                <div class="col-lg-3 my-3">
+                    <label for="mRemarks">Remarks</label>
+                    <input class="dropdown" type="text" id="mRemarks" autocomplete="off" value="">
+                </div>
+            </div>
+            <div class="d-flex justify-content-end ">
+                <button type="button" class="modalDataSaveBtn py-2" id="UpdateDataBtn">Update</button>
+                <button type="button" class="modalDataSaveBtn py-2" id="SaveDataBtn">Save</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container-fluid debitNoteOverLay" id="debitNoteContainer">
+        <div class="debitNoteFormOverlay">
+            <div class="d-flex justify-content-between align-items-center pb-2">
+                <h5 class="m-0">
+                    Debit Note
+                </h5>
+                <div class="fs-3" style="cursor:pointer" id="debitNoteCloseBtn">&times;</div>
+            </div>
+            <form class="container-fluid" id="debitNoteTagForm">
+                <div class="row">
+                    <div class="my-3">
+                        <label>Debit To Party</label>
+                        <select name="debitNoteParty" id="debitNoteParty" class="dropdown py-2 "></select>
+                    </div>
+                    <div class="my-3">
+                        <label>Debit Note #</label>
+                        <input name="debitNote" class="dropdown py-2 " value="" id="debitNoteInput"></input>
+                    </div>
+                    <div class="my-3">
+                        <label>Debit Note Date</label>
+                        <input name="debitNoteDate" id="debitNoteDate" class="dropdown  py-2" value=""></input>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="modalDataSaveBtn py-2 me-2 my-3 debitNoteSubmitBtn">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="save-notification" id="notification">
+        <div>
+            Record Saved Successfully
+        </div>
+    </div>
+
+
+
+    <script src="~/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.min.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery.min.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery-ui.min.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/i18n/grid.locale-en.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/jquery.jqGrid.min.js?v=@DateTime.Now"></script>
+    <script src="~/JS/CommnUserControl/igCombo/modernizr-2.8.3.js?v=@DateTime.Now" type="text/javascript"></script>
+    <script src="~/JS/CommnUserControl/igCombo/infragistics.core.js?v=@DateTime.Now" type="text/javascript"></script>
+    <script src="~/JS/CommnUserControl/igCombo/infragistics.lob.js?v=@DateTime.Now" type="text/javascript"></script>
+    <script src="~/Bundle_JS/Pages/Bill_Receiving/Bill_Receiving.js?v=@DateTime.Now" type="module"></script>
+    <script type="module">
+        import { pageInitialLoad } from "/Bundle_JS/Pages/Bill_Receiving/Bill_Receiving.js?v=@DateTime.Now"
+
+        pageInitialLoad('@HttpContext.Current.Session["CookieConnection"].ToString()', '@ViewBag.BackDate', new Date(), '@HttpContext.Current.Session["LoginName"].ToString()')
+    </script>
+
+  
+</body>
+
+</html>

@@ -1,0 +1,407 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/RichaMAster.master" AutoEventWireup="true" CodeFile="Defaultold.aspx.cs" Inherits="ExportOrder_BuyerOrder_ConsolidateManage" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+
+<%@ Register Assembly="Telerik.Web.UI" Namespace="Telerik.Web.UI" TagPrefix="telerik" %>
+<%@ Register src="../../../TNA/FillterWebControl.ascx" tagname="FillterWebControl" tagprefix="uc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+
+    <link href="../../../windowfiles/dhtmlwindow.css" rel="stylesheet" />
+    <script src="../../../windowfiles/dhtmlwindow.js" type="text/javascript"></script>
+
+ 
+
+
+
+    <style type="text/css">
+        .btnCss {
+            font-family: Arial;
+            font-weight: bold;
+            color: #FFFFFF;
+            text-align: center;
+            cursor: pointer;
+            background: url(../../../images/btn1.png) 0px 0px no-repeat;
+        }
+
+        .btn {
+            font: bold 11px Arial, Helvetica, sans-serif;
+            color: #FFFFFF;
+            text-align: center;
+            width: 120px;
+            height: 30px;
+            cursor: pointer;
+            background: url(../../images/btn1.png) 0px 0px no-repeat;
+        }
+
+        .labelstyle {
+            font-size: 15px;
+            font-weight: bold;
+            font-family: Calibri;
+        }
+
+        .select {
+            width:120px;
+            height: 29px;
+            border-radius: 3px;
+            border: 1px solid #CCC;
+            font-weight: 200;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 1px 1px 5px #CCC;
+        }
+
+        .qty {
+            text-align: right;
+            padding-right: 15px;
+        }
+
+        .header {
+            font-weight: bold;
+        }
+
+        .LnkButton {
+            font-size: 15px;
+            font-weight: normal;
+            font-family: Calibri;
+        }
+    </style>
+    <style type="text/css">
+        .selectEditable {
+            width: 200px;
+            height: 31px;
+            border-radius: 3px;
+            border: 1px solid #CCC;
+            font-weight: 200;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 1px 1px 5px #CCC;
+        }
+
+        .textboxEditable {
+            width: 182px;
+            height: 12px;
+            border-radius: 3px;
+            border: 1px solid #CCC;
+            padding: 8px;
+            font-weight: 200;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 1px 1px 5px #CCC;
+        }
+
+        .divWaiting {
+            position: absolute;
+            background-color: #bdb9b9;
+            z-index: 2147483647 !important;
+            opacity: 0.8;
+            overflow: hidden;
+            text-align: center;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            padding-top: 20%;
+        }
+
+        .modalBackground {
+            background-color: Gray;
+            filter: alpha(opacity=70);
+            opacity: 0.7;
+        }
+
+        .RadComboBox_Office2007 {
+            vertical-align: bottom;
+            text-align: left;
+        }
+
+        .RadComboBox_Office2007 {
+            font: 11px/17px arial,verdana,sans-serif;
+            color: #404040;
+        }
+
+        .RadComboBox_Office2007 {
+            vertical-align: bottom;
+            text-align: left;
+        }
+
+        .RadComboBox_Office2007 {
+            font: 11px/17px arial,verdana,sans-serif;
+            color: #404040;
+        }
+
+        .RadComboBox_Office2007 {
+            vertical-align: bottom;
+            text-align: left;
+        }
+
+        .RadComboBox_Office2007 {
+            font: 11px/17px arial,verdana,sans-serif;
+            color: #404040;
+        }
+
+        .RadComboBox_Office2007 {
+            vertical-align: bottom;
+            text-align: left;
+        }
+
+        .RadComboBox_Office2007 {
+            font: 11px/17px arial,verdana,sans-serif;
+            color: #404040;
+        }
+
+        .RadComboBox_Office2007 {
+            vertical-align: bottom;
+            text-align: left;
+        }
+
+        .RadComboBox_Office2007 {
+            font: 11px/17px arial,verdana,sans-serif;
+            color: #404040;
+        }
+
+        .RadComboBox_Office2007 {
+            vertical-align: bottom;
+            text-align: left;
+        }
+
+        .RadComboBox_Office2007 {
+            font: 11px/17px arial,verdana,sans-serif;
+            color: #404040;
+        }
+
+
+            .RadComboBox_Office2007 * {
+                margin: 0;
+                padding: 0;
+            }
+
+
+            .RadComboBox_Office2007 * {
+                margin: 0;
+                padding: 0;
+            }
+
+
+            .RadComboBox_Office2007 * {
+                margin: 0;
+                padding: 0;
+            }
+
+
+            .RadComboBox_Office2007 * {
+                margin: 0;
+                padding: 0;
+            }
+
+
+            .RadComboBox_Office2007 * {
+                margin: 0;
+                padding: 0;
+            }
+
+
+            .RadComboBox_Office2007 * {
+                margin: 0;
+                padding: 0;
+            }
+
+            .RadComboBox_Office2007 .rcbInput {
+                font: 11px/17px arial,verdana,sans-serif;
+                color: #404040;
+            }
+
+            .RadComboBox_Office2007 .rcbInput {
+                font: 11px/17px arial,verdana,sans-serif;
+                color: #404040;
+            }
+
+            .RadComboBox_Office2007 .rcbInput {
+                font: 11px/17px arial,verdana,sans-serif;
+                color: #404040;
+            }
+
+            .RadComboBox_Office2007 .rcbInput {
+                font: 11px/17px arial,verdana,sans-serif;
+                color: #404040;
+            }
+
+            .RadComboBox_Office2007 .rcbInput {
+                font: 11px/17px arial,verdana,sans-serif;
+                color: #404040;
+            }
+
+            .RadComboBox_Office2007 .rcbInput {
+                font: 11px/17px arial,verdana,sans-serif;
+                color: #404040;
+            }
+
+        .auto-style3 {
+            height: 284px;
+        }
+
+         .TxtDate {
+            Width:80px;
+            border-radius: 3px;
+            border: 1px solid #CCC;
+            font-weight: 200;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 1px 1px 5px #CCC;
+        }
+
+         .DropDown {
+            Width:120px;
+            border-radius: 3px;
+            border: 1px solid #CCC;
+            font-weight: 200;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 1px 1px 5px #CCC;
+        }
+
+    </style>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <%--    <asp:UpdateProgress ID="UpdateProgress1" DisplayAfter="10"
+        runat="server" AssociatedUpdatePanelID="update1">
+        <ProgressTemplate>
+            <%--<div class="divWaiting">
+                <asp:Image ID="imgWait" runat="server"
+                    ImageAlign="Middle" ImageUrl="~/TandAapproval/images/loading123.gif" />
+            </div>--%>
+    <%--   </ProgressTemplate>
+    </asp:UpdateProgress>--%>
+    <%--    <asp:UpdatePanel ID="update1" runat="server" UpdateMode="Conditional">
+        <ContentTemplate>--%>
+    <div style="width: 1100px; height: 680px">
+        <table width="1100px">
+            <tr>
+                <td align="left" style="height: 30px; font-family: Calibri; font-size: 20px; font-weight: bold">CAD Marker</td>
+                <td align="right">
+                    <%--        <asp:Button ID="btnNew" Text="Add Ref No." runat="server" CssClass="btnCss" OnClick="btnNew_Click" />--%>
+
+                </td>
+            </tr>
+        </table>
+        <hr />
+        <table width="1100px" onkeypress="CheckEnter(event);">
+            <tr>
+                <td colspan="20">
+                    &nbsp;</td>
+            </tr>
+       
+        </table>
+        <hr />
+        <table width="1000px">
+            <tr>
+                <td>
+                    <asp:Label ID="lblkeyNumber" runat="server" Visible="false"></asp:Label><asp:Label ID="lblmainkeyno" runat="server" Visible="false"></asp:Label>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+            </tr>
+        </table>
+        <table style="vertical-align: top">
+            <tr>
+                <td class="auto-style3">
+                    <telerik:RadGrid ID="GrdBuyerOrderManage" runat="server" Visible="false" Height="530px" Width="1000px" 
+                                AutoGenerateColumns="False" ClientSettings-EnablePostBackOnRowClick="true" OnItemCommand="GrdBuyerOrderManage_ItemCommand"
+                                 Skin="Office2007" ClientSettings-Scrolling-AllowScroll="true" AllowSorting="true" 
+                                OnPageIndexChanged="GrdBuyerOrderManage_PageIndexChanged" OnItemDataBound="GrdBuyerOrderManage_ItemDataBound">
+                                <PagerStyle Mode="NextPrevAndNumeric" />
+                                <HeaderStyle Font-Bold="true" />
+                                <GroupingSettings CaseSensitive="false" />
+                                <ClientSettings EnablePostBackOnRowClick="True">
+                                    <Selecting AllowRowSelect="True" />
+                                </ClientSettings>
+
+                                <MasterTableView>
+
+                                    <Columns>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Left" HeaderText="SR No." ItemStyle-CssClass="qty" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="50px" HeaderStyle-Width="50px">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblsrno" runat="server" Text='<%#Eval("Srno") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Left" />
+                                            <ItemStyle HorizontalAlign="Left" />
+                                        </telerik:GridTemplateColumn>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Left" HeaderText="Buyer" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="120px" HeaderStyle-Width="120px">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblBuyer" runat="server" Text='<%#Eval("BuyerName") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Left" />
+                                            <ItemStyle HorizontalAlign="Left" />
+                                        </telerik:GridTemplateColumn>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Left" HeaderText="Style" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="120px" HeaderStyle-Width="120px">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblStyle" runat="server" Text='<%#Eval("STYLENO") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Left" />
+                                            <ItemStyle HorizontalAlign="Left" />
+                                        </telerik:GridTemplateColumn>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Left" HeaderText="Brand" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="120px" HeaderStyle-Width="120px">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblbrand" runat="server" Text='<%#Eval("brand") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Left" />
+                                            <ItemStyle HorizontalAlign="Left" />
+                                        </telerik:GridTemplateColumn>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Left" HeaderText="Key Number" HeaderStyle-Width="80px" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="80px">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblKeyNumber" runat="server" Text='<%#Eval("KEY_NUMBER") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Left" />
+                                            <ItemStyle HorizontalAlign="Left" />
+                                        </telerik:GridTemplateColumn>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Left" HeaderText="Order Qty." ItemStyle-HorizontalAlign="Left" ItemStyle-Width="50px" HeaderStyle-Width="60px" ItemStyle-CssClass="qty">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblorder_Qty" runat="server" Text='<%#Eval("ORderQty") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Left" />
+                                            <ItemStyle HorizontalAlign="Left" />
+                                        </telerik:GridTemplateColumn>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Left" HeaderText="Shipped Qty" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="50px" HeaderStyle-Width="70px" ItemStyle-CssClass="qty">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblShipped_Qty" runat="server" Text='<%#Eval("ShippedQty") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Left" />
+                                            <ItemStyle HorizontalAlign="Left" />
+                                        </telerik:GridTemplateColumn>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Left" HeaderText="Unshipped Qty" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="50px" HeaderStyle-Width="50px" ItemStyle-CssClass="qty">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lbl_UnshippedQty" runat="server" Text='<%#Eval("UnShippedQty") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Left" />
+                                            <ItemStyle HorizontalAlign="Left" />
+                                        </telerik:GridTemplateColumn>
+                                        <telerik:GridTemplateColumn HeaderStyle-HorizontalAlign="Center" ItemStyle-Width="100px" HeaderStyle-Width="100px">
+                                            <ItemTemplate>
+                                              
+                                                               <asp:LinkButton ID="LnkCAD" runat="server" CommandName="CAD" Text="CAD" class="hrefbtnCss" Style="width: 200px; text-decoration: none; color: grey"></asp:LinkButton>
+                                                         
+                                            </ItemTemplate>
+
+                                        </telerik:GridTemplateColumn>
+                                    </Columns>
+                                </MasterTableView>
+
+                            </telerik:RadGrid><asp:HiddenField ID="PermissionOrderEdit" runat="server" />
+                    <asp:HiddenField ID="PermissionFabric" runat="server" />
+                    <asp:HiddenField ID="PermissionFabricP" runat="server" />
+                    <asp:HiddenField ID="PermissionAccessory" runat="server" />
+
+                </td>
+            </tr>
+        </table>
+    </div>
+    <%--     </ContentTemplate> 
+
+    </asp:UpdatePanel>--%>
+
+    <asp:GridView ID="DataGrid1" runat="server" AutoGenerateColumns="true" Visible="false">
+    </asp:GridView>
+
+
+</asp:Content>
+

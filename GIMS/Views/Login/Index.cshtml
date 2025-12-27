@@ -1,0 +1,218 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+
+    @Styles.Render("~/bundles/bootstrap5.3")
+    @Scripts.Render("~/bundles/JSbootstrap5.3")
+    @Scripts.Render("~/bundles/jquery")
+    <style type="text/css">
+        .divider:after,
+        .divider:before {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+
+        .h-custom {
+            height: calc(100% - 73px);
+        }
+
+        @@media (max-width: 450px) {
+            .h-custom {
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    @*<script src="~/Content/notifire/notij.js"></script>
+        <link href="~/Content/notifire/noti.css" rel="stylesheet" />*@
+    <div>
+        @*<script type="text/javascript">
+                    $(document).ready(function (e) {
+                        var frm = $('#frmlogin');
+                        frm.on('submit', (function (e) {
+                            e.preventDefault();
+                            GetEmployee($("#TxtCode").val());
+                            if ($("#HCompCode").val() == "")
+                                return;
+
+                            $.ajax({
+                                url: frm.attr('action'),
+                                type: frm.attr('method'),
+                                data: new FormData(this),
+                                contentType: false,
+                                cache: false,
+                                processData: false,
+                                success: function (data) {
+                                    //    $.sticky(' <b>Error: <br/><b> Invalid Login', { stickyClass: 'error' });
+                                    //window.open("/stitch/GetStitchReport?CompCode=" + HCompCode + "&Date=&Line=" + Line,"_self")
+                                },
+                                error: function (data) {
+                                }
+                            });
+                        }
+                        ));
+                    });
+            </script>*@
+
+        @using (Html.BeginForm("Index", "Login", FormMethod.Post, new { @id = "frmlogin", @name = "frmlogin" }))
+        {
+            <section class="vh-100">
+                <div class="container-fluid h-custom">
+                    <div class="row d-flex justify-content-center align-items-center h-100">
+                        <div class="col-md-9 col-lg-6 col-xl-5 hidden-xs">
+                            @*<img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
+                                class="img-fluid" alt="Sample image">*@
+                            <img src="~/images/draw2.jpg" class="img-fluid" />
+                        </div>
+                        <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                            <form>
+
+
+                                <div class="divider d-flex align-items-center my-4">
+                                    <p class="text-center fw-bold mx-3 mb-0">Sign in</p>
+                                </div>
+
+                                <!-- Email input -->
+                                <div class="form-outline mb-4">
+                                    <label class="form-label" for="TxtCode">Employee Code</label>
+                                    <input type="text" id="TxtCode" name="TxtCode" class="form-control form-control-lg uppercase"
+                                           placeholder="Enter Employee Code" />
+
+                                </div>
+
+                                <div class="form-outline mb-4  Valid">
+                                    <label class="form-label" for="ddlLine">Line</label>
+                                    <select id="Line" name="Line" class="form-control form-control-lg uppercase">
+                                        <option></option>
+                                    </select>
+                                </div>
+
+                                @*<div class="d-flex justify-content-between align-items-center">
+            <div class="form-check mb-0">
+                <label class="form-check-label" for="form2Example3">
+                </label>
+            </div>
+        </div>*@
+
+                                <div class="text-center text-lg-center mt-4 pt-2 ValidLogin">
+                                    <button type="submit" class="btn btn-primary btn-lg"
+                                            style="padding-left: 2.5rem; padding-right: 2.5rem;">
+                                        Login
+                                    </button>
+
+                                </div>
+                                <input type="hidden" name="HCompCode" id="HCompCode" />
+                                <input type="hidden" name="HEmpCode" id="HEmpCode" />
+                                <input type="hidden" name="HDepartment" id="HDepartment" />
+                                <input type="hidden" name="Designation" id="Designation" />
+                                <input type="hidden" name="ReturnUrl" value="@Request.QueryString["ReturnUrl"]" />
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        }
+    </div>
+</body>
+</html>
+
+<script>
+
+       $(function () {
+            $(".Valid").hide();
+            $(".ValidLogin").hide();
+           // BindLine();
+            $("#TxtCode").keyup(function(event){
+                var code = $("#TxtCode").val();//event.target.value;
+                    $(".Valid").hide();
+                    $(".ValidLogin").hide();
+                    if(code.length > 3){
+                        GetEmployee(code);
+                    }
+            });
+
+
+       });
+
+         function GetEmployee(code) {
+             $("#HCompCode").val("");
+            $.ajax({
+                type: 'GET',
+                url: '/Login/GetEmployee',
+                dataType: 'json',
+                data: {
+                    TxtCode: code
+                },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems.aaData, function (i, member) {
+                        $("#HCompCode").val( member.COMPCODE );
+                        $("#HEmpCode").val( member.CODE );
+                        $("#HDepartment").val(member.DEPARTMENT);
+                        $("#Designation").val(member.DESIGNATION);
+                        if (member.DESIGNATION == "Q.A." || member.DESIGNATION == "Q.C."  ){
+                            if (member.DESIGNATION == "Q.C."  ){
+                                $(".Valid").show();
+                                BindLine(member.COMPCODE);
+                            }
+                            $(".ValidLogin").show();
+                        }
+
+                        if (member.CODE == "AS0242" || member.CODE == "PT13367" || member.CODE == "AD0128")
+                        {
+                            //$(".Valid").show();
+                            //BindLine(member.COMPCODE);
+                            $(".ValidLogin").show();
+                        }
+    
+                    });
+
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+       function BindLine(compcode) {
+
+            $("#Line").empty();
+            $.ajax({
+                type: 'GET',
+                url: '/Login/GetLines',
+                dataType: 'json',
+                data: {
+                    compcode: compcode , department: 'SEWING'
+                },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems.aaData, function (i, member) {
+                        $("#Line").append('<option  value="' + member.lineNo + '">' + member.lineNo + '   </option>');
+                    });
+
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+</script>

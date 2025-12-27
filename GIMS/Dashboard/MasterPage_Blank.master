@@ -1,0 +1,87 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" Inherits="Dashboard_MasterPage_Blank" CodeFile="MasterPage_Blank.master.cs" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<%@ Register Assembly="Telerik.Web.UI" Namespace="Telerik.Web.UI" TagPrefix="telerik" %>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    
+        
+    <script src="/JS/CommnUserControl/jquery-1.7.2.js" type="text/javascript"></script>
+    <script src="/JS/MasterPage/MasterPage-3.0.js" type="text/javascript"></script>
+    <script src="/JS/CommnUserControl/grid.locale-en.js" type="text/javascript"></script>
+    <script src="/JS/CommnUserControl/jquery.jqGrid.min.js" type="text/javascript"></script>
+    <link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+    <script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>
+    <link href="/JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />
+    <link href="/JS/CommnUserControl/CommonClass.css" rel="stylesheet" />
+    <script src="/JS/API/Party_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Style_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Brand_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/ExportOrder.js" type="text/javascript"></script>
+    <script src="/JS/API/Fabric_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Print_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Colour_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Quality_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Process_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/GetSetJQXCombo.js" type="text/javascript"></script>
+    <script src="/JS/API/Accessory_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/AccSize_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/AccType_Js.js" type="text/javascript"></script>
+
+    <script src="/JS/API/User_Js.js" type="text/javascript"></script>
+    <script src="/JS/CommnUserControl/CommonControl.js" type="text/javascript"></script>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+            <asp:ToolkitScriptManager ID="ToolkitScriptManager1" runat="server"></asp:ToolkitScriptManager>
+
+    <div>
+               <input type="hidden" id="MasterCountMainMenu" />
+        <input type="hidden" id="MasterUID" />
+        <input type="hidden" id="MasterLoginName" />
+        <input type="hidden" id="MasterUserProfile" />
+        <input type="hidden" id="MastermFlag" />
+        <input type="hidden" id="MasterPremisesR" />
+        <input type="hidden" id="MasterCookieConnection" />
+        <input type="hidden" id="MasterCompanyName" />
+        <input type="hidden" id="MasterCompanyID" />
+        <input type="hidden" id="MasterCompanyUnit" />
+        <input type="hidden" id="MasterPrmisesID" />
+        <input type="hidden" id="MasterGroupPremises" />
+        <input type="hidden" id="MasterFestival" />
+        <input type="hidden" id="MasterStyleID" />
+        <input type="text" id="TxtglobalSearch" style="height: 30px; width: 200px; float: right; position: absolute; margin-top: 0px; margin-left: 40%; background-color: #e6f6fe; font-size: 16px; color: rgb(122, 122, 121); border: 1px solid #cec7c7; letter-spacing: 1px; border-radius: 2px; display: none;" placeholder="Style Search" />
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+    </div>
+
+               <div id="DivStyle_Master" style="display: none">
+            <table style="margin-bottom: 3px;">
+                <tr>
+
+                    <td>
+                        <label style="font-weight: bold; font-size: 12px;">Style :</label>
+                        <input id="txtsearchstyle_Master" type="text" style="width: 120px; height: 28px;" class="textNormal" />
+                    </td>
+                    <td style="width: 72%"></td>
+                    <td>
+                        <input type="button" id="btnMasterSearchStyle" value="View" class="btnNew" style="width: 57px;" />
+                    </td>
+
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <table id="JqGridStyleWise_Master"></table>
+                        <div id="JqGridStyleWisePagging_Master"></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </form>
+</body>
+</html>

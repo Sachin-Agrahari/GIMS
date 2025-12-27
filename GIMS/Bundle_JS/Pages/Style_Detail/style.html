@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Style</title>
+    <link
+      rel="stylesheet"
+      href="./../../Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../../Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="../../Pages/_Layout/menu.css" />
+    <link rel="stylesheet" href="../../Font awesome/fontawesome-free-6.4.2-web/css/all.css">
+    <link rel="stylesheet" href="../../Bootstrap/DataTables/datatables.css">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    
+ 
+
+    <div class="style-parent-container" >
+      <div class="large-view-img">
+        <div class="overlay">
+          <span class="close-overlay" id="close-large"><i class="fa-regular fa-circle-xmark"></i></i></span>
+          <img src="" alt="" id="large-view-img-src">
+        </div>
+      </div>
+      <div class="style-content-container">
+        <div class="detail-container">
+          <div class="row p-0 m-0">
+            <div class="col-lg-3 style-detail-container">
+              
+              <div class="input-group search-container" id="style-search">
+                
+              </div>
+
+              <!-- <input type="search" class="style-search" placeholder="Search Style"> -->
+              <div class="detail-img">
+                <img
+                alt="Loading..."
+                class="detail-first-img"
+                />
+                <img 
+                  alt="Loading..."
+                  class="detail-second-img"
+                />
+              </div>
+              
+              <div id="detail-container">
+              </div>
+            </div>
+
+            <div class="col-lg-9">
+              <div class="row style-link-container" id="style_link_parentContainer">
+                <input type="text" class="further-fields" id="style-futher-1" hidden>
+                <input type="text" class="further-fields" id="style-futher-2" hidden>
+                  
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  
+      <div id="style-table-loader">Loading
+        <span>.</span>
+        <span>.</span>
+        <span>.</span>
+      </div>
+
+      <div class="style-iframe-parent-container" id="style-iframe-container">
+        <span  id="iframe-close"><i class="fa-solid fa-circle-xmark "></i></span>
+        <iframe src="" frameborder="0" id="style-iframe" width="800" height="300"></iframe>
+      </div>
+
+      <div style="position: absolute">
+        <!-- <section id="dialog-form"></section> -->
+      </div>
+      <div style="position: absolute">
+        <section id="dialog-form1"></section>
+      </div>
+    </div>
+    <script
+    type="text/javascript"
+    src="../../Bootstrap/jquery/jquery-3.7.1.min.js"
+    ></script>
+    <script src="../../Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
+    <script src="../../modal/modalJs.js"></script>
+    <!-- <script type="module" src="../../Pages/_Layout/menu.js"></script> -->
+    <script src="../../Bootstrap/DataTables/datatables.min.js"></script>    
+    <script src="../../utils/timer.js"></script>
+    <!-- <script type="module" src="./style.js"></script> -->
+    
+    <script type="module">
+          import fetchingStyleDetails from "./style.js"
+          fetchingStyleDetails("15-7269")
+    </script>
+    
+    <!-- <script type="module" src="./js/app.js"></script> -->
+    <!-- <script type="module" src="../../pages/dashboard/js/dash1.js"></script> -->
+  </body>
+</html>

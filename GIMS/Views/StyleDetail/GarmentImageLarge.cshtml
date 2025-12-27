@@ -1,0 +1,44 @@
+﻿
+@{
+    Layout = null;
+}
+
+<style> 
+        /* Child Text Container */
+    .content_img div {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: black;
+        color: white;
+        margin-bottom: 5px;
+        font-family: sans-serif;
+        opacity: 0;
+        /*visibility: hidden;*/
+        -webkit-transition: visibility 0s, opacity 0.5s linear;
+        transition: visibility 0s, opacity 0.5s linear;
+        width: 100%;
+        padding: 8px 15px;
+        visibility: visible;
+        opacity: 0.7;
+    }
+
+        /* Hover on Parent Container */
+        .content_img:hover {
+            cursor: pointer;
+        }
+
+        .content_img:hover div {
+            width: 100%;
+            padding: 8px 15px;
+            visibility: visible;
+            opacity: 0.7;
+        }
+</style>
+
+<div class="content_img">
+    
+    <img id="@ViewBag.imgCtrl" style="max-width:100%;" class="d-block w-100" src="@ViewBag.src" />
+
+    <div>@Html.Raw(ViewBag.Title)  </div>
+</div>

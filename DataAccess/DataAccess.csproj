@@ -1,0 +1,234 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{131EB12C-8C18-45A4-92B8-FDE648F18230}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DataAccess</RootNamespace>
+    <AssemblyName>DataAccess</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.ApplicationBlocks.Data, Version=1.0.2445.41827, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Microsoft.ApplicationBlocks.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="QRCoder">
+      <HintPath>..\GIMS\bin\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccessoryDetails_Data.cs" />
+    <Compile Include="CuttingReportData.cs" />
+    <Compile Include="Grn_Acc_Data.cs" />
+    <Compile Include="IssueData.cs" />
+    <Compile Include="Permission_Data.cs" />
+    <Compile Include="BOM.cs" />
+    <Compile Include="CutPlan.cs" />
+    <Compile Include="FabricWidth_Data.cs" />
+    <Compile Include="Fabric_Data.cs" />
+    <Compile Include="Fabric_Point_Data.cs" />
+    <Compile Include="BuyerOrder_Data.cs" />
+    <Compile Include="CAD_Marker_Data.cs" />
+    <Compile Include="Colour_Data.cs" />
+    <Compile Include="CommonModule.cs" />
+    <Compile Include="CommonFunction.cs" />
+    <Compile Include="ConsumptionSheet_Data.cs" />
+    <Compile Include="Dashboard_Data.cs" />
+    <Compile Include="DataClasses1.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataClasses1.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="db.cs" />
+    <Compile Include="Devices.cs" />
+    <Compile Include="Grn_Fab_Data.cs" />
+    <Compile Include="Login.cs" />
+    <Compile Include="MachineProd.cs" />
+    <Compile Include="OperationBreakDown.cs" />
+    <Compile Include="Line_Data.cs" />
+    <Compile Include="MenuData.cs" />
+    <Compile Include="PADS\Employee.cs" />
+    <Compile Include="PendingActivity_Data.cs" />
+    <Compile Include="Plan_Data.cs" />
+    <Compile Include="PremisesU.cs" />
+    <Compile Include="CutParts_Data.cs" />
+    <Compile Include="Print_Data.cs" />
+    <Compile Include="Productions.cs" />
+    <Compile Include="PTY_MTData.cs" />
+    <Compile Include="PURCHASE.cs" />
+    <Compile Include="PPC.cs" />
+    <Compile Include="merchandising.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Quality_Data.cs" />
+    <Compile Include="Requisition_Data.cs" />
+    <Compile Include="RichaERP.cs">
+      <DependentUpon>RichaERP.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="RichaERP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RichaERP.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="Shp_TrackDetail_Data.cs" />
+    <Compile Include="Receive_Bill.cs" />
+    <Compile Include="Size_Data.cs" />
+    <Compile Include="Sp_PatternSummary.cs" />
+    <Compile Include="SqlConnect.cs" />
+    <Compile Include="Size_MA.cs" />
+    <Compile Include="ProductionDashboard_Data.cs" />
+    <Compile Include="SampleOrderBal.cs" />
+    <Compile Include="IE.cs" />
+    <Compile Include="Style_Document.cs" />
+    <Compile Include="Log_History.cs" />
+    <Compile Include="Style_Links.cs" />
+    <Compile Include="Style_Measurement.cs" />
+    <Compile Include="Stitch.cs" />
+    <Compile Include="StyleSpecsheet.cs" />
+    <Compile Include="TimeNAction.cs" />
+    <Compile Include="TNA.cs" />
+    <Compile Include="Type_Data.cs" />
+    <Compile Include="UnitMaster.cs" />
+    <Compile Include="User_Right.cs" />
+    <Compile Include="EMailSender.cs" />
+    <Compile Include="Utils.cs" />
+    <Compile Include="VFM_Connector.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="RichaERP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>RichaERP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataClasses1.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>DataClasses1.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RichaERP.dbml.layout">
+      <DependentUpon>RichaERP.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataClasses1.dbml.layout">
+      <DependentUpon>DataClasses1.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommonLogic\CommonLogic.csproj">
+      <Project>{2931294f-5349-4023-8d39-ced1d821ef05}</Project>
+      <Name>CommonLogic</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EntityClass\EntityClass.csproj">
+      <Project>{f0309e76-db1e-4297-b6c8-56428d1a0a82}</Project>
+      <Name>EntityClass</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

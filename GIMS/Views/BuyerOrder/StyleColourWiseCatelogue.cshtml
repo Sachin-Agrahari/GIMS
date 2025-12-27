@@ -1,0 +1,67 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Catalogue</title>
+    <link rel="stylesheet" href="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.css?v=@DateTime.Now">
+    <link href="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css?v=@DateTime.Now" rel="stylesheet" />
+    <link rel="stylesheet" href="/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css?v=@DateTime.Now">
+  
+    <link rel="stylesheet" href="/Bundle_JS/Pages/Style_Catalogue/Catalogue-0.3.css?v=@DateTime.Now">
+    <style>
+        .catalogue_item-img-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: .5rem 0;
+            height: 100%;
+            width: 100%;
+            max-height: 300px;
+        }
+
+        .catalogue-rows {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
+            gap: .5rem;
+            transition: all .3s ease;
+            padding-inline: .5rem;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="catalogue-items-box">
+
+    </div>
+    <div class="zoomed-image-container d-none" id="zoomed-img-container">
+        <img src="" alt="" id="zoomed-img">
+        <img src="~/images/assets/multiply.png" alt="" id="close-zoomed-image">
+        <div class="zoomed-style-detail" id="zoomed-style-detail-container"></div>
+    </div>
+    <div class="selectedStylePreviewContainer " id="selectedPreviewContainer"> 
+        <iframe src="" name="selectedStylePreview" id="selectedStylePreview"></iframe>
+        <span class="selectedPreviewCloseBtn" id="selectedPrevCloseBtn"><img src="~/images/assets/multiply.png"></span>
+    </div>
+
+    <script src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js?v=@DateTime.Now"></script>
+    <script src="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.js?v=@DateTime.Now"></script>
+ 
+    
+ 
+    <script type="module">
+        import { creatingStyleCatalogueItems } from "/Bundle_JS/Pages/BuyerOrderLeftOver/StyleColourCatalogue.js?v=@DateTime.Now"
+
+        creatingStyleCatalogueItems("@ViewBag.KeyNumber");
+
+
+    </script>
+
+</body>
+</html>

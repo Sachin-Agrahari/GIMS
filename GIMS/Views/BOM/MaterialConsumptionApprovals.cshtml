@@ -1,0 +1,47 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materail Consumption Approval</title>
+
+    <link rel="stylesheet"
+          href="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet"
+          href="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css" />
+    <link rel="stylesheet"
+          href="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid-bootstrap.css" />
+    <link rel="stylesheet" href="/Bundle_JS/Pages/MaterialConsumptionApproval/matcosumeapproval.css" />
+</head>
+<body>
+    <div class="mca-data-table">
+        <div class="table-title">
+            <span>Material Consumption Approval</span>
+            <button type="button" class="save-btn">Save</button>
+        </div>
+        <div>
+            <table class="table table-bordered table-hover" id="jqGrid"></table>
+            <div id="jqGridPager" class="grid-pager"></div>
+        </div>
+    </div>
+    <script type="text/javascript"
+            src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+    <script src="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
+
+    <!-- <script src="../../Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/jquery.jqGrid.min.js"></script> -->
+    <script src="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/i18n/grid.locale-en.js"></script>
+    <script src="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand//src/jquery.jqGrid.js"></script>
+    <script type="module" src="/Bundle_JS/Pages/MaterialConsumptionApproval/matcosumeapproval.js"></script>
+    <script type="module">
+        import { jqTableGenerator } from "/Bundle_JS/Pages/MaterialConsumptionApproval/matcosumeapproval.js"
+        jqTableGenerator("@ViewBag.KeyNumber", "F")
+    </script>
+</body>
+</html>

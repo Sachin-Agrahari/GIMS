@@ -1,0 +1,357 @@
+﻿body {
+}
+
+
+.MainTable {
+    width: 920px;
+}
+
+.GridStyle {
+    width: 920px;
+}
+
+.GridStyleColumn {
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.Pnl {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: none;
+    width: 920px;
+}
+
+
+
+.InsertdivStyle {
+    width: 100%;
+}
+/**/
+
+.tdStyle {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 60px;
+}
+
+.tdAccessory {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 100px;
+}
+
+.tdAccType {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 80px;
+}
+
+.tdSize {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 100px;
+}
+
+.tdColour {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 100px;
+}
+
+.tdConsumption {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 100px;
+}
+.tdConsumptionon {
+    font-family: Calibri;
+    font-size: 11px;
+    width:100px;
+}
+
+.tdConsunit {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 100px;
+}
+.tdPUnit {
+    font-family: Calibri
+    font-size: 11px;
+    width: 100px;
+}
+
+.tdPurchaseType {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 100px;
+}
+.tdRequiredFor {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 100px;
+}
+.tdRIHDaysTypeDays {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 40px;
+}
+/**/
+
+.tdStyleHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 60px;
+}
+
+.tdAccessoryHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+    width: 100px;
+}
+
+
+
+.tdAccTypeHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 0px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+    width: 50px;
+}
+
+.tdSizeHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+    width: 80px;
+}
+
+
+.tdColourHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+    width: 50px;
+}
+.tdConsumptionHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+   width: 30px;
+}
+
+.tdConsumptiononHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+    width: 30px;
+}
+
+.tdConsunitHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+   width: 30px;
+}
+.tdPUnitHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+    width: 50px;
+}
+.tdPurchaseTypeHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+    width: 60px;
+}
+.tdRequiredForHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+      width:50px;
+}
+.tdRIHDaysTypeDaysHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+   width: 40px;
+}
+
+/**/
+.style8 {
+    border: 1px solid black;
+}
+
+.style10New {
+    border: 1px solid black;
+    text-align: center;
+    background-color: #99CCFF;
+}
+
+.style11 {
+    border: 1px solid black;
+    padding-right: 5px;
+    text-align: center;
+}
+
+.info {
+    font-weight: 700;
+    padding-right: 5px;
+}
+
+.th {
+    padding-right: 5px;
+}
+
+.textbox {
+    /*background-image: url(images/bg.png);
+        border: 1px solid #6297BC;
+        width: 40px;
+        text-align: right;
+        tab-size: 4px;
+        color: #6297BC;
+        height: 15px;*/
+    width: 35px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-right: 2px;
+    height: 15px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.Button {
+    font-family: Calibri;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+    height: 30px;
+    width: 70px;
+    background-color: gray;
+}
+
+.Pnl {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: none;
+}
+
+.Inserpnlshow {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: normal;
+    width: 920px;
+    padding-left: 1px;
+}
+
+.divWaiting {
+    position: absolute;
+    background-color: #bdb9b9;
+    z-index: 2147483647 !important;
+    opacity: 0.8;
+    overflow: hidden;
+    text-align: center;
+    top: 0;
+    left: 0;
+    height: 125%;
+    width: 100%;
+    padding-top: 20%;
+}
+
+.auto-style10 {
+    width: 1254px;
+}
+
+a.mylink {
+    color: #990000;
+    text-decoration: none;
+    font-family: Calibri;
+    font-size: 14px;
+}
+
+a:hover.mylink {
+    color: #99CCFF;
+    text-decoration: underline;
+    font-family: Calibri;
+    font-size: 15px;
+}

@@ -1,0 +1,110 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>BuyerOrderLeftOver</title>
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.css?v=@DateTime.Now" />
+    <link rel="stylesheet" href="~/Bundle_JS/utils/DropDownCombo/dropDownCombo.css?v=@DateTime.Now">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/jquery-ui.css?v=@DateTime.Now">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid.css?v=@DateTime.Now">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid-bootstrap.css?v=@DateTime.Now">
+    <link rel="stylesheet" href="~/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css?v=@DateTime.Now">
+    <style>
+        .ui-jqgrid {
+            font-size: .75rem;
+        }
+
+        .ui-state-default,
+        .ui-widget-content .ui-state-default {
+            background: #dfeffc;
+            color: black;
+        }
+
+        .jqgrow.ui-row-ltr.ui-widget-content.ui-state-hover {
+            background: #dfeffc !important;
+            color: black !important;
+            border: 1px solid rgb(11, 74, 155) !important;
+        }
+
+        .ui-state-highlight {
+            background: #dfeffc !important;
+            color: black !important;
+            border: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .ui-state-default.ui-th-column-header.ui-th-ltr {
+            border-bottom: 1px solid rgb(121, 201, 247);
+        }
+
+        .qtyIssue-frame-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            z-index: 200;
+            background-color: white;
+            height: 700px;
+            width: 600px;
+            border: 2px solid #379ddb;
+        }
+
+        .qtyIssue-frame-container > iframe{
+            height: 100%;
+            width: 100%;
+        }
+
+        #qtyIssue-close-btn{
+            position: absolute;
+            top: -2.8%;
+            right: -.5%;
+            font-size:1.5rem;
+           
+        }
+     
+        .ui-th-column.ui-th-ltr.ui-state-default {
+            font-weight: 700 !important;
+        } 
+
+    </style>
+</head>
+<body>
+    <div  style="width:1090px;">
+        
+        <div class="d-flex justify-content-end my-1">
+            <button class="row btn btn-primary"   type="button" id="save-qty">Save</button>
+        </div>
+        <div>
+            <table id="buyerOrderLeftOver-grid"></table>
+        </div>
+    </div>
+
+    
+    <div class="qtyIssue-frame-container">
+        <span id="qtyIssue-close-btn"><i class="fas fa-window-close"></i></span>
+        <div class="text-center fw-bold border-bottom-1 fs-5" id="iframe-title">Difference Quantity Issue</div>
+        <iframe id="qtyIssue-iframe"></iframe>
+    </div>
+   
+
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery.min.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery-ui.min.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/i18n/grid.locale-en.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/jquery.jqGrid.min.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Pages/BuyerOrderLeftOver/BuyerOrderLeftOver.js?v=@DateTime.Now" type="module"></script>
+    <script type="module">
+        import { buyerOrderLeftOver } from "/Bundle_JS/Pages/BuyerOrderLeftOver/BuyerOrderLeftOver.js?v=@DateTime.Now"
+
+        buyerOrderLeftOver("@ViewBag.KeyNumber", "@ViewBag.MatType");
+         
+
+    </script>
+</body>
+</html>

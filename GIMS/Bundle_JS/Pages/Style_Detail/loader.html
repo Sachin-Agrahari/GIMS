@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+       html,body{
+            padding:0;
+            margin:0;
+            box-sizing: border-box;
+            height:100vh;
+            width: 100vw;
+        }
+        .loader-container{
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content:center;
+            align-items:center;
+
+        }
+        .loader {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            position: relative;
+            animation: rotate 1s linear infinite
+        }
+
+            .loader::before {
+                content: "";
+                box-sizing: border-box;
+                position: absolute;
+                inset: 0px;
+                border-radius: 50%;
+                border: 3px solid #035e7c;
+                animation: prixClipFix 2s linear infinite;
+            }
+
+            /*.loader::after {
+                inset: 8px;
+                transform: rotate3d(90, 90, 0, 180deg );
+                border-color: #12A1D1;
+            }*/
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg)
+            }
+
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes prixClipFix {
+            0% {
+                clip-path: polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)
+            }
+
+            50% {
+                clip-path: polygon(50% 50%,0 0,100% 0,100% 0,100% 0,100% 0)
+            }
+
+            75%, 100% {
+                clip-path: polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="loader-container">
+    <span class="loader"></span>
+    </div>
+</body>
+</html>

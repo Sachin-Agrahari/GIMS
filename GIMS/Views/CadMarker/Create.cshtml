@@ -1,0 +1,907 @@
+﻿@model EntityClass.tblCadMarkerMaster
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "";
+}
+
+
+
+@Styles.Render("~/bundles/theme")
+@Styles.Render("~/bundles/DataTable")
+@Styles.Render("~/bundles/ModelPopup")
+@Styles.Render("~/bundles/select2")
+
+<style>
+    .bigdrop {
+        width: 200px !important;
+    }
+
+    .select2-selection {
+        max-height: 30px;
+    }
+
+    .text-wrap {
+        white-space: normal;
+    }
+
+    .width-150 {
+        width: 200px;
+    }
+
+    .tooltipCustom {
+        position: relative;
+        display: inline-block;
+        border-bottom: 1px dotted black;
+    }
+
+        .tooltipCustom .tooltiptextCustom {
+            visibility: hidden;
+            width: 400px;
+            height: 200px;
+            background-color: lightyellow;
+            color: Black;
+            text-align: left;
+            border-radius: 6px;
+            padding: -25px 0;
+            position: absolute;
+            z-index: 999;
+            margin-left: 150px;
+            margin-top: -10px;
+            font-size: 12px;
+            padding-left: 20px;
+            padding-left: 20px;
+            padding-left: 20px;
+        }
+
+        .tooltipCustom:hover .tooltiptextCustom {
+            visibility: visible;
+        }
+</style>
+
+
+@using (Html.BeginForm("Create", "CadMarker", null, FormMethod.Post, new { @id = "frmCadMaster", @name = "frmCadMaster" }))
+{
+    @Html.AntiForgeryToken()
+
+    <section class="content">
+        <!-- Small boxes (Stat box) -->
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box box-solid box-primary">
+                    <div class="box-header">
+                        <h3 class="box-title">CAD Marker</h3>
+                    </div>
+                    @Html.ValidationSummary(true)
+                    @Html.HiddenFor(model => model.id)
+                    @Html.HiddenFor(model => model.Key_number)
+                    @Html.HiddenFor(model => model.Style_Ref_Id)
+                    @Html.HiddenFor(model => model.AddUser)
+
+                    @Html.Hidden("SearchFile")
+                    @Html.Hidden("ShrinkAllow")
+
+                    @Html.HiddenFor(model => model.AddDate)
+
+                    <div role="form">
+                        <div class="box-body">
+
+
+                            <div class="form-group row">
+                                <div class="col-md-1">
+                                    @Html.Label("Style", new { @class = "control-label" })
+                                </div>
+                                <div class="col-md-2">
+                                    @*style="width: 12.499999995%;flex: 0 0 12.499%;max-width: 12.499%;"*@
+                                    @Html.DropDownListFor(m => m.StyleId, ViewBag.Style as SelectList, new { @class = "form-control select2", @multiple = "multiple" })
+                                    @Html.ValidationMessageFor(model => model.StyleId)
+                                </div>
+                                <div class="col-md-1">
+                                    @Html.LabelFor(model => model.Descr)
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.Descr, ViewBag.Description as SelectList, new { @class = "form-control select2" })
+                                    @Html.ValidationMessageFor(model => model.Descr)
+                                </div>
+
+                                @Html.Label("Material Type", new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.MatType, new List<SelectListItem>
+                                      {
+                                          new SelectListItem { Text = "Fabric", Value = "F"},
+                                          new SelectListItem { Text = "Accessory", Value = "A"}
+                                       }, "Select Type", new { @class = "form-control " })
+                                </div>
+
+                            </div>
+                            <div class="form-group row" id="DvFabric">
+
+                                @Html.Label("Fabric Type", new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.FabricType, new List<SelectListItem>
+                                             {
+                                                 new SelectListItem { Text = "Linning", Value = "Linning"},
+                                                 new SelectListItem { Text = "Main", Value = "Main"},
+                                                 new SelectListItem { Text = "Other Fabric", Value = "Other Fabric"}
+                                              }, "Select Fabric Type", new { @class = "form-control " })
+                                    @Html.ValidationMessageFor(model => model.FabricId)
+                                </div>
+
+                                @Html.Label("Fabric", new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.FabricId, new List<SelectListItem> { }, "Select Fabric", new { @class = "form-control select2" })
+
+                                    @Html.ValidationMessageFor(model => model.FabricId)
+                                </div>
+
+                                @Html.Label("Print", new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.PrintId, new List<SelectListItem> { }, "Select Print", new { @class = "form-control select2", @multiple = "multiple" })
+
+                                    @Html.ValidationMessageFor(model => model.PrintId)
+                                </div>
+
+                                @Html.Label("Colour", new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.ColourId, new List<SelectListItem> { }, "Select Colour", new { @class = "form-control select2", @multiple = "multiple" })
+
+                                    @Html.ValidationMessageFor(model => model.ColourId)
+                                </div>
+                            </div>
+
+                            <div class="form-group row" id="DvAccessory">
+                                @Html.Label("Accessory", new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.AccessoryId, new List<SelectListItem> { }, "Select Accessory", new { @class = "form-control select2" })
+
+                                    @Html.ValidationMessageFor(model => model.AccessoryId)
+                                </div>
+
+                                @Html.Label("Type", new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.AccTypeId, new List<SelectListItem> { }, "Select Type", new { @class = "form-control select2", @multiple = "multiple" })
+
+                                    @Html.ValidationMessageFor(model => model.PrintId)
+                                </div>
+
+                                @Html.Label("Size", new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.SizeId, new List<SelectListItem> { }, "Select Colour", new { @class = "form-control select2" })
+
+                                    @Html.ValidationMessageFor(model => model.ColourId)
+                                </div>
+
+                            </div>
+                            <div class="form-group row">
+
+
+                                @Html.LabelFor(model => model.TypeOFMarker, new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.TypeOFMarker, new List<SelectListItem>
+                                     {
+                                          new SelectListItem { Text = "Proto", Value = "Proto"},
+                                          new SelectListItem { Text = "Design sample", Value = "Design sample"},
+                                          new SelectListItem { Text = "1st Fit", Value = "1st Fit"},
+                                          new SelectListItem { Text = "2nd Fit", Value = "2nd Fit"},
+                                          new SelectListItem { Text = "3rd Fit", Value = "3rd Fit"},
+                                          new SelectListItem { Text = "Final", Value = "Final"},
+                                          new SelectListItem { Text = "PP", Value = "PP"},
+                                          new SelectListItem { Text = "Cord", Value = "Cord"}
+                                       }, new { @class = "form-control", @Styles = "width: 100%;" })
+                                    @Html.ValidationMessageFor(model => model.TypeOFMarker)
+                                </div>
+
+                                @Html.LabelFor(model => model.Cut_Width, new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.TextBoxFor(model => model.Cut_Width, new { @class = "form-control pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onBlur = "CalTotal();" })
+                                    @Html.ValidationMessageFor(model => model.Cut_Width)
+                                </div>
+
+                                @Html.LabelFor(model => model.Layer_Lengh, new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.TextBoxFor(model => model.Layer_Lengh, new { @class = "form-control pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onBlur = "CalTotal();" })
+                                    @Html.ValidationMessageFor(model => model.Layer_Lengh)
+                                </div>
+
+                                @Html.LabelFor(model => model.Avg, new { @class = "control-label col-md-1" })
+                                <div class="col-md-1">
+                                    @Html.TextBoxFor(model => model.Avg, new { @class = "form-control pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onBlur = "CalTotal();" })
+                                    @Html.ValidationMessageFor(model => model.Avg)
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                @Html.LabelFor(model => model.UOM, new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.DropDownListFor(m => m.UOM, new List<SelectListItem>
+                                     {
+                                          new SelectListItem { Text = "MTR", Value = "MTR"},
+                                          new SelectListItem { Text = "KGS", Value = "KGS"}
+                                       }, new { @class = "form-control ", @Styles = "width: 100%;" })
+
+
+                                    @Html.ValidationMessageFor(model => model.UOM)
+                                </div>
+
+                                @Html.LabelFor(model => model.Wastage, new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.TextBoxFor(model => model.Wastage, new { @class = "form-control pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onBlur = "CalTotal();" })
+                                    @Html.ValidationMessageFor(model => model.Wastage)
+                                </div>
+
+
+                                @Html.LabelFor(model => model.Shrinkage, new { @class = "control-label col-md-1" })
+                                <div class="col-md-2">
+                                    @Html.TextBoxFor(model => model.Shrinkage, new { @class = "form-control pmtallocated pull-right", @dir = "rtl", @oninput = "validshrinkage()", @onkeypress = "javascript:return ValidateNmber(this,event);", @onBlur = "CalTotal();" })
+                                    @Html.ValidationMessageFor(model => model.Shrinkage)
+                                </div>
+
+                                @Html.LabelFor(model => model.Total, new { @class = "control-label col-md-1" })
+                                <div class="col-md-1">
+                                    @Html.TextBoxFor(model => model.Total, new { @class = "form-control pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);", @onBlur = "CalTotal();" })
+                                    @Html.ValidationMessageFor(model => model.Total)
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                @Html.LabelFor(model => model.Remarks, new { @class = "control-label col-md-1" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.Remarks, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Remarks)
+                                </div>
+                                @Html.LabelFor(model => model.Booking_Avg, new { @class = "control-label col-md-1" })
+                                <div class="col-md-1">
+                                    @Html.CheckBoxFor(model => model.Booking_Avg)
+                                </div>
+
+                            </div>
+
+                            <div class="form-group row">
+
+                                <label class="control-label col-md-1" for="AttachFile">Attach File</label>
+                                <input id="AttachFile" name="AttachFile" type="file" class="control-label col-md-5" />
+                                @*<input type="hidden" name="HideImage1" value="@Model.AttachFile" />*@
+                                @Html.ValidationMessageFor(model => model.AttachFile, "", new { @class = "field-validation-valid" })
+                                <div class="col-md-offset-2 col-md-4  pull-right">
+
+                                    @if (ViewBag.Approval == "1")
+                                    {
+                                        @Html.LabelFor(model => model.Approved_Status, new { @class = "control-label col-md-3" })
+                                        <div class="col-md-1">
+                                            @Html.CheckBoxFor(model => model.Approved_Status)
+                                        </div>
+                                    }
+
+                                    <input id="btnSearchFile" type="button" value="Search File" class="btn btn-primary" />
+                                    <input type="submit" value="Save" class="btn btn-primary" />
+                                </div>
+
+                            </div>
+
+                            <div class="form-group row ">
+                                <div class="streaming-table">
+                                    <div class="box-body table-responsive">
+                                        <table id="tbCadMarkerDocument" class="display nowrap cell-border compact stripe" style="width:100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>   </th>
+                                                    <th> FileName  </th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="dvAddFile" style="display:none;">
+        <table id="tbSearchDocument" class="display nowrap cell-border compact stripe" style="font-size: 12px;">
+            <thead>
+                <tr>
+                    <th></th>
+
+                    <th> FileName  </th>
+                    <th>   </th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+}
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/select2js")
+
+@Scripts.Render("~/bundles/JSDataTable")
+@*@Scripts.Render("~/bundles/JSModelPopup")*@
+
+<script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>
+<link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+<script>
+    $(function () {
+        //Initialize Select2 Elements
+        $('.select2').select2({
+            dropdownAutoWidth: true
+        })
+        $('.select2').val(null).trigger('change');
+        $('.select2').trigger('change');
+
+        $('.select2').change(function () {
+            //var uldiv = $(this).siblings('span.select2').find('ul')
+            //var count = uldiv.find('li').length - 1;
+            //if (count > 1)
+            //    uldiv.html("<li>" + count + " items selected</li>")
+        });
+
+
+
+        $('#StyleId').change(function () {
+          //  PopulateFabric();
+             PopulateAccessory();
+
+                PopulateFabric();
+            changeevent($('#StyleId'));
+        });
+        $('#FabricId').change(function () {
+            PopulatePrint();
+
+        });
+
+
+      $('#MatType').change(function () {
+            var MatType = $('#MatType').val();
+            if(MatType =="A"){
+                $("#DvAccessory").show();
+                $("#DvFabric").hide();
+            }
+            else{
+                $("#DvAccessory").hide();
+                $("#DvFabric").show();
+            }
+
+      });
+
+        $('#FabricType').change(function () {
+          //  var FabricType = $('#FabricType').val();
+          //  if(FabricType == "INTERLINING")
+            //        PopulateAccessory();
+         //   else
+        //        PopulateFabric();
+        //INTERLINING
+
+        });
+        $('#AccessoryId').change(function () {
+            var AccessoryId = $('#AccessoryId').val();
+            if(AccessoryId != ""){
+                PopulateAccessoryType();
+                PopulateAccessorySize();
+
+                    $("#ShrinkAllow").val($('#AccessoryId').find("option:selected").attr('title'))
+
+            }
+        });
+        $('#AccTypeId').change(function () {
+                PopulateAccessorySize();
+        });
+
+        $('#PrintId').change(function () {
+            PopulateColour();
+            changeevent($('#PrintId'));
+        });
+
+        $('#ColourId').change(function () {
+            changeevent($('#ColourId'));
+        });
+        $("#DvAccessory").hide();
+        $("#DvFabric").hide();
+
+        PopulateAccessory();
+        PopulateFabric();
+    });
+
+    function validshrinkage() {
+        var ShrinkAllow = $("#ShrinkAllow").val();
+        var MatType = $('#MatType').val();
+        var AccessoryId = $('#AccessoryId').val();
+        var Shrinkage = $('#Shrinkage').val();
+
+        if (MatType == "A") {
+            if (AccessoryId == "") {
+                alert("Select Accessory");
+            }
+            else
+            {
+                if (Number(ShrinkAllow) < Number(Shrinkage)) {
+                    $('#Shrinkage').val(0);
+                    alert("Shrink % exceeding prescribed limit");
+                }
+            }
+        }
+    }
+
+    function changeevent(obj) {
+        setTimeout(function () {
+            var uldiv = obj.siblings('span.select2').find('ul')
+            var count = uldiv.find('li').length - 1;
+            if (count > 1)
+                uldiv.html("<li>" + count + " items selected</li>");
+
+        }, 250);
+    }
+
+     function PopulateAccessory() {
+
+        var Key_number = $('#Key_number').val();
+        var StyleId = $('#StyleId').val() == null ? null : $('#StyleId').val().join();
+
+
+        $.ajax({
+            type: "GET",
+            url: "/BOM/GetBOMAccessoryList",
+            datatype: "Json",
+            data: { Key_number: Key_number, Accessory: '', StyleId: StyleId, ShrinkWindow:1 },
+            async: false,
+            success: function (data) {
+                $('#AccessoryId').html('');
+                var optionState = '';
+                for (var i = 0; i < data.length; i++) {
+                    optionState += '<option value="' + data[i].Id + '" title="' + data[i].ShrinkAllow + '">' + data[i].Accessory + '</option>';
+                }
+                $('#AccessoryId').append(optionState);
+
+                @*if(@Model.FabricId = null)
+                    $('#FabricId').val(@Model.FabricId).trigger('change');
+                else*@
+                $('#AccessoryId').val('@Model.AccessoryId').trigger('change');
+            }
+        });
+    }
+
+     function PopulateFabric() {
+
+        var Key_number = $('#Key_number').val();
+        var FabricType = $('#FabricType').val();
+        var StyleId = $('#StyleId').val() == null ? null : $('#StyleId').val().join();
+
+        $.ajax({
+            type: "GET",
+            url: "/BOM/GetBOMFabricList",
+            datatype: "Json",
+            data: { Key_number: Key_number, FabricType: FabricType, StyleId: StyleId },
+            async: false,
+            success: function (data) {
+                $('#FabricId').html('');
+                var optionState = '';
+                for (var i = 0; i < data.length; i++) {
+                    optionState += '<option value="' + data[i].Id + '">' + data[i].FABRIC + '</option>';
+                }
+                $('#FabricId').append(optionState);
+
+                @*if(@Model.FabricId = null)
+                    $('#FabricId').val(@Model.FabricId).trigger('change');
+                else*@
+                $('#FabricId').val('@Model.FabricId').trigger('change');
+            }
+        });
+    }
+
+        function PopulateAccessoryType() {
+
+            var Key_number = $('#Key_number').val();
+            var AccessoryId = $('#AccessoryId').val();
+            var StyleId = $('#StyleId').val() == null ? null : $('#StyleId').val().join();
+
+            $.ajax({
+                type: "GET",
+                url: "/BOM/GetBOMAccessoryTypeList",
+                datatype: "Json",
+                data: { Key_number: Key_number, Accessory: AccessoryId, StyleId: StyleId },
+                async: false,
+                success: function (data) {
+                    $('#AccTypeId').html('');
+                    var optionState = '';
+                    for (var i = 0; i < data.length; i++) {
+                        optionState += '<option value="' + data[i].Id + '">' + data[i].TYPE + '</option>';
+                    }
+                    $('#AccTypeId').append(optionState);
+
+                    @*if(@Model.FabricId = null)
+                        $('#FabricId').val(@Model.FabricId).trigger('change');
+                    else*@
+                    $('#AccTypeId').val('@Model.AccTypeIds').trigger('change');
+                      
+                }
+            });
+        }
+
+     function PopulateAccessorySize() {
+
+        var Key_number = $('#Key_number').val();
+        var AccessoryId = $('#AccessoryId').val();
+        var AccTypeId = $('#AccTypeId').val();
+        var StyleId = $('#StyleId').val() == null ? null : $('#StyleId').val().join();
+
+        $.ajax({
+            type: "GET",
+            url: "/BOM/GetBOMAccessorySizeList",
+            datatype: "Json",
+            data: { Key_number: Key_number, Accessory: AccessoryId, Type: AccTypeId, StyleId: StyleId },
+            async: false,
+            success: function (data) {
+                $('#SizeId').html('');
+                var optionState = '';
+                for (var i = 0; i < data.length; i++) {
+                    optionState += '<option value="' + data[i].Id + '">' + data[i].Size + '</option>';
+                }
+                $('#SizeId').append(optionState);
+
+                @*if(@Model.FabricId = null)
+                    $('#FabricId').val(@Model.FabricId).trigger('change');
+                else*@
+                $('#SizeId').val('@Model.SizeId').trigger('change');
+            }
+        });
+    }
+
+    function PopulatePrint() {
+
+        var Key_number = $('#Key_number').val();
+        var FabricType = $('#FabricType').val();
+        var StyleId =    $('#StyleId').val() == null ? null : $('#StyleId').val().join();
+        var FabricId = $('#FabricId').val();
+
+        $.ajax({
+            type: "GET",
+            url: "/BOM/GetBOMPrintList",
+            datatype: "Json",
+            data: { Key_number: Key_number, FabricType: FabricType, StyleId: StyleId, FabricId: FabricId },
+            async: false,
+            success: function (data) {
+                $('#PrintId').html('');
+                var optionState = '';
+                for (var i = 0; i < data.length; i++) {
+                    optionState += '<option value="' + data[i].Id + '">' + data[i].Print + '</option>';
+                }
+                $('#PrintId').append(optionState);
+
+                @*if(@Model.PrintIds = null)
+                    $('#PrintId').val(@Model.PrintIds).trigger('change');
+                else*@
+                $('#PrintId').val([@Model.PrintIds]).trigger('change');
+
+                changeevent($('#PrintId'));
+
+
+            }
+        });
+
+        //var uldiv = $('#PrintId').siblings('span.select2').find('ul')
+        //var count = uldiv.find('li').length - 1;
+        //if (count > 1)
+        //    uldiv.html("<li>" + count + " items selected</li>")
+
+    }
+
+    function PopulateColour() {
+
+        var Key_number = $('#Key_number').val();
+        var FabricType = $('#FabricType').val();
+        var StyleId = $('#StyleId').val() == null ? null : $('#StyleId').val().join();
+        var FabricId = $('#FabricId').val();
+        var PrintId = $('#PrintId').val() == null ? null : $('#PrintId').val().join();
+
+        $.ajax({
+            type: "GET",
+            url: "/BOM/GetBOMColourList",
+            datatype: "Json",
+            data: { Key_number: Key_number, FabricType: FabricType, StyleId: StyleId, FabricId: FabricId, PrintId: PrintId },
+            async: false,
+            success: function (data) {
+
+                $('#ColourId').html('');
+                var optionState = '';
+                for (var i = 0; i < data.length; i++) {
+                    optionState += '<option value="' + data[i].Id + '">' + data[i].Colour + '</option>';
+                }
+                $('#ColourId').append(optionState);
+
+                @*if(@Model.ColourIds = null)
+                    $('#ColourId').val(@Model.ColourIds).trigger('change');
+                else*@
+                $('#ColourId').val([@Model.ColourIds]).trigger('change');
+
+                changeevent($('#ColourId'));
+
+
+
+            }
+        });
+    }
+
+    function CalTotal() {
+
+        var TxtAvg = document.getElementById("Avg");
+        var TxtWastage = document.getElementById("Wastage");
+
+        var TxtShrinkage = document.getElementById("Shrinkage");
+
+        var TxtTotal = document.getElementById("Total");
+        var DDLUOM = document.getElementById("UOM");
+
+        if (DDLUOM.value == "MTR") {
+            if (parseFloat(TxtAvg.value) > 10) {
+                TxtAvg.value = "";
+                alert("Can not enter more than 10 MTR");
+            }
+        }
+
+        if (DDLUOM.value == "KGS") {
+            if (parseFloat(TxtAvg.value) > 2) {
+                TxtAvg.value = "";
+                alert("Can not enter more than 2 KGS");
+            }
+        }
+
+        if (TxtAvg.value != "") {
+            var AvgPer = (TxtAvg.value * TxtWastage.value) / 100;
+            var Shrinkage = (TxtAvg.value * TxtShrinkage.value) / 100;
+
+            TxtTotal.value = (parseFloat(TxtAvg.value) + parseFloat(AvgPer) + parseFloat(Shrinkage)).toFixed(2);
+        }
+        /// else
+        // TxtTotal.value = 0;
+    }
+
+
+    $(document).ready(function () {
+        BindDocumentList();
+        BindSearchFile();
+
+        $("#btnSearchFile").click(function(){
+
+
+            // openModalDialog("dvAddFile",450,300) ;
+            $("#dvAddFile").dialog({
+                width: 800,
+                height: 400,
+                resizable: false,
+                modal: true,
+                autoOpen: true,
+                position: ['center', 'center'],
+                title: " "
+            });
+
+
+
+        })
+
+       // $('#StyleId').val('@Model.StyleId').trigger('change');
+        var Styles = '@Model.StyleIds'.split(',');
+        $('#StyleId').val(Styles).trigger('change');
+        $('#MatType').trigger('change');
+    console.log('@Model.MatType')
+        @*if('@Model.MatType' != '')
+            $('#MatType').attr("disabled","disabled");*@
+    //    PopulateFabric();
+   // PopulateAccessory();
+
+
+        var frm = $('#frmCadMaster');
+        frm.on('submit', (function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: frm.attr('action'),
+                type: frm.attr('method'),
+                data: new FormData(this),
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function (data) {
+                    if (data == "Sumitted") {
+
+                        $.sticky('<br/> Save Successfully ', { stickyClass: 'success' });
+                        $(".ui-dialog-titlebar-close").click();
+                        // $('#starkloader').hide();
+                    }
+                    else if (data.indexOf("Error") >= 0) {
+                        $.sticky('<br/> ! Something is went wrong. <br/> ' + data + '', { stickyClass: 'error' });
+                        //    $('#starkloader').hide();
+                    }
+                    else {
+                        $.sticky('<br/> Read Warnings Alert.  <br/> <b>' + data + ' <b>', { stickyClass: 'error' });
+                        //  $('#starkloader').hide();
+                    }
+                },
+                error: function (data) {
+                    $.sticky('<br/> ! Something is went wrong. <br/> <b>Error:<b>' + data + '', { stickyClass: 'error' });
+                    $('#starkloader').hide();
+                }
+            });
+        }));
+    });
+
+    function BindDocumentList() {
+
+        var oTableUserPersonalInfo = "";
+
+        // debugger;
+        oTableUserPersonalInfo = $("#tbCadMarkerDocument").dataTable({
+            "bRetrieve": false,
+            "bProcessing": true,
+            //"dom": 'lBfrtip',
+            "sAjaxSource": "/CadMarker/GetGrid?id=@(Model.id == null ? 0 : Model.id)&SearchType=0",
+            //"buttons": [
+            //    'copyHtml5',
+            //    'excelHtml5',
+            //    'csvHtml5',
+            //    'pdfHtml5'
+            //],
+            "bPaginate": false,
+            "bInfo": false,
+            "lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+            searching: false,
+            fixedColumns: true,
+            "aoColumns": [{ 'visible': false }
+                  , {
+                      "mRender": function (oObj, type, row) {
+                          if (oObj == null)
+                              return "";
+                          else
+                              return "<img src='http://192.168.41.4:89/CAD/" + oObj + "'  style='width:100px;height:50px' />";
+
+                      },
+                      'visible': false
+                  }
+                  , {
+                      "mRender": function (Data, type, row) {
+                          if (Data == null)
+                              return "";
+                          else
+                          {
+                              var st = "<div  class='tooltipCustom' >";
+                              st=  "<div class='tooltiptextCustom'> ";
+                              st +=  "<a href=\"javascript:void(0);\" onmouseover=\"FilemouseOver(this,'" +@(Model.id == null ? 0 : Model.id)  + "');\" onclick=\"OpenPop('" +  Data + "')\">" + Data + "</a> ";
+                              st +=  "</div> ";
+                             // st +=  "</div> ";
+                              return st;
+                          }
+                      }
+                  }
+
+
+            ]
+        });
+        var table = $('#tbCadMarkerDocument').DataTable();
+
+
+        if (!table.data().count()) {
+            $("#btnSearchFile").hide();
+        }
+        else
+            $("#btnSearchFile").show();
+
+        if(@(Model.id == null ? 0 : Model.id) == 0){
+            $("#btnSearchFile").show();
+        }
+
+        //$('a.toggle-vis').on('click', function (e) {
+        //    e.preventDefault();
+        //    var column = table.column($(this).attr('data-column'));
+        //    column.visible(!column.visible());
+        //});
+
+    }
+
+    function FilemouseOver(ctrl, MasterID) {
+
+
+        var url = "/CadMarker/GetTitle?MasterID="+MasterID;
+        $.get(url, null, function (data) {
+            $(ctrl).attr("title", data);
+        });
+
+        //$.ajax({
+        //    type: "GET",
+        //    url:  "/CadMarker/GetTitle",
+        //    contentType: "application/json; charset=utf-8",
+        //    data: { MasterID:MasterID},
+        //    dataType: "json",
+        //    asyc: false,
+        //    success: function (response) {
+
+        //        $(ctrl).attr("title", response.d);
+        //    },
+        //    failure: function (errMsg) {
+        //        $('#errorMessage').text(errMsg);
+        //    }
+        //});
+
+
+    }
+
+    function BindSearchFile() {
+
+        var oTableUserPersonalInfo = "";
+
+        // debugger;
+        oTableUserPersonalInfo = $("#tbSearchDocument").dataTable({
+            "bRetrieve": false,
+            "bProcessing": true,
+            //"dom": 'lBfrtip',
+            "sAjaxSource": "/CadMarker/GetGrid?id=@(Model.id == null ? 0 : Model.id)&SearchType=1",
+            //"buttons": [
+            //    'copyHtml5',
+            //    'excelHtml5',
+            //    'csvHtml5',
+            //    'pdfHtml5'
+            //],
+            "bPaginate": false,
+            "bInfo": false,
+            "lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+            searching: false,
+            "scrollY": "300px",
+            "bFilter": false,
+            searching: true,
+            //fixedColumns: true,
+            "aoColumns": [
+                    { "data": "id",
+                        render: function (data, type, row, meta) {
+                            return meta.row + meta.settings._iDisplayStart + 1;
+                        }
+                    }
+                  , {
+                      "mRender": function (Data, type, row) {
+                          if (Data == null)
+                              return "";
+                          else
+                              return "<a href=\"javascript:void(0);\" class='text-wrap width-150' onclick=\"OpenPop('" + Data + "')\"><u>" + Data + "</u></a> ";
+                      }
+                  }
+                   ,{
+                       "mRender": function (Data, type, row) {
+                           if (Data == null)
+                               return "";
+                           else
+                               return "<button type='button'  class='btn btn-block btn-outline-success btn-sm' onclick=\"SelectFile('" + Data + "')\">Select</button> ";
+                       }
+
+                   }
+
+            ]
+        });
+
+
+    }
+
+    function SelectFile(obj) {
+        $("#SearchFile").val(obj);
+        $("#dvAddFile").dialog("close");
+
+        var tableCad = $('#tbCadMarkerDocument').DataTable();
+        tableCad
+        .row()
+        .remove()
+        .draw();
+
+        tableCad.row.add( [
+            obj,
+            obj,
+            obj,
+            obj
+        ] ).draw( false );
+        return false;
+    }
+
+    function OpenPop(obj) {
+        window.open('http://192.168.41.4:89/CAD/' + obj, 'targetWindow', 'toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=800,height=500');
+        return false;
+    }
+</script>

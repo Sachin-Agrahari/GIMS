@@ -1,0 +1,384 @@
+﻿
+@{
+    ViewBag.Title = "InspectionBooking";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+    #MasterContentPlaceHolder{
+        overflow:hidden !important;
+    }
+</style>
+
+<div class="container-sm mt-4">
+    <div class="card shadow-lg" style="margin-left: -73px;">
+        <!-- Header Section -->
+        <div class="card-header bg-light text-black">
+
+            <div class="row col-sm-12">
+                <div class="col-sm-5">
+                    <h4 class="m-0">Inspection booking </h4>
+                </div>
+                <div class="col-sm-7  text-end " style="font-size:15px;">
+                    <Button type="button" class="btn btn-sm btn-primary" id="btnView">View</Button>
+                    <Button type="button" class="btn btn-sm btn-success" id="btnSave">Save</Button>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- Dropdown Filters -->
+            <div class="col-sm-12 row ">
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Buyer</label>
+                    <select class="form-control" onchange="GetBuyerStyle()" id="ddlBuyer">
+                        <option value="0">--Select Bayer--</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Style</label>
+                    <select onchange="GetKeyNumberStyleWise()" class="form-control" id="ddlStyle">
+                        <option value="0">--Select Style--</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Key</label>
+                    <select class="form-control" id="ddlKeyno">
+                        <option value="">--Select keyNo--</option>
+                    </select> 
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Inspection Type</label>
+                    <select class="form-control" id="ddlInspection">
+                        <option value="">--Select Inspection--</option>
+                        <option value="PILOT AUDIT">PILOT AUDIT</option>
+                        <option value="INTERIM AUDIT">INTERIM AUDIT</option>
+                        <option value="DAILY PACKED AUDIT">DAILY PACKED AUDIT</option>
+                        <option value="FINAL AUDIT">FINAL AUDIT</option>
+                        <option value="IPI">IPI</option>
+                        <option value="DPI">DPI</option>
+                    </select>
+                </div>
+
+            </div>
+            <hr />
+            <!-- Report Section -->
+            <div class="row mb-3">
+                <div id="col-md-2 col-sm-12 divreport">
+                    <div id="reportContainer" class="table-responsive" style="height:480px">
+                        <table id="reportTable" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th style = "text-align:center">Style</th>
+                                    <th style = "text-align:center">PO Number</th> 
+                                    <th style = "text-align:center">Colour</th> 
+                                    <th style = "text-align:center">Print</th>
+                                    <th style = "text-align:center">Qty</th> 
+                                    <th style = "text-align:center" width="1">Inspection Date</th>
+                                    <th style = "text-align:center" width="200px">Inspector</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    $(document).ready(function () {
+        $('#ddlStyle').select2();
+        $('#ddlKeyno').select2();
+        $('#ddlBuyer').select2();
+        $('#ddlInspection').select2();
+        $('#btnSave').hide()
+        GetBuyer();
+        $('#reportContainer').hide()
+    })
+
+    function GetBuyer() {
+        $('#ddlStyle').empty();
+        $('#ddldocektNo').empty();
+        $('#ddlKeyno').empty();
+
+
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+        $.ajax({
+            url: "/CuttingReport/GetEligibleBuyersForCutPlan",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerId: @ViewBag.BuyerID },
+            success: function (res) {
+                $('#ddlBuyer').empty();
+                var Data = JSON.parse(res);
+                var Options = '<option value="0">--Select Buyer--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value="' + v.BuyerID + '">' + v.Buyer + '</option>';
+                })
+                $('#ddlBuyer').append(Options);
+                $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+    function GetBuyerStyle() {
+         var BuyerID = $('#ddlBuyer option:selected').val();
+         $('#ddldocektNo').empty();
+         $('#ddlKeyno').empty();
+
+         $('#ddlFabric').empty();
+         $('#ddlColor').empty();
+         $('#ddlPrint').empty();
+         $('#Tbody_Tbl_MarkerDetails').empty();
+
+         $.ajax({
+             url: "/CuttingReport/GetEligibleStyleForPanalChecking",
+             dataType: "json",
+             type: "GET",
+             data: { BuyerID: BuyerID, StyleId: @ViewBag.StyleID },
+             success: function (data) {
+                 var Data = JSON.parse(data);
+                 $('#ddlStyle').empty();
+                 var Options = '<option value="0">--Please Select--</option>'
+                 if (!Data || Data.length === 0) {
+                     $('#ddlStyle').append('<option value="">No data available</option>');
+                     return;
+                 }
+                 $.each(Data, function (index, item) {
+                     Options += '<option value="' + item.StyleId + '">' + item.STYLENO + '</option>';
+                 });
+                 $('#ddlStyle').append(Options);
+                 $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+             },
+             error: function (xhr, status, error) {
+                 console.error("Error fetching key data:", error);
+             }
+         });
+    }
+
+    function GetKeyNumberStyleWise() {
+
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+
+        $.ajax({
+            url: "/CuttingReport/GetEligibleKeyNoForPanalChecking",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: '@ViewBag.Key_number' },
+            success: function (data) {
+            var Data = JSON.parse(data);
+                $('#ddlKeyno').empty();
+                var Options = '<option value="0">--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlKeyno').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + item.KEY_NUMBER + '">' + item.KEY_NUMBER + '</option>';
+                });
+                $('#ddlKeyno').append(Options);
+                if ('@ViewBag.Key_number' != '') {
+                    $('#ddlKeyno').val('@ViewBag.Key_number').trigger('change');
+                }
+                else {
+                    $('#ddlKeyno').val(Data[0].KEY_NUMBER).trigger('change');
+                    $('#ddlKeyno').val(Data[0].KEY_NUMBER).trigger('change');
+                }
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    $('#btnView').on('click', function () {
+        BindInspection()
+    }) 
+
+    function BindInspection() {
+        let StyleID = $('#ddlStyle').val()
+        let Keyno = $('#ddlKeyno').val()
+        let InspectionType = $('#ddlInspection').val()
+         
+        $.ajax({
+            url: '/Production/GetInspectionBooking',
+            dataType: "json",
+            type: "GET",
+            data: { StyleID: StyleID, KeyNo: Keyno, InspectionType: InspectionType },
+            success: function (response) {
+                if (response.success && response.data.length > 0) {
+                    var tbody = $('#reportBody');
+                    tbody.empty();
+
+                    $.each(response.data, function (index, item) {
+
+                        var row = `
+                         <tr>
+                             <td style='text-align:left; padding: 5px 10px;'>
+                                   ${item.StyleName || ''}
+                                   <input type="hidden" value = '${item.S_ID || ''}' id='hdnStyleID${index}'/> 
+                             </td>
+                             <td style='text-align:right; padding: 5px 10px;'>${item.Ponumber || ''}</td>
+                             <td style='text-align:left; padding: 5px 10px;'>
+                                    ${item.ColourName || ''}
+                                    <input type="hidden" value = '${item.C_ID || ''}' id='hdnColourID${index}'/> 
+                             </td>
+                             <td style='text-align:left; padding: 5px 10px;'>
+                                    ${item.PrintName || ''}
+                                    <input type="hidden" value = '${item.P_ID || ''}' id='hdnPrintID${index}'/> 
+                             </td>
+                             <td style='text-align:right;  padding: 5px 10px;'>${item.Qty || ''}</td>
+                         
+                             <td style='text-align:right; padding: 5px 10px;'>
+                               <input type="Date" class="form-control" value = '${item.Date || ''}' id='txtInsDate${index}'/> 
+                               <input type="hidden" value = '${item.InspectionID || ''}' id='hdnInspectionID${index}'/> 
+                             </td>
+                         
+                             <td style='text-align:right; padding: 5px 10px;'>
+                                <select class="form-control" style="width:150px !important" id="ddlIns_${index}">
+                                    <option value="">--Select Inspection--</option>
+                                    <option value="PILOT AUDIT" ${(item.Inspector === "PILOT AUDIT") ? "selected" : ""}>PILOT AUDIT</option>
+                                    <option value="INTERIM AUDIT" ${(item.Inspector === "INTERIM AUDIT") ? "selected" : ""}>INTERIM AUDIT</option>
+                                    <option value="DAILY PACKED AUDIT" ${(item.Inspector === "DAILY PACKED AUDIT") ? "selected" : ""}>DAILY PACKED AUDIT</option>
+                                    <option value="FINAL AUDIT" ${(item.Inspector === "FINAL AUDIT") ? "selected" : ""}>FINAL AUDIT</option>
+                                    <option value="IPI" ${(item.Inspector === "IPI") ? "selected" : ""}>IPI</option>
+                                    <option value="DPI" ${(item.Inspector === "DPI") ? "selected" : ""}>DPI</option>
+                                </select>
+                            </td> 
+                         </tr>`; 
+                        tbody.append(row);
+                        $(`#ddlIns_${index}`).select2()
+
+                    });
+
+                    $('#reportContainer').show();
+                    $('#btnSave').show();
+
+                } else {
+                    $('#reportBody').html(
+                        `<tr><td colspan="8" class="text-center text-danger">${response.message}</td></tr>`
+                    );
+                    $('#reportContainer').show();
+                    $('#btnPrint').hide();
+
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error(`There is an error in report binding: ${error}, ${xhr}, ${status}`);
+                $('#reportContainer').html('<p class="text-danger">Error loading data. Please try again.</p>');
+                $('#reportContainer').show();
+                $('#btnPrint').hide();
+
+            }
+        });
+    }
+
+    $('#btnSave').on('click', function () {
+        let rows = $('#reportBody tr');
+        let Inspection = [];
+        let HasValidData = false;
+        let InspectionType = $('#ddlInspection').val()
+
+        if (!InspectionType || InspectionType.trim() === "" || InspectionType === "--Select Inspection--") {
+            Swal.fire({
+                text: "Please select an Inspection Type!",
+                icon: "error"
+            });
+            return
+        }
+
+        rows.each(function () {
+           
+            var InspectionDate = $(this).find(`input[id^='txtInsDate']`).val();
+            var InspectionID = $(this).find(`input[id^='hdnInspectionID']`).val();
+            var StyleID = $(this).find(`input[id^='hdnStyleID']`).val();
+            var ColourID = $(this).find(`input[id^='hdnColourID']`).val();
+            var PrintID = $(this).find(`input[id^='hdnPrintID']`).val();
+            var Inspector = $(this).find(`select[id^='ddlIns_']`).val();
+              
+            if (InspectionDate && Inspector) {
+                HasValidData = true;
+
+                let Cells = $(this).find('td');
+                let InspectionRecord = {
+                    StyleName: StyleID,
+                    Ponumber: $(Cells[1]).text().trim(),
+                    ColourName: ColourID,
+                    PrintName: PrintID,
+                    Qty: $(Cells[4]).text().trim(),
+                    InspectionID: InspectionID,
+                    InspectionDate: InspectionDate,
+                    Inspector: Inspector,
+                    InspectionType: InspectionType,
+                    KeyNumber: $('#ddlKeyno').val(),
+                    StyleID: $('#ddlStyle').val()
+                };
+
+                Inspection.push(InspectionRecord);
+            }
+        });
+         
+        if (!HasValidData) {
+            Swal.fire({
+                text: "Please Select At Least One Row To Save",
+                icon: "error"
+            });
+            return;
+        }
+
+        $.ajax({
+            url: '/Production/SaveInspectionData',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(Inspection),
+            dataType: 'json',
+            beforeSend: function () {
+                $('#btnSave').prop('disabled', true).html('Saving...');
+            },
+            success: function (response) {
+                if (response.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: response.message,
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    });
+                    BindInspection();
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response.message,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'An error occurred while saving data. Please try again.',
+                    icon: 'error',
+                    confirmButtonText: 'OK'
+                });
+                console.error('Save error:', error);
+            },
+            complete: function () {
+                $('#btnSave').prop('disabled', false).html('Save');
+            }
+        });
+    });
+
+</script>
+

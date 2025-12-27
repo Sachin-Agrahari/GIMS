@@ -1,0 +1,135 @@
+﻿
+@{
+    /**/
+
+    Layout = null;
+}
+
+<style>
+    table.dataTable td, th {
+        font-size: 0.9em;
+        border: 1px solid #ddd;
+    }
+
+    .DTFC_RightBodyLiner {
+        top: -13px !important;
+        overflow-x: hidden;
+    }
+</style>
+
+<div class="box box-warning">
+    <div class="card-header">
+
+
+    </div>
+
+    <div class="box-body">
+        @Styles.Render("~/bundles/theme")
+        @Scripts.Render("~/bundles/bootstrap")
+        @Scripts.Render("~/bundles/jquery")
+
+        @Styles.Render("~/bundles/DataTable")
+        @Scripts.Render("~/bundles/JSDataTable")
+
+        <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+        <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+        <div class="form-group  has-success">
+
+            @*<table id="tblProductionReport" class="table  table-bordered nowrap cell-border ">*@
+            @*<table id="tblProductionReport" class="stripe table-bordered order-column nowrap ">*@
+            <table id="tblProductionReport" class="stripe row-border order-column" cellspacing="0" width="100%">
+                @Html.Raw(ViewBag.TableData)
+            </table>
+        </div><!-- /.box-body -->
+
+    </div><!-- /.box -->
+    <div class="header" style="padding-top: 15px;">
+
+    </div>
+</div>
+
+
+<script>
+
+        $(document).ready(function () {
+
+            $('#ddlReportType').change(function () {
+
+                refreshReport();
+            });
+
+            $('#lblAttenDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            if ('@ViewBag.Date' != "")
+                $('#lblAttenDate').val('@ViewBag.Date');
+
+            @*$("#Process").val('@ViewBag.Process');
+
+            $("#btnExport").click(function () {
+                $("#tblProductionReport").DataTable().buttons(0, 0).trigger();
+            })*@
+
+            $('#lblAttenDate').change(function () {
+
+                refreshReport()
+
+            });
+
+            GetData();
+        });
+
+    function OpenDetailWindow(Type, CompCode, Date, ToDate, PatternMaster, Merchant, ReportType,ReportValue) {
+      //  var ReportType = $('#ddlReportType').find("option:selected").val();
+        window.open("/PatternRequest/PatternSummaryReportDetail?Type=" + Type + "&CompCode=" + CompCode + "&Date=" + Date + "&ToDate=" + ToDate + "&ReportType=" + ReportType + "&Merchant=" + Merchant + "&PatternMaster=" + PatternMaster + "&Act_Name=Pattern&ReportValue=" + ReportValue, "popUpde", "height=500,width=1200,left=10,top=10,,scrollbars=yes,menubar=no");
+        //window.open("/PatternRequest/PatternSummaryReportDetail?Type=" + Type + "&CompCode=" + CompCode + "&Date=" + Date + "&ToDate=" + ToDate + "&ReportType=Merchant&PatternMaster=" + PatternMaster + "&Act_Name=Pattern&ReportValue=" + Merchant, "popUpde", "height=500,width=1200,left=10,top=10,,scrollbars=yes,menubar=no");
+       // window.open("/PatternRequest/PatternSummaryPivotReport?CompCode=" + CompCode + "&Date=" + Date, "popUp", "height=500,width=1200,left=10,top=10,,scrollbars=yes,menubar=no");
+
+    }
+
+
+    function GetData() {
+            var AttenDate = $("#lblAttenDate").val();
+            var ReportType = $('#ddlReportType').find("option:selected").val();
+
+            var oTableRoleUser = "";
+            oTableRoleUser = $("#tblProductionReport").dataTable({
+                "bPaginate": false,
+                "dom": 'lBfrtip',
+                "bFilter": false,
+                "scrollCollapse": true,
+                buttons: [
+                    {
+                        extend: 'excel'
+                    },
+                    {
+                        extend: 'csv'
+                    },
+                ],
+                "buttons": [
+                    'excelHtml5'
+                ],
+                fixedColumns: {
+                    left: 1
+                },
+                scrollY: '50vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });
+
+        oTableRoleUser.fixedColumns().relayout();
+        };
+
+
+</script>
+<script src="~/JS/CommnUserControl/dataTables.fixedColumns.min.js"></script>
+<link href="~/JS/CommnUserControl/fixedColumns.bootstrap.min.css" rel="stylesheet" />

@@ -1,0 +1,384 @@
+﻿@{
+    var controller = HttpContext.Current.Request.UrlReferrer;
+
+    Layout = null;
+}
+
+<div class="box">
+
+
+    <div class="box-body">
+        @Styles.Render("~/bundles/theme")
+        @Scripts.Render("~/bundles/bootstrap")
+        @Scripts.Render("~/bundles/jquery")
+
+        @Styles.Render("~/bundles/DataTable")
+        @Scripts.Render("~/bundles/JSDataTable")
+
+        <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+        <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+        <style>
+
+            table.dataTable {
+                font-size: 0.9em;
+            }
+
+            @@media screen and (max-width: 700px) {
+                table.dataTable {
+                    font-size: 0.8em;
+                }
+                table.dataTable thead th, table.dataTable thead td {
+                    padding: 1px 1px;
+                    /*padding: 8px 10px;*/
+                }
+                table.dataTable tfoot th, table.dataTable tfoot td {
+                    padding: 1px 1px 1px 1px;
+                    /*padding: 10px 18px 6px 18px;*/
+                }
+            }
+        </style>
+        <div class="form-group">
+
+            <table id="tblStitchReport" class="table  table-bordered nowrap cell-border ">
+                <thead>
+
+                    <tr>
+                        <th style='text-align: left; vertical-align: top;'>
+                            Date
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            OutPut
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Count Of Remark
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            DHU
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <table id="tblStitchReportdetail" class="table  table-bordered nowrap cell-border ">
+                <thead>
+
+                    <tr>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+
+                        <th style='text-align: right; vertical-align: top;'> </th>
+                        <th style='text-align: right; vertical-align: top;'> </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: right; vertical-align: top;'> </th>
+                        <th style='text-align: right; vertical-align: top;'> </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                         
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+
+                        <th style='text-align: right; vertical-align: top;'> </th>
+                        <th style='text-align: right; vertical-align: top;'> </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: right; vertical-align: top;'> </th>
+                        <th style='text-align: right; vertical-align: top;'> </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                        <th style='text-align: left; vertical-align: top;'>   </th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div><!-- /.box-body -->
+
+    </div><!-- /.box -->
+
+</div>
+
+
+<script>
+
+        $(document).ready(function () {
+
+            if ('@ViewBag.Summary' == 1) {
+                GetData();
+                $("#tblStitchReportdetail").hide();
+                $("#tblStitchReport").show();
+            }
+            else {
+                GetDetail();
+                $("#tblStitchReportdetail").show();
+                $("#tblStitchReport").hide();
+
+            }
+        });
+
+    function GetDetail() {
+
+            var oTableRoleUser = "";
+        oTableRoleUser = $("#tblStitchReportdetail").dataTable({
+                @*"bRetrieve": true,
+                "bProcessing": true,
+            "sAjaxSource": "/Stitch/GetStitchAlterReasonDetailData?compcode=@ViewBag.CompCode&FromDate=@ViewBag.FromDate&ToDate=@ViewBag.ToDate&LineNo=@ViewBag.LineNo&StyleId=@ViewBag.StyleId&AlterReason=@ViewBag.AlterReason",
+
+            "bPaginate": true,*@
+
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "ajax": {
+                "url":  "/Stitch/GetStitchAlterReasonDetailData?compcode=@ViewBag.CompCode&FromDate=@ViewBag.FromDate&ToDate=@ViewBag.ToDate&LineNo=@ViewBag.LineNo&StyleId=@ViewBag.StyleId&AlterReason=@ViewBag.AlterReason",
+                "type": "POST",
+                "datatype": "json"
+            },
+            "aLengthMenu": [[ 50, 100,150,200, -1], [ 50, 100,150,200, "All"]],
+                "dom": 'lBfrtip',
+                "bFilter": false,
+                "scrollCollapse": true,
+                buttons: [
+                    {
+                        extend: 'excel',
+                        //action: function (e, dt, button, config) {
+                        //    dt.one('preXhr', function (e, s, data) {
+                        //        data.length = -1;
+                        //    }).one('draw', function (e, settings, json, xhr) {
+                        //        var excelButtonConfig = $.fn.DataTable.ext.buttons.excelHtml5;
+                        //        var addOptions = { exportOptions: { 'columns': ':all' } };
+
+                        //        $.extend(true, excelButtonConfig, addOptions);
+                        //        excelButtonConfig.action(e, dt, button, excelButtonConfig);
+                        //    }).draw();
+                        //}
+                    }
+                ],
+                columnDefs: [
+                    { targets: [8, 9, 11, 12], className: "text-right" },
+                    { 'visible': false, 'targets': [5,6,10,14] }
+                ],
+            columns: [
+                    { title: "Date", data: "ProdDate" },
+                    { title: "Premises", data: "N_CompCode"  },
+                    { title: "Style", data: "StyleNo" },
+                    { title: "Key#", data: "Key_Number" },
+                    { title: "Line", data: "Line_no" },
+                    //{ title: "Slot", data: "Slot" },
+                    { title: "Colour", data: "Colour" },
+                    { title: "Print", data: "Print" },
+                    { title: "Descr", data: "Descr" },
+                  //  { title: "Size", data: "Size" },
+                    {
+                        title: "Fresh Pass", data: "Pass", render: function (data, type, row, meta) {
+                            var val = "";
+                            if (data != "0") {
+                                 val =  data ;
+                            }
+                            return val;
+                        }
+                    },
+                    {
+                        title: "Alter PCS", data: "AlterPCS", render: function (data, type, row, meta) {
+                            var val = "";
+                            if (data != "0") {
+                                val = data;
+                            }
+                            return val;
+                        } },
+                    { title: "Alter Reason", data: "AlterReason" },
+                    {
+                        title: "Alter Pass", data: "AlterPass", render: function (data, type, row, meta) {
+                            var val = "";
+                            if (data != "0") {
+                                val = data;
+                            }
+                            return val;
+                        }},
+                    {
+                        title: "Reject", data: "Reject", render: function (data, type, row, meta) {
+                            var val = "";
+                            if (data != "0") {
+                                val = data;
+                            }
+                            return val;
+                        } },
+                    { title: "RejectReason", data: "RejectReason" },
+                    { title: "Entry_DT", data: "Entry_DT" }
+                ],
+                scrollY: '50vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                },
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api(), data;
+
+                    // converting to interger to find total
+                    var intVal = function (i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                                i : 0;
+                    };
+
+                    var friTotalPass = api
+                        .column(8)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var friTotalAlterPCS = api
+                        .column(9)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var friTotalAlterPass = api
+                        .column(11)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var friTotalReject = api
+                        .column(12)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Update footer by showing the total with the reference of the column index
+                    $(api.column(0).footer()).html('Total');
+                    $(api.column(8).footer()).html(friTotalPass == 0 ? "" : friTotalPass);
+                    $(api.column(9).footer()).html(friTotalAlterPCS == 0 ? "" : friTotalAlterPCS);
+                    $(api.column(11).footer()).html(friTotalAlterPass == 0 ? "" : friTotalAlterPass);
+                    $(api.column(12).footer()).html(friTotalReject == 0 ? "" : friTotalReject);
+                },
+            });
+
+
+    };
+
+        function GetData() {
+
+            var oTableRoleUser = "";
+            oTableRoleUser = $("#tblStitchReport").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": "/Stitch/GetStitchAlterReasonSummaryData?compcode=@ViewBag.CompCode&FromDate=@ViewBag.FromDate&ToDate=@ViewBag.ToDate&LineNo=@ViewBag.LineNo&StyleId=@ViewBag.StyleId&AlterReason=@ViewBag.AlterReason",
+                "bPaginate": false,
+                "dom": 'lBfrtip',
+                "bFilter": false,
+                "scrollCollapse": true,
+                buttons: [
+                    {
+                        extend: 'excel'
+                    }
+                ],
+                //"buttons": [
+                //    'excelHtml5'
+                //],
+                columnDefs: [
+                   { targets: [1,2,3], className: "text-right" },
+                ],
+                columns: [
+                     {
+                         title: "@ViewBag.AlterReason", data: "ProdDate"
+                    },
+                    {
+                        title: "OutPut", data: "Pass"
+                    },
+                    {
+                        title: "Count of Remarks", data: "Alter", render: function (data, type, row, meta) {
+                            if (type === "display") {
+                                // data = '<a href="/stitch/GetStitchReport?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                //var     URL = "/Stitch/GetStitchAlterReasonSummary?compcode=" + compcode + "&FromDate=" + FromDate + "&ToDate=" + ToDate + "&LineNo=" + LineNo + "&StyleId=" + StyleId + "&AlterReason=" + activePointLabel + "&Summary=1";
+                                var URL = "/Stitch/GetStitchAlterReasonSummary?compcode=@ViewBag.CompCode&FromDate=" + row.ProdDate +"&ToDate=" + row.ProdDate +"&LineNo=@ViewBag.LineNo&StyleId=@ViewBag.StyleId&AlterReason=@ViewBag.AlterReason&Summary=0";
+                                data = '<a href="' + URL + '">' + data + '</a>';
+                            }
+                            return data;
+                        }
+
+                    },
+                    {
+                        title: "DHU%", data: "DHU"
+                    },
+                ],
+                scrollY: '50vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                },
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api(), data;
+
+                    // converting to interger to find total
+                    var intVal = function (i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                                i : 0;
+                    };
+                    var friTotalOutPut = api
+                        .column(1)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var friTotalPlan = api
+                        .column(2)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+
+                    // Update footer by showing the total with the reference of the column index
+                    $(api.column(0).footer()).html('Total');
+                    $(api.column(1).footer()).html(friTotalOutPut);
+                    $(api.column(2).footer()).html(friTotalPlan);
+                },
+            });
+
+
+        };
+
+
+</script>

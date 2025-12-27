@@ -1,0 +1,172 @@
+﻿@{
+    Layout = null;
+}
+
+@Styles.Render("~/bundles/bootstrapCss")
+@Styles.Render("~/bundles/theme")
+@Styles.Render("~/bundles/DataTable")
+@Styles.Render("~/bundles/ModelPopup")
+@Styles.Render("~/bundles/select2")
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+
+
+
+<link rel="stylesheet" href="/JS/jqwidgets/styles/jqx.base.css" type="text/css" />
+
+<script type="text/javascript" src="/JS/jqwidgets/jqxcore.js"></script>
+<script type="text/javascript" src="/JS/jqwidgets/jqxdata.js"></script>
+<script type="text/javascript" src="/JS/jqwidgets/jqxbuttons.js"></script>
+<script type="text/javascript" src="/JS/jqwidgets/jqxscrollbar.js"></script>
+<script type="text/javascript" src="/JS/jqwidgets/jqxlistbox.js"></script>
+<script type="text/javascript" src="/JS/jqwidgets/jqxcombobox.js"></script>
+<script type="text/javascript" src="/JS/jqwidgets/jqxmenu.js"></script>
+
+@using (Html.BeginForm("GroupStyleUpdate", "BuyerOrder", null, FormMethod.Post, new { @id = "frmGroupStyle", @name = "frmGroupStyle" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div id="DVGroupStyle" class="constants">
+        <h5><u id="UHeader">Set Group Style</u></h5>
+        <table style="font-weight: bold; height: 215px;">
+            <tr>
+                <td style="width: 180px; text-align: left;">
+                    Buyer
+                </td>
+                <td></td>
+                <td style="width: 50px; text-align: left;">
+                    <input id="txtBuyer" type="text" disabled="disabled" value="@ViewBag.Buyer" />
+                </td>
+            </tr>
+            <tr id="trStyle">
+                <td style="width: 180px; text-align: left;">
+                    Style
+                </td>
+                <td></td>
+                <td style="width: 50px; text-align: left;">
+                    <input id="txtStyle" type="text" disabled="disabled" value="@ViewBag.StyleNo" />
+                </td>
+            </tr>
+
+            <tr>
+                <td style="width: 180px; text-align: left;" id="tdStyle">
+                    Main Style No
+                </td>
+                <td></td>
+
+                <td style="width: 50px; text-align: left;">
+                    <div id='dv_MainStyle' class="splitStyle"></div>
+                </td>
+            </tr>
+
+            <tr>
+                <td style="width: 180px; text-align: left;" id="tdKeyNo">
+                    Main Key Number
+                </td>
+                <td></td>
+                <td style="width: 50px; text-align: left;">
+                    <div id='dv_KeyNo' class="splitStyle"></div>
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td colspan="2">
+                    <input id="btnUpdateMainStyle" type="submit" class="btn" style="width: 100%" value="Update" />
+                </td>
+            </tr>
+
+        </table>
+    </div>
+    @Html.Hidden("Key_Number")
+    @Html.Hidden("Main_Key_Number")
+    
+}
+
+
+<script type="text/javascript">
+    var URL = "/ExportOrder/Entry/Main/Default.aspx";
+    $("#Key_Number").val('@ViewBag.Key_number');
+
+
+    var frm = $('#frmGroupStyle');
+    frm.on('submit', (function (e) {
+
+        $("#Main_Key_Number").val($("#dv_KeyNo").jqxComboBox('getSelectedItem').value);
+
+        e.preventDefault();
+        $.ajax({
+            url: frm.attr('action'),
+            type: frm.attr('method'),
+            data: new FormData(this),//{ KeyNo: JSON.stringify(KeyNo), MainKeyNo: JSON.stringify(MainKeyNo) },
+            contentType: false,
+            cache: false,
+            processData: false,
+            success: function (data) {
+                if (data.indexOf("Error") >= 0) {
+                    $.sticky('<br/> ! Something is went wrong. <br/> ' + data + '', { stickyClass: 'error' });
+                    //    $('#starkloader').hide();
+                }
+                else {
+                    $.sticky('<br/> Save Successfully ', { stickyClass: 'success' });
+                    $(".ui-dialog-titlebar-close").click();
+                }
+            },
+            error: function (data) {
+                $.sticky('<br/> ! Something is went wrong. <br/> <b>Error:<b>' + data + '', { stickyClass: 'error' });
+                $('#starkloader').hide();
+            }
+        });
+    }));
+
+    function BindMainStyle(Type, Style) {
+        var BuyerID = $("#ddlBuyer").find("option:selected").val();
+        $.ajax(
+        {
+            type: "GET",
+            url: URL + "/BindMainStyleAndKey",
+            contentType: "application/json; charset=utf-8",
+            data: {
+                BuyerID: JSON.stringify(@ViewBag.BuyerID), FilterText: JSON.stringify(''), KeyNO: JSON.stringify('')
+                , MainStyle: JSON.stringify(1), StyleID: JSON.stringify(Style)
+            },
+            dataType: "json",
+            async: false,
+            success: function (response) {
+                var sou = response.d;
+                if (Type == 1) {
+                    $("#dv_MainStyle").jqxComboBox({ selectedIndex: 0, source: sou, displayMember: "StyleNo", valueMember: "Id", width: 220, height: 30 });
+                    $("#dv_KeyNo").jqxComboBox({ disabled: false, width: 220, height: 30 });
+
+                    $("#dv_MainStyle").jqxComboBox('val', '@ViewBag.FRStyleId');
+                    BindMainStyle(2, '@ViewBag.FRStyleId');
+                }
+                if (Type == 2) {
+                    $("#dv_KeyNo").jqxComboBox({ source: sou, displayMember: "StyleNo", valueMember: "Id", selectedIndex: 0, width: 220, height: 30 });
+                    $("#dv_KeyNo").jqxComboBox('val', '@ViewBag.FRKey_No');
+                }
+            },
+            failure: function (errMsg) {
+                $('#errorMessage').text(errMsg);
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        //Changetype();
+        BindMainStyle(1, 0);
+
+        $("#dv_MainStyle").on('select', function (event) {
+            if (event.args) {
+                var item = event.args.item;
+                if (item) {
+                    BindMainStyle(2, item.value);
+                }
+            }
+        })
+
+    });
+
+
+</script>

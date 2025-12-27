@@ -1,0 +1,219 @@
+{
+    "testData":[
+        {
+            "pointer": 1,
+            "pointerData": [
+                {
+                    "title": "Abrasion Mark",
+                    "qty": 1,
+                    "parentId":1
+                },
+                {
+                    "title": "Crack Mark",
+                    "qty": 5,
+                    "parentId":1
+                },
+                {
+                    "title": "Barre",
+                    "qty": 2,
+                    "parentId":1
+                },
+                {
+                    "title": "Crease Marks",
+                    "qty": 6,
+                    "parentId":1
+                },
+                {
+                    "title": "Compaction Mark",
+                    "qty": 3,
+                    "parentId":1
+                },
+                {
+                    "title": "Cut Mark",
+                    "qty": 7,
+                    "parentId":1
+                }
+                ,
+                {
+                    "title": "Design Defects",
+                    "qty": 4,
+                    "parentId":1
+                }
+                ,
+                {
+                    "title": "Design Defects",
+                    "qty": 8,
+                    "parentId":1
+                }
+            ]
+        }
+        ,
+        {
+            "pointer": 2,
+            "pointerData": [
+                {
+                    "title": "Distortion",
+                    "qty": 9,
+                    "parentId":2
+                },
+                {
+                    "title": "Fly",
+                    "qty": 13,
+                    "parentId":2
+                },
+                {
+                    "title": "Dust Marks",
+                    "qty": 10,
+                    "parentId":2
+                },
+                {
+                    "title": "Fold Marks",
+                    "qty": 14,
+                    "parentId":2
+                },
+                {
+                    "title": "Dye Spot",
+                    "qty": 11,
+                    "parentId":2
+                },
+                {
+                    "title": "Foreigh",
+                    "qty": 15,
+                    "parentId":2
+                },
+                {
+                    "title": "Fluff",
+                    "qty": 12,
+                    "parentId":2
+                },
+                {
+                    "title": "Hole",
+                    "qty": 16,
+                    "parentId":2
+                }
+            ]
+        }
+        ,
+        {
+            "pointer": 3,
+            "pointerData": [
+                {
+                    "title": "Machine Oil",
+                    "qty": 17,
+                    "parentId":3
+                },
+                {
+                    "title": "Oily Weft",
+                    "qty": 20,
+                    "parentId":3
+                },
+                {
+                    "title": "Missed Loop",
+                    "qty": 18,
+                    "parentId":3
+                },
+                {
+                    "title": "Over Look Joint",
+                    "qty": 21,
+                    "parentId":3
+                },
+                {
+                    "title": "Needle Line",
+                    "qty": 19,
+                    "parentId":3
+                },
+                {
+                    "title": "Pin hole",
+                    "qty": 22,
+                    "parentId":3
+                },
+                {
+                    "title": "Oil line",
+                    "qty": 23,
+                    "parentId":3
+                }
+            ]
+        },
+        
+        {
+            "pointer": 4,
+            "pointerData": [
+                {
+                    "title": "Machine Oil",
+                    "qty": 24,
+                    "parentId":4
+                },
+                {
+                    "title": "Oily Weft",
+                    "qty": 27,
+                    "parentId":4
+                },
+                {
+                    "title": "Missed Loop",
+                    "qty": 25,
+                    "parentId":4
+                },
+                {
+                    "title": "Over Look Joint",
+                    "qty": 28,
+                    "parentId":4
+                },
+                {
+                    "title": "Needle Line",
+                    "qty": 26,
+                    "parentId":4
+                },
+                {
+                    "title": "Pin hole",
+                    "qty": 29,
+                    "parentId":4
+                },
+                {
+                    "title": "Oil line",
+                    "qty": 30,
+                    "parentId":4
+                }
+            ]
+        },
+        {
+            "pointer": 5,
+            "pointerData": [
+                {
+                    "title": "Machine Oil",
+                    "qty": 31,
+                    "parentId":5
+                },
+                {
+                    "title": "Oily Weft",
+                    "qty": 34,
+                    "parentId":5
+                },
+                {
+                    "title": "Missed Loop",
+                    "qty": 32,
+                    "parentId":5
+                },
+                {
+                    "title": "Over Look Joint",
+                    "qty": 35,
+                    "parentId":5
+                },
+                {
+                    "title": "Needle Line",
+                    "qty": 33,
+                    "parentId":5
+                },
+                {
+                    "title": "Pin hole",
+                    "qty": 36,
+                    "parentId":5
+                },
+                {
+                    "title": "Oil line",
+                    "qty": 37,
+                    "parentId":5
+                }
+            ]
+        }
+    ]
+}

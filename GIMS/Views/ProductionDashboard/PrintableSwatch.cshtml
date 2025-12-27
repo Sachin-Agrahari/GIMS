@@ -1,0 +1,249 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>PrintableCatalogue</title>
+    <style type="text/css">
+        body, html {
+            padding: 0px;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+        }
+
+        .print-page-actions {
+            display: flex;
+            justify-content: space-around;
+            border: 2px solid rgb(10 96 129);
+            background-color: rgba(255,255,255,.7);
+            width: 99%;
+            margin: .5rem auto;
+            position: sticky;
+            top: .5%;
+            font-size: .7rem;
+            padding: 4px 2px;
+            border-radius: 4px;
+            backdrop-filter: blur(5px)
+        }
+
+        #printableSwatch {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            grid-gap: .5rem
+        }
+
+        .print-itemSwatch {
+            border: 2px solid #0e0f0f;
+            padding: 2px 5px;
+            width: 16.5rem;
+            height: 14.5rem;
+            border-radius: 20px;
+        }
+
+        .print-top-infoSwatch {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem
+        }
+
+        .print-materialSwatch {
+            font-size: .75rem;
+            height: 42px;
+            line-height: 15px
+        }
+
+
+
+        .print-fabric-sub-qty1Swatch, .print-buyerSwatch {
+            display: flex;
+            justify-content: space-between;
+            font-size: .8rem
+        }
+
+
+        .print-buyerSwatch {
+            font-weight: bold;
+            height: 15px;
+            margin: 2px 0px 2px 0px
+        }
+
+        .print-fabric-sub-qty1Swatch > div {
+            height: 15px;
+            margin: 1px 0px 1px 0
+        }
+
+
+        @@media print {
+            @@page {
+                margin: 0mm
+            }
+
+            body {
+                padding: .5cm
+            }
+
+            #printBtn {
+                display: none
+            }
+
+            .print-itemSwatch:nth-child(12n) {
+                page-break-after: always;
+            }
+
+            .print-itemSwatch:nth-child(12n + 1) {
+                margin-top: 1cm
+            }
+
+            .print-itemSwatch:nth-child(12n + 2) {
+                margin-top: 1cm
+            }
+
+            .print-itemSwatch:nth-child(12n + 3) {
+                margin-top: 1cm
+            }
+
+            .print-page-actions {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+
+
+<body>
+    <div class="print-page-actions">
+        <div>
+            <input type="checkbox" checked id="premise" />
+            <label for="premise">Show Premises</label>
+        </div>
+        <div>
+            <input type="checkbox" checked id="last-ship-dt" />
+            <label for="last-ship-dt">Show Last Ship Date</label>
+        </div>
+        <div>
+            <input type="checkbox" checked id="buyer" />
+            <label for="buyer">Show Buyer</label>
+        </div>
+        <div>
+            <input type="checkbox" checked id="bo" />
+            <label for="bo">Show Bo Qty</label>
+        </div>
+        <div>
+            <input type="checkbox" checked id="ship" />
+            <label for="ship">Show Ship Qty</label>
+        </div> <div>
+            <input type="checkbox" checked id="cancelled" />
+            <label for="cancelled">Show Cancelled</label>
+        </div>
+        <button id="printBtnSwatch">Print Page</button>
+    </div>
+    <div id="printableSwatch" style="padding:5px;" >
+
+    </div>
+    <script src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+
+    <script type="module">
+ 
+       function gettingPrintableSwatchData(data) {
+           console.log(data)
+           let printableSectionSwatch = document.getElementById("printableSwatch")
+           let printBtnSwatch = document.getElementById("printBtnSwatch")
+           let receivedData = [...data].sort((a, b) => b.Act_LeftOver - a.Act_LeftOver);
+
+           //receivedData = receivedData.sort((a, b) => b.Act_LeftOver - a.Act_LeftOver);
+
+           printableSectionSwatch.innerHTML = receivedData.map(item => {
+               console.log(item ?.Material.length);
+               return `<div class="print-itemSwatch">
+                                 <div style='margin: 6px;'>
+                                       <div class="print-top-infoSwatch">
+
+                                           <div class="print-premise" style="width: 100%;" >
+                                            <div style="display: flex; justify-content: space-between;">
+                                                  ${ item ?.Act_LeftOver ? `<b><span>Total Fabric: ${item ?.Act_LeftOver} </span></b>   ` : `<div></div>`}
+                                               ${ item ?.Process ? ` <span><b>${item ?.Process.toUpperCase()}</b></span> ` : `<div></div>`}
+                                           </div></br>
+                                               <b>
+                                                   <span>${item ?.FabricName.toString().toUpperCase()}</span><br/>
+                                                   ${item ?.QUALITYName ? `<span>${item ?.QUALITYName.toString().toUpperCase()}</span>` : `<div></div>`}
+                                               </b>
+                                           </div>
+                                       </div></br>
+
+                                        <div class="print-buyerSwatch">${item ?.buyername || ""}</div>
+
+                                       <div>
+                                       <div class="print-fabric-sub-qty1Swatch">
+                                             ${item ?.PrintName ? `<span>${item ?.PrintName}</span> ` : `<div></div>`}
+                                                    ${item ?.ColorName ? `<span>${item ?.ColorName}</span><br/>` : `<div></div>`}
+                                               </div>
+                                           <div class="print-fabric-sub-qty1Swatch">
+                                               ${ item ?.No_Of_Style ? ` <div class="print-bo-qty"><span>Style Count:</span> <span>${item ?.No_Of_Style}</span> </div>` : `<div></div>`}
+
+                                           </div>
+                                          <div class="print-fabric-sub-qty1Swatch print-last-ship-dt">
+                                                ${item ?.Max_GrnDate ? `<div><span>Fabric Received :</span> <span>${item ?.Max_GrnDate }</span> </div>` : `<div></div>`}
+                                               ${item ?.Max_GrnDate ? `<div>  <span>${item ?.FileIndex }</span> </div>` : `<div></div>`}
+                                         </div>
+                                          <div class="print-fabric-sub-qty1Swatch print-last-ship-dt">
+                                                ${item ?.LastShippedDt ? `<div><span>Last Shipped Date:</span> <span>${item ?.LastShippedDt }</span> </div>` : `<div></div>`}
+                                         </div>
+                                           <div class="print-fabric-sub-qty1Swatch">
+                                               ${ item ?.Premises ? `<div class="print-avail-qty"> <span>${item ?.Premises}</span></div>` : `<div></div>`}
+                                                ${item ?.DataGroup ? ` <div><span style="font-weight:bold;" >${item ?.DataGroup }</span> </div>` : `<div></div>`} 
+                                               ${item ?.Width ? ` <div><span>W:</span> <span>${item ?.Width }</span> </div>` : `<div></div>`}
+                                           </div>
+
+
+
+                                       </div>
+                                   </div>
+    </div>
+                                   `
+
+               //<div class="print-fabric-sub-qty1">
+               //     ${ item ?.OrderQty ? ` <div class="print-bo-qty"><span>BO Qty:</span> <span>${item ?.OrderQty}</span> </div>` : `<div></div>`}
+               //     ${item ?.Shipped_Quantity ? `<div class="print-ship-qty"><span>Shipped Qty:</span> <span>${item ?.Shipped_Quantity }</span> </div>` : `<div></div>`}
+               // </div>
+               // <div class="print-fabric-sub-qty1">
+               //      ${item ?.CancelledQty ? `<div class="print-cancelled-qty"><span>Cancelled Qty:</span> <span>${item ?.CancelledQty}</span></div>` : `<div></div>`}
+               //     ${item ?.ShortShipped ? ` <div class="print-short-qty"><span>Short Shipped:</span> <span>${item ?.ShortShipped }</span> </div>` : `<div></div>`}
+               // </div>
+           }).join("")
+
+
+
+           function toggleData(id, elem) {
+               $(`#${id}`).on("change", function () {
+                   if (this.checked) {
+                       $(`.${elem}`).show()
+                   } else {
+                       $(`.${elem}`).hide()
+                   }
+               })
+           }
+
+
+
+           toggleData("premise", "print-premise")
+           toggleData("last-ship-dt", "print-last-ship-dt")
+           toggleData("ship", "print-ship-qty")
+           toggleData("cancelled", "print-cancelled-qty")
+           toggleData("buyer", "print-buyer")
+       }
+       printBtnSwatch.addEventListener("click", function () {
+           window.print()
+       })
+
+        window.top.gettingPrintableSwatchData = gettingPrintableSwatchData
+    </script>
+</body>
+
+</html>

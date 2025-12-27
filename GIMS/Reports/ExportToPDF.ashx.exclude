@@ -1,0 +1,315 @@
+﻿<%@ WebHandler Language="C#" Class="ExportToPDF" %>
+
+using Microsoft.ApplicationBlocks.Data;
+using Microsoft.Win32;
+using SelectPdf;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Web;
+using System.Web.Script.Services;
+using System.Web.Services;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public class ExportToPDF : IHttpHandler, System.Web.SessionState.IRequiresSessionState
+{
+
+    public void ProcessRequest(HttpContext context)
+    {
+
+        string str = "sp_BalProductionShip '','" + HttpContext.Current.Request.QueryString["FDate"].ToString() + "','" + HttpContext.Current.Request.QueryString["TDate"].ToString() + "','0','0','0'," + HttpContext.Current.Request.QueryString["ShortShippedQty"].ToString() + ",'" + HttpContext.Current.Request.QueryString["QtyType"].ToString() + "'";
+
+        DataSet ds = SqlHelper.ExecuteDataset(ConfigurationManager.ConnectionStrings["ConnectionString"].ToString(), CommandType.Text, str);
+
+        DataTable dt = ds.Tables[0];
+        StringBuilder ReportString = new StringBuilder();
+        
+        int OrderQty = 0, CutQty = 0, CutDiff = 0, SewQty = 0, FinQty = 0, ShippedQty = 0, ShipDiff = 0, SurplusQty = 0, Fresh_First = 0, Fresh_Second = 0
+        , Reject = 0, PCS_Reject = 0, Top_Sample = 0, Others = 0, Short = 0, PackQty = 0;
+
+
+        ReportString.Append(" <table id='Tblmain' width='1180px' border='1' cellspacing='0' cellpadding='3' bordercolor='#7e7e7e' style='font: normal 10.2px Tahoma; border-collapse: collapse;'>");
+        ReportString.Append(" <thead>");
+        //<tr><th align='center'  style='border: 2px solid ;font-size: 14px;' colspan=27>  <b style=''> Order Closing Report (Style Wise) </b> <b> From </b> " + FDate + " <b>To</b> " + TDate + "</th></tr>");
+        //ReportString.Append(" <tr style='background-color: #c0c0c0; border-bottom: solid 2px #000000;border: 2px solid grey'>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;width:20px' rowspan=2>Sr. No.</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' rowspan=2>Premises</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' rowspan=2>Buyer</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' rowspan=2>Style No</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' rowspan=2>Key Number</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' rowspan=2>Final Ship Date</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' rowspan=2>Order Qty</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' rowspan=2>Description</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' rowspan=2>Cutting Qty</th>");
+        //ReportString.Append(" <th align='right' valign='top' style='font-weight: bold;min-width:85px' Colspan=2>Short/Excs cut</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' rowspan=2>Sewed Qty</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' rowspan=2>Finished Qty</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' rowspan=2>Packing <br/>Qty</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' rowspan=2>Shipped Qty</th>");
+        //ReportString.Append(" <th align='right' valign='top' style='font-weight: bold;min-width:90px' Colspan=2>Short/Excs Ship</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' rowspan=2>Surplus Qty</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' Colspan=7>Physical Surplus Qty</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' rowspan=2>Remark</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' rowspan=2></th>");
+        //ReportString.Append(" </tr>");
+
+        //ReportString.Append(" <tr style='background-color: #c0c0c0; border-bottom: solid 2px #000000'>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;'>Qty</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;'>%</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;'>Qty</th>");
+        //ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;'>%</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Fresh (First)</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Fresh (Second)</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Reject</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>P/C Reject</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Top / Sample</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Other</th>");
+        //ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Short</th>");
+        //ReportString.Append(" </tr> </thead> <tbody>");
+
+        ReportString.Append(" <tr style='background-color: #c0c0c0; border-bottom: solid 2px #000000;border: 2px solid grey'>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' >Sr. No.</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' >Premises</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' >Buyer</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' >Style No</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' >Key Number</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' >Final Ship Date</th>");
+        ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' >Order Qty</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' >Description</th>");
+        ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' >Cutting Qty</th>");
+        ReportString.Append(" <th align='right' valign='top' style='font-weight: bold;min-width:85px'>Short/Excs cut Qty</th>");
+        ReportString.Append(" <th align='right' valign='top' style='font-weight: bold;min-width:85px'>Short/Excs cut %</th>");
+        ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' >Sewed Qty</th>");
+        ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' >Finished Qty</th>");
+        ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' >Packing <br/>Qty</th>");
+        ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' >Shipped Qty</th>");
+        ReportString.Append(" <th align='right' valign='top' style='font-weight: bold;min-width:90px'>Short/Excs Ship Qty</th>");
+        ReportString.Append(" <th align='right' valign='top' style='font-weight: bold;min-width:90px'>Short/Excs Ship %</th>");
+        ReportString.Append(" <th align='center' valign='top' style='font-weight: bold;' >Surplus Qty</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Fresh (First)</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Fresh (Second)</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Reject</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>P/C Reject</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Top / Sample</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Other</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;'>Short</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' >Remark</th>");
+        ReportString.Append(" <th align='left' valign='top' style='font-weight: bold;' ></th>");
+
+        ReportString.Append(" </tr> </thead> <tbody>");
+
+        if (dt.Rows.Count > 0)
+        {
+            int count = 1;
+            foreach (DataRow row in dt.Rows)
+            {
+                ReportString.Append(" <tr> ");
+                ReportString.Append(" <td align='left' valign='top'  >" + count++ + "</td>");
+                ReportString.Append(" <td align='left' valign='top' style='text-align:left' >" + row["Premises"].ToString() + "</td>");
+                ReportString.Append(" <td align='left' valign='top' style='text-align:left' >" + row["Buyer"].ToString() + "</td>");
+                ReportString.Append(" <td align='left' valign='top' style='text-align:left' >");
+                ReportString.Append("<a href='javascript:void(0);'  onclick='OpenStylePopUp(\"" + row["Key_number"] + "\",\"" + row["BuyerId"] + "\",\"" + row["STYLENO"] + "\",\"" + row["DESCRIPTION"] + "\");'>");
+                ReportString.Append(" " + row["STYLENO"].ToString() + "</a></td>");
+
+                ReportString.Append(" <td align='left' valign='top' style='text-align:left' >" + row["Key_Number"].ToString() + "</td>");
+                ReportString.Append(" <td align='left' valign='top' style='text-align:left' >" + row["Final_Ship_Date"].ToString() + "</td>");
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["OrderQty"].ToString() + "</td>");
+                if (row["OrderQty"].ToString() != "")
+                    OrderQty += int.Parse(row["OrderQty"].ToString());
+                ReportString.Append(" <td align='left' valign='top' style='text-align:left' >" + row["DESCRIPTION"].ToString() + "</td>");
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >");
+                ReportString.Append("<a href='javascript:void(0);'  onclick='OpenPopup(\"" + row["Key_number"] + "\",\"" + row["BuyerId"] + "\",\"CUTTING\",\"" + row["DESCRIPTION"] + "\");'>");
+                ReportString.Append(" " + row["CutQty"].ToString() + "</a></td>");
+
+                if (row["CutQty"].ToString() != "")
+                    CutQty += int.Parse(row["CutQty"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["CutDiff"].ToString() + "</td>");
+                if (row["CutDiff"].ToString() != "")
+                    CutDiff += int.Parse(row["CutDiff"].ToString());
+
+                ReportString.Append(" <td  valign='top' style='text-align:right' >" + row["CutDiffPer"].ToString() + "</td>");
+
+                ReportString.Append(" <td valign='top' style='text-align:right' >");
+                ReportString.Append("<a href='javascript:void(0);'  onclick='OpenPopup(\"" + row["Key_number"] + "\",\"" + row["BuyerId"] + "\",\"SEWING\",\"" + row["DESCRIPTION"] + "\");'>");
+                ReportString.Append(" " + row["SewQty"].ToString() + "</a></td>");
+
+                if (row["SewQty"].ToString() != "")
+                    SewQty += int.Parse(row["SewQty"].ToString());
+
+                ReportString.Append(" <td valign='top' style='text-align:right' >");
+                ReportString.Append("<a href='javascript:void(0);'  onclick='OpenPopup(\"" + row["Key_number"] + "\",\"" + row["BuyerId"] + "\",\"FINISHING\",\"" + row["DESCRIPTION"] + "\");'>");
+                ReportString.Append(" " + row["FinQty"].ToString() + "</a></td>");
+
+                if (row["FinQty"].ToString() != "")
+                    FinQty += int.Parse(row["FinQty"].ToString());
+
+                ReportString.Append(" <td valign='top' style='text-align:right' >");
+                ReportString.Append("<a href='javascript:void(0);'  onclick='OpenPopup(\"" + row["Key_number"] + "\",\"" + row["BuyerId"] + "\",\"PACKING\",\"" + row["DESCRIPTION"] + "\");'>");
+                ReportString.Append(" " + row["PackQty"].ToString() + "</a></td>");
+
+                if (row["PackQty"].ToString() != "")
+                    PackQty += int.Parse(row["PackQty"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["ShippedQty"].ToString() + "</td>");
+                if (row["ShippedQty"].ToString() != "")
+                    ShippedQty += int.Parse(row["ShippedQty"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["ShipDiff"].ToString() + "</td>");
+                if (row["ShipDiff"].ToString() != "")
+                    ShipDiff += int.Parse(row["ShipDiff"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["ShipDiffPer"].ToString() + "</td>");
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["SurplusQty"].ToString() + "</td>");
+                if (row["SurplusQty"].ToString() != "")
+                    SurplusQty += int.Parse(row["SurplusQty"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["Fresh_First"].ToString() + "</td>");
+                if (row["Fresh_First"].ToString() != "")
+                    Fresh_First += int.Parse(row["Fresh_First"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["Fresh_Second"].ToString() + "</td>");
+                if (row["Fresh_Second"].ToString() != "")
+                    Fresh_Second += int.Parse(row["Fresh_Second"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["Reject"].ToString() + "</td>");
+                if (row["Reject"].ToString() != "")
+                    Reject += int.Parse(row["Reject"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["PCS_Reject"].ToString() + "</td>");
+                if (row["PCS_Reject"].ToString() != "")
+                    PCS_Reject += int.Parse(row["PCS_Reject"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["Top_Sample"].ToString() + "</td>");
+                if (row["Top_Sample"].ToString() != "")
+                    Top_Sample += int.Parse(row["Top_Sample"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["Others"].ToString() + "</td>");
+                if (row["Others"].ToString() != "")
+                    Others += int.Parse(row["Others"].ToString());
+
+                ReportString.Append(" <td align='right' valign='top' style='text-align:right' >" + row["Short"].ToString() + "</td>");
+                if (row["Short"].ToString() != "")
+                    Short += int.Parse(row["Short"].ToString());
+
+                ReportString.Append(" <td align='left' valign='top' style='text-align:left' >" + row["Remarks"].ToString() + "</td>");
+                ReportString.Append("<td  style='text-align:right;border-top: 1px;' height='102px' width='100px'><img alt='Sketch' height='102px' width='100px' style='height: 102px;width: 100px;' src='http://192.168.41.4:89/ImageGenerator/getBOMimg.aspx?id=" + row["imageID"].ToString() + "'> </td>");
+
+                ReportString.Append(" </tr>");
+            }
+        }
+
+        ReportString.Append("</tbody><tfoot> <tr> ");
+        ReportString.Append(" <td align='left' valign='top'  style='text-align:left;font-weight: bold;'  >  </td>");
+        ReportString.Append(" <td align='left' valign='top'  style='text-align:left;font-weight: bold;' >  </td>");
+        ReportString.Append(" <td align='left' valign='top'  style='text-align:left;font-weight: bold;' >  </td>");
+        ReportString.Append(" <td align='left' valign='top'  style='text-align:left;font-weight: bold;' >  </td>");
+        ReportString.Append(" <td align='left' valign='top'  style='text-align:left;font-weight: bold;' >  </td>");
+        ReportString.Append(" <td align='left' valign='top'  style='text-align:left;font-weight: bold;'> Grand Total </td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + OrderQty.ToString() + "</td>");
+        ReportString.Append(" <td align='left' valign='top' style='text-align:left' ></td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + CutQty.ToString() + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + CutDiff.ToString() + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + Math.Round((((Convert.ToSingle(CutQty) - Convert.ToSingle(OrderQty)) * 100) / Convert.ToSingle(OrderQty)), 2).ToString() + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + SewQty.ToString() + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + FinQty.ToString() + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + PackQty.ToString() + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + ShippedQty.ToString() + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + ShipDiff.ToString() + "</td>");
+
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + Math.Round((((Convert.ToSingle(ShippedQty) - Convert.ToSingle(OrderQty)) * 100) / Convert.ToSingle(OrderQty)), 2).ToString() + "</td>");
+
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + SurplusQty.ToString() + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + (Fresh_First == 0 ? "" : Fresh_First.ToString()) + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + (Fresh_Second == 0 ? "" : Fresh_Second.ToString()) + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + (Reject == 0 ? "" : Reject.ToString()) + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + (PCS_Reject == 0 ? "" : PCS_Reject.ToString()) + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + (Top_Sample == 0 ? "" : Top_Sample.ToString()) + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + (Others == 0 ? "" : Others.ToString()) + "</td>");
+        ReportString.Append(" <td align='right' valign='top' style='text-align:right;font-weight: bold;' >" + (Short == 0 ? "" : Short.ToString()) + "</td>");
+        ReportString.Append(" <td align='left' valign='top' style='text-align:left' ></td>");
+        ReportString.Append(" <td align='left' valign='top' style='text-align:left' ></td>");
+        ReportString.Append(" </tr>");
+
+        ReportString.Append(" </tfoot> </table>");
+        
+        // read parameters from the webpage
+        string htmlString = ReportString.ToString();
+        string baseUrl = "";
+
+        string pdf_page_size = "A4";
+        PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize),
+            pdf_page_size, true);
+
+        string pdf_orientation = "Landscape";// "Portrait";
+        PdfPageOrientation pdfOrientation =
+            (PdfPageOrientation)Enum.Parse(typeof(PdfPageOrientation),
+            pdf_orientation, true);
+
+        int webPageWidth = 1024;
+        try
+        {
+            webPageWidth = Convert.ToInt32(1024);
+        }
+        catch { }
+
+        int webPageHeight = 0;
+        //try
+        //{
+        //    webPageHeight = Convert.ToInt32(TxtHeight.Text);
+        //}
+        //catch { }
+
+        // instantiate a html to pdf converter object
+        HtmlToPdf converter = new HtmlToPdf();
+
+        converter.Options.MarginLeft = 10;
+        converter.Options.MarginRight = 10;
+        converter.Options.MarginTop = 20;
+        converter.Options.MarginBottom = 30;
+
+        // set converter options
+        converter.Options.PdfPageSize = pageSize;
+        converter.Options.PdfPageOrientation = pdfOrientation;
+        converter.Options.WebPageWidth = webPageWidth;
+        converter.Options.WebPageHeight = webPageHeight;
+
+
+
+        // create a new pdf document converting an url
+        PdfDocument doc = converter.ConvertHtmlString(htmlString, baseUrl);
+
+        var URL = HttpContext.Current.Server.MapPath("~/") + "Hold.pdf";
+
+        // save pdf document
+        doc.Save(context.Response, false, "Sample.pdf");
+
+       // doc.Save(URL);
+
+        // close pdf document
+        doc.Close();
+
+
+        context.Response.ContentType = "text/plain";
+        context.Response.Write("Hello World");
+    }
+
+    public bool IsReusable
+    {
+        get
+        {
+            return false;
+        }
+    }
+
+}

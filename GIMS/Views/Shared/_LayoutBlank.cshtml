@@ -1,0 +1,648 @@
+﻿@{
+    /**/
+
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, shrink-to-fit=no">
+    <title>Richa Group</title>
+    <link rel="icon" href="~/images/Masterimg.png" type="image/png" />
+
+
+    <script src="~/Bundle_JS/Bootstrap/SweetAlert/SweetAlert.js"></script>
+
+
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.css?v=@DateTime.Now">
+    <link href="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css?v=@DateTime.Now" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css?v=@DateTime.Now">
+    <link href="~/Content/theme/plugins/select2/css/select2.min.css" rel="stylesheet" />
+
+    <style type="text/css">
+
+        .GreetingText {
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: #afe222 1px 1px, #000 2px 2px, #000 3px 3px;
+            position: relative;
+            -moz-transition: all 0.3s ease-out;
+            -o-transition: all 0.3s ease-out;
+            -webkit-transition: all 0.3s ease-out;
+            transition: all 0.3s ease-out;
+        }
+
+        .HTmlBody {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            font-size: 100%;
+            font: inherit;
+            vertical-align: baseline;
+        }
+
+        body {
+            font: 12px/21px "HelveticaNeue","Helvetica Neue",Helvetica,Arial,sans-serif !important;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        #Mastermainmenu {
+            display: block;
+            position: relative;
+        }
+
+            #Mastermainmenu, #Mastermainmenu ul {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                position: relative;
+            }
+
+                #Mastermainmenu ul a {
+                    float: left;
+                }
+
+                #Mastermainmenu ul ul a {
+                    float: none;
+                }
+
+                #Mastermainmenu .ms-mega-mn a {
+                    float: none;
+                    padding: 0;
+                }
+
+                #Mastermainmenu ul ul, #Mastermainmenu .ms-mega-mn, #Mastermainmenu .ms-mega-mn ol li {
+                    opacity: 0;
+                    visibility: hidden;
+                    display: none !important /9;
+                    -webkit-transition: opacity 150ms ease-in-out;
+                    -moz-transition: opacity 150ms ease-in-out;
+                    -o-transition: opacity 150ms ease-in-out;
+                    -ms-transition: opacity 150ms ease-in-out;
+                    transition: opacity 150ms ease-in-out;
+                }
+
+                #Mastermainmenu li:hover > ul, #Mastermainmenu li:hover > .ms-mega-mn, #Mastermainmenu li:hover > .ms-mega-mn ol li {
+                    opacity: 1;
+                    visibility: visible;
+                    display: block !important /9;
+                }
+
+                #Mastermainmenu ul:after {
+                    content: "";
+                    clear: both;
+                    display: block;
+                }
+
+                #Mastermainmenu ul li {
+                    float: left;
+                    -webkit-transition: all 150ms ease-in-out;
+                    -moz-transition: all 150ms ease-in-out;
+                    -o-transition: all 150ms ease-in-out;
+                    -ms-transition: all 150ms ease-in-out;
+                    transition: all 150ms ease-in-out;
+                }
+
+                #Mastermainmenu .arrow:after {
+                    content: "";
+                    float: right;
+                    text-align: right;
+                    width: 0;
+                    height: 0;
+                    display: block;
+                    border-left: 3px solid rgba(0,0,0,0);
+                    border-right: 3px solid rgba(0,0,0,0);
+                    border-top: 3px solid #fff;
+                    top: 9px;
+                    margin: 0 0 0 5px;
+                    position: relative;
+                    border-left: 3px solid transparent/9;
+                    border-right: 3px solid transparent/9;
+                }
+
+                #Mastermainmenu ul li ul li .arrow:after {
+                    border-top: 3px solid transparent;
+                    border-bottom: 3px solid transparent;
+                    border-left: 3px solid black;
+                    margin: -2px 0 0 5px;
+                }
+
+                #Mastermainmenu .right {
+                    float: right;
+                }
+
+                    #Mastermainmenu .right ul, #Mastermainmenu .right .ms-mega-mn {
+                        right: 0;
+                    }
+
+                #Mastermainmenu ul ul {
+                    background: #fff;
+                    border: 1px solid #e0e0e0;
+                    border-top: 0;
+                    border-bottom: 0;
+                    position: absolute;
+                    top: 100%;
+                    width: 170px;
+                    -webkit-box-shadow: 0 1px 1px rgba(0,0,0,.04);
+                    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+                }
+
+                    #Mastermainmenu ul ul ul {
+                        position: absolute;
+                        left: 100%;
+                        border-top: 1px solid #e0e0e0;
+                        top: -1px;
+                    }
+
+                    #Mastermainmenu ul ul li a {
+                        padding: 8px 12px;
+                        border-bottom: 1px solid #e4e4e4;
+                        color: #404040 !important;
+                        font-weight: bold !important;
+                        padding: 1px 11px 3px !important;
+                    }
+
+                    #Mastermainmenu ul ul li {
+                        float: none;
+                        position: relative;
+                        -webkit-transition: none;
+                        -moz-transition: none;
+                        -o-transition: none;
+                        -ms-transition: none;
+                        transition: none;
+                        background: #F3F5F9 !important;
+                    }
+
+                        #Mastermainmenu ul ul li a:active, #Mastermainmenu ul ul li:hover {
+                            background: #f5f5f5 !important;
+                        }
+
+        .Divstyle-1#Mastermainmenu, .Divstyle-1#Mastermainmenu ul li {
+            background-color: #12A1D1;
+            background-image: linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -o-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -moz-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -webkit-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -ms-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+        }
+
+            .Divstyle-1#Mastermainmenu ul li:hover {
+                background-color: #F3F5F9;
+            }
+
+        #Mastermainmenu ul li a {
+            display: block;
+            padding: 4px 11px 7px !important;
+            color: #FFF;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .dropbtn {
+            color: #39C;
+            font-size: 12px;
+            border: medium none;
+            cursor: pointer;
+            padding: 0px;
+        }
+
+        .MasterUserProfile {
+            position: relative;
+            display: inline-block;
+        }
+
+        .MasterUserProfile-content a {
+            color: #000;
+            text-decoration: none;
+            display: block;
+            padding: 3px 11px;
+            font-size: 12px;
+        }
+
+        .MasterUserProfile:hover .MasterUserProfile-content {
+            display: block;
+        }
+
+        .Ms-lblLogin {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 0px !important;
+            font-size: 11px !important;
+        }
+
+        a.ParentsubHeader {
+            text-transform: capitalize !important;
+        }
+
+        .SubParent:hover {
+            background-color: #D6E2EA;
+        }
+
+        .SubClildHover:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .subchildparentchild:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .fillSubParentChild:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .Subparent1 {
+            background-color: #F3F5F9 !important;
+        }
+
+            .Subparent1 > a:hover {
+                background-color: wheat !important;
+            }
+
+        .Subparent2 > a:hover {
+            background-color: wheat !important;
+        }
+
+        .Subparent3 > a:hover {
+            background-color: wheat !important;
+        }
+
+        .MainParentAddcss a {
+            color: black !important;
+        }
+
+        #Mastermainmenu ul li a:hover {
+            background-color: #F3F5F9;
+        }
+
+        .ParentsubHeader {
+            background-color: transparent !important;
+            font-size: 11px !important;
+            padding: 0px 6px 1px !important;
+            color: #404040 !important;
+            display: block !important;
+            clear: both !important;
+            font-weight: normal !important;
+            line-height: 1.42857 !important;
+            color: #999 !important;
+            white-space: normal !important;
+        }
+
+        .liSubparent3 {
+            background-color: transparent !important;
+        }
+
+        .HeaderGrouping {
+            color: #428BCA !important;
+            font-size: 16px !important;
+            font-weight: bold !important;
+            padding-left: 0px !important;
+        }
+
+        .ms-mega-mn div h4 {
+            border-bottom: 1px solid transparent !important;
+        }
+
+        .SubParentChildParent {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            right: 0;
+            margin-right: 135px;
+            /*margin-top: -118px;*/
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .SubParentChildParentLeft {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            left: 0;
+            margin-left: 135px;
+            /* margin-top: -93px;*/
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .SubParentChildParentEmb {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            right: 0;
+            margin-right: 135px;
+            margin-top: -13px;
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .OLEmbroidery > ol > li > a:hover {
+            background-color: wheat !important;
+        }
+
+        .OLEmbroidery > ol > li > a {
+            padding: 0px 11px 0px !important;
+            font-size: 10px !important;
+            font-family: "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+            color: #404040 !important;
+        }
+
+        .MasterAerro {
+            background: none repeat scroll 0% 0% #FFF;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #000;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+            display: none;
+            position: absolute;
+            right: 135px;
+            z-index: 9999;
+            height: auto;
+            margin-top: 3px;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+
+            .MasterAerro::before {
+                content: "";
+                border-bottom: 8px solid rgba(144, 20, 20, 0.2);
+                border-right: 8px solid transparent;
+                border-left: 8px solid transparent;
+                position: absolute;
+                top: -8px;
+                right: 12px;
+                z-index: 9999999;
+            }
+
+        .Masterpolaroid:hover {
+            border: 1px solid #E9DEDE;
+            cursor: pointer;
+        }
+
+        div.Masterpolaroid {
+            width: 110px;
+            background-color: white;
+            height: 85px;
+        }
+
+        .Mastertxtcontainer {
+            margin-top: 0px;
+        }
+
+            .Mastertxtcontainer > p {
+                text-align: center !important;
+            }
+
+        .dhtmlwindow {
+            z-index: 99999 !important;
+        }
+
+        #mask {
+            width: 1295px !important;
+        }
+
+        .Addmenu-mn {
+            position: absolute;
+            z-index: 9999999;
+        }
+
+        .ChangeLeftHcol-4 {
+            display: none;
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            left: 0;
+            margin-top: -28px;
+            margin-left: 162px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+            .ChangeLeftHcol-4 .col-1 {
+                float: left;
+                margin: 9px 9px;
+            }
+
+            .ChangeLeftHcol-4 .col-1 {
+                width: 200px;
+                min-height: 60px;
+            }
+
+            .ChangeLeftHcol-4 div h4 {
+                font-size: 14px;
+                font-weight: 700;
+                color: #404040;
+                border-bottom: 1px solid #e4e4e4;
+                padding: 0 0 8px 0;
+                margin: 0 0 10px 0;
+            }
+
+            .ChangeLeftHcol-4 ol {
+                list-style: none;
+                padding: 0;
+            }
+
+                .ChangeLeftHcol-4 ol li:hover {
+                    color: #777;
+                    font-size: 12px;
+                    padding: 0;
+                    font-weight: 400;
+                    background-color: #fff;
+                    background-image: none;
+                }
+
+                .ChangeLeftHcol-4 ol li {
+                    width: 100%;
+                }
+
+        .col-1 > ol > li > a:hover {
+            background-color: wheat !important;
+        }
+
+        .Hcol-4 {
+            display: none;
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            right: 0;
+            margin-top: -28px;
+            margin-right: 167px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+        .HRight {
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            left: 0;
+            margin-top: -28px;
+            margin-left: -160px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+        .Hcol-4 .col-1 {
+            float: left;
+            margin: 9px 9px;
+        }
+
+        .Hcol-4 .col-1 {
+            width: 200px;
+            min-height: 60px;
+        }
+
+        .Hcol-4 div h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #404040;
+            border-bottom: 1px solid #e4e4e4;
+            padding: 0 0 8px 0;
+            margin: 0 0 10px 0;
+        }
+
+        .Hcol-4 ol {
+            list-style: none;
+            padding: 0;
+        }
+
+            .Hcol-4 ol li:hover {
+                color: #777;
+                font-size: 12px;
+                padding: 0;
+                font-weight: 400;
+                background-color: #fff;
+                background-image: none;
+            }
+
+            .Hcol-4 ol li {
+                width: 100%;
+            }
+
+        .col-1 > ol > li > a:hover {
+            background-color: wheat !important;
+        }
+
+        .MasterGlobalSearch {
+            width: 38px;
+            height: 38px;
+            float: right;
+            padding-right: 11px;
+            background-color: #12a1d1;
+            margin-right: 2px;
+            border-bottom-right-radius: 5px;
+            border-bottom-left-radius: 5px;
+        }
+
+        ::-moz-placeholder { /* Firefox 19+ */
+            width: 150px;
+            font-size: 13px;
+            font-weight: bold;
+            font-family: Calibri;
+            text-align: left;
+            padding-left: 2px;
+            height: 20px;
+            border-radius: 4px;
+            box-shadow: 1px 1px 5px #CCC;
+            border: 1px solid #CCC;
+            color: #0c0902;
+            font-style: italic;
+        }
+
+        .GlobalMasterSearch {
+            width: 130px;
+            box-sizing: border-box;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: transparent;
+            background-image: url('searchicon.png');
+            background-position: 10px 10px;
+            background-repeat: no-repeat;
+            padding: 7px 20px 7px 40px;
+            -webkit-transition: width 0.4s ease-in-out;
+            transition: width 0.4s ease-in-out;
+        }
+
+            .GlobalMasterSearch:focus {
+                width: 100%;
+                background-color: white;
+            }
+
+        #TxtglobalSearch:focus {
+            width: 200px;
+        }
+
+        .loadinggif {
+            /*background: url('http://www.hsi.com.hk/HSI-Net/pages/images/en/share/ajax-loader.gif') no-repeat right center;*/
+            /*background: url('/images/loader.gif') no-repeat right center;*/
+            background: url('/images/loader.gif') no-repeat right center #C4EEFA;
+            /*background-color: #6DB3F2;*/
+            /*background-image: url('images/checked.png');*/
+        }
+
+        .ui-jqgrid .ui-jqgrid-htable th div {
+            overflow: hidden;
+            position: relative;
+            height: auto !important;
+            text-align: left;
+        }
+
+        #jqgh_JqGridStyleWise_Master_OrderQty, #jqgh_JqGridStyleWise_Master_ShippedQty {
+            text-align: right;
+        }
+    </style>
+
+    <script src="~/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.js?v=@DateTime.Now"></script>
+    <script src="~/JS/MasterPage/MasterPage-3.1.js?v=@DateTime.Now"></script>
+
+
+
+    <script src="~/Content/theme/plugins/select2/js/select2.min.js"></script>
+
+    <script src="~/JS/CommnUserControl/CommonControl.js?v=@DateTime.Now"></script>
+    <script src="~/JS/API/Style_Js-1.0.js?v=@DateTime.Now"></script>
+
+    <script src="~/Bundle_JS/utils/ExcelReader/ExcelReader.js?v=@DateTime.Now"></script>
+
+</head>
+<body>
+
+    <form id="form1" runat="server">
+        
+          
+                <div style="width: inherit;text-align:left;">
+                    @RenderBody()
+                </div>
+               
+    </form>
+
+
+
+</body>
+</html>

@@ -1,0 +1,592 @@
+﻿body {
+}
+
+.divWaiting {
+    position: absolute;
+    background-color: #bdb9b9;
+    z-index: 2147483647 !important;
+    opacity: 0.8;
+    overflow: hidden;
+    text-align: center;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    padding-top: 20%;
+}
+/*CSS for dropdown box*/
+.select {
+    width: 200px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 10px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+
+
+.selectOnFocus {
+    width: 200px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #de2525;
+    font-weight: 200;
+    font-size: 10px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #de2525;
+}
+
+/*.select:hover {
+    width: 200px;
+    height: 29px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #CCC;
+}*/
+
+.selectInner {
+    width: 200px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-weight: 200;
+    font-size: 10px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+}
+
+.input_Numeric {
+    width: 182px;
+    height: 8px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding: 5px;
+    font-weight: 200;
+    font-size: 10px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #CCC;
+    text-align: right;
+}
+
+/*rcbInputCell*/
+/*.selectInner :hover {
+        width: 200px;
+        height: 29px;
+        border-radius: 3px;
+        border: 1px solid #6bbad7;
+        font-weight: 200;
+        font-size: 13px;
+        font-family: Verdana;
+        box-shadow: 1px 1px 5px #6bbad7;
+    }*/
+
+/*CSS for input textbox and password*/
+/*.input[type='text'], input[type='password'] {
+    width: 182px;
+    height: 8px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding: 8px;
+    font-weight: 200;
+    font-size: 10px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+.input_Numeric[type='text'], input[type='password'] {
+    width: 182px;
+    height: 8px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding: 8px;
+    font-weight: 200;
+    font-size: 10px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #CCC;
+    text-align: right;
+}*/
+
+
+
+.input {
+    width: 150px;
+    height: 10px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding: 5px;
+    font-weight: 200;
+    font-size: 11px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #CCC;
+}
+/*.input[type='text']:hover, input[type='password']:hover {
+        width: 182px;
+        height: 13px;
+        border-radius: 3px;
+        border: 1px solid #aaa;
+        padding: 8px;
+        font-weight: 200;
+        font-size: 13px;
+        font-family: Verdana;
+        box-shadow: 1px 1px 5px #CCC;
+    }*/
+
+.inputInner_Numeric {
+    width: 187px;
+    height: 8px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    padding: 5px;
+    font-weight: 200;
+    font-size: 10px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+    text-align: right;
+}
+
+
+.inputInner{
+    width: 187px;
+    height: 11px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    padding: 4px;
+    /*font-weight: 200;*/
+    font-size: 11px;
+    font-family: Calibri;
+    box-shadow: 1px 1px 5px #6bbad7;
+}
+
+/*.inputInner_Numeric[type='text'], input[type='password'] {
+    width: 182px;
+    height: 2px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    padding: 8px;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+    text-align: right;
+}*/
+
+/*.inputInner[type='text']:hover, input[type='password']:hover {
+        width: 182px;
+        height: 13px;
+        border-radius: 3px;
+        border: 1px solid #aaa;
+        padding: 8px;
+        font-weight: 200;
+        font-size: 13px;
+        font-family: Verdana;
+        box-shadow: 1px 1px 5px #6bbad7;
+    }*/
+
+.textarea {
+    width: 182px;
+    height: 30px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding: 10px;
+    font-weight: 200;
+    font-size: 11px;
+    font-family:Calibri;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+/*textarea:hover {
+        width: 182px;
+        height: 90px;
+        border-radius: 3px;
+        border: 1px solid #aaa;
+        padding: 8px;
+        font-weight: 200;
+        font-size: 15px;
+        font-family: Verdana;
+        box-shadow: 1px 1px 5px #CCC;
+    }*/
+
+
+/*.buttonCss {
+    -webkit-border-radius: 8;
+    -moz-border-radius: 8;
+    border-radius: 8px;
+    font-family: Arial;
+    color: #ffffff;
+    font-size: 13px;
+    background: #29b397;
+    padding: 4px 10px 7px 13px;
+    text-decoration: none;
+}
+
+   .buttonCss:hover {
+        background: #41e0d5;
+        text-decoration: none;
+    }*/
+
+
+
+.modalBackground {
+    background-color: Gray;
+    filter: alpha(opacity=70);
+    opacity: 0.7;
+}
+
+.Pnl {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: none;
+}
+
+.Pnl_Show {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: normal;
+}
+
+
+.BorderStyle {
+    background-color: #FFFFFF;
+    width: 550px;
+    border: 3px solid #0DA9D0;
+    border-radius: 12px;
+    padding: 0;
+}
+
+.modcsstxt {
+    width: 180px;
+    height: 26px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+}
+
+
+.None {
+    display: none;
+}
+
+.SpanHide {
+    display: none;
+}
+
+
+.SpanShow {
+    display: inline;
+}
+
+
+.yes {
+    background-color: #2FBDF1;
+    border: 1px solid #0DA9D0;
+}
+
+.imagestyle {
+    width: 20px;
+    height: 20px;
+}
+
+.tdStyle {
+    font-weight: bold;
+    text-align: left;
+    width: 200px;
+    color: Gray;
+    Font-Size:small;
+}
+
+.tdStyleInner {
+    text-align: left;
+    padding-left: 50px;
+    width: 150px;
+}
+
+.tdStyleControl {
+    font-weight: bold;
+    text-align: left;
+    width: 200px;
+}
+
+.tableSet {
+    font-family: Calibri;
+    width: 450px;
+}
+
+.auto-style1 {
+    font-weight: bold;
+    text-align: left;
+    width: 200px;
+    color: Gray;
+    Font-Size:small;
+    /*height: 20px;*/
+}
+
+.auto-stylemain {
+    font-weight: bold;
+    text-align: left;
+    width: 200px;
+    color: black;
+    Font-Size: Medium;
+    height: 23px;
+}
+
+.auto-style2 {
+    /*height: 20px;*/
+}
+
+.boxShadow {
+    box-shadow: inset 0 0 1em gold, 0 0 1em red;
+}
+
+.textvisible {
+    display: none;
+}
+
+.showdiv {
+    display: normal;
+    height: 280px;
+  
+}
+
+.hidediv {
+    display: none;
+}
+
+.c {
+    width: 200px !important;
+    height: 29px !important;
+    border-radius: 3px !important;
+    border: 1px solid #CCC !important;
+    font-weight: 200 !important;
+    font-size: 13px !important;
+    font-family: Verdana !important;
+    box-shadow: 1px 1px 5px #CCC !important;
+}
+
+
+
+.btnCss {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 133px;
+    height: 30px;
+    cursor: pointer;
+    border: none;
+    border-bottom-right-radius: 90px;
+    border-top-right-radius: 90px;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+}
+
+
+.btn_Diactive {
+    display: none;
+}
+
+.btn_Disable {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 133px;
+    height: 30px;
+    cursor: pointer;
+    border: none;
+    border-bottom-right-radius: 90px;
+    border-top-right-radius: 90px;
+    background: url(../../../images/btn_Disable.png) 0px 0px no-repeat;
+}
+
+.btnCssPage {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 30px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+}
+
+
+.btnSearch {
+    -webkit-border-radius: 8 !important;
+    -moz-border-radius: 8 !important;
+    border-radius: 8px !important;
+    font-family: Arial !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    background: #29b397 !important;
+    padding: 4px 10px 7px 13px !important;
+    text-decoration: none !important;
+}
+
+.hrefbtnCss {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: auto;
+    height: 30px;
+    cursor: pointer;
+    padding-right: 5px;
+}
+
+.Hide {
+    display: none;
+}
+
+.Show {
+    display: normal;
+}
+
+.LnkLabel {
+    text-decoration: none !important;
+    color: blue;
+}
+
+.divWaiting {
+    position: absolute;
+    background-color: #bdb9b9;
+    z-index: 2147483647 !important;
+    opacity: 0.8;
+    overflow: hidden;
+    text-align: center;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    padding-top: 20%;
+}
+
+.btnCss1440 {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 133px;
+    height: 40px;
+    cursor: pointer;
+    border: none;
+    border-bottom-right-radius: 90px;
+    border-top-right-radius: 90px;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+}
+
+
+.btn_Diactive1440 {
+    display: none;
+}
+
+.btn_Disable1440 {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 133px;
+    height: 40px;
+    cursor: pointer;
+    border: none;
+    border-bottom-right-radius: 90px;
+    border-top-right-radius: 90px;
+    background: url(../../../images/btn_Disable.png) 0px 0px no-repeat;
+}
+
+.btnCssPage1440 {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 30px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+}
+
+
+.btnSearch1440 {
+    -webkit-border-radius: 8 !important;
+    -moz-border-radius: 8 !important;
+    border-radius: 8px !important;
+    font-family: Arial !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    background: #29b397 !important;
+    padding: 4px 10px 7px 13px !important;
+    text-decoration: none !important;
+}
+
+.hrefbtnCss1440 {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: auto;
+    height: 40px;
+    cursor: pointer;
+    padding-right: 5px;
+}
+
+.selectEditable {
+    width: 200px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 10px;
+    font-family:Calibri;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+.textboxEditable {
+    width: 175px;
+    height: 9px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding: 5px;
+    font-weight: 200;
+    font-size: 11px;
+    font-family: Calibri;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+.selectEditable1024 {
+    width: 200px;
+    height: 5px;
+    font-size: 7px;
+    /*border-radius: 3px;
+            border: 1px solid #6bbad7;
+            font-weight: 200;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 1px 1px 5px #6bbad7;*/
+}
+
+.textboxEditable1024 {
+    width: 182px;
+    height: 15px;
+    font-size: 7px;
+    /*border-radius: 3px;
+            border: 1px solid #CCC;
+            padding: 8px;
+            font-weight: 200;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 1px 1px 5px #CCC;  font-family: Verdana;
+            box-shadow: 1px 1px 5px #CCC;*/
+}
+
+.internalTable {
+    /*height: 250px;*/
+}

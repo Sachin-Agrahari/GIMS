@@ -1,0 +1,277 @@
+﻿
+@{
+    ViewBag.Title = "MachineBarcodePrint";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    .search-section {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .search-button {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .report-viewer {
+        height: 650px;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+    }
+
+    .checkbox-list {
+        max-height: 350px;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    /* Increase the size of the checkbox */
+    .form-check-input {
+        width: 15px; /* Adjust width */
+        height: 15px; /* Adjust height */
+        transform: scale(1.5); /* Optional: Scale for better visual */
+        margin-right: 10px; /* Adjust spacing */
+        cursor: pointer; /* Make it clear it's clickable */
+    }
+</style>
+
+<div class="container mt-2">
+    <h3 class="mb-4">Machine Barcode</h3>
+
+    <div class="row">
+        <!-- Left Column for Controls -->
+        <div class="col-md-4">
+            <div class="search-section">
+                <div class="mb-3 row">
+                    <div class="col-6">
+                        <label for="ddlpremises" class="form-label">Premises</label>
+                        <select id="ddlpremises" class="form-select"></select>
+                    </div>
+                    <div class="col-6">
+                        <label for="ddlLine" class="form-label">Line</label>
+                        <select id="ddlLine" class="form-select"></select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ddlModalNo" class="form-label">Modal</label>
+                    <select id="ddlModalNo" class="form-select">
+                        <option selected></option>
+                    </select>
+                </div>
+                <div class="inline justify-content-end">
+                    <input id="btnSearch" class="btn btn-primary  " type="button" value="View" />
+                    <input id="btnGenerateBarcode" class="btn btn-primary  " type="button" value="Generate Barcode" />
+                </div>
+            </div>
+            @*<label class="form-label">Machine List</label>*@
+            <div class="form-check" style="margin-left: 12px;">
+                <input class="form-check-input" type="checkbox" value="" id="chkAll">
+                <div class='row fs-6'>
+                    <div class='col-md-4'>
+                        <label class="form-check-label" for="check1">  Code </label>
+                    </div>
+                    <div class='col-md-4'>
+                        <label class="form-check-label" for="check1"> Model  </label>
+                    </div>
+                    <div class='col-md-4'>
+                        <label class="form-check-label" for="check1"> Machine SrNo </label>
+                    </div>
+                </div>
+            </div>
+            <div class="checkbox-list">
+
+                <div id="dvMachineList">
+
+                </div>
+                <!-- Add more options as needed -->
+            </div>
+        </div>
+
+        <!-- Right Column for Report Viewer -->
+        <div class="col-md-8">
+            <div class="report-viewer">
+                <div id="pdf-container">
+                    <iframe id="pdf-frame" src="" style="width: 100%; height: 600px; border: none;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var ApiURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+        GetPremises();
+        $('#ddlpremises').change(function () {
+            GetModelNo();
+            GetLine();
+        })
+
+        $('#ddlLine').change(function () {
+            GetModelNo();
+        })
+
+        $('#btnSearch').click(function () {
+            GetMachineList()
+        })
+
+        $('#chkAll').click(function () {
+            $('.MCode').prop('checked', this.checked);
+
+        })
+
+        $('#btnGenerateBarcode').on('click', function () {
+            // Get selected MachineIDs from checkboxes
+            var MachineIDs = $('input:checkbox.MCode:checked').map(function () {
+                return this.value;
+            }).get().join(',');
+            
+            if (!MachineIDs) {
+                alert("Please select at least one machine."); // Validation
+                return;
+            }
+
+            // Construct the URL for the action
+          //  var pdfUrl = `/ProductionMachine/ViewBarcodePdf?MachineIDs=${encodeURIComponent(MachineIDs)}`;
+
+            // Load the PDF into the iframe
+            //$('#pdf-frame').attr('src', pdfUrl);
+
+            fetch('/ProductionMachine/ViewBarcodePdf', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ MachineIDs: MachineIDs.split(',').map(Number) })
+            })
+                .then(response => response.blob())
+                .then(blob => {
+                    const pdfUrl = URL.createObjectURL(blob);
+                    $('#pdf-frame').attr('src', pdfUrl);
+                });
+
+        });
+
+    });
+
+    async function GetPremises() {
+        let url = `${ApiURL}/Premises/BindPremises?Fillter=PROD`;
+        $('#ddlpremises').find('option').remove();
+        // url = await AsyncStorage.getItem('url');
+        result = await fetch(url).catch(
+            function (error) {
+                alert(error.message)
+            }
+        );
+        if (result != null) {
+            result = await result.json();
+            $('#ddlpremises').append($("<option></option>").attr("value", "").text(""));
+            result.map((item) => {
+                $('#ddlpremises').append($("<option></option>").attr("value", item.CompCode).text(item.N_CompCode));
+            });
+            return result;
+        }
+    }
+
+    async function GetLine() {
+        var CompCode = $('#ddlpremises').find('option:selected').val();
+        let url = `${ApiURL}/Line/GetLineNo?process=sewing&Compcode=${CompCode}`;
+        $('#ddlLine').find('option').remove();
+        // url = await AsyncStorage.getItem('url');
+        result = await fetch(url).catch(
+            function (error) {
+                alert(error.message)
+            }
+        );
+        if (result != null) {
+            result = await result.json();
+            $('#ddlLine').append($("<option selected='selected' ></option>").attr("value", "").text(""));
+            result.map((item) => {
+                $('#ddlLine').append($("<option></option>").attr("value", item.id).text(item.lineNo));
+            });
+            return result;
+        }
+    }
+
+    async function GetModelNo() {
+        var CompCode = $('#ddlpremises').find('option:selected').val();
+        var LineID = $('#ddlLine').find('option:selected').val() || null; ;
+        if (LineID === null)
+            LineID = "";
+
+        let url = `${ApiURL}/MachineProd/GetModelNo?CompCode=${CompCode}&LineID=${LineID}`;
+        $('#ddlModalNo').find('option').remove();
+        result = await fetch(url).catch(
+            function (error) {
+                alert(error.message)
+            }
+        );
+        if (result != null) {
+            result = await result.json();
+            $('#ddlModalNo').append($("<option selected='selected' ></option>").attr("value", "").text(""));
+            result.map((item) => {
+                $('#ddlModalNo').append($("<option></option>").attr("value", item.ModelNo).text(item.ModelNo));
+            });
+            return result;
+        }
+    }
+
+    async function GetMachineList() {
+        var CompCode = $('#ddlpremises').find('option:selected').val();
+        var ModalNo = $('#ddlModalNo').find('option:selected').val();
+        var LineID = $('#ddlLine').find('option:selected').val() || null;;
+        if (LineID === null)
+            LineID = "";
+
+        if (ModalNo === null)
+            ModalNo = "";
+
+        if (LineID == "" && ModalNo  == "") {
+            alert("Select Machine Modal");
+            return;
+        }
+
+        let url = `${ApiURL}/MachineProd/GetMachineList?CompCode=${CompCode}&ModelNo=${ModalNo}&LineID=${LineID}`;
+        $('#dvMachineList').empty();
+        result = await fetch(url).catch(
+            function (error) {
+                alert(error.message)
+            }
+        );
+        if (result != null) {
+            result = await result.json();
+            result.map((item) => {
+                //<label class="form-check-label" for="check1">   ${item.MachineCode}  ||  ${item.ModelNo}  ||   ${item.MachineSrNo}</label>
+
+                let html = ` <div class="form-check">
+                    <input class="form-check-input MCode" type="checkbox" value="${item.ID}"  >
+                        <div class='row' >
+                            <div class='col-md-4' >
+                                <label class="form-check-label" for="check1">   ${item.MachineCode} </label>
+                            </div>
+                           <div class='col-md-4' >
+                                <label class="form-check-label" for="check1">  ${item.ModelNo} </label>
+                            </div>
+                            <div class='col-md-4' >
+                                <label class="form-check-label" for="check1">    ${item.MachineSrNo}</label>
+                            </div>
+                        <div>
+                    </div> `
+                $('#dvMachineList').append(html);
+            });
+            return result;
+        }
+    }
+
+
+
+</script>

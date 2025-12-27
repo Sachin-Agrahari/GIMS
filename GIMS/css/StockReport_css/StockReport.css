@@ -1,0 +1,480 @@
+﻿body {
+}
+
+.DropDown {
+    display: block;
+    display: inline-block;
+    margin: 0px 3px;
+    position: relative;
+    max-width: 150px;
+    min-width: 100px;
+    width: 100%;
+    height: 23px;
+    border: 1px solid gray;
+}
+
+.DropDownSlide {
+    display: inline-block;
+    margin: 0px 3px;
+    position: relative;
+    width: 139px;
+    height: 23px;
+    border: 1px solid gray;
+    margin-left: 0px;
+    font-size: 12px;
+}
+
+.HeadrStyle {
+    font-family: Calibri;
+    font-size: 14px;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.HeadrStatus {
+    font-family: Calibri;
+    font-size: 14px;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.lblrd {
+    font-family: Calibri;
+    font-size: 14px;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.CSSStock {
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    box-shadow: 10px 10px 5px #888888;
+    border: 1px solid #000000;
+    -moz-border-radius-bottomleft: 4px;
+    -webkit-border-bottom-left-radius: 4px;
+    border-bottom-left-radius: 14px;
+    -moz-border-radius-bottomright: 14px;
+    -webkit-border-bottom-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+    -moz-border-radius-topright: 14px;
+    -webkit-border-top-right-radius: 14px;
+    border-top-right-radius: 4px;
+    -moz-border-radius-topleft: 4px;
+    -webkit-border-top-left-radius: 4px;
+    border-top-left-radius: 4px;
+}
+
+    .CSSStock table {
+        width: 100%;
+        height: 100%;
+        margin: 0px;
+        padding: 0px;
+    }
+
+    .CSSStock tr:last-child td:last-child {
+        -moz-border-radius-bottomright: 14px;
+        -webkit-border-bottom-right-radius: 14px;
+        border-bottom-right-radius: 14px;
+    }
+
+    .CSSStock table tr:first-child td:first-child {
+        -moz-border-radius-topleft: 7px;
+        -webkit-border-top-left-radius: 7px;
+        border-top-left-radius: 7px;
+    }
+
+    .CSSStock table tr:first-child td:last-child {
+        -moz-border-radius-topright: 14px;
+        -webkit-border-top-right-radius: 14px;
+        border-top-right-radius: 14px;
+    }
+
+    .CSSStock tr:last-child td:first-child {
+        -moz-border-radius-bottomleft: 14px;
+        -webkit-border-bottom-left-radius: 7px;
+        border-bottom-left-radius: 7px;
+    }
+
+    .CSSStock tr:hover td {
+        background-color: #ffffff;
+    }
+
+    .CSSStock td {
+        /*vertical-align: middle;
+        background-color: #E9F2F1;
+        border: 1px solid #000000;
+        border-width: 0px 1px 1px 0px;
+        text-align: left;
+        padding: 7px;
+        font-size: 13px;
+        font-family: Arial;
+        font-weight: normal;
+        color: #000000;*/
+    }
+
+    .CSSStock tr:last-child td {
+        border-width: 0px 1px 0px 0px;
+    }
+
+    .CSSStock tr td:last-child {
+        border-width: 0px 0px 1px 0px;
+    }
+
+    .CSSStock tr:last-child td:last-child {
+        border-width: 0px 0px 0px 0px;
+    }
+
+    .CSSStock tr:first-child td {
+        background: -o-linear-gradient(bottom, #d5b8c5 5%, #d5b8c5 100%);
+        background: -webkit-gradient( linear, left top, left bottom, color-stop(0.05, #cccccc), color-stop(1, #b2b2b2) );
+        background: -moz-linear-gradient( center top, #cccccc 5%, #b2b2b2 100% );
+        filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#cccccc", endColorstr="#b2b2b2");
+        background: -o-linear-gradient(top,#cccccc,b2b2b2);
+        background-color: #E9F2F1;
+        border: 0px solid #d8cfcf;
+        border-width: 0px 0px 1px 1px;
+        font-size: 14px;
+        font-family: Arial;
+        font-weight: bold;
+        /*color: #000000;*/
+    }
+
+    .CSSStock tr:first-child:hover td {
+        background: -o-linear-gradient(bottom, #cccccc 5%, #b2b2b2 100%);
+        background: -webkit-gradient( linear, left top, left bottom, color-stop(0.05, #cccccc), color-stop(1, #b2b2b2) );
+        background: -moz-linear-gradient( center top, #cccccc 5%, #b2b2b2 100% );
+        filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#cccccc", endColorstr="#b2b2b2");
+        background: -o-linear-gradient(top,#cccccc,b2b2b2);
+        background-color: #cccccc;
+    }
+
+    .CSSStock tr:first-child td:first-child {
+        border-width: 0px 0px 1px 0px;
+    }
+
+    .CSSStock tr:first-child td:last-child {
+        border-width: 0px 0px 1px 1px;
+    }
+
+
+.datagrid table {
+    border-collapse: collapse;
+    text-align: left;
+    width: 100%;
+}
+
+.datagrid {
+    font: normal 12px/150% Arial, Helvetica, sans-serif;
+    background: #fff;
+    overflow: hidden;
+    border: 2px solid #006699;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+}
+
+    .datagrid table td, .datagrid table th {
+        padding: 8px 5px;
+    }
+
+    .datagrid table thead th {
+        background: -webkit-gradient( linear, left top, left bottom, color-stop(0.05, #E9F2F1), color-stop(1, #797C7F) );
+        background: -moz-linear-gradient( center top, #E9F2F1 5%, #797C7F 100% );
+        filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#E9F2F1', endColorstr='#797C7F');
+        background-color: #E9F2F1;
+        color: #040217;
+        font-size: 10px;
+        font-weight: bold;
+        border-left: 1px solid #05A861;
+    }
+
+        .datagrid table thead th:first-child {
+            border: none;
+        }
+
+    .datagrid table tbody td {
+        color: #C9C1BB;
+        font-size: 13px;
+        font-weight: normal;
+    }
+
+    .datagrid table tbody .alt td {
+        background: #E1EEF4;
+        color: #00496B;
+    }
+
+    .datagrid table tbody td:first-child {
+        border-left: none;
+    }
+
+    .datagrid table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+.tableMain {
+    color: #fff;
+    font-family: Helvetica,Arial,sans-serif;
+    border-collapse: collapse;
+    padding: 0 3px;
+    border-radius: 5px;
+    margin: 25px auto;
+    background-image: url('images/TblBg.JPG');
+}
+
+    .tableMain td, th {
+        height: 30px;
+        transition: all 1.5s;
+        padding: 5px 40px;
+        border: 2px solid #000;
+        width: 100px;
+    }
+
+    .tableMain th {
+        font-family: calibri;
+        font-size: 18px;
+        font-weight: bold;
+        color: #FFF;
+        text-align: center;
+        background-image: linear-gradient(#D3D3D3, #72757D, rgba(242, 242, 242, 0.52));
+        border: 1.5px solid #D9DDE3;
+        border-radius: 4px;
+    }
+
+    .tableMain tr td {
+        background: #fff;
+        color: #000;
+    }
+
+        .tableMain tr td:hover {
+            background: #667;
+            color: #FFF;
+            font-weight: bold;
+        }
+
+.field-tip {
+    position: relative;
+    cursor: help;
+}
+
+    .field-tip .tip-content {
+        position: absolute;
+        top: -48px;
+        right: 9999px;
+        width: 600px;
+        margin-right: -590px;
+        padding: 0px;
+        height: 501px;
+        color: black;
+        background-color: white;
+        -webkit-box-shadow: 2px 2px 5px #aaa;
+        -moz-box-shadow: 2px 2px 5px #aaa;
+        box-shadow: 2px 2px 5px #aaa;
+    }
+
+        .field-tip .tip-content:before {
+            content: ' '; /* Must have content to display */
+            position: absolute;
+            top: 50%;
+            left: -16px; /* 2 x border width */
+            width: 0;
+            height: 0;
+            margin-top: -8px; /* - border width */
+            border: 8px solid transparent;
+            border-right-color: #333;
+        }
+
+    .field-tip:hover .tip-content {
+        right: 20px;
+        opacity: 1;
+    }
+
+.tddesign {
+    font-family: calibri;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.MoseOverDiv1 {
+    display: block;
+    width: 208px;
+    font-family: calibri;
+}
+
+#DivToolTrip {
+    display: block;
+    /*//  border: 1px solid black;*/
+    background-color: white;
+    width: 650px;
+    height: 300px;
+    display: none;
+    position: absolute;
+    box-shadow: 1px 1px 5px #CCC;
+    border-radius: 7px;
+    border: 1px solid #CCC;
+}
+
+#DivToolTrip1 {
+    margin-top: -8px;
+    overflow: auto;
+    width: 640px;
+    height: 269px;
+}
+
+
+
+#DivShowDetailToolTip {
+    margin-top: -8px;
+    overflow: auto;
+    width: 640px;
+    height: 269px;
+}
+.tddesignH {
+    font-family: calibri;
+    font-size: 14px;
+    font-weight: bold;
+    color: #6633FF;
+}
+
+td, th {
+    padding: 1px !important;
+}
+
+
+@-webkit-keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@-moz-keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@-o-keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+
+.Trboder1 {
+    border-bottom: 1px solid #DCDCDC;
+}
+
+.Trheader1 {
+    border-bottom: 2px solid #DCDCDC;
+}
+
+.lblSlide {
+    font-family: calibri;
+    font-size: 13px;
+    font-weight: bold;
+    color: black;
+}
+
+.lblKey {
+    margin-bottom: 0px !important;
+}
+
+.ImageShow {
+    background-color: white;
+    width: 250px;
+    height: 250px;
+    display: none;
+    position: absolute;
+    box-shadow: 1px 1px 5px #CCC;
+    border-radius: 4px;
+    border: 1px solid #CCC;
+    margin-left: 0px;
+    margin-top: -500px;
+}
+
+label {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    /*font-weight: 700;*/
+    font-size: 14px !important;
+}
+
+#lblfav {
+    color: black;
+    padding-top: 6px;
+    text-decoration: underline;
+}
+
+#lblprint {
+    padding-top: 6px;
+    color: blue;
+    text-decoration: underline;
+}
+
+#lblColor {
+    color: blue;
+    padding-top: 6px;
+    text-decoration: underline;
+}
+
+#lblQuality {
+    color: red;
+    text-decoration: underline;
+    padding-top: 6px;
+}
+
+.DivOpen {
+    background-color: white;
+    width: 215px;
+    height: 215px;
+    display: none;
+    position: absolute;
+    box-shadow: 1px 1px 5px #CCC;
+    border-radius: 4px;
+    border: 1px solid #CCC;
+    margin-left: 269px;
+    margin-top: -267px;
+}
+
+#DivBaleDetail {
+    background-color: #FFF;
+    width: 350px;
+    height: 300px;
+    position: absolute;
+    box-shadow: 1px 1px 5px #CCC;
+    border-radius: 7px;
+    border: 1px solid #CCC;
+    padding-left: 23px;
+}
+
+.ViewSketChButton{
+     /*background-image:url("/images/ajax-loader.gif");*/
+     border:1px solid groove;
+     border-radius:5px;
+}

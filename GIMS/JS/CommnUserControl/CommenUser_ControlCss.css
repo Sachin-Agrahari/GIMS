@@ -1,0 +1,55 @@
+﻿body {
+}
+.ddL_Css {
+     width: 100px;
+    height: 25px;
+    border-radius: 2px;
+    border: 1px solid #6BBAD7;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 3px #6BBAD7;
+}
+.tdcommon {
+/*width:60px;*/
+}
+.txtcss{
+    width: 135px;
+    height: 18px;
+    border-radius: 2px;
+    border: 1px solid #6BBAD7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 3px #6BBAD7;
+ }
+
+
+.Caltxtcss{
+    width: 100px;
+    height: 18px;
+    border-radius: 2px;
+    border: 1px solid #6BBAD7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 3px #6BBAD7;
+ }
+.ddlcssDiv {
+    width: 158px;
+    height: 25px;
+    border-radius: 2px;
+    border: 1px solid #6BBAD7;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 3px #6BBAD7;
+}
+.btncss {
+            font: bold 12px Tahoma, Geneva, sans-serif;
+            color: #FFFFFF;
+            text-align: center;
+            width: 60px;
+            height: 25px;
+            cursor: pointer;
+            background: url(../../images/btn1.png);
+
+}

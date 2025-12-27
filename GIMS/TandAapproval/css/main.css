@@ -1,0 +1,330 @@
+body {
+    padding: 0px;
+    margin: 0px;
+    background: #fff;
+}
+
+#wrapper {
+    width: 454px;
+    height: 356px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -227px;
+    /* Half the width of the DIV tag which is 50 pixels */
+    margin-top: -178px;
+    /* Half the height of the DIV tag which is also 50 pixels */
+}
+
+.login-bg {
+    background: url(../images/login-bg.png) top center no-repeat;
+    width: 453px;
+    height: 278px;
+}
+
+.wht-text {
+    font: 12px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    line-height: 18px;
+}
+
+.blk-txt {
+    font: 12px Arial, Helvetica, sans-serif;
+    color: #363636;
+    padding: 28px 0px 0px 0px;
+    line-height: 18px;
+}
+
+    .blk-txt a {
+        color: #000000;
+        text-decoration: underline;
+    }
+
+        .blk-txt a:hover {
+            color: #000000;
+            text-decoration: none;
+        }
+
+.blk-text {
+    font: 12px Arial, Helvetica, sans-serif;
+    color: #363636;
+    line-height: 18px;
+}
+
+    .blk-text a {
+        color: #000000;
+        text-decoration: underline;
+    }
+
+        .blk-text a:hover {
+            color: #000000;
+            text-decoration: none;
+        }
+
+.input-box-new {
+    border: 1px solid #CCC;
+    height: 18px;
+    font: 12px Arial, Helvetica, sans-serif;
+    color: #333333;
+    padding: 0px 2px;
+    margin: 0px;
+    background: #FFFFFF;
+}
+
+    .input-box-new:hover {
+        background: #FFFFCC;
+    }
+
+.input-box {
+    border: 1px solid #CCCCCC;
+    height: 16px;
+    font: 11px Arial, Helvetica, sans-serif;
+    color: #333333;
+    padding: 0px 2px;
+    margin: 0px;
+    background: #FFFFFF;
+}
+
+    .input-box:hover {
+        background: #fffcf0;
+    }
+
+.list-box {
+    border: 1px solid #CCC;
+    height: 18px;
+    font: 12px Arial, Helvetica, sans-serif;
+    color: #333333;
+    padding: 0px;
+    margin: 0px;
+}
+
+.main-sub-btn {
+    width: 103px;
+    height: 37px;
+    cursor: pointer;
+    border: none;
+    background: url(../images/login-button.png) 0px 0px no-repeat;
+    padding: 0px;
+    margin: 0px;
+}
+
+.top-bg {
+    background: url(../images/top-bg.gif) repeat-x bottom;
+    height: 103px;
+}
+
+.center-bg {
+    background: url(../images/center-bg.png) top center repeat-y;
+}
+
+.copyright-bg {
+    background: #bcdefa;
+    height: 23px;
+}
+
+.copyright-txt {
+    font: 11px Arial, Helvetica, sans-serif;
+    color: #333333;
+}
+
+    .copyright-txt a {
+        font: 11px Arial, Helvetica, sans-serif;
+        color: #333333;
+        text-decoration: underline;
+    }
+
+        .copyright-txt a:hover {
+            font: 11px Arial, Helvetica, sans-serif;
+            color: #333333;
+            text-decoration: none;
+        }
+
+h1 {
+    padding: 0px;
+    margin: 0px;
+    font: Normal 20px Arial, Helvetica, sans-serif;
+    color: #000000;
+    line-height: 36px;
+}
+
+h2 {
+    padding: 10px 6px 0px 6px;
+    margin: 0px;
+    font: bold 16px Arial, Helvetica, sans-serif;
+    color: #000000;
+    height: 28px;
+}
+
+.top-menu-txt {
+    font: 13px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    padding: 0px;
+    height: 34px;
+    margin: 0px;
+}
+
+    .top-menu-txt a {
+        color: #FFFFFF;
+        text-decoration: none;
+        margin: 0px 20px;
+    }
+
+        .top-menu-txt a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+.table-bg {
+    background: #c0c0c0;
+}
+
+.wht-text-bold {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    line-height: 18px;
+    padding: 4px 4px;
+}
+
+.grey-text {
+    font: 11px tahoma, Arial, Helvetica, sans-serif;
+    color: #000;
+    line-height: 18px;
+    padding: 0px 4px;
+}
+
+.button {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 59px;
+    height: 20px;
+    cursor: pointer;
+    border: none;
+    background: url(../images/button-bg.png) 0px 0px no-repeat;
+}
+
+    .button:hover {
+        font: bold 11px Arial, Helvetica, sans-serif;
+        color: #FFFFFF;
+        text-align: center;
+        width: 59px;
+        height: 20px;
+        cursor: pointer;
+        border: none;
+        background: url(../images/button-bg.png) 0px -20px no-repeat;
+    }
+
+.rowstyle {
+    background-color: #F5F5F5;
+}
+
+.alternating-rowstyle {
+    background: #ffffff;
+}
+
+.GridView tr:hover {
+    background-color: #FFFFCC;
+}
+
+#contentscroll {
+    padding: 0px;
+    margin: 0px 0px 4px 0px;
+    width: 990px;
+    height: 500px;
+    OVERFLOW-Y: scroll;
+    OVERFLOW-X: hidden;
+}
+
+.paging {
+    font: 11px Arial, Helvetica, sans-serif;
+    color: #333333;
+    border: 1px #faa500 solid;
+    padding: 2px 2px;
+}
+
+
+.paging-text {
+    font: 11px Arial, Helvetica, sans-serif;
+    color: #333333;
+}
+
+    .paging-text a {
+        color: #333333;
+        padding: 2px 2px;
+        text-decoration: none;
+        border: none;
+    }
+
+        .paging-text a:hover {
+            color: #333333;
+            background: #faa500;
+            padding: 2px 2px;
+        }
+
+
+.heading-tab {
+    background: url(../images/tab-head.png) top no-repeat;
+    width: 315px;
+    height: 34px;
+    font: bold 16px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 0px 15px;
+}
+
+.heading-text ul {
+    background: url(../images/tab-bg.png) bottom no-repeat;
+    padding: 10px;
+    margin: 0px;
+    list-style: none;
+}
+
+.heading-text li {
+    background: url(../images/arrow.png) top left no-repeat;
+    padding: 0px 22px;
+    margin: 0px 12px;
+    font: 12px/24px tahoma, Arial, Helvetica, sans-serif;
+    color: #000000;
+    text-align: left;
+}
+
+    .heading-text li a {
+        color: #000000;
+        text-decoration: none;
+    }
+
+        .heading-text li a:hover {
+            color: #1ab7ab;
+            text-decoration: none;
+        }
+
+
+.RadMenu_Office2007_Main {
+    text-decoration: none;
+    font: 11px Verdana, sans-serif;
+    font: 12px "Segoe UI", "Myriad Pro", Calibri;
+    padding: 1px 4px;
+    z-index: 999999999;
+    position: relative;
+}
+
+.RadMenu_Office2007_Hover {
+    border: 1px solid #6593cf;
+    font: 11px Verdana, sans-serif;
+    font: 12px "Segoe UI", "Myriad Pro", Calibri;
+    cursor: pointer;
+    padding: 1px 4px;
+    z-index: 999999999;
+    position: relative;
+}
+
+
+
+.RadMenu_Office2007_item {
+    text-decoration: none;
+    font: 11px Verdana, sans-serif;
+    font: 12px "Segoe UI", "Myriad Pro", Calibri;
+    padding: 1px 4px;
+    z-index: 999999999;
+    position: relative;
+}

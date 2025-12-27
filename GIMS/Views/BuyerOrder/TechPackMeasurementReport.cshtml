@@ -1,0 +1,438 @@
+﻿
+@{
+    ViewBag.Title = "TechPackMeasurementReport";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div class="mt-4" style="width: 80%; margin-left:10%">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black d-flex justify-content-between align-items-center col-sm-12">
+            <div class="col-sm-6">
+                <h5>Measurement Report</h5>
+            </div>
+            <div class="col-sm-6 text-end">
+                <input type="button" onclick="GetTechPackMeasurmentReport()" value="View" class="btn text-white" style="background-color: #12A1D1;" />
+                <input type="button" onclick="printSection('divreport')" value="Print" class="btn text-white" style="background-color: #12A1D1;" />
+                @*<input type="button" onclick="exportToExcel()" value="Export Detail" class="btn text-white" style="background-color: #12A1D1;" />*@
+            </div>
+        </div>
+
+        <div class="mt-4 ms-2" style="width: 100%;">
+            <div class=" col-sm-12 row">
+                <div class="col-sm-12 row pb-3">
+                    <div class="col-sm-2">
+                        <label for="ddlBuyer">Buyer</label>
+                        <select class="form-control" onchange="GetBuyerStyle()" id="ddlBuyer"><option value="0">--Select Buyer--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlStyle">Style</label>
+                        <select class="form-control" onchange="GetKeyNumberStyleWise()" id="ddlStyle"><option value="0">--Select Style--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlKeyno">Key No</label>
+                        <select class="form-control" id="ddlKeyno"><option value="">--Select keyNo--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>TechPack Type</label>
+                        <select class="form-control" onchange="GetLineData()" id="ddlTechPackType">
+                            <option value="Production">Production</option>
+                            <option value="Finishing">Finishing</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>Date</label>
+                        <input type="date" id="txtDate" class="form-control" style="height: 29px; font-size: 13px;" />
+                    </div>
+                    <div class="col-sm-2 ">
+                        <label>Line No</label>
+                        <select class="form-control" onchange="" id="ddlline"></select>
+                    </div>
+                    <div class="col-sm-2" id="dvSize">
+                        <label id="lblSize">Size</label>
+                        <select class="form-control" id="ddlSize"><option value="">--Select Size--</option></select>
+                    </div>
+                    <input id="hdnColourName" type="hidden" />
+                    <input id="hdnPrintName" type="hidden" />
+                    <input id="hdnSize" type="hidden" />
+                </div>
+                <div style="max-height:550px; overflow-x:scroll">
+                    <hr />
+                    <div id="divreport">
+                        <table id="tblTechPackReport" class="table table-bordered table-striped table-hover mt-2" style="border:2px solid black; border-collapse: collapse; table-layout: auto;width:100% ">
+                            <thead id="Thead_tblTechPackReport"> 
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Tolerance</th>
+                                    <th>Spec</th>
+                                    <th>1</th>
+                                    <th>2</th>
+                                    <th>3</th>
+                                    <th>4</th>
+                                    <th>5</th>
+                                    <th>6</th>
+                                    <th>7</th>
+                                    <th>8</th>
+                                    <th>9</th>
+                                    <th>10</th>
+                                    <th>11</th>
+                                    <th>12</th>
+                                    <th>13</th>
+                                    <th>14</th>
+                                    <th>15</th>
+                                    <th>16</th>
+                                    <th>17</th>
+                                    <th>18</th>
+                                    <th>19</th>
+                                    <th>20</th>
+                                    <th>21</th>
+                                    <th>22</th>
+                                    <th>23</th>
+                                    <th>24</th>
+                                    <th>25</th>
+                                    <th>26</th>
+                                    <th>27</th>
+                                    <th>28</th>
+                                    <th>29</th>
+                                    <th>30</th>
+                                    <th>31</th>
+                                    <th>32</th>
+                                </tr>
+
+                            </thead>
+                            <tbody id="Tbody_tblTechPackReport"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+     var CmpCode = '@Session["CookieConnection"]';
+     var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+    var systemSizes =[];
+    $(document).ready(function () {
+        $('#ddlBuyer').select2();
+        $('#ddlStyle').select2();
+        $('#ddlKeyno').select2();
+        $('#ddlTechPackType').select2();
+        $('#ddlSize').select2();
+        $('#ddlline').select2();
+        GetBuyer();
+        GetLineData();
+    })
+
+
+     function GetBuyer() {
+       
+        $.ajax({
+            url: '/FabricInspection/GetBuyer',
+            datatype: "JSON",
+            type: "GET",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlBuyer').empty();
+                var Options = '<option value="0">--Select Buyer--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.id + ' >' + (v.Alias || "") + '</option>';
+                })
+                $('#ddlBuyer').append(Options);
+                $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+    function GetBuyerStyle() {
+      
+        var BuyerID = $('#ddlBuyer option:selected').val();
+
+        $.ajax({
+            url: '/FabricInspection/GetBuyerStyleSearch',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlStyle').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlStyle').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.id + ' >' + item.STYLENO + '</option>';
+                });
+                $('#ddlStyle').append(Options);
+                $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetKeyNumberStyleWise() {
+        var StyleId = $('#ddlStyle option:selected').val();
+        $.ajax({
+            url: `${BaseURL}ExportOrderDetail/BindKeyNumber?styleid=${StyleId}`,
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlKeyno').empty();
+                var Options = '<option value="" >--Please Select--</option>'
+                if (!data || data.length === 0) {
+                    $('#ddlKeyno').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(data, function (index, item) {
+                    Options += '<option value=' + item.DataID + ' >' + item.DataValue + '</option>';
+                });
+                $('#ddlKeyno').append(Options);
+                $('#ddlKeyno').val(data[0].DataID).trigger('change');
+                GetSize(StyleId);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+    function GetSize(StyleId) {
+        $.ajax({
+            url: '/BuyerOrder/GetSystemSizes',
+            type: 'GET',
+            data: { StyleID: StyleId },
+            success: function (response) {
+                $('#ddlSize').empty();
+                let Options = '<option value="" >--Please Select--</option>';
+                if (response.success && Array.isArray(response.data)) {
+                    const systemSizes = response.data;
+                    Options += systemSizes.map(s =>
+                        `<option value="${s.SizeName}">
+                        ${s.SizeName || ''}
+                    </option>`
+                    ).join('');
+                } else {
+                    console.warn('No system sizes available');
+                }
+                $('#ddlSize').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error('Error loading system sizes:', error);
+            }
+        });
+    }
+
+
+    function GetLineData() {
+        var precess = "sewing";
+        var Type = $('#ddlTechPackType option:selected').val();
+        if (Type != "Production") {
+            precess = Type;
+        }
+
+        $.ajax({
+            url: BaseURL + '/Line/GetLineNo?process=' + precess +'&Compcode=' + CmpCode,
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlline').empty();
+                var Options = '<option value="0" >--Please Select--</option>';
+                $.each(data, function (index, item) {
+                    Options += '<option value=' + item.id + ' >' + item.lineNo + '</option>';
+                });
+                $('#ddlline').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetTechPackMeasurmentReport() {
+        var StyleId = $('#ddlStyle option:selected').val();
+        var Keyno = $('#ddlKeyno option:selected').val();
+        var TechPackType = $('#ddlTechPackType option:selected').val();
+        var Size = $('#ddlSize option:selected').val();
+        var Date = $('#txtDate').val();
+        var LineId = $('#ddlline option:selected').val();
+
+        $.ajax({
+            url: '/BuyerOrder/GetTechPackMeasurmentReport',
+            type: 'GET',
+            dataType: 'json',
+            data: { StyleId, Keyno, TechPackType, Size, Date, LineId },
+            success: function (response) {
+                $("#Tbody_tblTechPackReport").empty();
+                if (response.message === "Data Not Found") {
+                    $("#Tbody_tblTechPackReport").append(
+                        "<tr><td colspan='100%' class='text-center'>No data found</td></tr>"
+                    );
+                    return;
+                }
+
+                var Data = JSON.parse(response);
+
+                $('#hdnPrintName').val(Data[0].PrintName);
+                $('#hdnColourName').val(Data[0].ColourName);
+                $('#hdnSize').val(Data[0].Size);
+
+              
+                var groupedData = {};
+                $.each(Data, function (i, v) {
+                    if (!groupedData[v.Size]) {
+                        groupedData[v.Size] = [];
+                    }
+                    groupedData[v.Size].push(v);
+                });
+                
+                $.each(groupedData, function (size, items) {
+                    var colspanCount = 3 + 32; 
+                    var sizeRow = `<tr><td colspan="${colspanCount}" style="font-weight:bold; text-align:left; font-size: 20px; background:#dab4b4;" >${size}</td></tr>`;
+                    $("#Tbody_tblTechPackReport").append(sizeRow);
+                    $.each(items, function (i, v) {
+                        var Trow = "<tr>";
+                        Trow += `<td>${v.Descriptions || ""}</td>`;
+                        Trow += `<td>${v.Tol || ""}</td>`;
+                        Trow += `<td>${v.M || ""}</td>`;    
+                        for (var i = 1; i <= 32; i++) {
+                            Trow += `<td>${v[i] == 0 ? '✔' : floatToFraction(v[i])}</td>`;
+                        }
+                        Trow += `</tr>`;
+                        $("#Tbody_tblTechPackReport").append(Trow);
+                    });
+                });
+            },
+
+            error: function (xhr, status, error) {
+                $("#Tbody_tblTechPackReport").html(
+                    "<tr><td colspan='100%' class='text-center text-danger'>Error loading data</td></tr>"
+                );
+            }
+        });
+    }
+
+
+
+
+
+    function printSection(sectionId) {
+        var StyleId = $('#ddlStyle option:selected').text();
+        var DateVal = $('#txtDate').val(); 
+        var LineId = $('#ddlline option:selected').text() === '--Please Select--' ? '' : $('#ddlline option:selected').text();
+
+        var PrintName =  $('#hdnPrintName').val();
+        var ColourName = $('#hdnColourName').val();
+        var Size =  $('#hdnSize').val();
+
+        var dateObj = new Date(DateVal);
+        var formattedDate = formatDate(dateObj);
+        const section = document.getElementById(sectionId);
+        if (!section) {
+            console.error("Section not found:", sectionId);
+            return;
+        }
+
+        const printWindow = window.open('', '', 'height=1000,width=1200');
+        let styles = '';
+
+      
+        document.querySelectorAll('link[rel="stylesheet"], style').forEach(link => {
+            styles += link.outerHTML;
+        });
+
+        
+        styles += `
+            <style>
+              @@page {
+                @@bottom-center {
+                  content: "Page " counter(page) " of " counter(pages);
+                  color: black;
+                }
+              }
+            </style>
+        `;
+
+    
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                ${styles}
+            </head>
+           <body>
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 20px;">
+                  <div style="display: flex; flex-wrap: wrap;">
+                    <label style="font-size:20px; padding-right: 20px;">
+                      <b>Style No :-</b> ${StyleId}
+                    </label>
+    
+                    ${ColourName ? `<label style="font-size:20px; padding-right: 20px;"><b>Colour :-</b> ${ColourName}</label>` : ''}
+    
+                    ${PrintName ? `<label style="font-size:20px; padding-right: 20px;"><b>Print :-</b> ${PrintName}</label>` : ''}
+    
+                    ${Size ? `<label style="font-size:20px; padding-right: 20px;"><b>Size :-</b> ${Size}</label>` : ''}
+    
+                    ${LineId ? `<label style="font-size:20px; padding-right: 20px;"><b>Line :-</b> ${LineId}</label>` : ''}
+                  </div>
+  
+                  <label style="font-size:20px; text-align: right;">
+                    <b>Date :-</b> ${formattedDate}
+                  </label>
+                </div>
+
+                ${section.innerHTML}
+            </body>
+
+            </html>
+        `);
+
+        setTimeout(() => {
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        }, 500);
+    }
+
+
+    function floatToFraction(floatNumber, maxDenominator = 64) {
+        if (floatNumber != null && floatNumber != 0) {
+            var validValue = floatNumber;
+
+            const sign = validValue < 0 ? "-" : "+";
+            const absValue = Math.abs(validValue);
+
+            let closest = { numerator: 0, denominator: 1, error: Infinity };
+
+            for (let d = 1; d <= maxDenominator; d++) {
+                const n = Math.round(absValue * d);
+                const approx = n / d;
+                const error = Math.abs(absValue - approx);
+
+                if (error < closest.error) {
+                    closest = { numerator: n, denominator: d, error };
+                }
+
+                if (error === 0) break;
+            }
+            return `${sign}${closest.numerator}/${closest.denominator}`;
+        }
+        else {
+            return '';
+        }
+
+    }
+    
+
+    function formatDate(date) {
+        var day = ("0" + date.getDate()).slice(-2); // dd
+        var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        var month = monthNames[date.getMonth()]; // MMM
+        var year = date.getFullYear(); // yyyy
+
+        return day + "/" + month + "/" + year;
+    }
+
+</script>

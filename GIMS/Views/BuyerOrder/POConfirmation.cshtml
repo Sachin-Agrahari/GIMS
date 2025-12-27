@@ -1,0 +1,330 @@
+﻿
+@{
+    Layout = null;
+}
+
+@Styles.Render("~/bundles/css")
+
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/jquery")
+
+<script src="/JS/CommnUserControl/jquery-1.7.2.js" type="text/javascript"></script>
+<link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+<script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>
+<script src="/JS/CommnUserControl/grid.locale-en.js" type="text/javascript"></script>
+<script src="/JS/CommnUserControl/jquery.jqGrid.min.js" type="text/javascript"></script>
+<link href="/JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />
+
+<style>
+    .ui-jqgrid .ui-jqgrid-htable th div {
+        overflow: hidden;
+        position: relative;
+        height: 40px;
+    }
+
+    #GrdMainOrderBreakup, thead {
+        font: 12px/21px "HelveticaNeue","Helvetica Neue",Helvetica,Arial,sans-serif;
+        font-weight: normal;
+        font-size: 12px;
+        font-family: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-text-size-adjust: 100%;
+    }
+</style>
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-xl-12">
+            @*<input type="button" id="BTNPreview" class="btn btn-info float-end m-2" value="Preview" title="Preview" />*@
+            <input type="button" id="BtnLock" class="btn btn-info float-end m-2" value="Lock" title="Preview" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <table id="GrdMainOrderBreakup"></table>
+        </div>
+
+    </div>
+</div>
+<script>
+        $(document).ready(function () {
+            BindOrderBreakupGrid();
+
+    $("#BtnLock").click(function () {
+
+            var GridJdata = new Array();
+            var idDetails = $("#GrdMainOrderBreakup").getDataIDs();
+            var Arrindex = 0;
+            for (var j = 0; j < idDetails.length; j++) {
+                var CurrRow = j + 1;
+
+                var PoNumber = $('#GrdMainOrderBreakup').jqGrid('getCell', CurrRow, 'PoNumber');
+                var Key_number = $('#GrdMainOrderBreakup').jqGrid('getCell', CurrRow, 'Key_number');
+                var StyleID = $('#GrdMainOrderBreakup').jqGrid('getCell', CurrRow, 'StyleID');
+                var Edp_number = $('#GrdMainOrderBreakup').jqGrid('getCell', CurrRow, 'Edp_number');
+
+                if ($('#Chk' + CurrRow).is(":checked") == true) {
+                    GridJdata[Arrindex] = {
+                        "Key_number": Key_number
+                        , "StyleID": StyleID
+                        , "PoNumber": PoNumber
+                        , "Edp_number": Edp_number
+                    }
+                    Arrindex += 1;
+                }
+            }
+
+
+       
+
+            $.ajax({
+                type: 'POST',
+                url: "/BuyerOrder/POConfirmationSave",
+                data: "{Buyer_Po:" + JSON.stringify(GridJdata) + "}",
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                success: function (res) {
+                    if(res.responseText != ""){
+                        alert(res.responseText);
+                    }
+                    else
+                    BindOrderBreakupGrid();
+
+                }
+            });
+
+        });
+
+        });
+
+
+        function BindOrderBreakupGrid() {
+
+
+            $('#GrdMainOrderBreakup').jqGrid('GridUnload')
+            $("#GrdMainOrderBreakup").jqGrid({
+            url:  "/BuyerOrder/POConfirmationData?Key_Number=@ViewBag.Key_Number&StyleID=@ViewBag.StyleID",
+            datatype: 'json',
+            mtype: 'Get',
+                colNames: ['','PO No.','Style', 'EdpNo',  'PO Type', 'Description', 'Rate', 'Currency'
+                    , '<label id="lblS1" ></label>'
+                    , '<label id="lblS2" ></label>'
+                    , '<label id="lblS3" ></label>'
+                    , '<label id="lblS4" ></label>'
+                    , '<label id="lblS5" ></label>'
+                    , '<label id="lblS6" ></label>'
+                    , '<label id="lblS7" ></label>'
+                    , '<label id="lblS8" ></label>'
+                    , '<label id="lblS9" ></label>'
+                    , '<label id="lblS10" ></label>'
+                    , '<label id="lblS11" ></label>'
+                    , '<label id="lblS12" ></label>'
+                    , '<label id="lblS13" ></label>'
+                    , '<label id="lblS14" ></label>'
+                    , '<label id="lblS15" ></label>'
+                    , 'Quantity'
+                    , 'Ex-Factory'
+                    , 'Mode'
+                    , '', '', '', '', '', '', '', '', '', '', '', '', '', '', '','','','',''
+                ],
+                colModel: [
+                    { name: 'Chk', index: 'Chk', align: 'left', width: 15, search: false, formatter: CheckBoxRow },
+                    { name: 'PoNumber', index: 'PoNumber', align: 'left', width: 60 },
+                    { name: 'StyleNO', index: 'StyleNO', align: 'left', width: 100 },
+                    { name: 'Edp_number', index: 'Edp_number', align: 'left', width: 80 },
+                    { name: 'Po_Type', index: 'Po_Type', align: 'left', width: 60 },
+                    { name: 'Description', index: 'Description', align: 'left', width: 50 },
+                    { name: 'EDP_WISE_RATE', index: 'EDP_WISE_RATE', align: 'left', width: 40 },
+                    { name: 'Currency_Type', index: 'Currency_Type', align: 'left', width: 50 },
+
+
+                    { name: 'S1', index: 'S1', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S2', index: 'S2', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S3', index: 'S3', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S4', index: 'S4', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S5', index: 'S5', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S6', index: 'S6', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S7', index: 'S7', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S8', index: 'S8', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S9', index: 'S9', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S10', index: 'S10', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S11', index: 'S11', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S12', index: 'S12', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S13', index: 'S13', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S14', index: 'S14', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'S15', index: 'S15', align: 'right', width: 40,formatter: nullFormatter },
+                    { name: 'OrderQty', index: 'OrderQty', align: 'right', width: 60 },
+
+                    { name: 'FIRST_DELIVERY_DATE', index: 'FIRST_DELIVERY_DATE', align: 'left', sortable: false, width: 70,formatter: 'date', formatoptions: { newformat: 'd-M-Y' } },
+                    { name: 'First_mode', index: 'First_mode', align: 'left', width: 40},
+                    { name: 'S1_Name', index: 'S1_Name', align: 'left', hidden: true },
+                    { name: 'S2_Name', index: 'S2_Name', align: 'left', hidden: true },
+                    { name: 'S3_Name', index: 'S3_Name', align: 'left', hidden: true },
+                    { name: 'S4_Name', index: 'S4_Name', align: 'left', hidden: true },
+                    { name: 'S5_Name', index: 'S5_Name', align: 'left', hidden: true },
+                    { name: 'S6_Name', index: 'S6_Name', align: 'left', hidden: true },
+                    { name: 'S7_Name', index: 'S7_Name', align: 'left', hidden: true },
+                    { name: 'S8_Name', index: 'S8_Name', align: 'left', hidden: true },
+                    { name: 'S9_Name', index: 'S9_Name', align: 'left', hidden: true },
+                    { name: 'S10_Name', index: 'S10_Name', align: 'left', hidden: true },
+                    { name: 'S11_Name', index: 'S11_Name', align: 'left', hidden: true },
+                    { name: 'S12_Name', index: 'S12_Name', align: 'left', hidden: true },
+                    { name: 'S13_Name', index: 'S13_Name', align: 'left', hidden: true },
+                    { name: 'S14_Name', index: 'S14_Name', align: 'left', hidden: true },
+                    { name: 'S15_Name', index: 'S15_Name', align: 'left', hidden: true },
+                    { name: 'Key_number', index: 'Key_number', align: 'left', hidden: true },
+                    { name: 'StyleID', index: 'StyleID', align: 'left', hidden: true },
+                    { name: 'PO_Confirm', index: 'PO_Confirm', align: 'left', hidden: true },
+                    { name: 'UploadLink', index: 'UploadLink', align: 'left', width: 60, formatter: UploadLink }
+                ],
+
+                height: 350,
+                width: 1200,
+                rowNum: 1000,
+                shrinkToFit: false,
+                sortorder: 'desc',
+                emptyrecords: 'Record Not Found',
+                viewrecords: true,
+                gridview: true,
+                cmTemplate: { sortable: true },
+                sortcolumn: 'EDPNo',
+                sortdirection: 'asc',
+                loadComplete: function () {
+                    var idDetails = jQuery("#GrdMainOrderBreakup").getDataIDs();
+                    for (var i = 0; i < idDetails.length; i++) {
+                        var rowId = idDetails[i];
+                        var S1_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S1_Name');
+                        var S2_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S2_Name');
+                        var S3_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S3_Name');
+                        var S4_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S4_Name');
+                        var S5_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S5_Name');
+                        var S6_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S6_Name');
+                        var S7_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S7_Name');
+                        var S8_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S8_Name');
+                        var S9_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S9_Name');
+                        var S10_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S10_Name');
+                        var S11_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S11_Name');
+                        var S12_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S12_Name');
+                        var S13_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S13_Name');
+                        var S14_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S14_Name');
+                        var S15_Name = $('#GrdMainOrderBreakup').jqGrid("getCell", rowId, 'S15_Name');
+
+                         S1_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S1"])  :  $("#lblS1").text(S1_Name)
+                         S2_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S2"])  :  $("#lblS2").text(S2_Name)
+                         S3_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S3"])  :  $("#lblS3").text(S3_Name)
+                         S4_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S4"])  :  $("#lblS4").text(S4_Name)
+                         S5_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S5"])  :  $("#lblS5").text(S5_Name)
+                         S6_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S6"])  :  $("#lblS6").text(S6_Name)
+                         S7_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S7"])  :  $("#lblS7").text(S7_Name)
+                         S8_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S8"])  :  $("#lblS8").text(S8_Name)
+                         S9_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S9"])  :  $("#lblS9").text(S9_Name)
+                         S10_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S10"])  :  $("#lblS10").text(S10_Name)
+                         S11_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S11"])  :  $("#lblS11").text(S11_Name)
+                         S12_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S12"])  :  $("#lblS12").text(S12_Name)
+                         S13_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S13"])  :  $("#lblS13").text(S13_Name)
+                         S14_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S14"])  :  $("#lblS14").text(S14_Name)
+                         S15_Name == "" ? $("#GrdMainOrderBreakup").jqGrid('hideCol', ["S15"])  :  $("#lblS15").text(S15_Name)
+
+
+                    }
+                },
+                onSelectRow: function (ids) {
+                    //RowClick(ids);
+                },
+                jsonReader: {
+                    page: function (obj) { return 1; },
+                    total: function (obj) { return 1; },
+                    records: function (obj) { return obj.d.length; },
+                    root: function (obj) { return obj.d; },
+                    repeatitems: false,
+                },
+                afterEditCell: function (id, name, val, IRow, ICol) {
+                    saverow = IRow;
+                    savecol = ICol;
+
+                },
+            });
+
+
+        }
+
+        function UploadLink(cellvalue, options, rowObject) {
+
+                return '<a href="javascript:void(0);" id="lnk' + options.rowId + '" onClick="OpenUploadPopup(\'' + rowObject.StyleNO + '\',\'' + rowObject.PoNumber + '\')">Upload Link</a> ';
+
+        }
+
+        function OpenUploadPopup(StyleName,PO_Number) {
+
+            var page = "/UploadDocument/UploadDocNew.aspx?KeyNo=@ViewBag.Key_Number&StyleNo=@ViewBag.StyleID&StyleName="+  StyleName +"&PONumber="+  PO_Number +"&MatType=PO&DocumentType=BuyerOrder PO";
+
+          //  window.open(page, '_blank', 'width=1000,height=600,left=100,top=100,resizable=no,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no');
+
+            $dialog = $('<div></div>')
+                    .html('<iframe style="border: 0px; " src="' + page + '" width="100%" height="100%" align="center"></iframe>')
+                    .dialog({
+                        autoOpen: false,
+                        modal: false,
+                        resizable: true,
+                        position: ['center', 'center'],
+                        height: 400,
+                        width: "900",
+                        title: "Upload",
+                        of: window,
+                        collision: "none"
+                        , create: function (event, ui) {
+                            $(event.target).parent().css('position', 'fixed');
+                        }
+                    });
+            $dialog.dialog('open').prev(".ui-dialog-titlebar").css("background", "SkyBlue").css("padding-left", "15px").css("font-family", "Calibri");
+        }
+
+    var Rcount = 0;
+    var PoNumber = "";
+    function CheckBoxRow(cellvalue, options, rowObject) {
+        var ClassName = "ChkClass";
+       if (PoNumber != rowObject.PoNumber) {
+           PoNumber = rowObject.PoNumber;
+           Rcount++;
+       }
+        var  CssDisabled ="";
+        if(rowObject.PO_Confirm ==1 )
+            CssDisabled = "disabled";
+
+        ClassName = "ChkClass" + Rcount;
+        var str = '<input id="Chk' + options.rowId + '"  type="checkbox" value="' + rowObject.PoNumber + '" '+CssDisabled+' name="ChkB" class="' + ClassName
+            + '" onChange="ChangeCheckBOX(\'' + ClassName + '\',\'' + options.rowId + '\')"  />';
+        return str;
+    }
+
+    var nullFormatter = function(cellvalue, options, rowObject) {
+            if(cellvalue === undefined   || cellvalue === 'NULL'  || cellvalue == '0') {
+                cellvalue = '';
+            }
+
+            return cellvalue;
+        }
+
+    function ChangeCheckBOX(Name, rowid) {
+
+
+        var countCheckedCheckboxes = $("input[name='ChkB']").filter(':checked').length;
+
+        if ($("#Chk" + rowid).is(':checked') == true) {
+            var count = $("input[name='ChkB']").length;
+            for (var i = 1; i <= count; i++) {
+                if (Name == ("ChkClass" + i))
+                    $("." + "ChkClass" + i).prop('checked', true);
+               // else
+               //     $("." + "ChkClass" + i).prop('checked', true);
+            }
+        }
+        else {
+            var count = $("input[name='ChkB']").length;
+            for (var i = 1; (i <= count && countCheckedCheckboxes == 0) ; i++) {
+                $("." + "ChkClass" + i).prop('checked', false);
+            }
+        }
+
+
+    }
+</script>

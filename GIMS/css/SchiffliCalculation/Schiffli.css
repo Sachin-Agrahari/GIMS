@@ -1,0 +1,68 @@
+﻿body {
+}
+
+.Commontxt {
+    width: 57px;
+    background-color: #FFF;
+    border: 1px solid #D1C7AC;
+    text-align: right;
+    height: 19px;
+}
+
+.DLL {
+    background-color: #FFF;
+    border: 1px solid #D1C7AC;
+    font-family: Calibri;
+    font-size: 14px;
+}
+
+.select-editable {
+    position: relative;
+    background-color: white;
+   border: 1px solid #D1C7AC;
+    width: 120px;
+    height: 21px;
+}
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: none;
+        width: 120px;
+        margin: 0;
+        height: 21px;
+    }
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100px;
+        padding: 1px;
+        font-size: 12px;
+        border: none;
+        height: 19px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+.Typemultiselect {
+    width: 183px;
+    height: 200px;
+    border-radius: 0px;
+    border: 1px solid #CCC;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 0px #6bbad7;
+    background-color: white;
+    position: absolute;
+    margin-top: -3px;
+
+}
+.lblDiv {
+font-size:11px;
+}

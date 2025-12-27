@@ -1,0 +1,385 @@
+﻿body {
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+#tabmenu {
+    margin: 0px 0 0 0px;
+}
+
+li, p {
+    font: 12px/16px Arial, Helvetica, sans-serif;
+}
+
+#nav {
+    overflow: hidden;
+    padding-left: 0;
+    width: 990px;
+}
+
+    #nav li {
+        float: left;
+        list-style: none;
+        background: #f9f9f9;
+        cursor: pointer;
+    }
+
+        #nav li a {
+            padding: 5px;
+            border-top: 1px solid #CCC;
+            border: 1px solid #CCC;
+            display: block;
+            background: #f9f9f9;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        #nav li:first-child a {
+            /*border: 1px solid #f9f9f9;*/
+            cursor: pointer;
+        }
+
+#tab-content {
+    /*border: 1px solid #CCC;*/
+    padding: 0px;
+    width: 990px;
+    margin-top: -1px;
+    -moz-border-radius: 0 0 5px 5px;
+    height: 207px;
+}
+
+#nav li a.active {
+    /*background: #A9F2F2;*/
+    background: #fff;
+    color: #4c4c4c;
+    background: rgba(202, 209, 251, 0.59) none repeat scroll 0% 0%;
+    margin-bottom: -3px;
+    cursor: pointer;
+}
+
+
+label.myLabel input[type="file"] {
+    position: fixed;
+    top: -1000px;
+}
+
+/***** Example custom styling *****/
+.myLabel {
+    border: 2px solid #AAA;
+    border-radius: 4px;
+    padding: 2px 5px;
+    margin: 2px;
+    background: #DDD;
+    display: inline-block;
+}
+
+    .myLabel:hover {
+        background: #CCC;
+    }
+
+    .myLabel:active {
+        background: #CCF;
+    }
+
+    .myLabel :invalid + span {
+        color: #555;
+    }
+
+    .myLabel :valid + span {
+        color: #555;
+    }
+
+
+.Btn {
+    background-color: #008CBA;
+    border: medium none;
+    color: #FFF;
+    padding: 4px 4px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    font-family: Calibri;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.Btn1 {
+    background-color: #008CBA;
+    border: medium none;
+    color: #FFF;
+    padding: 6px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    font-family: Calibri;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+
+.lblbindvalue {
+    font-family: Calibri;
+    font-size: 15px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 80px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 999999999;
+}
+
+    .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+    }
+
+        .dropdown-content a:hover {
+            background-color: gray;
+        }
+
+
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #D1C7AC;
+    width: 120px;
+    height: 18px;
+    height: 17px;
+}
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 12px;
+        border: none;
+        width: 120px;
+        font-family: Calibri;
+        margin: 0;
+        height: 21px;
+    }
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 107px;
+        padding: 1px;
+        font-size: 12px;
+        border: none;
+        height: 19px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #D1C7AC;
+    width: 120px;
+    height: 18px;
+    height: 21px;
+}
+
+
+.Gselect-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #CCC;
+    width: 120px;
+    height: 18px;
+    height: 24px;
+}
+
+
+
+    .Gselect-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: none;
+        width: 120px;
+        margin: 0;
+        height: 24px;
+    }
+
+    .Gselect-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 99px;
+        padding: 1px;
+        font-size: 12px;
+        border: none;
+        height: 22px;
+    }
+
+    .Gselect-editable select:focus, .select-editable input:focus {
+        outline: none;
+    }
+
+
+.inputtxt {
+    height: 21px;
+    border: 1px solid #D1C7AC;
+}
+
+.Ginputtxt {
+    height: 17px;
+    border: 1px solid #D1C7AC;
+    width: 60px;
+    text-align: right;
+}
+
+.Ginputtxt1 {
+    height: 17px;
+    border: 1px solid #D1C7AC;
+    width: 60px;
+    text-align: left;
+}
+
+
+.GFabtxt {
+    height: 17px;
+    border: 1px solid #D1C7AC;
+    width: 37px;
+    text-align: right;
+}
+
+.Drp_Q {
+    border: 1px solid #D1C7AC;
+    width: 63px;
+}
+
+.FabricDetailTable {
+}
+
+.FabricDetailtd {
+    font: 11px Arial,Helvetica,sans-serif;
+    height: 25px;
+    padding-left: 3px;
+}
+
+.FabricBindTD {
+    padding-left: 3px;
+    font: 11px Arial,Helvetica,sans-serif;
+}
+
+.DivBreakUp {
+    font: 11px Arial,Helvetica,sans-serif;
+    padding-left: 2px;
+}
+/*.table2 {
+    border: 1px solid;
+    border-width: thin;
+    border-color: black;
+}*/
+
+.table2 td {
+    border: 1px solid #A6C9E2;
+    border-width: thin;
+}
+
+.Breabkupp td {
+    border: 1px solid #A6C9E2;
+    border-width: thin;
+}
+
+#GridAccessory .ui-jqgrid .ui-jqgrid-htable th div {
+    overflow: hidden;
+    position: relative;
+    height: 32px !important;
+    text-align: left;
+    padding-left: 2px;
+}
+
+#jqgh_GridFabric_cutting_avg, #jqgh_GridFabric_width, #jqgh_GridFabric_greyWidth {
+    text-align: right;
+}
+/*----- Tabs -----*/
+.tabs {
+    width: 100%;
+    display: inline-block;
+}
+
+/*----- Tab Links -----*/
+/* Clearfix */
+.tab-links:after {
+    display: block;
+    clear: both;
+    content: '';
+}
+
+.tab-links li {
+    margin: 0px 5px;
+    float: left;
+    list-style: none;
+}
+
+.tab-links a {
+    padding: 9px 15px;
+    display: inline-block;
+    border-radius: 3px 3px 0px 0px;
+    background: #7FB5DA;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4c4c4c;
+    transition: all linear 0.15s;
+}
+
+    .tab-links a:hover {
+        background: #a7cce5;
+        text-decoration: none;
+    }
+
+li.active a, li.active a:hover {
+    background: #fff;
+    color: #4c4c4c;
+    background: rgba(202, 209, 251, 0.59) none repeat scroll 0% 0%;
+}
+
+/*----- Content of Tabs -----*/
+.tab-content {
+    padding: 15px;
+    border-radius: 3px;
+    box-shadow: -1px 1px 1px rgba(0,0,0,0.15);
+    background: #fff;
+}
+
+.tab {
+    display: none;
+}
+
+    .tab.active {
+        display: block;
+    }
+
+.SizeName {
+    font-size: 7px;
+    font-family: Lucida Grande,Lucida Sans,Arial,sans-serif;
+}
+
+#wait {
+    text-align: center;
+    display: none;
+    width: 200px;
+    height: 89px;
+    border: 0px solid black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 2px;
+}

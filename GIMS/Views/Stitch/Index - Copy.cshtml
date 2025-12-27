@@ -1,0 +1,1077 @@
+﻿@model EntityClass.tblStitchEntry
+
+@{
+    Layout = null;
+}
+
+
+<html lang="en" class="h-100">
+<head>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>Stitch</title>
+
+    @Styles.Render("~/bundles/bootstrap5.3")
+    @Scripts.Render("~/bundles/JSbootstrap5.3")
+
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/bundles/select2")
+
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+    @Scripts.Render("~/bundles/select2js")
+
+    <style>
+        .select2-results {
+            color: #141313 !important;
+        }
+
+        .select2 {
+            height: 38px;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 38px;
+        }
+
+        .header {
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+            box-shadow: inset 0px -3px 0px rgba(0, 0, 0, 0.2);
+            padding: 10px 10px;
+            font-size: 26px;
+            font-weight: 300;
+            color: #fff;
+            height: 100px;
+        }
+
+        hr {
+            margin: 1rem 0;
+            color: inherit;
+            background-color: #fd7014;
+            border: 0;
+            opacity: 0.25;
+        }
+
+        body {
+            font-family: var(--bs-body-font-family);
+            font-size: var(--bs-body-font-size);
+            font-weight: var(--bs-body-font-weight);
+            line-height: var(--bs-body-line-height);
+            color: #fd7014;
+            text-align: var(--bs-body-text-align);
+            -webkit-text-size-adjust: 100%;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+    <script src="~/Content/notifire/notij.js"></script>
+    <link href="~/Content/notifire/noti.css" rel="stylesheet" />
+
+    <script type="text/javascript">
+
+
+        $(document).ready(function (e) {
+
+            var frm = $('#frmStitchEntry');
+
+            frm.on('submit', (function (e) {
+                e.preventDefault();
+                //var print = $("#Print").val() == null ? 0 : $("#Print").val();
+                //var Desc = $("#Desc").val() == null ? '' : $("#Desc").val();
+                //var Date = $("#Date").val();
+
+                @*var _tblStitchEntry = {};
+               _tblStitchEntry.RejectReason =  $("#RejectReason").find("option:selected").text();
+               _tblStitchEntry.RejectRemark =  $("#RejectRemark").val();
+               _tblStitchEntry.Style =  StyleId;
+               _tblStitchEntry.Key_Number =  $("#Style").find("option:selected").attr("title");
+               _tblStitchEntry.CompCode = '@ViewBag.compcode';
+               _tblStitchEntry.Line_No =  $("#Line").find("option:selected").attr("title");
+               _tblStitchEntry.Line =  $("#Line").val();
+               _tblStitchEntry.Date =  Date;
+               _tblStitchEntry.Slot =  $("#TimeSlot").val();
+               _tblStitchEntry.Colour =  $('input[name="Colours"]:checked').val();
+               _tblStitchEntry.Size =  $('input[name="Sizes"]:checked').val();
+               _tblStitchEntry.Print =  print;
+               _tblStitchEntry.Desc =  Desc;
+               _tblStitchEntry.GarmentImage =  $('#RejectFile')[0].files[0];
+                _tblStitchEntry.Stype =  1;*@
+
+
+
+                $.ajax({
+                    url: frm.attr('action'),
+                    type: frm.attr('method'),
+                    data: new FormData(this),
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    success: function (data) {
+                        BindTodayEntry(1);
+                        BindTodayEntry(0);
+                        if (data == "Record save successfully") {
+                            //alert(r);
+                            //   alert("test2");
+                            //if (r == "Record save successfully") {
+                            //    BindTodayEntry(StyleId);
+                            //    BindTodayEntry(0);
+                            if ($("#Stype").val() == "4")
+                                offcanvas.hide();
+                            if ($("#Stype").val() == "2")
+                                Alteroffcanvas.hide();
+                            //}
+                            //else {
+                            //    alert(r);
+                            //}
+                            $.sticky('<br/> Save Successfully ', { stickyClass: 'success' });
+                            //$(".ui-dialog-titlebar-close").click();
+                            //$('#starkloader').hide();
+                        }
+                        else {
+                            $.sticky(' <b>Error: <br/><b>' + data  + '', { stickyClass: 'error' });
+                        }
+
+                        //  window.open("/TaxDeclaration/Upload?Code=" + $("#Code").val() + "&FinYear=" + $("#FinYear").val(), "_Self");
+                    },
+                    error: function (data) {
+                        //$.sticky('<br/> ! Something is went wrong. <br/> <b>Error:<b>' + data + '', { stickyClass: 'error' });
+                        //$('#starkloader').hide();
+                        BindTodayEntry(1);
+                        BindTodayEntry(0);
+                    }
+                });
+            }
+            ));
+        });
+    </script>
+
+    @*@using (Html.BeginForm(new { @id = "frmStitchEntry", @name = "frmStitchEntry" }))*@
+    @using (Html.BeginForm("Index", "Stitch", null, FormMethod.Post, new { @id = "frmStitchEntry", @name = "frmStitchEntry" }))
+    {
+
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(m => m.CompCode)
+        @Html.HiddenFor(m => m.Key_Number)
+        @Html.HiddenFor(m => m.Line_no)
+        @Html.HiddenFor(m => m.Line)
+        @Html.HiddenFor(m => m.Style)
+        @Html.HiddenFor(m => m.Stype)
+
+        <header>
+
+            <nav class="navbar navbar-expand-lg bg-light">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">  <img src="~/images/Stitchlogo.png" /></a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#"></a>
+                            </li>
+                        </ul>
+                        <div class="d-flex" role="search">
+                            <h6><a id="linkDetail" class="btn btn-outline-danger" href="#"> @DateTime.Now </a> </h6>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+        </header>
+        <main class="flex-shrink-0">
+            <div class="container-fluid Row">
+                <div class=" ">
+                    <div>
+                        <form role="form">
+
+                            <div id="DvFilter">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-2">
+                                            <label for="Date" class="form-label fw-bold "> Date</label>
+                                            @*<input type="date" name="Date" id="Date" class="form-control"/>*@
+                                            @Html.TextBox("ProdDate", "", new { @class = "form-control" })
+                                        </div>
+
+                                        <div class="col-md-6  mb-2">
+                                            <label class="form-label fw-bold" for="inputSuccess">Shift</label>
+                                            @Html.DropDownList("Shift", ViewBag.Shift as SelectList, new { @class = "form-control" })
+                                            @*@Html.DropDownList("Slot", new List<SelectListItem>(), new { @class = "form-control" })*@
+                                        </div>
+                                        <div class="col-md-6 mb-2">
+                                            <label class="form-label fw-bold" for="inputSuccess"> Line</label>
+                                            @Html.DropDownList("LineData", new List<SelectListItem>(), new { @class = "form-control" })
+                                            @*@Html.DropDownList("LineData", ViewBag.LineNo as SelectList, new { @class = "form-control" Shift })*@
+                                        </div>
+
+                                        <div class="col-md-6 mb-2">
+                                            <label class="form-label fw-bold" for="inputSuccess"> Style</label>
+                                            @Html.DropDownList("StyleNo", new List<SelectListItem>(), new { @class = "form-control select2" })
+                                        </div>
+
+                                        <div class=" col-md-6 mb-2">
+                                            <label class="form-label fw-bold" for="inputSuccess"> Print</label>
+                                            @Html.DropDownList("PrintID", new List<SelectListItem>(), new { @class = "form-control" })
+                                        </div>
+                                        <div class="col-md-6 mb-2">
+                                            <label class="form-label fw-bold" for="inputSuccess"> Description</label>
+                                            @Html.DropDownList("Descr", new List<SelectListItem>(), new { @class = "form-control" })
+                                        </div>
+                                        <div class="col-md-12 my-3 text-center">
+                                            <button type="button" class="btn btn-warning" id="btnNext">QC (Inspection)</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="DvEntry" style="display:none;">
+
+                                <div class="container">
+                                    <div class="row alert alert-warning ">
+
+                                        <div class="col-md-11 ">
+
+                                            <label class="form-label fw-bold " for="inputSuccess" id="lbStyle"> </label>
+                                        </div>
+                                        <div class="col-md-1 justify-content-sm-end">
+                                            <button type="button" id="btnBack" class="btn btn-outline-danger float-end ">Back</button>
+
+                                        </div>
+                                    </div>
+                                    <div class="row" style="min-height:300px;">
+                                        <div class="col-md-4">
+                                            <h5>Select Size</h5>
+                                            <div id="DvSize"></div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h5>Select Colour</h5>
+                                            <div id="DvColour"></div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h5>Garment Sketch</h5>
+                                            <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+                                                <div class="carousel-inner">
+                                                    <div class="carousel-item active" id="Dv_StyleImage">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row  justify-content-evenly">
+                                        <div class="col-md-4 col-xs-12  d-grid gap-2">
+                                            <button type="submit" class="btn btn-success btn-lg my-2 position-relative" id="btnPass">
+                                                PASS
+                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="spnPass">
+                                                    0
+                                                    <span class="visually-hidden">unread messages</span>
+                                                </span>
+                                            </button>
+                                        </div>
+                                        <div class="col-md-2 col-xs-12 d-grid gap-2">
+                                            <button type="button" class="btn btn-warning btn-lg my-2 position-relative" id="btnAlter">
+                                                ALTER
+                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="spnAlter">
+                                                    0
+                                                    <span class="visually-hidden">unread messages</span>
+                                                </span>
+                                            </button>
+                                        </div>
+                                        <div class="col-md-2 col-xs-12 d-grid gap-2">
+                                            <button type="submit" class="btn btn-info btn-lg my-2 position-relative" id="btnAlterPass" disabled="disabled">
+                                                ALTER PASS
+                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="spnAlterPass">
+                                                    0
+                                                    <span class="visually-hidden">unread messages</span>
+                                                </span>
+                                            </button>
+                                        </div>
+                                        <div class="col-md-4 col-xs-12 d-grid gap-2">
+                                            @*data-bs-toggle="offcanvas" data-bs-target="#DvReject" aria-controls="offcanvasRight"*@
+                                            <button type="button" class="btn btn-danger btn-lg my-2  position-relative" id="btnRejectOpen">
+                                                REJECT
+                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="spnReject">
+                                                    0
+                                                    <span class="visually-hidden">unread messages</span>
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="offcanvas offcanvas-end" tabindex="-1" id="DvReject" aria-labelledby="offcanvasRightLabel">
+                                <div class="offcanvas-header">
+                                    <h5 id="offcanvasRightLabel">Reject</h5>
+                                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                                </div>
+                                <div class="offcanvas-body">
+                                    <div class=" col-md-12 mb-2">
+                                        <label class="form-label fw-bold" for="inputSuccess"> Reject Reason</label>
+                                        @*@Html.DropDownList("ReasonReject", new List<SelectListItem>(), new { @class = "form-control select2" })*@
+                                        @Html.DropDownList("ReasonReject", ViewBag.RejectReamrk as SelectList, new { @class = "form-control select2" })
+                                    </div>
+                                    <div class=" col-md-12 mb-2">
+                                        <label class="form-label fw-bold " for="inputSuccess"> Reject Remark</label>
+                                        @Html.TextArea("ReasonRemark", "", new { @class = "form-control" })
+                                    </div>
+                                    <div class=" col-md-12 mb-2 text-center imagecontainer">
+                                        <div class="form-group col-md-12" id="Dv_AlterImage">
+                                            <label>
+                                                <img id="imgReject" class="d-block w-100" src="~/images/NoImageAvailable.jpg" style="width:100%; max-width: 200px;max-height:300px;" />
+                                            </label>
+                                            <div class="middle">
+                                                <label class="text" data-bs-toggle="modal" data-bs-target="#DvRejectImage">Upload</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" col-md-12 mb-2 text-center">
+
+                                        <button type="submit" class="btn btn-primary  my-2" id="btnReject">Save</button>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="offcanvas offcanvas-start" tabindex="-1" id="DvAlter" aria-labelledby="offcanvasLeftLabel">
+                                <div class="offcanvas-header">
+                                    <h5 id="offcanvasRightLabel">Alter</h5>
+                                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                                </div>
+                                <div class="offcanvas-body">
+                                    <div class=" col-md-12 mb-2">
+                                        <label class="form-label fw-bold" for="inputSuccess"> Alter Reason</label>
+                                        @Html.DropDownList("AlterReason", ViewBag.AlterReamrk as SelectList, new { @class = "form-control select2" })
+                                    </div>
+                                    <div class=" col-md-12 mb-2">
+                                        <label class="form-label fw-bold " for="inputSuccess"> Alter Remark</label>
+                                        @Html.TextArea("AlterRemark", "", new { @class = "form-control" })
+                                    </div>
+                                    <div class=" col-md-12 mb-2 text-center imagecontainer">
+                                        <div class="form-group col-md-12" id="Dv_AlterImage">
+                                            <label>
+                                                <img id="imgAlter" class="d-block w-100" src="~/images/NoImageAvailable.jpg" style="width:100%; max-width: 200px;max-height:300px;" />
+                                            </label>
+                                            <div class="middle">
+                                                <label class="text" data-bs-toggle="modal" data-bs-target="#DvAlterImage">Upload</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" col-md-12 mb-2 text-center">
+
+                                        <button type="submit" class="btn btn-primary  my-2" id="btnAlterSave">Save</button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal fade" id="DvAlterImage" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="false">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="staticBackdropLabel">Upload image for Alteration</h5>
+                                        </div>
+                                        @{
+                                            Html.RenderAction("ImageUploaderWithMark", "StyleDetail", new { Ctrl = "AlterImage" });
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="DvRejectImage" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="false">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        s
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="staticBackdropLabel">Upload image for Reject</h5>
+                                        </div>
+                                        @{
+                                            Html.RenderAction("ImageUploaderWithMark", "StyleDetail", new { Ctrl = "RejectImage" });
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" name="AlterimageData" id="AlterimageData" />
+                            <input type="hidden" name="RejectimageData" id="RejectimageData" />
+
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+
+
+        <script language="JavaScript">
+            var offcanvas_el = document.getElementById("DvReject")
+            var offcanvas = new bootstrap.Offcanvas(offcanvas_el, { backdrop: false })
+
+            var offcanvas_Alter = document.getElementById("DvAlter")
+            var Alteroffcanvas = new bootstrap.Offcanvas(offcanvas_Alter, { backdrop: false })
+
+        function GetRejectImage() {
+
+                $.ajax({
+                    type: "POST",
+                    url: "/StyleDetail/GarmentImage",
+                    data: '{Ctrl: "RejectFile",upload:1 }',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "html",
+                    success: function (response) {
+                        $('#Dv_RejectImage').html(response);
+                    },
+                    failure: function (response) {
+                        alert(response.responseText);
+                    },
+                    error: function (response) {
+                        alert(response.responseText);
+                    }
+                });
+            }
+
+            function GetAlterImage() {
+
+                $.ajax({
+                    type: "POST",
+                    url: "/StyleDetail/GarmentImage",
+                    data: '{Ctrl: "AlterFile",upload:1 }',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "html",
+                    success: function (response) {
+                        $('#Dv_AlterImage').html(response);
+                    },
+                    failure: function (response) {
+                        alert(response.responseText);
+                    },
+                    error: function (response) {
+                        alert(response.responseText);
+                    }
+                });
+            }
+
+        function showGarment() {
+
+            $.ajax({
+                type: "POST",
+                url: "/StyleDetail/GarmentImage",
+                data: '{StyleId: "' + $("#StyleNo").find("option:selected").attr("styleid") + '",Ctrl: "GarmentImageUpload",upload:1,Save:1 }',
+                contentType: "application/json; charset=utf-8",
+                dataType: "html",
+                success: function (response) {
+                    $('#Dv_StyleImage').html(response);
+                    //$('#dialog_StyleImage').dialog('open');
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        }
+
+        $(function () {
+
+            $("#btnBack").click(function () {
+                $("#DvFilter").show();
+                $("#DvEntry").hide();
+            });
+
+            $("#btnNext").click(function () {
+
+                var Style = $("#StyleNo").find("option:selected").text() == null ? "" : $("#StyleNo").find("option:selected").text() ;
+                var print = $("#PrintID").val() == null ? "" : $("#PrintID").text();
+                var Desc = $("#Descr").val() == null ? '' : $("#Descr").text();
+                var Shift = $("#Shift").val() == null ? '' : $("#Shift").text();
+                var LineNo = $("#LineData").find("option:selected").attr("title");
+                var Line = $("#LineData").find("option:selected").val();
+                if (Style == "") {
+                    alert("Select Style");
+                    return;
+                }
+
+                if (Desc == "") {
+                    alert("Select Description");
+                    return;
+                }
+                if (Shift == "") {
+                    alert("Select Shift");
+                    return;
+                }
+                if (Line == "") {
+                    alert("Select Time Line");``
+                  return;
+                }
+                var StyleId = $("#StyleNo").val().toString().split('*')[0];
+                $("#Key_Number").val($("#StyleNo").find("option:selected").attr("title"));
+                $("#Line_no").val(LineNo);
+                $("#Line").val(Line);
+                $("#Style").val(StyleId);
+
+
+                BindSize(0);
+                BindColour(0);
+                showGarment();
+                //GetRejectImage();
+                //GetAlterImage();
+
+                $("#DvFilter").hide();
+                $("#DvEntry").show();
+
+                BindTodayEntry(1);
+                BindTodayEntry(0);
+                $("#lbStyle").text("Style : " + Style + ", Print : " + print + ", Description :" + Desc);
+
+
+            });
+
+            $('.select2').select2({
+                dropdownAutoWidth: true
+            })
+
+            $('#ProdDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+            $('#ProdDate').attr("disabled", "disabled");
+
+            if ('ViewBag.Date' != "")
+                $('#ProdDate').val('@ViewBag.Date');
+
+            $('#ProdDate').change(function () {
+                var AttenDate = $("#ProdDate").val();
+                window.open('/Stitich?CompCode=@ViewBag.compcode&Date=' + AttenDate, '_self');
+
+            });
+
+        //    BindTimeSlot();
+            BindStyle();
+            BindLine();
+          //  BindRejectReason();
+
+            BindTodayEntry(1);
+          //  BindLastEntryTracker();
+
+
+            $("#Slot").change(function () {
+              //  BindLastEntryTracker();
+            });
+
+            $("#Process").change(function () {
+              //  BindLine();
+                BindStyle();
+               // BindLastEntryTracker();
+            });
+
+            $("#LineData").change(function () {
+              //  BindLastEntryTracker();
+                BindTodayEntry(1);
+            });
+            $("#StyleNo").change(function () {
+                BindPrint(0);
+                BindDescription(0);
+            });
+
+            $("#PrintID").change(function () {
+
+                BindDescription(0);
+            });
+
+
+            $("#btnPass").click(function () {
+                SaveData(1);
+            });
+
+            $("#btnAlter").click(function () {
+
+                Alteroffcanvas.show();
+            });
+
+            $("#btnAlterPass").click(function () {
+                SaveData(3);
+            });
+
+            $("#btnRejectOpen").click(function () {
+                offcanvas.show();
+            });
+
+            $("#btnReject").click(function () {
+                var image = document.getElementById("Can_RejectImage").toDataURL("image/png");
+                image = image.replace('data:image/png;base64,', '');
+                const blank = isCanvasBlank(document.getElementById('Can_RejectImage'));
+                $("#RejectimageData").val(blank ? '' : image);
+
+
+                SaveData(4);
+            });
+
+            $("#btnAlterSave").click(function () {
+                var image = document.getElementById("Can_AlterImage").toDataURL("image/png");
+                image = image.replace('data:image/png;base64,', '');
+
+                const blank = isCanvasBlank(document.getElementById('Can_AlterImage'));
+                $("#AlterimageData").val(blank ? '' : image);
+
+                SaveData(2);
+            });
+
+
+            offcanvas_el.addEventListener('hide.bs.offcanvas', function () {
+               // toggle.checked = false
+            })
+
+            $('#DvAlterImage').on('hide.bs.modal', function (e) {
+                $("#imgAlter").attr('src', Can_AlterImage.toDataURL());
+            })
+            $('#DvRejectImage').on('hide.bs.modal', function (e) {
+                $("#imgReject").attr('src', Can_RejectImage.toDataURL());
+            })
+
+
+
+        });
+            function handleClick() {
+                //BindTodayEntry(1);
+                BindTodayEntry(0);
+
+            }
+        function SaveData(Stype) {
+
+                $("#Stype").val(Stype);
+
+            @*var Style = $("#Style").val().toString().split('*');
+            var StyleId = Style[0];
+            var print = $("#Print").val() == null ? 0 : $("#Print").val();
+            var Desc = $("#Desc").val() == null ? '' : $("#Desc").val();
+            var Date = $("#Date").val();
+
+
+
+            var formData = new FormData();
+            formData.append('RejectReason', $("#RejectReason").find("option:selected").text());
+            formData.append('RejectRemark', $("#RejectRemark").val());
+            formData.append('Style', StyleId);
+            formData.append('Key_Number', $("#Style").find("option:selected").attr("title"));
+            formData.append('CompCode','@ViewBag.compcode');
+            formData.append('Line_No', $("#Line").find("option:selected").attr("title"));
+            formData.append('Line', $("#Line").val());
+            formData.append('Date', Date);
+            formData.append('Slot', $("#TimeSlot").val());
+            formData.append('Colour', $('input[name="Colours"]:checked').val());
+            formData.append('Size', $('input[name="Sizes"]:checked').val());
+            formData.append('Print', print);
+            formData.append('Desc', Desc);
+            formData.append('GarmentImage', $('#RejectFile')[0].files[0]);
+            formData.append('Stype', Stype);
+
+
+            $.ajax({
+                type: "POST",
+                url: "/Stitch/SaveStitch",
+                //data:   JSON.stringify(_StitchData) ,
+                //contentType: "application/json; charset=utf-8",
+                //dataType: "json",
+                data: formData,
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function (r, msg) {
+                    //alert(r);
+                    //alert("test2");
+                    if (r == "Record save successfully") {
+                        BindTodayEntry(StyleId);
+                        BindTodayEntry(0);
+                        if (Stype == 4)
+                            offcanvas.hide();
+
+                    }
+                    else {
+                        alert(r);
+                    }
+
+                }
+            });*@
+
+        }
+
+        function BindSize(StyleID) {
+            var Style = 0;
+            if (StyleID != 0)
+                Style = StyleID;
+            else
+                Style = $("#StyleNo").val().toString().split('*')[0];
+            var KeyNo = $("#StyleNo").find("option:selected").attr("title");
+
+            $("#DvSize").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetOrderSizes", "BuyerOrder")',
+                dataType: 'json',
+                data: { Key_number: KeyNo, Style: Style },
+                async: false,
+                success: function (mems) {
+                    var srn = 1;
+                    $.each(mems, function (i, member) {
+
+                        $("#DvSize").append('<input type="radio" class="btn-check Change_eve" onclick="handleClick(this);" id="btn-check-' + srn +'-outlined" name="Size" value="' + member.Size+'" checked autocomplete="off">');
+                        $("#DvSize").append('<label class="btn btn-outline-secondary mx-2 my-2" style="width: 55px;" for="btn-check-' + srn +'-outlined">' + member.Size +'</label>');
+                        srn++;
+                    });
+
+                    //$('input[type=radio][name=Size]').change(function () {
+                    //    BindTodayEntry(0);
+                    //    BindTodayEntry(1);
+                    //});
+
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+            function BindRejectReason() {
+
+                $("#ReasonReject").empty();
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetRejectReason", "Stitch")',
+                    dataType: 'json',
+                    data: { },
+                    async: false,
+                    success: function (mems) {
+                        $("#ReasonReject").append('<option   value="0">  </option>');
+                        $.each(mems, function (i, member) {
+                            $("#ReasonReject").append('<option   value="'
+                                + member.Reason + '">'
+                                + member.Reason + ' </option>');
+                        });
+                    },
+                    error: function (ex) {
+                        alert('Failed to retrieve states.' + ex);
+                    }
+                });
+                return false;
+            }
+
+        function BindColour(StyleID) {
+            var Style = 0;
+            if (StyleID != 0)
+                Style = StyleID;
+            else
+                Style = $("#StyleNo").val().toString().split('*')[0];
+
+
+            var KeyNo = $("#StyleNo").find("option:selected").attr("title");
+            var Print = $("#PrintID").val();
+
+            $("#DvColour").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetOrderColours", "BuyerOrder")',
+                dataType: 'json',
+                data: { Key_number: KeyNo, Style: Style, print: Print },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems, function (i, member) {
+
+                        $("#DvColour").append('<input type="radio" class="btn-check Change_eve" onclick="handleClick(this);" id="btn-check-' + member.ColourID + '-outlined" name="ColourID" value="' + member.ColourID + '" checked autocomplete="off">');
+                        $("#DvColour").append('<label class="btn btn-outline-secondary mx-2 my-2"   for="btn-check-' + member.ColourID + '-outlined">' + member.Colour + '</label><br/>');
+                    });
+
+                    //$('input[type=radio][name=ColourID]').change(function () {
+                    //    BindTodayEntry(0);
+                    //    BindTodayEntry(1);
+                    //});
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindPrint(StyleID) {
+            var Style = 0;
+            if (StyleID != 0)
+                Style = StyleID;
+            else
+                Style = $("#StyleNo").val().toString().split('*')[0];
+
+            var KeyNo = $("#StyleNo").find("option:selected").attr("title");
+            var Colour = $("#ColourID").val();
+
+            $("#Print").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetOrderPrints", "BuyerOrder")',
+                dataType: 'json',
+                data: { Key_number: KeyNo, Style: Style  },
+                async: false,
+                success: function (mems) {
+                    $("#PrintID").append('<option   value="0">  </option>');
+                    $.each(mems, function (i, member) {
+                        $("#PrintID").append('<option   value="'
+                       + member.PrintID + '">'
+                       + member.Print + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindDescription(StyleID) {
+            var Style = 0;
+            if (StyleID != 0)
+                Style = StyleID;
+            else
+                Style = $("#StyleNo").val().toString().split('*')[0];
+
+            var KeyNo = $("#StyleNo").find("option:selected").attr("title");
+
+            var Print = $("#PrintID").val();
+
+            $("#Descr").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetOrderDesc", "BuyerOrder")',
+                dataType: 'json',
+                data: { Key_number: KeyNo, Style: Style , Print: Print },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems, function (i, member) {
+                        $("#Descr").append('<option   value="'
+                       + member.DESCRIPTION + '">'
+                       + member.DESCRIPTION + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindTimeSlot() {
+
+            $("#Slot").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("BindTimeSlot", "Production")',
+                dataType: 'json',
+                data: { CompCode: '@ViewBag.compcode', Date: $("#ProdDate").val(),Type:1 },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems, function (i, member) {
+                        $("#Slot").append('<option title="' + member.DataText + '" value="'
+                       + member.DataText + '">'
+                       + member.DataText + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function isCanvasBlank(canvas) {
+            const context = canvas.getContext('2d');
+
+            const pixelBuffer = new Uint32Array(
+                context.getImageData(0, 0, canvas.width, canvas.height).data.buffer
+            );
+
+            return !pixelBuffer.some(color => color !== 0);
+        }
+
+        function BindLine() {
+
+            $("#LineData").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("LineWithPlanQty", "Production")',
+                dataType: 'json',
+                data: {
+                    CompCode: '@ViewBag.compcode', Process: 'Sewing'
+                    , LineNo: $("#LineData").find("option:selected").attr("title"), Date: $("#ProdDate").val()
+                },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems, function (i, member) {
+                        $("#LineData").append('<option title="' + member.Line + '" value="'
+                       + member.id + '">'
+                       + member.Line + ' </option>');
+
+                        if (member.Style > 0) {
+                            $('.select2').val(member.Style).trigger('change');
+                        }
+                        //$("#Line").append('<option value="'
+                        //    + member.Value + '">'
+                        //    + member.Text + '</option>');
+                    });
+
+                    //  BindStyle();
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindStyle() {
+
+            $("#StyleNo").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("CurrentBalanceStyle", "Production")',
+                dataType: 'json',
+                data: {
+                    compcode: '@ViewBag.compcode'
+                    , process: $("#Process").find("option:selected").val(), Date: $("#ProdDate").val()
+                },
+                async: false,
+                success: function (mems) {
+                    var selected = 0;
+                    var StyleID = 0;
+                    $.each(mems, function (i, member) {
+                        if (member.Select == 1) {
+                            selected = member.id + '*' + member.val3;
+                            StyleID = member.id;
+                            BindColour(StyleID);
+                            BindPrint(StyleID);
+                            BindDescription(StyleID);
+                        }
+                        var StyleName = member.Style;
+                        if (member.val > 1)
+                            StyleName = member.Style + '(' + member.PartyName + ')';
+
+                        $("#StyleNo").append('<option   styleid=' + member.id + ' styleno=' + member.Style + '  Current="'
+                            + member.val2 + '" title="' + member.KeyNumber + '"  value="' + member.id + '*' + member.val3 + '">' + StyleName + '</option>');
+                    });
+                    $('.select2').val(selected).trigger('change');
+
+
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+
+        @*function BindLastEntryTracker() {
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetLastEntryTracker", "Production")',
+                dataType: 'json',
+                data: {
+                    CompCode: '@ViewBag.compcode', Process: $("#Process").find("option:selected").text()
+                    , LineNo: $("#Line").find("option:selected").attr("title"), Date: $("#ProdDate").val(), TimeSlot: $("#Slot").val()
+                },
+                async: false,
+                success: function (mems) {
+                    var selected = 0;
+                    $.each(mems, function (i, member) {
+                        $('#ProducePCS').val('');
+                        if (member.Style != 0) {
+                            $('.select2').val(member.Style + '*' + member.Party).trigger('change');
+                            $('#Shift').val(member.Shift).find("option:selected");
+                            $('#ProducePCS').val(member.Qty);
+                            BindColour(member.Style);
+                            BindPrint(member.Style);
+
+                            $('#Colour').val(member.ColourID).find("option:selected");
+                            $('#Print').val(member.PrintID).find("option:selected");
+                            BindDescription(member.Style);
+                            $('#Desc').val(member.Descr).find("option:selected");
+                            $('#Operator').val(member.Operator);
+                        }
+                    });
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }*@
+
+        function BindTodayEntry(LineWise) {
+           // var LineNo = "";
+
+          var StyleId = $("#StyleNo").find("option:selected").attr("styleid")
+          var LineNo  = $("#LineData").find("option:selected").attr("title");
+
+          var Print = $("#Print").val() == null ? 0 : $("#Print").val();
+            var Colour = $('input[name="ColourID"]:checked').val()
+            var Sizes = $('input[name="Size"]:checked').val()
+            var Desc = $("#Descr").val() == null ? '' : $("#Descr").val();
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetTodayEntry", "Stitch")',
+                dataType: 'json',
+                data: {
+                    unitData: LineWise
+                   , CompCode: '@ViewBag.compcode'
+                    , LineNo: LineNo, Date: $("#ProdDate").val(), style: StyleId, Colour: Colour, Print: Print, Desc: Desc, Size: Sizes
+                },
+                async: false,
+                success: function (mems) {
+                    $("#btnAlterPass").attr("disabled", "disabled");
+                    $("#spnPass").text(0);
+                    $("#spnAlter").text(0);
+                    $("#spnAlterPass").text(0);
+                    $("#spnReject").text(0);
+                    if (LineWise == 1)
+                        $("#linkDetail").text(LineNo + " Today: Pass- 0, Alter- 0, AlterPass- 0, Reject- 0 ");
+
+                    $.each(mems, function (i, member) {
+                        if (LineWise == 0) {
+                            $("#spnPass").text(member.Pass);
+                            $("#spnAlter").text(member.Alter);
+                            $("#spnAlterPass").text(member.AlterPass);
+                            if (member.AlterPass >= member.Alter)
+                                $("#btnAlterPass").attr("disabled", "disabled");
+                            else
+                                $("#btnAlterPass").removeAttr("disabled");
+                            $("#spnReject").text(member.Reject);
+                        }
+                        else {
+                            $("#linkDetail").text(LineNo +" Today: Pass- " + member.Pass + ", Alter-" + member.Alter + ", AlterPass-" + member.AlterPass + ", Reject-" + member.Reject + ", Time-" + member.Entry_DT);
+                        }
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        </script>
+    }
+</body>
+</html>

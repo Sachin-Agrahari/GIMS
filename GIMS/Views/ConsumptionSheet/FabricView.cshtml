@@ -1,0 +1,192 @@
+﻿@model EntityClass.tblConsumptionSheet
+@{
+    ViewBag.Title = "Consumption Sheet";
+    Layout = "";
+}
+
+<title>@ViewBag.Title</title>
+
+
+@Styles.Render("~/bundles/theme")
+@Styles.Render("~/bundles/DataTable")
+@Styles.Render("~/bundles/ModelPopup")
+
+<style>
+    table.dataTable {
+        /*//font-family: Verdana, Geneva, Tahoma, sans-serif;*/
+        font-size: 15px;
+    }
+
+        table.dataTable thead th, table.dataTable thead td {
+            border: 1px solid #b3b0b0;
+        }
+</style>
+
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-solid box-primary">
+                <div class="box-header">
+                    <h3 class="box-title">@Model.StyleNo ( @Model.Key_number)</h3>
+                </div><!-- /.box-header -->
+                <div class="box-body table-responsive ">
+                    <div class="margin">
+                        <div class="streaming-table">
+                            <span id="found" class="label label-info"></span>
+
+                            <table id="tbConsumptionSheet" class="display nowrap cell-border compact stripe" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2"> Key#</th>
+                                        <th rowspan="2"> Style  </th>
+                                        <th rowspan="2" class="text-right"> Order Qty  </th>
+                                        <th rowspan="2"> Fabric </th>
+                                        <th rowspan="2"> Process </th>
+
+                                        <th colspan="6" class="text-center"> Sampling </th>
+                                        <th colspan="6" class="text-center"> Docket </th>
+                                        <th colspan="6" class="text-center"> Cutting </th>
+                                        <th rowspan="2"></th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right"> Width<br />(Inch) </th>
+                                        <th class="text-right"> Width(CM) </th>
+                                        <th class="text-right"> Avg </th>
+                                        <th class="text-right"> Wastage </th>
+                                        <th class="text-right"> CPL/<br />Shrink </th>
+                                        <th class="text-right"> Total Avg </th>
+
+                                        <th class="text-right"> Width<br />(Inch) </th>
+                                        <th class="text-right"> Width(CM) </th>
+                                        <th class="text-right"> Avg </th>
+                                        <th class="text-right"> Wastage </th>
+                                        <th class="text-right"> CPL/<br />Shrink </th>
+                                        <th class="text-right"> Total Avg </th>
+
+                                        <th class="text-right"> Width<br />(Inch) </th>
+                                        <th class="text-right"> Width(CM) </th>
+                                        <th class="text-right"> Avg </th>
+                                        <th class="text-right"> Wastage </th>
+                                        <th class="text-right"> CPL/<br />Shrink </th>
+                                        <th class="text-right"> Total Avg </th>
+                                    </tr>
+
+
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+
+                            <div id="summary">
+                                <div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="box-footer">
+
+
+                <a class="btn btn-primary" href="/ConsumptionSheet">Back to List</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/JSDataTable")
+@Scripts.Render("~/bundles/JSModelPopup")
+
+
+<script type="text/javascript">
+    var editor;
+
+    $(document).ready(function () {
+        var oTableRoleUser = "";
+        //  var ControlerNameRoleUser = "/ExportOrder/Entry/Main/Default.aspx?FinId=1&ChangeMasterPage=true&key_Number";
+        var ControlerNameRoleUser = "/ConsumptionSheet/Edit";
+
+        var URL = "/ConsumptionSheet/GetFabricData?Key_Number=@Model.Key_number&StyleID=@Model.StyleID";
+
+        var PrintURL = "/Reports/ReportGetData.aspx?ReportName=ConsumptionSheet&key_number=";
+        var FabricURL = "/ShippedOrders/Report/Fab_Sum_Before_Cut/FabricComplete.aspx?Key_Number";
+
+        oTableRoleUser = $("#tbConsumptionSheet").dataTable({
+            "bRetrieve": true,
+            "bProcessing": true,
+            //"dom": 'lBfrtip',
+            "sAjaxSource": URL,
+            //"buttons": [
+            //     { extend: "edit", editor: editor },
+            //    //'copyHtml5',
+            //    //'excelHtml5',
+            //    //'csvHtml5',
+            //    //'pdfHtml5'
+            //],
+            "pageLength": 10,
+            "scrollY": "400px",
+            "scrollCollapse": true,
+            //scrollX: true,
+            //scroller: true,
+            columnDefs: [
+                    { targets: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], className: "text-right " },
+            ],
+            "lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+            "aoColumns": [{ 'visible': false }, { 'visible': false }, { 'visible': false }, {}, {}
+                , { 'visible': false }, { 'visible': false }, {}, {}, {}, {}
+                , { 'visible': false }, { 'visible': false }, {}, {}, {}, {}
+                , { 'visible': false }, { 'visible': false }, {}, {}, {}, {}, {
+                    "mRender": function (oObj, type, row) {
+                        var buttons = "<a class=\"btn btn-social-icon btn-bitbucket\" href=\"" + ControlerNameRoleUser + "?StyleID=" + row[23]
+                            + "&FabricID=" + row[24] + "&PrintID=" + row[25] + "&ColourID=" + row[26] + "&QualityID=" + row[27]
+                            + "&Process=" + row[4] + "&Key_Number=" + row[0] + "\"><i class=\"fa fa-edit\"></i></a>"
+                        var icon = ' <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 40 40" style=" fill:#000000;"><path fill="#fff" d="M6.5 37.5L6.5 2.5 24.793 2.5 33.5 11.207 33.5 37.5z"></path><path fill="#c74343" d="M24.586,3L33,11.414V37H7V3H24.586 M25,2H6v36h28V11L25,2L25,2z"></path><path fill="#ffd9d9" d="M24.5 11.5L24.5 2.5 24.793 2.5 33.5 11.207 33.5 11.5z"></path><path fill="#c74343" d="M25,3.414L32.586,11H25V3.414 M25,2h-1v10h10v-1L25,2L25,2z"></path><path fill="none" stroke="#c74343" stroke-miterlimit="10" d="M27.5,25.873c0-2.7-15-0.16-15,3.086	c0,0.262,0.253,0.541,0.662,0.541c3.141,0,8.96-15,6.112-15s1.611,12.304,6.862,12.304C26.902,26.804,27.5,26.577,27.5,25.873z"></path></svg> '
+                        if (row[28] != "0") {
+                            //buttons += "<a class=\"btn btn-social-icon btn-dropbox\" href=\"javascript:void(0);\"  onclick=\"printReport(0,'" + row[0] + "'," + row[23] + "," + row[24] + "," + row[25] + "," + row[26] + "," + row[27] + ",'" + row[4] + "')\" ><i class=\"fa fa-info\"></i></a>"
+                            buttons += "<a  class=\"btn\" href=\"javascript:void(0);\"  onclick=\"printReport(0,'" + row[0] + "'," + row[23] + "," + row[24] + "," + row[25] + "," + row[26] + "," + row[27] + ",'" + row[4] + "')\" >" + icon + " </a>"
+
+
+                        }
+                        var CVal = parseFloat(row[29]);
+                        buttons += "<br/><br/><button class=\"btn " + (CVal == 0 ? "btn-danger" : "btn-success") + " btn-sm\"  onclick=\"printReport(1,'" + row[0] + "'," + row[23] + "," + row[24] + "," + row[25] + "," + row[26] + "," + row[27] + ",'" + row[5] + "')\"  >CAD</button> ";
+
+
+                        return buttons;
+                    }
+                }
+
+            ]
+
+        });
+        var table = $('#tbConsumptionSheet').DataTable();
+
+        $('a.toggle-vis').on('click', function (e) {
+            e.preventDefault();
+            var column = table.column($(this).attr('data-column'));
+            column.visible(!column.visible());
+        });
+    });
+
+    function printReport(CAD, key_number, StyleID, FabricID, PrintID, ColourID, QualityID, Process) {
+        var page = "";
+
+        if (CAD == 1) {
+            page = "/ExportOrder/Entry/CAD/CAD_Marker.aspx?Key_Number=" + key_number + "";
+            window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=900,height=600,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+        }
+        else if (CAD == 2) {
+            page = "/ShippedOrders/Report/Fab_Sum_Before_Cut/FabricComplete.aspx?Key_Number=" + key_number + "&Compcode=&MatType=F&StyleID=" + StyleID
+                + "&fabric_ID=" + FabricID + "&Print_ID=" + PrintID + "&Colour_ID=" + ColourID + "&Quality_ID=" + QualityID + "&Process_ID=" + Process + "";
+            window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=1100,height=600,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+        }
+        else {
+            page = "/Reports/ReportGetData.aspx?ReportName=ConsumptionSheet&key_number=" + key_number + "&StyleID=" + StyleID + "&FabricID="
+            + FabricID + "&PrintID=" + PrintID + "&ColourID=" + ColourID + "&QualityID=" + QualityID + "&Process=" + Process + "";
+            window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=1200,height=800,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+        }
+
+    }
+
+</script>

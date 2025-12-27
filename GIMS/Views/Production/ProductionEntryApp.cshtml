@@ -1,0 +1,673 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>ProductionTracker</title>
+    @Styles.Render("~/bundles/theme")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/bundles/select2")
+
+
+    <link href="~/Content/theme/dist/css/AdminLTE.css" rel="stylesheet" />
+
+    <script src="/JS/CommnUserControl/jquery-1.12.4.js" type="text/javascript"></script>
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+    @Scripts.Render("~/bundles/select2js")
+
+    <style>
+        .select2-results {
+            color: #141313 !important;
+        }
+
+        .select2 {
+            height: 34px;
+        }
+
+        .form-box {
+            width: 360px;
+            margin: 0px auto 0 auto;
+        }
+
+        .header {
+            -webkit-border-top-left-radius: 4px;
+            -webkit-border-top-right-radius: 4px;
+            -webkit-border-bottom-right-radius: 0;
+            -webkit-border-bottom-left-radius: 0;
+            -moz-border-radius-topleft: 4px;
+            -moz-border-radius-topright: 4px;
+            -moz-border-radius-bottomright: 0;
+            -moz-border-radius-bottomleft: 0;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+            background: #3d9970;
+            /*background: #378091;*/
+            box-shadow: inset 0px -3px 0px rgba(0, 0, 0, 0.2);
+            padding: 10px 10px;
+            font-size: 26px;
+            font-weight: 300;
+            color: #fff;
+            height: 100px;
+        }
+    </style>
+</head>
+<body class="bg-black">
+
+    @using (Html.BeginForm( new { @id = "frmProdctionEntry", @name = "frmProdctionEntry" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="container-fluid" id="login-box">
+            <div class="header">
+                <div class=" col-md-4">
+                </div>
+                <div class="col-md-4" style="text-align: center;">
+                    <h4> Production Entry @ViewBag.Unit </h4>
+                </div>
+                <div class="col-md-4">
+                    <div class="col-md-12" style="text-align: right;">
+                        <h6><a id="linkDetail" class="btn btn-primary" href="/Production/GetProductionEntryTracker?CompCode=@ViewBag.compcode&Date=@ViewBag.Date">Today @ViewBag.LastEntry</a>   </h6>
+                    </div>
+                    <div class="col-md-12" style="text-align: right;">
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                </div>
+                <div class="col-md-4">
+                </div>
+            </div>
+
+            <div class="box box-warning">
+                <div class="box-body" style="min-height: 500px;">
+
+                    <div class="form-group  has-success">
+                        <div class="form-group  has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Date</label>
+                            @Html.TextBox("Date", "", new { @class = "form-control" })
+                        </div>
+                        <div class="form-group  has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Shift</label>
+                            @Html.DropDownList("Shift", new List<SelectListItem>() { new SelectListItem { Text = "Day", Value = "Day" }, new SelectListItem { Text = "Night", Value = "Night" } }, new { @class = "form-control" })
+                        </div>
+
+
+                        <div class="form-group  has-success col-md-6">
+                            <label class="control-label" for="inputSuccess"> Department</label>
+                            <select id="Process" name="Process" class="form-control">
+                                <option value="4">SEWING</option>
+                                <option value="12">FINISHING</option>
+                            </select>
+                        </div>
+                        <div class="form-group  has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess">Time Slot</label>
+
+                            @Html.DropDownList("TimeSlot", new List<SelectListItem>(), new { @class = "form-control" })
+                        </div>
+                        <div class="form-group  has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Line</label>
+
+                            @Html.DropDownList("Line", ViewBag.LineNo as SelectList, new { @class = "form-control" })
+                        </div>
+
+                        <!-- input states -->
+                        <div class="form-group has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Style</label>
+                            @Html.DropDownList("Style", ViewBag.LineNo as SelectList, new { @class = "form-control select2" })
+                        </div>
+                        <div class="form-group has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Colour</label>
+                            @Html.DropDownList("Colour", new List<SelectListItem>(), new { @class = "form-control" })
+                        </div>
+                        <div class="form-group has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Print</label>
+                            @Html.DropDownList("Print", new List<SelectListItem>(), new { @class = "form-control" })
+                        </div>
+                        <div class="form-group has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Description</label>
+                            @Html.DropDownList("Desc", new List<SelectListItem>(), new { @class = "form-control" })
+                        </div>
+                        <div class="form-group  has-success col-md-6">
+                            <label class="control-label" for="inputSuccess">Qty (PCS)</label>
+                            @Html.TextBox("ProducePCS", "", new { @class = "form-control pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);" })
+                        </div>
+
+
+                    </div><!-- /.box-body -->
+
+                </div><!-- /.box -->
+                <div class="header" style="padding-top: 15px;text-align:center;">
+                    <input type=button class="btn btn-primary" id="btnEdit" value="Edit">
+                    <button type="button" class="btn btn-primary" id="btnNext">Submit</button>
+
+                    <h5><label id="TotalQty"> </label>   </h5>
+                </div>
+            </div>
+        </div>
+
+        <div id="Dv_Tailor" style="display:none;">
+            <div class="form-group col-md-12">
+                <label class="control-label" for="inputSuccess" id="lblTailor">Enter Tailor In Line</label>
+                @Html.TextBox("Operator", "", new { @class = "form-control pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);" })
+            </div>
+            <div class="form-group col-md-12 text-center">
+                <input type=button class="btn btn-primary" id="btnUpload" value="Submit">
+            </div>
+        </div>
+
+        <div id="dialog_StyleImage" style="display:none;">
+            <div class="form-group col-md-12" id="Dv_StyleImage">
+
+            </div>
+            <div class="form-group col-md-12 text-center">
+               
+                <input type=button class="btn btn-primary" id="btnSave" value="Submit">
+            </div>
+        </div>
+
+        /**/
+
+
+        <script language="JavaScript">
+
+        function showReport() {
+
+            $('#Dv_Tailor').dialog({
+                autoOpen: false,
+                modal: false,
+                height: 170,
+                width: '300',
+                title: "Tailor"
+            });
+
+
+            $('#Dv_Tailor').prev(".ui-dialog-titlebar").css("background", "#3d9970").css("padding-left", "15px").css("font-family", "Calibri");
+            $('#Dv_Tailor').dialog('open');
+
+        }
+
+        function showGarment() {
+
+            $.ajax({
+                type: "POST",
+                url: "/StyleDetail/GarmentImage",
+                data: '{StyleId: "' + $("#Style").find("option:selected").attr("styleid") + '" }',
+                contentType: "application/json; charset=utf-8",
+                dataType: "html",
+                success: function (response) {
+                    $('#Dv_StyleImage').html(response);
+                    $('#dialog_StyleImage').dialog('open');
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        }
+
+        $(function () {
+            $('#dialog_StyleImage').dialog({
+                autoOpen: false,
+                modal: false,
+                height: 400,
+                width: '300',
+                title: "Garment Image"
+            }).prev(".ui-dialog-titlebar").css("background", "#3d9970").css("padding-left", "15px").css("font-family", "Calibri");
+
+            $("#btnSave").click(function () {
+                if ($("#Operator").val() != "" && $("#Operator").val() != "0")
+                    SaveData();
+                else {
+                    $("#lblTailor").text("Enter Tailor In Line(" + $("#Line").find("option:selected").attr("title") + ")");
+                    showReport()
+                }
+            });
+
+            $("#btnNext").click(function () {
+                showGarment();
+            });
+
+            $('.select2').select2({
+                dropdownAutoWidth: true
+            })
+
+            $('#Date').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            if ('ViewBag.Date' != "")
+                $('#Date').val('@ViewBag.Date');
+
+            $('#Date').change(function () {
+                var AttenDate = $("#Date").val();
+                window.open('/Production/ProductionEntryApp?CompCode=@ViewBag.compcode&Date=' + AttenDate, '_self');
+
+                @*$('#linkDetail').attr('src', '@Url.Action("GetProductionEntryTracker", "Production", new { CompCode = ViewBag.compcode,Date = '*' })'.replace("*", $('#Date').val()));
+
+                BindTimeSlot();
+                BindStyle();
+                BindLine();
+                BindLastEntryTracker();*@
+            });
+
+            BindTimeSlot();
+            BindStyle();
+            BindLine();
+
+            BindLastEntryTracker();
+            BindLineTotal();
+            $("#TimeSlot").change(function () {
+                BindLastEntryTracker();
+            });
+
+            $("#Process").change(function () {
+                BindLine();
+                BindStyle();
+                BindLastEntryTracker();
+            });
+
+            $("#Line").change(function () {
+                //BindStyle();
+                BindLineTotal();
+                BindLastEntryTracker();
+            });
+            $("#Style").change(function () {
+                BindColour(0);
+                BindPrint(0);
+                BindDescription(0);
+
+            });
+            $("#Colour").change(function () {
+                BindPrint(0);
+                BindDescription(0);
+            });
+            $("#Print").change(function () {
+                BindDescription(0);
+            });
+
+            $("#btnUpload").click(function () {
+                if ($("#Operator").val() == "" || $("#Operator").val() == "0")
+                    alert("Enter Tailer")
+                else
+                    SaveData();
+            });
+
+
+            $("#btnEdit").click(function () {
+
+                var Date = $("#Date").val();
+                var DDLUnit = '@ViewBag.compcode';
+
+                var pageURL = "/IE/Prod_StyleTransfer?CompCode=" + DDLUnit + "&Date=" + Date;
+                var $dialog = $('<div></div>')
+                    .html('<iframe style="border: 0px; " src="' + pageURL + '" width="100%" height="100%"></iframe>')
+                    .dialog({
+                        autoOpen: true,
+                        modal: true,
+                        height: 400,
+                        width: "700px",
+                        title: "Production Line Data Transfer"
+                    }).prev(".ui-dialog-titlebar").css("background", "SkyBlue").css("font-size", "16px").css("font-family", "Calibri").css("padding-left", "7px").css("font-weight", "bold");
+
+
+            });
+
+
+        });
+
+        function SaveData() {
+            $("#btnSave").attr("disabled");
+            var TotalBal = $("#Style").find("option:selected").attr("bal");
+            var TotalCur = $("#Style").find("option:selected").attr("Current");
+            var CurQty = $("#ProducePCS").val()
+
+            //if (TotalBal < (TotalCur + CurQty)) {
+            //    alert("Produce Qty can't be greater than Balance Qty ")
+            //    return;
+            //}
+            var Style = $("#Style").val().toString().split('*');
+            var Colour = $("#Colour").val() == null ? 0 : $("#Colour").val();
+            var print = $("#Print").val() == null ? 0 : $("#Print").val();
+            var Desc = $("#Desc").val() == null ? '' : $("#Desc").val();
+            var Operator = $("#Operator").val();
+            var Date = $("#Date").val();
+            var GarmentImage = $("#browse")[0].files[0];
+
+            var formData = new FormData();
+            formData.append('Process', $("#Process").find("option:selected").text());
+            formData.append('Style', Style[0] );
+            formData.append('Key_Number', $("#Style").find("option:selected").attr("title"));
+            formData.append('ProducePCS', $("#ProducePCS").val() );
+            formData.append('CompCode','@ViewBag.compcode');
+            formData.append('Line_No', $("#Line").find("option:selected").attr("title"));
+            formData.append('Line', $("#Line").val());
+            formData.append('Shift', $("#Shift").val() );
+            formData.append('Date', Date);
+            formData.append('Slot', $("#TimeSlot").val());
+            formData.append('Party', Style[1]);
+            formData.append('Colour', Colour);
+            formData.append('Print', print);
+            formData.append('Desc', Desc);
+            formData.append('Operator', Operator);
+            formData.append('GarmentImage', $('#browse')[0].files[0]);
+           // formData.append('__RequestVerificationToken', $("#__RequestVerificationToken").val());
+
+            $.ajax({
+                type: "POST",
+                url: "/Production/SaveProduction",
+                data: formData,
+
+                contentType: false,
+                cache: false,
+                processData: false,
+                @*data: "{Process: '" + $("#Process").find("option:selected").text()
+                    + "',Style: '" + Style[0] + "',Key_Number: '" + $("#Style").find("option:selected").attr("title")
+                    + "',ProducePCS: '" + $("#ProducePCS").val() + "',CompCode:'@ViewBag.compcode', Line_No:'"
+                    + $("#Line").find("option:selected").attr("title") + "', Line:'" + $("#Line").val()
+                    + "', Shift:'" + $("#Shift").val() + "', Date:'" + Date + "', Slot:'" + $("#TimeSlot").val() + "', Party:'" + Style[1]
+                    + "', Colour:'" + Colour + "', Print:'" + print + "', Desc:'" + Desc + "', Operator:'" + Operator + "', GarmentImage:" + GarmentImage + "}",*@
+                //contentType: "application/json; charset=utf-8",
+                //dataType: "json",
+                success: function (r, msg) {
+                    $("#btnSave").removeAttr("disabled");
+                    alert(r);
+                    if (r == "Record save successfully") {
+                        window.open('/Production/ProductionEntryApp?CompCode=@ViewBag.compcode&Date=' + Date, '_self');
+                    }
+                    @*if (r == true) {
+                        alert("Record save successfully")
+                       // location.reload();
+
+                        window.open('/Production/ProductionEntryApp?CompCode=@ViewBag.compcode&Date=' + Date, '_self');
+
+                    }*@
+                    //else if (r == false)
+                    //    alert("Produce Qty can't be greater than Balance Qty")
+                    //else {
+                    //    alert(r)
+                    //}
+                }
+            });
+
+        }
+
+        function BindColour(StyleID) {
+            var Style = 0;
+            if (StyleID != 0)
+                Style = StyleID;
+            else
+                Style = $("#Style").val().toString().split('*')[0];
+            var KeyNo = $("#Style").find("option:selected").attr("title");
+
+            $("#Colour").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action( "GetOrderColours","BuyerOrder")',
+                dataType: 'json',
+                data: { Key_number: KeyNo, Style: Style },
+                async: false,
+                success: function (mems) {
+                    $("#Colour").append('<option   value="0">  </option>');
+                    $.each(mems, function (i, member) {
+                        $("#Colour").append('<option   value="'
+                       + member.ColourID + '">'
+                       + member.Colour + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindPrint(StyleID) {
+            var Style = 0;
+            if (StyleID != 0)
+                Style = StyleID;
+            else
+                Style = $("#Style").val().toString().split('*')[0];
+
+            var KeyNo = $("#Style").find("option:selected").attr("title");
+            var Colour = $("#Colour").val();
+
+            $("#Print").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetOrderPrints", "BuyerOrder")',
+                dataType: 'json',
+                data: { Key_number: KeyNo, Style: Style, Colour: Colour },
+                async: false,
+                success: function (mems) {
+                    $("#Print").append('<option   value="0">  </option>');
+                    $.each(mems, function (i, member) {
+                        $("#Print").append('<option   value="'
+                       + member.PrintID + '">'
+                       + member.Print + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindDescription(StyleID) {
+            var Style = 0;
+            if (StyleID != 0)
+                Style = StyleID;
+            else
+                Style = $("#Style").val().toString().split('*')[0];
+
+            var KeyNo = $("#Style").find("option:selected").attr("title");
+            var Colour = $("#Colour").val();
+            var Print = $("#Print").val();
+
+            $("#Desc").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetOrderDesc", "BuyerOrder")',
+                dataType: 'json',
+                data: { Key_number: KeyNo, Style: Style, Colour: Colour, Print: Print },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems, function (i, member) {
+                        $("#Desc").append('<option   value="'
+                       + member.DESCRIPTION + '">'
+                       + member.DESCRIPTION + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindTimeSlot() {
+
+            $("#TimeSlot").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("BindTimeSlot", "Production")',
+                dataType: 'json',
+                data: { CompCode: '@ViewBag.compcode', Date: $("#Date").val() },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems, function (i, member) {
+                        $("#TimeSlot").append('<option title="' + member.DataText + '" value="'
+                       + member.DataText + '">'
+                       + member.DataText + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindLine() {
+
+            $("#Line").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("LineWithPlanQty", "Production")',
+                dataType: 'json',
+                data: {
+                    CompCode: '@ViewBag.compcode', Process: $("#Process").find("option:selected").text()
+                    , LineNo: $("#Line").find("option:selected").attr("title"), Date: $("#Date").val()
+                },
+                async: false,
+                success: function (mems) {
+
+                    $.each(mems, function (i, member) {
+                        $("#Line").append('<option title="' + member.Line + '" value="'
+                       + member.id + '">'
+                       + member.Line + ' (' + member.PlanQty + ') </option>');
+
+                        if (member.Style > 0) {
+                            $('.select2').val(member.Style).trigger('change');
+                        }
+                        //$("#Line").append('<option value="'
+                        //    + member.Value + '">'
+                        //    + member.Text + '</option>');
+                    });
+
+                    //  BindStyle();
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindStyle() {
+
+            $("#Style").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("CurrentBalanceStyle", "Production")',
+                dataType: 'json',
+                data: {
+                    compcode: '@ViewBag.compcode'
+                    , process: $("#Process").find("option:selected").val(), Date: $("#Date").val()
+                },
+                async: false,
+                success: function (mems) {
+                    var selected = 0;
+                    var StyleID = 0;
+                    $.each(mems, function (i, member) {
+                        if (member.Select == 1) {
+                            selected = member.id + '*' + member.val3;
+                            StyleID = member.id;
+                            BindColour(StyleID);
+                            BindPrint(StyleID);
+                            BindDescription(StyleID);
+                        }
+                        var StyleName = member.Style;
+                        if (member.val > 1)
+                            StyleName = member.Style + '(' + member.PartyName + ')';
+
+                        $("#Style").append('<option   styleid=' + member.id + ' styleno=' + member.Style + '  Current="'
+                            + member.val2 + '" title="' + member.KeyNumber + '"  value="' + member.id + '*' + member.val3 + '">' + StyleName + '</option>');
+                    });
+                    $('.select2').val(selected).trigger('change');
+
+
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+
+        function BindLastEntryTracker() {
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetLastEntryTracker", "Production")',
+                dataType: 'json',
+                data: {
+                    CompCode: '@ViewBag.compcode', Process: $("#Process").find("option:selected").text()
+                    , LineNo: $("#Line").find("option:selected").attr("title"), Date: $("#Date").val(), TimeSlot: $("#TimeSlot").val()
+                },
+                async: false,
+                success: function (mems) {
+                    var selected = 0;
+                    $.each(mems, function (i, member) {
+                        $('#ProducePCS').val('');
+                        if (member.Style != 0) {
+                            $('.select2').val(member.Style + '*' + member.Party).trigger('change');
+                            $('#Shift').val(member.Shift).find("option:selected");
+                            $('#ProducePCS').val(member.Qty);
+                            BindColour(member.Style);
+                            BindPrint(member.Style);
+
+                            $('#Colour').val(member.ColourID).find("option:selected");
+                            $('#Print').val(member.PrintID).find("option:selected");
+                            BindDescription(member.Style);
+                            $('#Desc').val(member.Descr).find("option:selected");
+                            $('#Operator').val(member.Operator);
+                        }
+                    });
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindLineTotal() {
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetLastEntryTracker", "Production")',
+                dataType: 'json',
+                data: {
+                    CompCode: '@ViewBag.compcode', Process: $("#Process").find("option:selected").text()
+                    , LineNo: $("#Line").find("option:selected").attr("title"), Date: $("#Date").val(), TimeSlot: ""
+                },
+                async: false,
+                success: function (mems) {
+                    var selected = 0;
+
+                    $.each(mems, function (i, member) {
+                        $('#TotalQty').text("Today Line(" + $("#Line").find("option:selected").attr("title") + ") Total : " + member.TotalLineQty + "/@ViewBag.TotalQty");
+
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        </script>
+    }
+</body>
+</html>

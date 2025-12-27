@@ -1,0 +1,1123 @@
+﻿
+@{
+    ViewBag.Title = "SpreadingCuttingReport";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+</style>
+<div class="container-sm mt-4">
+    <div class="card shadow-lg" style="margin-left: -73px;">
+        <!-- Header Section -->
+        <div class="card-header bg-light text-black">
+            <div class="row col-sm-12">
+                <div class="col-sm-5">
+                    <h4 class="m-0">Spreading Cutting Report</h4>
+                </div>
+                <div class="col-sm-7  text-end " style="font-size:15px;">
+                    <a href="#" class="btn btn-sm btn-danger" onclick="GetSpreadingData()">View</a>
+                    <a href="#" class="btn btn-sm btn-success" onclick="printSection('dvPrintCutNumbringRpt')">Print</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card-body">
+            <!-- Dropdown Filters -->
+            <div class="col-sm-12 row ">
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Buyer</label>
+                    <select class="form-control" onchange="GetBuyerStyle()" id="ddlBuyer"><option value="0">--Select Bayer--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Style</label>
+                    <select onchange="GetKeyNumberStyleWise()" class="form-control" id="ddlStyle"><option value="0">--Select Style--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Key</label>
+                    <select onchange="GetDescription()" class="form-control" id="ddlKeyno"><option value="">--Select keyNo--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Description</label>
+                    <select class="form-control" id="ddlDescription"><option value="">--Select Description--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Mat Type</label>
+                    <select class="form-control" onchange="MatTypeChange()" id="ddlMattype">
+                        <option value="">Select MatType</option>
+                        <option value="F">Fabric</option>
+                        <option value="A">Accessory</option>
+                    </select>
+                </div>
+                <div class="col-sm-2" id="DvFabric">
+                    <label class="form-label" style="font-size: 15px;">Fabric</label>
+                    <select class="form-control" onchange="GetColor()" id="ddlFabric"><option value="0">--Select Fabric--</option></select>
+                </div>
+                <div class="col-sm-2" id="DvAccessory" style="display:none">
+                    <label id="lblAccessory" class="form-label" style="font-size: 15px;">Accessory</label>
+                    <select class="form-control" onchange="GetColor()" id="ddlAccessory"><option value="0">--Select Accessory--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label id="lblonChangeColorLabel" class="form-label" style="font-size: 15px;">Color</label>
+                    <select class="form-control" id="ddlColor"><option value="0">--Select Color--</option></select>
+                </div>
+                <div class="col-sm-2" style="padding-top:4px;" id="DvPrint">
+                    <label class="form-label" style="font-size: 15px;" id="lblPrint">Print</label>
+                    <select onchange="GetQuality()" class="form-control" id="ddlPrint">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2" style="display:none; padding-top:4px;" id="DvAcctype">
+                    <label class="form-label" style="font-size: 15px;" id="lblAcctype">Acc Type</label>
+                    <select onchange="GetSize()" class="form-control" id="ddlAcctype">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-2" id="DvQuality" style="padding-top:4px;">
+                    <label class="form-label" style="font-size: 15px; " id="lblQuality">Quality</label>
+                    <select onchange="GetFabricType()" class="form-control" id="ddlQuality">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2" id="DvSize" style="display:none; padding-top:4px;">
+                    <label class="form-label" style="font-size: 15px;" id="lblSize">Size</label>
+                    <select class="form-control" id="ddlSize">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-2" style="padding-top:4px;">
+                    <label class="form-label" style="font-size: 15px;" id="lblSize">Type</label>
+                    <select class="form-control" id="ddlFabricType">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-2" style="padding-top:4px;">
+                    <label class="form-label" style="font-size: 15px;" id="lblSize">Cut PLan</label>
+                    <select class="form-control" id="ddlCutPlan">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+            </div>
+            <hr />
+            <!-- Report Section -->
+            <div id="dvPrintCutNumbringRpt" class="mt-3" style="height: 600px; overflow-y: auto;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+
+
+
+    $(document).ready(function () {
+        $('#ddlBuyer').select2();
+        $('#ddlStyle').select2();
+        $('#ddlGRN').select2();
+        $('#ddlFabric').select2();
+        $('#ddlColor').select2();
+        $('#ddlPrint').select2();
+        $('#ddlQuality').select2();
+        $('#ddlKeyno').select2();
+        $('#ddlMattype').select2();
+        $('#ddlAccessory').select2();
+        $('#ddlAcctype').select2();
+        $('#ddlSize').select2();
+        $('#ddlCutPlan').select2();
+        $('#ddlDescription').select2();
+        $('#ddlFabricType').select2();
+        GetBuyer();
+        $("#ddlColor").change(function () {
+            var Mattype = $('#Mattype option:selected').val() || "0";
+
+            if (Mattype == "A") {
+                GetType();
+            }
+            else
+                GetPrint();
+        })
+
+    })
+
+     function GetBuyer() {
+        $('#ddlStyle').empty();
+        $('#ddldocektNo').empty();
+        $('#ddlKeyno').empty();
+
+
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+        $.ajax({
+            url: "/CuttingReport/GetEligibleBuyersForCutPlan",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerId: @ViewBag.BuyerID },
+            success: function (res) {
+                $('#ddlBuyer').empty();
+                var Data = JSON.parse(res);
+                var Options = '<option value="0">--Select Buyer--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value="' + v.BuyerID + '">' + v.Buyer + '</option>';
+                })
+                $('#ddlBuyer').append(Options);
+                $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+    function GetBuyerStyle() {
+         var BuyerID = $('#ddlBuyer option:selected').val();
+         $('#ddldocektNo').empty();
+         $('#ddlKeyno').empty();
+
+         $('#ddlFabric').empty();
+         $('#ddlColor').empty();
+         $('#ddlPrint').empty();
+         $('#Tbody_Tbl_MarkerDetails').empty();
+
+         $.ajax({
+             url: "/CuttingReport/GetEligibleStyleForPanalChecking",
+             dataType: "json",
+             type: "GET",
+             data: { BuyerID: BuyerID, StyleId: @ViewBag.StyleID },
+             success: function (data) {
+                 var Data = JSON.parse(data);
+                 $('#ddlStyle').empty();
+                 var Options = '<option value="0">--Please Select--</option>'
+                 if (!Data || Data.length === 0) {
+                     $('#ddlStyle').append('<option value="">No data available</option>');
+                     return;
+                 }
+                 $.each(Data, function (index, item) {
+                     Options += '<option value="' + item.StyleId + '">' + item.STYLENO + '</option>';
+                 });
+                 $('#ddlStyle').append(Options);
+                 $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+                //$('#ddlStyle').val(Data[0].StyleId).trigger('change');
+             },
+             error: function (xhr, status, error) {
+                 console.error("Error fetching key data:", error);
+             }
+         });
+    }
+
+    function GetKeyNumberStyleWise() {
+
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+
+        $.ajax({
+            url: "/CuttingReport/GetEligibleKeyNoForPanalChecking",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: '@ViewBag.Key_number' },
+            success: function (data) {
+            var Data = JSON.parse(data);
+                $('#ddlKeyno').empty();
+                var Options = '<option value="0">--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlKeyno').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + item.KEY_NUMBER + '">' + item.KEY_NUMBER + '</option>';
+                });
+                $('#ddlKeyno').append(Options);
+                if ('@ViewBag.Key_number' != '') {
+                    $('#ddlKeyno').val('@ViewBag.Key_number').trigger('change');
+                }
+                else {
+                    $('#ddlKeyno').val(Data[0].KEY_NUMBER).trigger('change');
+                    $('#ddlKeyno').val(Data[0].KEY_NUMBER).trigger('change');
+                }
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+
+    function GetDescription() {
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $('#ddlGRN').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlDescription').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+        $.ajax({
+            url: '/CuttingReport/GetDescription',
+            dataType: "json",
+            data: {StyleID: StyleID, KeyNo: KeyNo },
+            type: "GET",
+            success: function (data) {
+
+                var Data = JSON.parse(data);
+                var Options = '';
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlDescription').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.Description + '" >' + (value.Description || "0") + '</option>';
+                    }
+                })
+                $('#ddlDescription').append(Options);
+                MatTypeChange();
+                GetMarkerLayerPlanNo();
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+
+    function GetFabric() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $('#ddlGRN').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlFabric').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+        $.ajax({
+            url: '/CuttingReport/GetFabricPanelCheckingData',
+            dataType: "json",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo },
+            type: "GET",
+            success: function (data) {
+
+                var Data = JSON.parse(data);
+                var Options = '';
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlFabric').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "0") + '</option>';
+                    }
+                })
+                $('#ddlFabric').append(Options);
+
+                if (Data && Data.length > 0) {
+                    $('#ddlFabric').val(Data[0].DataValue).trigger('change');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function GetColor() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#ddlGRN').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlColor').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+        $.ajax({
+            url: '/CuttingReport/GetColorData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Accessory: Accessory, MatType: MatType},
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlColor').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlColor').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '">' + (value.DataText || "0") + '</option>';
+                    }
+                })
+                $('#ddlColor').append(Options);
+                $('#ddlColor').val(data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetPrint() {
+        var BuyerID = $('#ddlBuyer option:selected').val() || "''";
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var KeyNo = $('#ddlKeyno option:selected').val() || "";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#ddlGRN').empty();
+        $('#ddlQuality').empty();
+        $('#ddlPrint').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+        $.ajax({
+            url: '/CuttingReport/GetPrintData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Color: Color, MatType: MatType },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlPrint').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlPrint').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + (value.DataValue || "0" ) + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlPrint').append(Options);
+                $('#ddlPrint').val(data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+
+    }
+
+    function GetQuality() {
+        var BuyerID = $('#ddlBuyer option:selected').val() || "''";
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var KeyNo = $('#ddlKeyno option:selected').val() || "''";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var Print = $('#ddlPrint option:selected').val() || "0";
+        var MatType = $('#ddlMattype option:selected').val() || "0";
+        $('#ddlGRN').empty();
+        $('#ddlQuality').empty();
+        $.ajax({
+            url: '/CuttingReport/GetQualityData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Color: Color, Print: Print, MatType: MatType },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlQuality').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlQuality').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlQuality').append(Options);
+                $('#ddlQuality').val(data[0].DataValue).trigger('change');
+                GetMarkerLayerPlanNo();
+                GetFabricType();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function GetFabricType() {
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var Print = $('#ddlPrint option:selected').val() || "0";
+        var Quality = $('#ddlQuality option:selected').val() || "0";
+        $('#ddlFabricType').empty();
+        $.ajax({
+            url: '/CuttingReport/GetFabricType',
+            dataType: "json",
+            type: "GET",
+            data: { Fabric: Fabric, Color: Color, StyleID: StyleID, Quality: Quality,   Print: Print },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlFabricType').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlFabricType').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlFabricType').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function MatTypeChange() {
+
+        var matType = $('#ddlMattype').val();
+        if (matType == "A") {
+            $('#DvAccessory').show();
+            $('#DvAcctype').show();
+            $('#DvSize').show();
+            $('#DvFabric').css('display', 'none');
+            $('#DvPrint').css('display', 'none');
+            $('#DvQuality').css('display', 'none');
+            GetAccessory();
+            GetMarkerLayerPlanNo();
+        }
+        else if (matType == "F") {
+            $('#DvAccessory').css('display', 'none');
+            $('#DvAcctype').css('display', 'none');
+            $('#DvSize').css('display', 'none');
+            $('#DvFabric').show();
+            $('#DvPrint').show();
+            $('#DvQuality').show();
+            GetFabric();
+            GetMarkerLayerPlanNo();
+        }
+
+
+    }
+
+    function GetAccessory() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $('#ddlGRN').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlFabric').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+        $.ajax({
+            url: '/CuttingReport/GetAccessoryData',
+            dataType: "json",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo },
+            type: "GET",
+            success: function (data) {
+                $('#ddlAccessory').empty();
+                var Data = JSON.parse(data);
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlAccessory').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlAccessory').append(Options);
+                $('#ddlAccessory').val(Data[0].DataValue).trigger('change');
+                GetType();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetType() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+
+        $.ajax({
+            url: '/CuttingReport/GetType',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, Accessory: Accessory, Color: Color, KeyNo: KeyNo },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlAcctype').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlAcctype').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + (item.DataValue == null ? 0 : item.DataValue) + '" >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlAcctype').append(Options);
+                $('#ddlAcctype').val(Data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function GetSize() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $.ajax({
+            url: '/CuttingReport/GetSize',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, Accessory: Accessory, KeyNo: KeyNo, Color: Color, Type: Type },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlSize').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlSize').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + (item.DataValue == null ? 0 : item.DataValue) + '" >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlSize').append(Options);
+                $('#ddlSize').val(Data[0].DataValue).trigger('change');
+                GetMarkerLayerPlanNo();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+
+    }
+
+
+    function GetMarkerLayerPlanNo() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var Size = $('#ddlSize option:selected').val();
+        var Mattype = $('#ddlMattype option:selected').val();
+
+        $.ajax({
+            url: '/CuttingReport/GetMarkerLayerPlanNo',
+            dataType: "json",
+            type: "GET",
+            data: {
+                BuyerID: BuyerID,
+                StyleID: StyleID,
+                Accessory: Accessory,
+                KeyNo: KeyNo,
+                Color: Color,
+                Type: Type,
+                Fabric: Fabric,
+                Print: Print,
+                Quality: Quality,
+                Mattype: Mattype,
+                Size: Size
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlCutPlan').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlCutPlan').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + (item.CutPlan == null ? 0 : item.CutPlan) + '" >' + (item.CutPlan == null ? '' : item.CutPlan) + '</option>';
+                });
+                $('#ddlCutPlan').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+
+    function GetSpreadingData() {
+        $('#dvPrintCutNumbringRpt').show();
+        $('#dvPrintCutNumbringRpt').empty();
+
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var Size = $('#ddlSize option:selected').val();
+        var Description = $('#ddlDescription option:selected').val();
+        var FabricType = $('#ddlFabricType option:selected').val();
+        var CutPlan = $('#ddlCutPlan option:selected').text();
+        var LayerNo = 0;
+        var DocketNo = 0;
+        var MarkerNo = 0;
+        if (CutPlan != "--Please Select--") {
+            var parts = CutPlan.split(',');
+            DocketNo = parts[0].trim();
+            var markerPart = parts[1].trim();
+            MarkerNo = markerPart.split(':')[1].trim();
+
+            var layerPart = parts[2].trim();
+            LayerNo = layerPart.split(':')[1].trim();
+        }
+        if (FabricType != "0") {
+            $.ajax({
+                url: "/CuttingReport/GetSpreadingData",
+                data: {
+                    KeyNo: KeyNo, StyleID: StyleID, Fabric: Fabric, Accessory: Accessory, Color: Color,
+                    Type: Type, Print: Print, Quality: Quality, Size: Size, DocketNo: DocketNo, MarkerNo: MarkerNo, LayerNo: LayerNo,
+                    Description: Description, FabricType: FabricType
+                },
+                type: "GET",
+                dataType: "JSON",
+                success: function (data) {
+                    var res = JSON.parse(data);
+                    var Data = [];
+                    var DetailsData = [];
+                    var htmlData = "";
+                    let SkipColumn = 5;
+                    $.each(res, function (i, v) {
+                        if (i == "Table") {
+                            Data = v;
+                        }else if (i == "Table1") {
+                            DetailsData = v;
+                            console.log("DetailsData", DetailsData)
+                        }
+                    });
+                    htmlData = `<table id="details" style="width: 100%; border-collapse: collapse; font-weight: bold; margin-bottom: 10px;">
+                                        <tr>
+                                            <td colspan="5" style="text-align: left; font-weight: 700; font-size: 17px; color: black; padding: 5px 0;">
+                                                Richaco Exports Pvt Ltd. -${Data[0].CompCode}
+                                            </td>
+                                            <td colspan="6" style="text-align: center; font-weight: 700; font-size: 17px; color: black; padding: 5px 0;">
+                                                SPREADING AND CUTTING QUALITY CONTROL
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="5" style="border: 2px solid black; border-right: none; text-align: center; font-weight: 700;">
+                                                <b>1. Style Information</b>
+                                            </td>
+                                            <td colspan="6" style="border: 2px solid black; border-left: none; text-align: center; font-weight: 700;">
+                                                <b>PO</b>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="border: 2px solid black; border-top: none; padding-left: 5px;width:11%;">Date <label>${Data[0].EntryDate}</label></td>
+                                            <td colspan="" style="border: 2px solid black; border-top: none; padding-left: 5px;width:6%;">Buyer</td>
+                                            <td colspan="2" style="border: 2px solid black; border-top: none; padding-left: 5px;width:21%;"><label>${Data[0].BuyerName}</label></td>
+                                            <td colspan="" style="border: 2px solid black; border-top: none; padding-left: 5px;width:20%;">Order Qty <label style="padding-left:30px;" >${Data[0].OrderQty}</label></td>
+                                            <td colspan="" style="border: 2px solid black; border-top: none; padding-left: 5px;width:20%;">Fabric Type <label style="padding-left:30px;">${Data[0].FabicType}</label></td>
+                                            <td colspan="3" style="border: 2px solid black; border-top: none; padding-left: 5px;width:20%; font-size: 11px;">
+                                                SKG. L:- ______, W:- ______
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="border: 2px solid black; border-top: none; padding-left: 5px;">Unit # <label>${Data[0].CompCode}</label></td>
+                                            <td colspan="" style="border: 2px solid black; border-top: none; padding-left: 5px;">Style #</td>
+                                            <td colspan="2" style="border: 2px solid black; border-top: none; padding-left: 5px;"><label>${Data[0].StyleName}</label></td>
+                                            <td colspan="" style="border: 2px solid black; border-top: none; padding-left: 5px;">Fabric CPL <span style="padding-left:30px;" >Yes</span> <span  style="padding-left:30px;">No</span></td>
+                                            <td colspan="" style="border: 2px solid black; border-top: none; padding-left: 5px; font-size: 11px;">Garment Avg.</td>
+                                            <td colspan="3" style="border: 2px solid black; border-top: none; padding-left: 5px; font-size: 11px;">
+                                                CSV.Yes:- _____, No:- _____
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="border: 2px solid black;height: 25px; border-bottom: none; border-top: none; padding-left: 5px;  vertical-align:top"><b>2. Lay Records</b></td>
+                                            <td colspan="3" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; "></td>
+                                            <td colspan="2" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; "><b>3. Layer/Spreading CheckList</b></td>
+                                            <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px;"><b>Yes</b></td>
+                                            <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; "><b>No</b></td>
+                                            <td colspan="2" rowspan="8" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; "></td>
+                                         </tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Cut #', `${Data[0].CUT}` , '<b>Fabric Received after relaxation</b>')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Cut Table No.', `${Data[0].Line_NO}`, 'Fabric being laid correctly')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Colour', `${Data[0].ColourName}`, 'Fabric is Secured using Clips/Spikes/Pins')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Lot No.', `${Data[0].Lot_No}`, 'All Parts are in Correct Grainline')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Roll No. S/No. of', `${Data[0].RoleNo}`, '')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('', '','')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Plies', '', 'Cutting of Parts are by Straingth/Band Knife/Gender')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Lay Length', `${Data[0].MarkerLength}`, 'On Grain (O)')
+                        htmlData += `<td colspan="2" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; width: 15%;"></td>
+                                    </tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Lay Width', `${Data[0].Width}`, 'BIAS(B)')
+                        htmlData += `<td rowspan="9" colspan="2" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top; width: 15%;">Remarks :</td>
+                                    </tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Lay Height', `${Data[0].PlyHeight}`, 'Off Grain')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Pattern No.', '', 'Parts Of Replaced In Correct Position')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('Size Ratio.', `${Data[0].SizeRatio}`, 'Bowing')
+                        htmlData += `</tr>
+                                    <tr>`;
+                        htmlData += GetHtml('No Of Plies', `${Data[0].NoOfPlies}`, 'Ley Tension')
+                        var TimeTaken = differenceBetweenTwoTimes(Data[0].StartTime, Data[0].EndTime);
+                        htmlData += `</tr>
+                                    <tr>
+                                        <td colspan="2" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top">Cut Qty.</td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top;width:6%;">${Data[0].CutQty}</td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; font-size: 9px; vertical-align:top;width:8%;">End Time</td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top">${Data[0].EndTime}</td>
+                                        <td colspan="2" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top">M/S Of Plies</td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top"></td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top">Start Time</td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top">${Data[0].StartTime}</td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; font-size: 9px; vertical-align:top">Relax Time</td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top"></td>
+                                        <td colspan="2" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top">M/S Of Plies</td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top"></td>
+                                        <td style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; vertical-align:top"></td>
+                                    </tr>
+                                   <tr>`;
+                        htmlData += GetHtml('Time Of LayCut', TimeTaken, 'Cad Marker')
+                        htmlData += `</tr>
+                                   <tr>`;
+                        htmlData += GetHtml('Total Time', '', 'Fabric Defect')
+                        htmlData += `</tr>
+                                    <tr>
+                                        <td colspan="4" style="border: 2px solid black;height: 25px; border-top: none;border-right: none; padding-left: 5px; width: 15%; vertical-align:top"><b>4. Cut Work Audit</b></td>
+                                        <td colspan="3" style="border: 2px solid black;height: 25px;border-right: none;border-left: none; padding-left: 5px; width: 15%; vertical-align:top"><b>NO OF PARTS</b></td>
+                                        <td colspan="4" style="border: 2px solid black;height: 25px;border-left: none; border-top: none; padding-left: 5px; width: 15%; vertical-align:top"><b>CUTTING MASTER NAME ${Data[0].CutterName || ""}</b></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="11" style="border: 2px solid black; border-top: none; width: 100px; text-align: center;">
+                                            <table style="width:100%; border-collapse: collapse; font-weight: bold;" ><thead>`;
+                                            let Count = 0;
+                                            let firstItem = DetailsData[0];
+                            htmlData += `<tr>
+                                                <th style="border-right: 2px solid black; width: 100px; text-align:center; background-color: #f0f0f0;">Parts Name</th>
+                                                <th style="border-right: 2px solid black; width: 100px; text-align:center; background-color: #f0f0f0;">Size</th>`;
+                                            $.each(firstItem, function (key, value) {
+                                                Count++;
+                                                if (Count <= SkipColumn) {
+                                                    return true; 
+                                                }
+                                                htmlData += `<th style="border-left: 2px solid black; width: 100px; text-align: center; background-color: #f0f0f0;">${key}</th>`;
+                                            });
+                                            htmlData += `</tr>`;
+                                            htmlData += `</thead><tbody>`;
+                                            
+                                        SkipColumn = 3;
+                                        
+                                        $.each(DetailsData, function (index, item) {
+                                            Count = 0;
+                                            let VisisbleCnt = 0
+                                            htmlData += `<tr>`;
+                                            $.each(item, function (key, value) {
+                                                Count++;
+                                                if (Count <= SkipColumn) {
+                                                    return true;
+                                                }
+                                                VisisbleCnt++;
+                                                htmlData += `<td style="${VisisbleCnt == 1? '' : 'border-left: 2px solid black;'} border-top: 2px solid black; width: 100px; text-align: center;">${Count > 5 ? floatToFraction(value) : value}</td>`;
+                                            });
+                                            htmlData += `</tr>`;
+                                        });
+                                            htmlData +=`</tbody></table>
+                                       </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="4" style="border: 2px solid black;height: 25px; border-top: none;border-right: none; padding-left: 5px; width: 15%; vertical-align:top"><b>5. THE QUALITY OF LAY CUT IS</b></td>
+                                                <td colspan="3" style="border: 2px solid black;height: 25px;border-right: none;border-left: none; padding-left: 5px; width: 15%; vertical-align:top"><b>GOOD</b></td>
+                                                <td colspan="2" style="border: 2px solid black;height: 25px;border-right: none; border-left: none; padding-left: 5px; width: 15%; vertical-align:top"><b>AVERAGE</b></td>
+                                                <td colspan="2" style="border: 2px solid black;height: 25px;border-left: none; border-top: none; padding-left: 5px; width: 15%; vertical-align:top"><b>POOR</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="11" style="border: 2px solid black;height: 25px; border-top: none; padding-left: 5px; width: 15%; vertical-align:top"><b>6. COMMENTS/CORRECTIVE ACTION :</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="3" style="border: 2px solid black;height: 25px; border-top: none;border-right: none; padding-left: 5px; width: 15%; vertical-align:top">Checker :...${Data[0].CheckerName || ""}...</td>
+                                                <td colspan="2" style="border: 2px solid black;height: 25px;border-right: none;border-left: none; padding-left: 5px; width: 15%; vertical-align:top">Q.A. :..................</td>
+                                                <td colspan="3" style="border: 2px solid black;height: 25px;border-right: none; border-left: none; padding-left: 5px; width: 15%; vertical-align:top">Cutting Manager :..................</td>
+                                                <td colspan="3" style="border: 2px solid black;height: 25px;border-left: none; border-top: none; padding-left: 5px; width: 15%; vertical-align:top">Q.A. Manager :..................</td>
+                                            </tr>
+                </table>`;
+                    $('#dvPrintCutNumbringRpt').append(htmlData);
+                }
+            });
+        }
+        else {
+            alert("Please Select Type !!")
+        }
+
+    }
+
+
+    function GetHtml(FirstTdData, SecondTdData ,ThirddTdData) {
+        var htmlData = `            <td colspan="2" style="border: 2px solid black; border-top: none;height: 25px; padding-left: 5px; width: 15%; vertical-align:top">${FirstTdData}</td>
+                                    <td colspan="3" style="border: 2px solid black; border-top: none;height: 25px; padding-left: 5px; width: 25%;">${SecondTdData}</td>
+                                    <td colspan="2" style="border: 2px solid black; border-top: none;height: 25px; padding-left: 5px; width: 35%;">${ThirddTdData}</td>
+                                    <td style="border: 2px solid black; border-top: none;height: 25px; padding-left: 5px; width: 5%;"></td>
+                                    <td style="border: 2px solid black; border-top: none;height: 25px; padding-left: 5px; width: 5%;"></td>`;
+        return htmlData;
+    }
+
+    function GetBuyer() {
+        $('#ddlStyle').empty();
+        $('#ddldocektNo').empty();
+        $('#ddlkey').empty();
+
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+        $.ajax({
+            url: "/CutPlan/GetEligibleBuyersForCutPlan",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerId: @ViewBag.BuyerID },
+            success: function (res) {
+                $('#ddlBuyer').empty();
+                var Data = JSON.parse(res);
+                var Options = '<option value="0">--Select Buyer--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.BuyerID + '>' + v.Buyer + '</option>';
+                })
+                $('#ddlBuyer').append(Options);
+                $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+    function GetBuyerStyle() {
+         var BuyerID = $('#ddlBuyer option:selected').val();
+         $('#ddldocektNo').empty();
+         $('#ddlkey').empty();
+
+         $('#ddlFabric').empty();
+         $('#ddlColor').empty();
+         $('#ddlPrint').empty();
+         $('#Tbody_Tbl_MarkerDetails').empty();
+
+         $.ajax({
+             url: "/CutPlan/GetEligibleStyleForCutPlan",
+             dataType: "json",
+             type: "GET",
+             data: { BuyerID: BuyerID, StyleId: @ViewBag.StyleID },
+             success: function (data) {
+                 var Data = JSON.parse(data);
+                 $('#ddlStyle').empty();
+                 var Options = '<option value="0">--Please Select--</option>'
+                 if (!Data || Data.length === 0) {
+                     $('#ddlStyle').append('<option value="">No data available</option>');
+                     return;
+                 }
+                 $.each(Data, function (index, item) {
+                     Options += '<option value=' + item.StyleId + '>' + item.STYLENO + '</option>';
+                 });
+                 $('#ddlStyle').append(Options);
+                 $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+                //$('#ddlStyle').val(Data[0].StyleId).trigger('change');
+             },
+             error: function (xhr, status, error) {
+                 console.error("Error fetching key data:", error);
+             }
+         });
+    }
+
+    function GetKeyID() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+
+        $.ajax({
+            url: "/CutPlan/GetKeyNumberStyleWise",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: '@ViewBag.Key_number' },
+            success: function (data) {
+                 var Data = JSON.parse(data);
+                 $('#ddlkey').empty();
+                 var Options = '<option value="0">--Please Select--</option>'
+                 if (!Data || Data.length === 0) {
+                         $('#ddlkey').append('<option value="">No data available</option>');
+                             return;
+                 }
+                 $.each(Data, function (index, item) {
+                     Options += '<option value=' + item.KEY_NUMBER + '>' + item.KEY_NUMBER + '</option>';
+                 });
+                 $('#ddlkey').append(Options);
+                 if ('@ViewBag.Key_number' != '') {
+                     $('#ddlkey').val('@ViewBag.Key_number').trigger('change');
+                 }
+                 else {
+                     $('#ddlkey').val(Data[0].KEY_NUMBER).trigger('change');
+                     $('#ddlkey').val(Data[0].KEY_NUMBER).trigger('change');
+                 }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function floatToFraction(floatNumber, maxDenominator = 64) {
+        if (floatNumber != null) {
+            if (String(floatNumber).includes('*')) {
+                var validValue = floatNumber.split('*');
+
+                const sign = validValue[0] < 0 ? "-" : "+";
+                const absValue = Math.abs(validValue[0]);
+
+                let closest = { numerator: 0, denominator: 1, error: Infinity };
+
+                for (let d = 1; d <= maxDenominator; d++) {
+                    const n = Math.round(absValue * d);
+                    const approx = n / d;
+                    const error = Math.abs(absValue - approx);
+
+                    if (error < closest.error) {
+                        closest = { numerator: n, denominator: d, error };
+                    }
+
+                    if (error === 0) break;
+                }
+                return `${validValue[1].toUpperCase()} ${sign}${closest.numerator}/${closest.denominator}`;
+            }
+            else{
+                return floatNumber;
+            }
+        }
+        else {
+            return '';
+        }
+
+    }
+
+    function differenceBetweenTwoTimes(startTime, endTime) {
+        var start = new Date('1970-01-01T' + startTime + 'Z');
+        var end = new Date('1970-01-01T' + endTime + 'Z');
+
+        if (end < start) {
+            end.setDate(end.getDate() + 1);
+        }
+
+        var diffInMillis = end - start;
+        var diffInMinutes = diffInMillis / 60000;
+
+        var hours = Math.floor(diffInMinutes / 60);
+        var remainingMinutes = Math.round(diffInMinutes % 60);
+
+        if (hours === 0) {
+            return remainingMinutes + ' min';
+        }
+        else if (remainingMinutes == 0) {
+            return hours + ' hrs ';
+        }
+        else {
+            return hours + ' hrs ' + remainingMinutes + ' min';
+        }
+    }
+
+    function printSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (!section) {
+                console.error("Section not found:", sectionId);
+                return;
+            }
+
+            const printWindow = window.open('', '', 'height=1000,width=1200');
+            let styles = '';
+
+            document.querySelectorAll('link[rel="stylesheet"], style').forEach(link => {
+                styles += link.outerHTML;
+            });
+
+            styles += `
+                <style>
+                    body {
+                        padding: 20px !important;
+                        font-size: 9px !important;
+                    }
+                    @@page {
+                        margin: 0;
+                        size: portrait !important;
+                    }
+                    @@page {
+                        @@bottom-center {
+                            content: "Page " counter(page) " of " counter(pages);
+                            font-size: 12px;
+                            color: black;
+                        }
+                    }
+                </style>
+            `;
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    ${styles}
+                </head>
+                <body>
+                    ${section.innerHTML}
+                </body>
+                </html>
+            `);
+
+            setTimeout(() => {
+                printWindow.document.close();
+                printWindow.focus();
+                printWindow.print();
+                printWindow.close();
+            }, 500);
+        }
+
+</script>

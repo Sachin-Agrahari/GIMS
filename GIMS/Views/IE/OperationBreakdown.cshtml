@@ -1,0 +1,390 @@
+﻿@{
+    ViewBag.Title = "OperationBreakdown";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<!-- ✅ ALL CSS LINKS -->
+<link href="~/Assets/CustomCss/opertional-break-down.css" rel="stylesheet" />
+<link href="~/Assets/Select2/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+<link href="~/Assets/Select2/select2.min.css" rel="stylesheet" />
+<link href="~/Assets/sweetalert/sweetalert2.min.css" rel="stylesheet" />
+<link href="~/Assets/DataTable1/css/DataTable.css" rel="stylesheet" />
+
+<input type="hidden" id="HOPID" value="0" />
+
+<input type="hidden" id="HCompcode" />
+<input type="hidden" id="HType" />
+<input type="hidden" id="HTASrno" />
+<input type="hidden" id="HUName" />
+<input type="hidden" id="HDelete" />
+<input type="hidden" id="HBuyer" value="0" />
+<input type="hidden" id="HStyle" />
+<input type="hidden" id="HKey_Number" />
+<input type="hidden" id="HGarment" />
+<input type="hidden" id="HCopyFlag" value="0" />
+<input type="hidden" id="HOBStage" />
+
+
+<div class="container mt-4" style="max-height:800px;">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4 class="page-title mb-0">Operation Break Down</h4>
+            <div class="header-actions">
+                <button class="btn btn-header btn-add" id="btnADD" title="Add New">
+                    <i class="bi bi-plus-circle"></i> Add
+                </button>
+                <button class="btn btn-header btn-copy-top" id="BtnCopy" title="Copy">
+                    <i class="bi bi-files"></i> Copy
+                </button>
+                <button class="btn btn-header btn-modify" id="BtnModify" title="Modify Mode">
+                    <i class="bi bi-pencil-square"></i> Modify
+                </button>
+                <button class="btn btn-header btn-excel" id="excelBtn" title="Export to Excel">
+                    <i class="bi bi-file-earmark-excel"></i> Excel
+                </button>
+                <button class="btn btn-header btn-print" id="printBtn" title="Print Table">
+                    <i class="bi bi-printer"></i> Print
+                </button>
+                <button class="btn btn-header btn-refresh" id="BtnRefresh" title="Refresh Page">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+                <button class="btn btn-header btn-publish" id="BtnPublish" title="Publish Data">
+                    <i class="bi bi-send"></i> Publish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section card mb-3">
+        <div class="card-body">
+            <div class="row">
+                <!-- Print/Colour Box -->
+                @*<div class="col-12 mb-3">
+                    <div class="print-colour-box">
+                        <div class="print-colour-header">
+                            <span class="print-colour-title">Print/Colour</span>
+                            <span class="badge bg-secondary">Qty.</span>
+                        </div>
+                        <div class="print-colour-content">
+                            <div class="print-colour-item">
+                                <span>BRSHFLRL3</span>
+                                <span class="badge bg-light text-dark">1706</span>
+                            </div>
+                            <div class="print-colour-item">
+                                <span>DSRTTGR2</span>
+                                <span class="badge bg-light text-dark">656</span>
+                            </div>
+                        </div>
+                        <div class="print-colour-total">
+                            <strong>Total</strong>
+                            <strong>2362</strong>
+                        </div>
+                    </div>
+                </div>*@
+
+                <!-- Print/Colour Box -->
+                <div class="col-12 mb-3">
+                    <div class="print-colour-box">
+                        <div class="print-colour-header">
+                            <span class="print-colour-title">Print/Colour</span>
+                            <span class="badge bg-secondary" style="font-size: 11px;">Qty.</span>
+                        </div>
+
+                        <div class="print-colour-content">
+                            <table id="Tbl_PrintColorQty" class="table table-borderless mb-0">
+                                <tbody id="Tbody_Tbl_PrintColorQty">
+                                    @*<tr class="print-colour-item">
+                                        <td>BRSHFLRL3</td>
+                                        <td class="text-end">
+                                            <span class="badge bg-light text-dark">1706</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="print-colour-item">
+                                        <td>DSRTTGR2</td>
+                                        <td class="text-end">
+                                            <span class="badge bg-light text-dark">656</span>
+                                        </td>
+                                    </tr>*@
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="print-colour-total d-flex justify-content-between">
+                            <strong>Total</strong>
+                            <strong><label id="txtTotal"></label></strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- First Row -->
+            <div class="filter-box-1">
+                <div class="row mb-3">
+                    <div class="col-sm-2">
+                        <label class="form-label">Buyer</label>
+                        <select id="DDLBuyer" class="form-select filter-select">
+                            <option value="">Select Buyer</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="form-label">Style No</label>
+                        <select id="DDLStyle" class="form-select filter-select" disabled>
+                            <option value="">Select Style</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="form-label">Garment</label>
+                        <select id="DDLGarment" class="form-select filter-select">
+                            <option value="">Select Garment</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="form-label">OB Stage</label>
+                        <select id="DDLOBStage" class="form-select filter-select">
+                            <option value="">Select OB Stage</option>
+                            <option value="FIT SAMPLE">FIT SAMPLE</option>
+                            <option value="INITIAL SAMPLE">INITIAL SAMPLE</option>
+                            <option value="PP SAMPLE">PP SAMPLE</option>
+                            <option value="TECK PACK">TECK PACK</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <label class="form-label">Target Cost Given To Merchant</label>
+                        <input type="text" min="0" id="txtTargetCostToMer" class="form-control filter-input" value="0" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row -->
+            <div class="row mb-3">
+                <div class="col-sm-1">
+                    <label class="form-label">SMV</label>
+                    <input type="text" min="0" id="txtsmv" class="form-control filter-input" value="0" step="0.01" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Daily Target</label>
+                    <input type="text" min="0" id="txtDailyTarget" class="form-control filter-input" value="0" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Per Min Cost</label>
+                    <input type="text" min="0" id="txtPerMinCost" class="form-control filter-input" value="1.2" step="0.1" />
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label">Prepared By</label>
+                    <input type="text" id="txtPreparedBy" class="form-control filter-input text-start " readonly />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Eff.%</label>
+                    <input type="text" min="0" id="txtEff" class="form-control filter-input" value="100" onkeypress="return restrictInput(this, event, integerOnly)" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Target /HR</label>
+                    <input type="text" min="0" id="txttargetHrInput" class="form-control filter-input" value="0" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Target Eff %</label>
+                    <input type="text" min="0" id="txttargetEffInput" class="form-control filter-input" value="0" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">No Of M/C</label>
+                    <input type="text" min="0" id="txtNoOfMC" class="form-control filter-input" value="0" onkeypress="return restrictInput(this, event, integerOnly)" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Target Cost</label>
+                    <input type="text" min="0" id="txtTargetCost" class="form-control filter-input" value="0" step="0.01" />
+                </div>
+
+            </div>
+
+            <!-- Third Row -->
+            <div class="row mb-1 col-sm-12">
+                <div class="col-sm-1">
+                    <label class="form-label">No. Of Helper</label>
+                    <input type="text" min="0" id="txtNOHelper" class="form-control filter-input" value="0" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">No. Of Hours</label>
+                    <input type="text" min="0" id="txtNOofhrs" class="form-control filter-input" value="0" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Planned Min</label>
+                    <input type="text" min="0" id="txtPlannedMinutes" class="form-control filter-input" value="0" />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Entry Date</label>
+                    <input type="date" id="txtEntryDate" class="form-control filter-input" style="width: 94px;" value="@DateTime.Now.ToString("yyyy-MM-dd")" disabled />
+                </div>
+                <div class="col-sm-1">
+                    <label class="form-label">Factory</label>
+                    <input type="text" id="txtFactory" class="form-control filter-input text-start" readonly />
+                </div>
+
+
+                <div class="col-sm-1">
+                    <div class="form-check btn-process" style="margin-left: -13px;  margin-top: 21px;">
+                        <input class="form-check-input" type="checkbox" id="chkobcompleted" />
+                        <label class="form-check-label" for="obCompleteCheck">
+                            OB Complete
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <a class="btn btn-process" id="btnProcessflow">Process Flow</a>
+                    <a class="btn btn-add-row-handler " id="btnAddnewRow">Add New Row</a>
+                    <a class="btn BtnViewSketch" id="btnSketchview">View Sketch / Garments Pic</a>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+
+        </div>
+
+        <div class="table-responsive" style="max-height:500px; overflow-y:auto; position:relative;">
+
+            <table id="Tbl_operationsTable"
+                   class="display dataTable table-bordered table-striped"
+                   style="width:100%; border-collapse:separate;">
+
+                <thead>
+                    <tr>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">S.No.</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Parts</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Operation</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Type</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">MC/SMV</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Req.Mc</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Act.Mc</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Manual SMV</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Req.Man</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Act.man</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Pot.</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Mac Type</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Attach Code</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Attachment</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Notes</th>
+                        <th style="position:sticky; top:0; z-index:5; background:#f8f9fa;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="Tbody_Tbl_operationsTable"></tbody>
+
+                <tfoot style="position:sticky; bottom:0; z-index:4; background:#ffffff;">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-end">0.00</td>
+                        <td class="text-end">0</td>
+                        <td class="text-end">0</td>
+                        <td class="text-end">0.00</td>
+                        <td class="text-end">0</td>
+                        <td class="text-end">0</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td colspan="16" style="text-align:left; background:#fff;">
+                            Grand Total: 0 Operations
+                        </td>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- ✅ PROCESS FLOW MODAL -->
+<div id="processFlowModal" class="process-flow-modal" style="display: none;">
+    <div class="process-flow-card">
+        <div class="process-flow-header">
+            <h5>Process Flow</h5>
+            <button type="submit" class="btn-close-modal" onclick="closeProcessFlowModal()"></button>
+        </div>
+        <div class="process-flow-body">
+            <!-- Buyer and Style Info -->
+            <div class="process-flow-info">
+                <div class="info-row">
+                    <span class="info-label">Buyer:</span>
+                    <span class="info-value" id="pfBuyerValue">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Style No:</span>
+                    <span class="info-value" id="pfStyleValue">-</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="pf-controls-section">
+                <label class="process-flow-form-check">
+                    <input type="checkbox" class="form-check-input" id="pfProcessFinal">
+                    <span class="form-check-label">Process Final</span>
+                </label>
+                <button class="btn" id="pfAddNewRowBtn" onclick="addProcessFlowRow(event)">
+                    <i class="bi bi-plus-circle"></i> Add New Row
+                </button>
+            </div>
+
+            <!-- Save Button -->
+            <div class="process-flow-save-btn">
+                <button type="button" class="btn process-flow-btn-success" onclick="saveProcessFlow(event)">
+                    <i class="bi bi-check-circle"></i> Save
+                </button>
+            </div>
+
+            <!-- Warning Note -->
+            <div class="process-flow-note">
+                <strong>Note:</strong> <span class="text-danger">Enter Target Cost For Production (Don't Enter Actual taken From Buyer)</span>
+            </div>
+
+            <!-- Process Flow Table -->
+            <div class="process-flow-table-container">
+                <table class="process-flow-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">Sr.No</th>
+                            <th style="width: 180px;">Process</th>
+                            <th style="width: 130px;">Target Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="processFlowTableBody">
+                        <!-- Rows will be added dynamically by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ✅ END OF PROCESS FLOW MODAL -->
+
+<script>
+    console.log('✅ Script loading started...');
+</script>
+
+<script src="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.js"></script>
+<script src="~/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.js"></script>
+@*<script src="~/Assets/jszip/jszip.min.js"></script>*@
+<script src="~/Assets/DataTable1/JS/DataTable.js"></script>
+@*<script src="~/Assets/Select2/select2.min.js"></script>*@
+<script src="~/Assets/sweetalert/sweetalert2.min.js"></script>
+<script src="~/Assets/pdfdownloader/pdfmake.min.js"></script>
+<script src="~/Assets/pdfdownloader/vfs_fonts.js"></script>
+<!-- ✅ YOUR CUSTOM SCRIPTS (MUST BE LAST) -->
+<script src="~/Assets/Customjs/Static-data.js"></script>
+<script src="~/Assets/Customjs/Operation-break-down-structure.js?var=@DateTime.Now.ToString("yyyyMMddHHmmss")"></script>
+
+<script>
+    console.log('✅ Custom script loaded');
+</script>

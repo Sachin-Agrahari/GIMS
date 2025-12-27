@@ -1,0 +1,18 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+*.dll
+packages/
+GIMS/bin/
+GIMS/obj/
+CommonLogic/bin/
+CommonLogic/obj/
+DataAccess/bin/
+DataAccess/obj/
+EntityClass/bin/
+EntityClass/obj/
+VgemsApi/Vgems_WebApiProject/bin/
+VgemsApi/Vgems_WebApiProject/obj/
+Web.config

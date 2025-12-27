@@ -1,0 +1,106 @@
+﻿
+@{
+    ViewBag.Title = "Print";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div class="container-sm mt-4 m-12">
+    <div class="d-flex justify-content-center">
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <div class="card-header ">
+                    <h4>PRINT MASTER</h4>
+                </div>
+                <div class="card-body">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <lable class="form-label">Print</lable>
+                            <div class="col-md-10">
+                                <input type="text" class="form-control" id="txtPrint" placeholder="Enter Your Print Name" />
+                                <ul id="autocomplete-results" class="autocomplete-list hidden"></ul>
+                            </div>
+                        </div>
+                        <div class="form-group mt-3">
+                            <lable class="form-label">Active</lable>
+                            <div class="col-md-10">
+                                <div class="form-check form-switch mt-2 mx-2">
+                                    <input type="checkbox" class="form-check-input form-control" id="txtActive" />
+                                </div>
+                            </div>
+                            <input type="hidden" id="hdnid" />
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <div class="d-flex justify-content-end text-right">
+                                <input id="btnsubmit" onclick="ManagePrintData()" type="button" value="Save" style="background-color: #12A1D1;" class="btn mx-2 text-white" />
+                                <a href="/Print/ViewPrint" class="btn ml-2 text-white" style="background-color: #12A1D1;">Back</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        var ID = (new URLSearchParams(window.location.search)).get('ID');
+        if (ID != null) {
+            SetPrintData(ID);
+        }
+        else {
+            $('#txtActive').prop('checked', true);
+        }
+    })
+
+    function ManagePrintData() {
+        var Print = $('#txtPrint').val();
+        if (!Print) {
+            $('#txtPrint').focus();
+            return AlertSwal('Please Fill Print Fields !!');
+        }
+        var Active= $('#txtActive').is(':checked') ? 1 : 0;
+        var PrintId = $('#hdnid').val();
+        $.ajax({
+            url: "/Print/ManagePrint",
+            data: { Print: Print, Active: Active, PrintId: PrintId },
+            datatype: "json",
+            success: function (res) {
+                if (res == "Print Inserted SuccessFully !!") {
+                    SavedAlertSwalWitFunction(res, '/Print/ViewPrint');
+                }
+                else if (res == "Print Updated SuccessFully !!") {
+                    SavedAlertSwalWitFunction(res, '/Print/ViewPrint');
+                }
+                else {
+                    AlertSwal(res);
+                }
+            }
+        })
+    }
+
+    function SetPrintData(PrintId) {
+        $.ajax({
+            url: "/Print/SetPrintData",
+            datatype: "JSON",
+            type: "POST",
+            data: { PrintId: PrintId },
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#txtPrint').val(v.Name);
+                    $('#hdnid').val(v.id);
+                    if (v.Active == 1) {
+                        $('#txtActive').prop('checked', true);
+                    }
+                    else {
+                        $('#txtActive').prop('checked', false);
+                    }
+                })
+                $('#btnsubmit').val('Update');
+            }
+        })
+    }
+</script>

@@ -1,0 +1,298 @@
+﻿
+@{
+    ViewBag.Title = "MachineMaster";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    #wait {
+        text-align: center;
+        display: none;
+        width: 200px;
+        height: 89px;
+        border: 0px solid black;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        padding: 2px;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <h4 class="m-0">Machine Master</h4>
+        </div>
+        <div class="card-body col-sm-12 row">
+            <div class="col-sm-12 row ">
+                <div class="col-sm-3">
+                    <label for="txtMachineCode" class="form-label mt-2">Machine Code</label>
+                    <input type="text" disabled class="form-control" id="txtMachineCode" placeholder="Enter Machine Code" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtMachineSrNo" class="form-label mt-2">Machine SrNo</label>
+                    <input type="text" class="form-control" oninput="GetDataWithCondition('txtMachineSrNo','GetMachineSrNo')" id="txtMachineSrNo" placeholder="Enter Machine Serial No" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="ddlcompanycode" class="form-label mt-2">Premises</label>
+                    <select class="form-control" onchange="GetLineData()" id="ddlCompCode"></select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="ddlcompanycode" class="form-label mt-2">Line</label>
+                    <select class="form-control" id="ddlline">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-12 row">
+                <div class="col-sm-3">
+                    <label for="txtMachineType" class="form-label mt-2">Machine Type</label>
+                    <input type="text" class="form-control" oninput="GetDataWithCondition('txtMachineType','GetMachineType')" id="txtMachineType" placeholder="Enter Machine Type" />
+                </div>
+
+                <div class="col-sm-3">
+                    <label for="txtMake" class="form-label mt-2">Make</label>
+                    <input type="text" class="form-control" oninput="GetDataWithCondition('txtMake','GetMachineMake')" @*onblur="HideAutocomplete()"*@ id="txtMake" placeholder="Enter Machine Make" />
+                </div>
+
+                <div class="col-sm-3">
+                    <label for="txtModelNo" class="form-label mt-2">Model No</label>
+                    <input type="text" class="form-control" oninput="GetDataWithCondition('txtModelNo','GetModelNo')" @*onblur="HideAutocomplete()"*@ id="txtModelNo" placeholder="Enter Model No" />
+                </div>
+
+                <div class="col-sm-3 mt-2">
+                    <label class="form-label">Active</label>
+                    <div class="form-check form-switch ps-5">
+                        <input type="checkbox" class="form-check-input form-control" id="txtActive" />
+                    </div>
+                </div>
+                <input type="hidden" id="hdnid" />
+            </div>
+
+            <div class="col-12 mt-4 d-flex justify-content-end">
+                <input id="btnsubmit" type="button" value="Save" onclick="ManageMachineData();" style="background-color: #12A1D1;" class="btn text-white mx-2" />
+                <a href="/ProductionMachine/ViewMachineMaster" style="background-color: #12A1D1;" class="btn text-white">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="wait">
+    <div>
+        <br />
+        <br />
+        <img src='/images/updateProgress.gif' alt="Wait" />
+        <br />
+        Please Wait ...
+    </div>
+</div>
+
+<script>
+    var ApiURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        var Data = urlParams.get("ID");
+        if (Data != null) {
+            SetMachineData(Data);
+        }
+        else {
+            GetCode();
+            GetPremisesData();
+        }
+        $('#txtActive').prop('checked', true);
+    })
+
+    function GetCode() {
+        $.ajax({
+            url: '/ProductionMachine/GetCode',
+            data: {},
+            dataType: "json",
+            type: "POST",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#txtMachineCode').val(v.MachineCode);
+                });
+
+            },
+            error: function (err) {
+                console.error("Error occurred while fetching autocomplete data", err);
+            }
+        });
+    }
+
+    function SetMachineData(Data) {
+        $.ajax({
+            url: '/ProductionMachine/SetMachineData',
+            data: { Data: Data},
+            dataType: "json",
+            type: "POST",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#txtMachineType').val(v.Machine_Type);
+                    $('#txtModelNo').val(v.ModelNo);
+                    $('#txtMake').val(v.Make);
+                    $('#txtMachineSrNo').val(v.MachineSrNo);
+                    $('#txtMachineCode').val(v.MachineCode);
+                    $('#hdnid').val(v.id);
+                    if (v.Active === 1) {
+                        $('#txtActive').prop('checked', true);
+                    } else {
+                        $('#txtActive').prop('checked', false);
+                    }
+                    GetPremisesData(v.CompCode, v.LineId);
+                });
+                $('#btnsubmit').val('Update');
+            },
+            error: function (err) {
+                console.error("Error occurred while fetching autocomplete data", err);
+            }
+        });
+    }
+
+    function GetDataWithCondition(TXTID, Action) {
+        $(".autocomplete-suggestions").remove();
+        var Value = $('#' + TXTID).val();
+            $.ajax({
+                url: '/ProductionMachine/GetAutoCompleteData',
+                data: { Action: Action, Value: Value },
+                dataType: "json",
+                type: "POST",
+                success: function (res) {
+                        var MachineData = [];
+                        var Data = JSON.parse(res);
+                        $.each(Data, function (i, v) {
+                            if (v.NAME) {
+                                MachineData.push(v.NAME);
+                            }
+                        });
+                        $('#' + TXTID).autocomplete({
+                            source: MachineData,
+                            select: function (event, ui) {
+                                console.log("Selected Machine Type: " + ui.item.value);
+                            }
+                        });
+                },
+                error: function (err) {
+                    console.error("Error occurred while fetching autocomplete data", err);
+                }
+            });
+    }
+
+    function GetPremisesData(Selected,SelectedID) {
+        $.ajax({
+            url: ApiURL + '/Premises/BindPremises?Fillter=PROD',
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlCompCode').empty();
+                var Options = '<option value="0">--Please Select--</option>';
+                $.each(data, function (index, item) {
+                    Options += '<option value="' + item.CompCode + '">' + item.N_CompCode + '</option>';
+                });
+                $('#ddlCompCode').append(Options);
+                if (Selected != null && Selected != undefined && Selected !== "") {
+                    $('#ddlCompCode option').each(function () {
+                        if ($(this).val() === Selected) {
+                            $(this).prop('selected', true);
+                        }
+                    });
+                    GetLineData(SelectedID);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.log("Error fetching data: " + error);
+            }
+        });
+    }
+
+    function GetLineData(SelectedID) {
+        var CompCode = $('#ddlCompCode option:Selected').val();
+        $.ajax({
+            url: ApiURL + '/Line/GetLineNo?process=sewing&Compcode=' + CompCode,
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlline').empty();
+                var Options = '<option value="0" >--Please Select--</option>';
+                $.each(data, function (index, item) {
+                    Options += '<option value=' + item.id + ' >' + item.lineNo + '</option>';
+                });
+                $('#ddlline').append(Options);
+                if (SelectedID != null && SelectedID != undefined && SelectedID !== "") {
+                    $('#ddlline').val(SelectedID);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function ManageMachineData() {
+        $('#wait').show();
+        var obj = {
+            MachineCode: $('#txtMachineCode').val(),
+            MachineSrNo: $('#txtMachineSrNo').val(),
+            CompCode: $('#ddlCompCode option:selected').val(),
+            Line: $('#ddlline option:selected').val(),
+            MachineType: $('#txtMachineType').val(),
+            Make: $('#txtMake').val(),
+            ModelNo: $('#txtModelNo').val(),
+            Active: $('#txtActive').is(':checked') ? 1 : 0,
+            MachineID: $('#hdnid').val(),
+        }
+        if (obj.MachineCode == "") {
+            AlertSwal('Please Fill Machine Code')
+            $('#wait').hide();
+            return;
+        }
+        else if (obj.MachineSrNo == ""){
+            AlertSwal('Please Fill MachineSrNo')
+            $('#wait').hide();
+            return;
+        }
+        else if (obj.CompCode == "") {
+            AlertSwal('Please Fill CompCode')
+            $('#wait').hide();
+            return;
+        }
+        else if (obj.MachineType == "") {
+            AlertSwal('Please Fill MachineType')
+            $('#wait').hide();
+            return;
+        }
+        else if (obj.Make == "") {
+            AlertSwal('Please Fill Make')
+            $('#wait').hide();
+            return;
+        }
+        else if (obj.ModelNo == "") {
+            AlertSwal('Please Fill ModelNo')
+            $('#wait').hide();
+            return;
+        }
+        $.ajax({
+            url: "/ProductionMachine/ManageMachineData",
+            datatype: "json",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                $('#wait').hide();
+                if (res == 'Data Saved SuccessFully !!') {
+                    SavedAlertSwalWitFunction(res, '/ProductionMachine/ViewMachineMaster');
+                } else if (res == 'Data Updated SuccessFully !!') {
+                    SavedAlertSwalWitFunction(res, '/ProductionMachine/ViewMachineMaster');
+                }
+                else {
+                    AlertSwal(res)
+                }
+            },
+            error: function (err) {
+                alert("Error: " + err.responseText);
+            }
+        });
+    }
+</script>

@@ -1,0 +1,260 @@
+﻿@model EntityClass.tblShpTrackDetail
+
+@{
+    Layout = null;
+}
+
+@Styles.Render("~/bundles/theme")
+@Styles.Render("~/bundles/DataTable")
+@Styles.Render("~/bundles/ModelPopup")
+@Styles.Render("~/bundles/select2")
+
+@using (Html.BeginForm("Save", "Production", null, FormMethod.Post, new { @id = "frmShpTrackDetail", @name = "frmShpTrackDetail" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container-xl">
+        <section class="content">
+            <!-- Small boxes (Stat box) -->
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="box box-solid box-primary">
+                        <div class="box-header">
+                            <h3 class="box-title">Track Shipment</h3>
+                        </div>
+
+                        <div role="form">
+                            <div class="box-body">
+
+                                <div class="form-group row">
+                                    <div class="col-sm-2">
+                                        @Html.Label("Type", new { @class = "control-label" })
+                                    </div>
+                                    <div class="col-sm-3">
+                                        @Html.DropDownList("ddltype", new List<SelectListItem>
+                                          {
+                                              new SelectListItem { Text = "Full Load", Value = "fullLoad"},
+                                              new SelectListItem { Text = "Air/Domestic Air", Value = "AirDomestic"},
+                                              new SelectListItem { Text = "LTL Concole", Value = "LTLConsole"},
+                                              new SelectListItem { Text = "Rail", Value = "Rail"}
+                                           }, null, new { @class = "form-control", @onchange = "Changetype();" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                    </div>
+                                    <div class="col-sm-4 pull-right ">
+                                        @Html.TextBoxFor(model => model.ChallanNo, new { @class = "form-control col-sm-2", @readonly = "readonly" })
+                                    </div>
+                                    <div class="col-sm-1 pull-right">
+                                        @Html.Label("Challan#", new { @class = "control-label" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    @Html.Label(" ", new { @class = "control-label col-sm-4" })
+                                    @Html.Label("Driver Name", new { @class = "control-label col-sm-2" })
+                                    @Html.Label("Transporter", new { @class = "control-label col-sm-2" })
+                                    @Html.Label("Vehicle No", new { @class = "control-label col-sm-2" })
+                                    @Html.Label("Seal No", new { @class = "control-label col-sm-2" })
+                                </div>
+
+                                @*Full Load*@
+                                <div class="form-group row fullLoad">
+                                    @Html.Label("Fty to Mumbai Port", new { @class = "control-label col-sm-4" })
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.FullLoad_DriverName, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.FullLoad_Transporter, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.FullLoad_VehicleNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.FullLoad_SealNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                </div>
+
+                                @*Air/Domestic Air*@
+                                <div class="form-group row AirDomestic">
+                                    @Html.Label("Fty to AirPort", new { @class = "control-label col-sm-4" })
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Air_FlyToAirport_DriverName, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Air_FlyToAirport_Transporter, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Air_FlyToAirport_VehicleNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Air_FlyToAirport_SealNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row AirDomestic">
+                                    @Html.Label("AirPort to Mumbai Port", new { @class = "control-label col-sm-4" })
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Air_MumbaiPort_DriverName, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Air_MumbaiPort_Transporter, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Air_MumbaiPort_VehicleNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Air_MumbaiPort_SealNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                </div>
+
+                                @*LTL Console*@
+                                <div class="form-group row LTLConsole">
+                                    @Html.Label("Fty to Domestic Transporter Warehouse", new { @class = "control-label col-sm-4" })
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_FlyToAirport_DriverName, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_FlyToAirport_Transporter, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_FlyToAirport_VehicleNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_FlyToAirport_SealNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                </div>
+                                <div class="form-group row LTLConsole">
+                                    @Html.Label("Domestic Transporter warehouse to Mumbai Transporter Warehouse", new { @class = "control-label col-sm-4" })
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_MumbaiTransport_DriverName, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_MumbaiTransport_Transporter, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_MumbaiTransport_VehicleNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_MumbaiTransport_SealNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                </div>
+                                <div class="form-group row LTLConsole">
+                                    @Html.Label("Mumbai Transporter Warehouse to Mumbai Port", new { @class = "control-label col-sm-4" })
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_MumbaiPort_DriverName, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_MumbaiPort_Transporter, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_MumbaiPort_VehicleNo , new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.LTL_MumbaiPort_SealNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                </div>
+
+                                @*Rail*@
+                                <div class="form-group row Rail">
+                                    @Html.Label("Fty to Railway Station", new { @class = "control-label col-sm-4" })
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Rail_FlyToRail_DriverName, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Rail_FlyToRail_Transporter, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Rail_FlyToRail_VehicleNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Rail_FlyToRail_SealNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                </div>
+                                <div class="form-group row Rail">
+                                    @Html.Label("Railway Station to Mumbai Port", new { @class = "control-label col-sm-4" })
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Rail_MumbaiPort_DriverName, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Rail_MumbaiPort_Transporter, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Rail_MumbaiPort_VehicleNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                    <div class="col-sm-2">
+                                        @Html.TextBoxFor(model => model.Rail_MumbaiPort_SealNo, new { @class = "form-control col-sm-2" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col-sm-offset-2 col-sm-4  pull-right">
+                                        <input type="submit" value="Submit" class="btn btn-primary" />
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+}
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+
+<script type="text/javascript">
+
+    var frm = $('#frmShpTrackDetail');
+    frm.on('submit', (function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: frm.attr('action'),
+            type: frm.attr('method'),
+            data: new FormData(this),
+            contentType: false,
+            cache: false,
+            processData: false,
+            success: function (data) {
+                if (data == "Sumitted") {
+
+                    $.sticky('<br/> Save Successfully ', { stickyClass: 'success' });
+                    $(".ui-dialog-titlebar-close").click();
+                    // $('#starkloader').hide();
+                }
+                else if (data.indexOf("Error") >= 0) {
+                    $.sticky('<br/> ! Something is went wrong. <br/> ' + data + '', { stickyClass: 'error' });
+                    //    $('#starkloader').hide();
+                }
+                else {
+                    $.sticky('<br/> Read Warnings Alert.  <br/> <b>' + data + ' <b>', { stickyClass: 'error' });
+                    //  $('#starkloader').hide();
+                }
+            },
+            error: function (data) {
+                $.sticky('<br/> ! Something is went wrong. <br/> <b>Error:<b>' + data + '', { stickyClass: 'error' });
+                $('#starkloader').hide();
+            }
+        });
+    }));
+
+    $(document).ready(function () {
+        Changetype();
+    });
+
+    function Changetype() {
+
+        $(".fullLoad").hide();
+        $(".AirDomestic").hide();
+        $(".LTLConsole").hide();
+        $(".Rail").hide();
+
+        var ddltype = $("#ddltype").find("option:selected").val();
+        $("." + ddltype).show();
+
+
+    }
+</script>

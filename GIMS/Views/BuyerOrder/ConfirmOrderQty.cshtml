@@ -1,0 +1,120 @@
+﻿@model IEnumerable<GIMS.Models.En_BuyerOrder>
+
+@{
+    ViewBag.Title = "Confirm Order Qty";
+    Layout = "";
+}
+
+
+<title>@ViewBag.Title</title>
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/JSDataTable")
+@Scripts.Render("~/bundles/JSModelPopup")
+
+
+
+
+@Styles.Render("~/bundles/theme")
+@Styles.Render("~/bundles/DataTable")
+@Styles.Render("~/bundles/ModelPopup")
+
+
+<section class="content">
+    <!-- Small boxes (Stat box) -->
+    <div class="row">
+        <div class="col-xs-12">
+
+            <div class="box box-solid box-primary">
+                <div class="box-header">
+                    <h3 class="box-title">@ViewBag.Title</h3>
+                </div><!-- /.box-header -->
+                <div class="box-body table-responsive">
+
+                    <div class="margin">
+
+                        <div class="streaming-table">
+                            <span id="found" class="label label-info"></span>
+
+
+                            <table class="display nowrap dataTable no-footer">
+                                <tr>
+                                     <th>
+                                        @Html.DisplayNameFor(model => model.Buyer)
+                                    </th>
+                                
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.StyleNO)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Key_number)
+                                    </th>
+
+                                    <th style="text-align:right;">
+                                        Total Qty
+                                    </th>
+                                    <th style="text-align:right;">
+                                        Projected Qty
+                                    </th>
+                                    <th style="text-align:right;">
+                                        Confirm Qty
+                                    </th>
+                                    <th style="text-align:right;">
+                                        Cancelled Qty
+                                    </th>
+
+                                </tr>
+
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                    
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Buyer)
+                                        </td>
+                                   
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.StyleNO)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Key_number)
+                                        </td>
+
+                                        <td>
+                                            @Html.TextBoxFor(modelItem => item.TotalQty, new { @disabled = "true", @class = "pmtallocated pull-right", @dir = "rtl" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(modelItem => item.Projected_Qty, new { @class = "pmtallocated pull-right", @dir = "rtl" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(modelItem => item.UnShipped_Qty, new { @class = "pmtallocated pull-right", @dir = "rtl" })
+
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(modelItem => item.Cancelled_Qty, new { @class = "pmtallocated pull-right", @dir = "rtl" })
+                                        </td>
+                                    </tr>
+                                }
+
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="box-footer">
+                
+                <a href="/UserPersonalInfo/Create" class="btn btn-primary">Update</a>
+
+                <a class="btn btn-primary" href="/PendingActivityDetail/ProjectedOrders">Back to List</a>
+            </div>
+          
+        </div>
+    </div>
+</section>
+
+
+
+
+

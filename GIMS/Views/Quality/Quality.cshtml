@@ -1,0 +1,121 @@
+﻿
+@{
+    ViewBag.Title = "Quality";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <h4 class="m-0">Quality Master</h4>
+        </div>
+        <div class="card-body col-sm-12 row">
+            <div class="col-sm-12 row ">
+                <div class="col-sm-3">
+                    <label for="ddlFabric" class="form-label mt-2">Fabric</label>
+                    <select class="form-select" id="ddlFabric">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtQuality" class="form-label mt-2">Quality</label>
+                    <input type="text" class="form-control" id="txtQuality" placeholder="Enter Quality" />
+                </div>
+                
+                <input type="hidden" id="hdnId" />
+                <div class="col-sm-3">
+                    <label for="txtDescription" class="form-label mt-2">Description</label>
+                    <input type="text" class="form-control" id="txtDescription" placeholder="Enter Description" />
+                </div>
+            </div>
+            <div class="col-12 mt-4 d-flex justify-content-end">
+                <input id="btnsubmit" type="button" value="Save" onclick="ManageQualityData()"  style="background-color: #12A1D1;" class="btn text-white mx-2" />
+                <a href="/Quality/ViewQuality" style="background-color: #12A1D1;" class="btn text-white">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        var QualityID = (new URLSearchParams(window.location.search)).get('ID');
+        if (QualityID != null) {
+            SetQualityData(QualityID);
+        }
+        else {
+            GetFabric();
+        }
+        $('#ddlFabric').select2();
+    })
+
+    function GetFabric(Selected) {
+        $.ajax({
+            url: "/Quality/GetFabric",
+            type: "Post",
+            datatype: "Json",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlFabric').empty();
+                var Options = '<option value="0" >--Please Select--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.id + ' >' + v.FABRIC + '</option>';
+                })
+                $('#ddlFabric').append(Options);
+                if (Selected != null && Selected != undefined && Selected != "") {
+                    $('#ddlFabric').val(Selected);
+                }
+            }
+            
+        })
+    }
+
+    function ManageQualityData() {
+        var Validate = $('#txtQuality').val();
+        if (!Validate) {
+            $('#txtQuality').focus();
+            return AlertSwal('Please Fill  Fields !!');
+        }
+        var obj = {
+            Fabric: $('#ddlFabric option:selected').val(),
+            Quality: $('#txtQuality').val(),
+            Description: $('#txtDescription').val(),
+            QualityId: $('#hdnId').val(),
+        }
+        $.ajax({
+            url: "/Quality/ManageQualityData",
+            datatype: "json",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                if (res == 'Quality Inserted SuccessFuly !!') {
+                    SavedAlertSwalWitFunction(res, '/Quality/ViewQuality');
+                } else if (res == 'Quality Updated SuccessFuly !!') {
+                    SavedAlertSwalWitFunction(res, '/Quality/ViewQuality');
+                }
+                else {
+                    AlertSwal(res)
+                }
+            }
+        })
+    }
+
+    function SetQualityData(QualityID) {
+        $.ajax({
+            url: "/Quality/SetQualityData",
+            datatype: "JSON",
+            type: "POST",
+            data: { QualityID: QualityID},
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#txtQuality').val(v.QUALITY);
+                    $('#txtDescription').val(v.Description);
+                    $('#hdnId').val(v.Id);
+                    GetFabric(v.FABRIC);
+                })
+                $('#btnsubmit').val('Update');
+            }
+        })
+    }
+
+</script>

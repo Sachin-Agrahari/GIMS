@@ -1,0 +1,127 @@
+﻿
+@{
+    ViewBag.Title = "TypeMaster";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <h4 class="m-0">Type Master</h4>
+        </div>
+        <div class="card-body col-sm-12 row">
+            <div class="col-sm-12 row ">
+                <div class="col-sm-3">
+                    <label for="ddlAccessory" class="form-label mt-2">Accessory</label>
+                    <select class="form-control" id="ddlAccessory">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtType" class="form-label mt-2">Type</label>
+                    <input type="text" class="form-control" id="txtType" placeholder="Enter Type" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtAliasName" class="form-label mt-2">Alias Name</label>
+                    <input type="text" class="form-control" id="txtAliasName" placeholder="Enter Alias Name" />
+                </div>
+            </div>
+            <div class="col-12 mt-4 d-flex justify-content-end">
+                <input type="hidden" id="hdnId" />
+                <input id="btnsubmit" type="button" value="Save" onclick="ManageType()" style="background-color: #12A1D1;" class="btn text-white mx-2" />
+                <a href="/TypeMaster/ViewTypeMaster" style="background-color: #12A1D1;" class="btn text-white">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        $('#ddlAccessory').select2();
+        var TypeID = (new URLSearchParams(window.location.search)).get('ID');
+        if (TypeID != null) {
+            SetType(TypeID);
+        }
+        else {
+            GetAccessoryData();
+        }
+       
+       
+    })
+
+    function GetAccessoryData(SelectedValue) {
+        $.ajax({
+            url: "/TypeMaster/GetAccessoryData",
+            datatype: "json",
+            type: "POST",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlAccessory').empty();
+                var options = '<option value="0">--Please Select--</option>';
+                $.each(Data, function (i, v) {
+                    options += '<option value="' + v.ID + '">' + v.ACCESSORY + '</option>';
+                });
+                $('#ddlAccessory').append(options);
+                if (SelectedValue != null && SelectedValue != undefined && SelectedValue != "") {
+                    $('#ddlAccessory').val(SelectedValue);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Request failed: ' + error);
+            }
+        });
+    }
+
+    function ManageType() {
+        var Validate = $('#txtType').val();
+
+        if (!Validate) {
+            $('#txtType').focus();
+            return AlertSwal('Please Fill Type Fields !!');
+        }
+
+        var obj = {
+            Accessory: $('#ddlAccessory option:selected').val(),
+            Type: Validate,
+            AliasName: $('#txtAliasName').val(),
+            TypeID: $('#hdnId').val()
+        };
+
+        $.ajax({
+            url: "/TypeMaster/ManageType",
+            datatype: "json",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                if (res === 'Type Inserted Successfully !!' || res === 'Record Updated Successfully !!') {
+                    SavedAlertSwalWitFunction(res, '/TypeMaster/ViewTypeMaster');
+                } else {
+                    AlertSwal(res);
+                }
+            }
+        });
+    }
+
+
+    function SetType(TypeID) {
+        $.ajax({
+            url: "/TypeMaster/SetType",
+            dataType: "json", 
+            type: "POST",
+            data: { TypeID: TypeID},
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i,v) {
+                    $('#txtType').val(v.TYPE);
+                    $('#txtAliasName').val(v.alias_name);
+                    $('#hdnId').val(v.id);
+                    GetAccessoryData(v.ACCESSORY);
+                })
+                $('#btnsubmit').val('Update');
+            }
+        })
+    }
+
+</script>

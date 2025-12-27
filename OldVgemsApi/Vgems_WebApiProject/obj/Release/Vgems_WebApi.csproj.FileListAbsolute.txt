@@ -1,0 +1,577 @@
+D:\TFS\VgemsApi\WebApiSampleProject\bin\WebApiSampleProject.dll.config
+D:\TFS\VgemsApi\WebApiSampleProject\bin\WebApiSampleProject.dll
+D:\TFS\VgemsApi\WebApiSampleProject\bin\WebApiSampleProject.pdb
+D:\TFS\VgemsApi\WebApiSampleProject\bin\Newtonsoft.Json.dll
+D:\TFS\VgemsApi\WebApiSampleProject\bin\System.Net.Http.Formatting.dll
+D:\TFS\VgemsApi\WebApiSampleProject\bin\System.Web.Http.dll
+D:\TFS\VgemsApi\WebApiSampleProject\bin\System.Web.Http.WebHost.dll
+D:\TFS\VgemsApi\WebApiSampleProject\bin\Newtonsoft.Json.xml
+D:\TFS\VgemsApi\WebApiSampleProject\bin\System.Net.Http.Formatting.xml
+D:\TFS\VgemsApi\WebApiSampleProject\bin\System.Web.Http.xml
+D:\TFS\VgemsApi\WebApiSampleProject\bin\System.Web.Http.WebHost.xml
+D:\TFS\VgemsApi\WebApiSampleProject\obj\Release\WebApiSampleProject.dll
+D:\TFS\VgemsApi\WebApiSampleProject\obj\Release\WebApiSampleProject.pdb
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojResolveAssemblyReference.cache
+D:\TFS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.ApplicationBlocks.Data.dll
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojResolveAssemblyReference.cache
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+D:\WorkSpace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Web.Infrastructure.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\WebGrease.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.pdb
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.xml
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\de\System.Spatial.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\es\System.Spatial.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\fr\System.Spatial.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\it\System.Spatial.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ja\System.Spatial.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ko\System.Spatial.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\ru\System.Spatial.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\System.Spatial.resources.dll
+D:\TFS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Web.Infrastructure.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\WebGrease.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.pdb
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\System.Spatial.resources.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojResolveAssemblyReference.cache
+D:\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+D:\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Web.Infrastructure.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\WebGrease.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.pdb
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\System.Spatial.resources.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojResolveAssemblyReference.cache
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+E:\Deepak Data\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Web.Infrastructure.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\WebGrease.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.pdb
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\de\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\es\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\fr\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\it\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ja\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ko\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\ru\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\System.Spatial.resources.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojResolveAssemblyReference.cache
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+E:\Deepak Data\Projects\Workplace\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Web.Infrastructure.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\WebGrease.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.pdb
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\System.Spatial.resources.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojResolveAssemblyReference.cache
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+D:\Projects\TFS_WorkSpace\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Web.Infrastructure.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\WebGrease.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.pdb
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\System.Spatial.resources.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojAssemblyReference.cache
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csproj.CoreCompileInputs.cache
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csproj.CopyComplete
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+D:\git\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Web.Infrastructure.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\WebGrease.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.pdb
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\System.Spatial.resources.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojAssemblyReference.cache
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csproj.CoreCompileInputs.cache
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csproj.CopyComplete
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+E:\BackUp\77\2023\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll.config
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Vgems_WebApi.pdb
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\CommonLogic.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\DataAccess.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityClass.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Web.Infrastructure.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\WebGrease.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\CommonLogic.pdb
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\DataAccess.pdb
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\DataAccess.dll.config
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityClass.pdb
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Antlr3.Runtime.pdb
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\EntityFramework.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.Edm.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Microsoft.Data.OData.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Spatial.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Helpers.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Mvc.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Optimization.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Razor.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Deployment.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.WebPages.Razor.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\Newtonsoft.Json.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Net.Http.Formatting.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\System.Web.Http.WebHost.xml
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\de\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\es\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\fr\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\it\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ja\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ko\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\ru\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hans\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\bin\zh-Hant\System.Spatial.resources.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csprojAssemblyReference.cache
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csproj.CoreCompileInputs.cache
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.csproj.CopyComplete
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.dll
+D:\Deepak Projects\GIMS\VgemsApi\Vgems_WebApiProject\obj\Release\Vgems_WebApi.pdb

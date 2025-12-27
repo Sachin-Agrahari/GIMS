@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/jquery-ui.css">
+    <link rel="stylesheet" href="../../Font awesome/fontawesome-free-6.4.2-web/css/all.css">
+    <link rel="stylesheet" href="/Bundle_JS/utils//DropDownCombo/dropDownCombo.css">
+    <link rel="stylesheet" href="/Bundle_JS/Pages/Style_Catalogue/Catalogue.css">
+</head>
+
+<body>
+
+    <main class="catalogue-main_container container-fluid">
+        <div class="row postion-relative">
+            <div class="catalogue-side_bar-hold-btn" id="side-menu-hold-btn">
+                <div class="catalogue-menu-opened " id="hold-opened-icon">
+                    <img src="./assets/left.png" alt="">
+                </div>
+                <div class="catalogue-menu-closed d-none" id="hold-closed-icon">
+                    <img src="./assets/right.png" alt="">
+                </div>
+            </div>
+
+            <!--siderbar for web-->
+
+            <aside class="catalogue-side_bar opened col-lg-2" id="side-bar_nav">
+                <button type="button" class="action-btn close-btn" id="mobile-menu-close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="catalogue-side_bar-opened-nav" id="opened-nav-menu">
+                    <div class="side_bar-items">
+                        <label for="catalogue-category">Catalogue Category</label>
+                        <input type="text" id="catalogue-category">
+                    </div>
+                    <div class="catalogue-filter_list">
+                        <!-- filter will be shown according to Category -->
+                        <!-- for style Category -->
+                        <div class="catalogue-style-filter">
+                            <div class="d-flex justify-content-between">
+                                <h6 id="catalogue-filter-title">Style Filters</h2>
+                            </div>
+
+                            <div class="style-filter">
+                                <label for="status-filter">Status :</label>
+                                <input type="text" id="status-filter">
+                            </div>
+                            <div class="style-filter">
+                                <label for="from-date-filter">From Date : </label>
+                                <input type="text" class="filter-date" id="from-date-filter">
+                            </div>
+                            <div class="style-filter">
+                                <label for="to-date-filter">To Date : </label>
+                                <input type="text" class="filter-date" id="to-date-filter">
+                            </div>
+                            <div class="fabric-filter">
+                                <label for="fab_Type-filter">Type : </label>
+                                <input type="text" class="filter-date" id="fab_Type-filter">
+                            </div>
+
+                            <div class="fabric-filter">
+                                <label for="fabric_filter-check">Advance Filter :</label>
+                                <input type="checkbox" id="fabric_filter-check">
+                                <div class="catalogue-fab_sub-filter" id="fab_sub-filter1">
+                                    <div>
+                                        <label for="">Quantity</label>
+                                        <input class="fab_sub-radio" type="radio" name="fab_filter" value="qty">
+                                    </div>
+                                    <div>
+                                        <label for="">Date</label>
+                                        <input class="fab_sub-radio" type="radio" name="fab_filter" value="date">
+                                    </div>
+                                </div>
+
+                                <div id="fab_sub-conditional-box">
+                                    <div>
+                                        <label class="fab_sub-filter-title" for="sub_qty-Conditional">Choose Condition :</label>
+                                        <input type="text" id="sub_qty-Conditional">
+                                    </div>
+                                    <input class="fab_sub-filter-search" type="text" placeholder="Enter Qty" id="qty-search-filter">
+                                    <input class="fab_sub-filter-search" type="text" placeholder="Enter Date" id="date-search-filter">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="unit-filter">Premises : </label>
+                                <input type="text" id="unit-filter">
+                            </div>
+                            <div>
+                                <label for="buyer-filter">Buyer :  </label>
+                                <input type="text" id="buyer-filter">
+                            </div>
+                            <div class="style-filter">
+                                <label for="desc-filter">Description : </label>
+                                <input type="text" id="desc-filter">
+                            </div>
+
+                            <div class="fabric-filter">
+                                <label for="fabric_name-filter">Fabric Name :</label>
+                                <input type="text" id="fabric_name-filter">
+                            </div>
+                            <div class="fabric-filter">
+                                <label for="color_name-filter">Color Name :</label>
+                                <input type="text" id="color_name-filter">
+                            </div>
+                            <div class="fabric-filter">
+                                <label for="print_name-filter">Print Name :</label>
+                                <input type="text" id="print_name-filter">
+                            </div>
+                            <div class="fabric-filter">
+                                <label for="quality_name-filter">Quality Name :</label>
+                                <input type="text" id="quality_name-filter">
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="catalogue-side_bar-closed-nav d-none" id="closed-nav-menu">
+                    <div class="catalogue-side_bar-closed-nav-items-container">
+                        <span class="catalogue-side_bar-closed-nav-items"><img src="./assets/layer.png" alt=""></span>
+                        <span class="catalogue-side_bar-closed-nav-items">
+                            <img src="./assets/calendar.png"
+                                 alt="">
+                        </span>
+                        <span class="catalogue-side_bar-closed-nav-items"><img src="./assets/filter.png" alt=""></span>
+                        <span class="catalogue-side_bar-closed-nav-items"><img src="./assets/laundry.png" alt=""></span>
+                        <span class="catalogue-side_bar-closed-nav-items"><img src="./assets/boxes.png" alt=""></span>
+                    </div>
+                </div>
+
+            </aside>
+            <!--siderbar for web-->
+            <section class="catalogue-items_container col-lg-10" id="catalogue-items_section">
+                <div class="catalogue-action-box gap-1" id="catalogue-action-container">
+                    <button class="action-btn menu-btn" type="button" id="mobile-menu-open-btn">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="action-btn" type="button" id="addInNotfBtn"> Add notification</button>
+                    <button class="action-btn" type="button" id="previewSelectedItem"> Preview selected item</button>
+                </div>
+                <div id="catalogue-items-box">
+
+                </div>
+            </section>
+
+            <div class="zoomed-image-container d-none" id="zoomed-img-container">
+                <img src=""
+                     alt="" id="zoomed-img">
+                <img src="./assets/multiply.png" alt="" id="close-zoomed-image">
+
+                <div class="zoomed-style-detail" id="zoomed-style-detail-container">
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="selectedStylePreviewContainer " id="selectedPreviewContainer">
+        <iframe src="./PrintableCatalogue.html" name="printable-page" id="printable-iframe"></iframe>
+        <iframe src="" name="selectedStylePreview" id="selectedStylePreview"></iframe>
+        <span class="selectedPreviewCloseBtn" id="selectedPrevCloseBtn"><img src="assets/multiply.png"></span>
+    </div>
+
+
+    <script src="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.js"></script>
+    <script src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+    <script src="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery-ui.min.js"></script>
+    <script src="Catalogue.js" type="module"></script>
+
+</body>
+
+</html>

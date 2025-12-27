@@ -1,0 +1,17 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+
+.ui-widget-header{
+  background-color: white;
+  box-shadow: 1px 0px 5px rgb(206, 206, 206);
+}
+
+.ui-button{
+  background: rgb(255, 255, 255);
+  border-radius: 50%;
+
+}

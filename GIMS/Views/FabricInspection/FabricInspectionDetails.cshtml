@@ -1,0 +1,90 @@
+﻿
+@{
+    ViewBag.Title = "FabricInspectionDetails";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <div class="row align-items-center">
+                <div class="col-md-5 col-12 mb-2 mb-md-0">
+                    <h4 class="m-0">Fabric Report Details</h4>
+                </div>
+                <div class="col-md-3 col-12 d-flex align-items-center">
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive mt-2">
+                <div style="max-height: 500px; overflow-y: auto;">
+                    <table id="Tbl_MarkerDetails" class="table table-bordered table-striped table-hover mt-2" style="border-collapse: collapse; table-layout: auto; ">
+                        <thead style="position: sticky; top: 0; background: white; z-index: 1; vertical-align:top;">
+                            <tr>
+                                <th>Style No-Marker No-Layer No</th>
+                                <th>No Of Plies</th>
+                                <th>Fabric Used</th>
+                                <th>Quantity</th>
+                                <th>Avg</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Tbody_Tbl_MarkerDetails"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var KeyNo = new URLSearchParams(window.location.search).get('KeyNo');
+
+    $(document).ready(function () {
+        if (KeyNo != null && KeyNo) {
+            SetFabricInspectionDetails(KeyNo);
+        }
+    })
+
+    function SetFabricInspectionDetails() {
+        $.ajax({
+            url: "/FabricInspection/GetFabricInspectionDetails",
+            data: { KeyNo: KeyNo },
+            type: "GET",
+            dataType: "JSON",
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#Tbody_Tbl_MarkerDetails').empty();
+                var tbodyrows = "";
+                $.each(Data, function (i, v) {
+                    tbodyrows += `<tr id="RowID_${i}" >
+                                    <td><label id="lbl_${i}" >${v.StyleHeadLayerNo}</label></td>
+                                    <td><label id="lbl_${i}" >${v.NoOfPlies || ''}</label></td>
+                                    <td><label id="lbl_${i}" >${v.FabricUsed || ''}</label></td>
+                                    <td><label id="lbl_${i}" >${v.TotalQuantity || ''}</label></td>
+                                    <td><label id="lbl_${i}" >${v.AvgQuantity || ''}</label></td>
+                                    <td><a href="#" class="btn btn-sm btn-danger" onclick="PrintReportLayerWise('${v.Ch_Ord_No}','${v.MarkerNo}','${v.LayerNo}')">View</a></td>
+                                  </tr>`
+                })
+                $('#Tbody_Tbl_MarkerDetails').append(tbodyrows);
+            }
+        })
+    }
+
+
+    async function PrintReportLayerWise(ChallanNo, HeadID, LayerNo) {
+        //GetPrintData(LayerNo, ChalanNo, HeadID);
+
+        var strReport = ""
+        strReport = await PrintCuttingReport(ChallanNo, HeadID, LayerNo);
+        $("#divCuttingReport").append(strReport);
+        await printSection("divCuttingReport");
+
+        $('#divCuttingReport').empty();
+
+    }
+
+</script>

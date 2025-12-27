@@ -1,0 +1,362 @@
+﻿body {
+}
+
+.lblTnaGen {
+    font-family: Calibri;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.DDLOp {
+    border: 1px solid Grey;
+}
+
+.txtTna {
+    border: 1px solid Grey;
+}
+
+
+.TextNormal {
+    font-family: Arial;
+    font-size: 12px;
+    text-decoration: none;
+    width: 100px;
+    text-align: left;
+    border: 1px solid #a79f9f;
+    height: 20px;
+}
+
+
+.TextBoxGrid {
+    font-family: Arial;
+    font-size: 12px;
+    text-decoration: none;
+    width: 100%;
+    text-align: right;
+    border: 1px solid #a6c9e2;
+    height: 16px;
+}
+
+.ButtonNormal {
+    background: #3498db;
+    border-radius: 6px;
+    font-family: Arial;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+    width: 56px;
+    height: 34px;
+}
+
+
+.BtnActive {
+    background: #ff6a00;
+    border-radius: 6px;
+    font-family: Arial;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+    width: 56px;
+    height: 34px;
+}
+
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #a79f9f;
+    width: 120px;
+    height: 18px;
+    height: 20px;
+}
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 99px;
+        padding: 0px;
+        font-size: 12px;
+        border: none;
+        height: 21px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 12px;
+        border: none;
+        width: 120px;
+        font-family: Calibri;
+        margin: 0;
+        height: 20px;
+    }
+
+
+
+
+label.custom-select {
+    position: relative;
+    display: inline-block;
+}
+
+.custom-select select {
+    border-style: solid;
+    height: 22px;
+    font-size: 13px;
+    padding-top: 0px;
+    border: 1px solid #a79f9f;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-select .txtUnit {
+    border-style: solid;
+    height: 22px;
+    font-size: 13px;
+    padding-top: 0px;
+    border: 1px solid #a79f9f;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-select:after {
+    content: "▼";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    font-size: 55%;
+    line-height: 23px;
+    padding: 0 5.5px;
+    background: #3498db;
+    color: white;
+    pointer-events: none;
+    -webkit-border-radius: 0 6px 6px 0;
+    -moz-border-radius: 0 6px 6px 0;
+    border-radius: 0 0px 0px 0;
+}
+
+.tableshadow {
+    box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -webkit-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -moz-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -o-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+}
+
+#wait {
+    text-align: center;
+    display: none;
+    width: 200px;
+    height: 89px;
+    border: 0px solid black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 2px;
+}
+
+
+.TblStyle > thead > tr > th,
+.TblStyle > tbody > tr > th,
+.TblStyle > tfoot > tr > th,
+.TblStyle > thead > tr > td,
+.TblStyle > tbody > tr > td,
+.TblStyle > tfoot > tr > td {
+    border-top: 1px solid #f4f4f4;
+    border: 1px solid gray;
+}
+
+.TblStyle > thead > tr > th {
+    border-bottom: 2px solid #f4f4f4;
+}
+
+.TblStyle tr td .progress {
+    margin-top: 5px;
+}
+
+.TblStyle-bordered {
+    border: 1px solid #f4f4f4;
+}
+
+    .TblStyle-bordered > thead > tr > th,
+    .TblStyle-bordered > tbody > tr > th,
+    .TblStyle-bordered > tfoot > tr > th,
+    .TblStyle-bordered > thead > tr > td,
+    .TblStyle-bordered > tbody > tr > td,
+    .TblStyle-bordered > tfoot > tr > td {
+        border: 1px solid #f4f4f4;
+    }
+
+    .TblStyle-bordered > thead > tr > th,
+    .TblStyle-bordered > thead > tr > td {
+        border-bottom-width: 2px;
+    }
+
+.TblStyle.no-border,
+.TblStyle.no-border td,
+.TblStyle.no-border th {
+    border: 0;
+}
+/* .text-center in TblStyles */
+TblStyle.text-center,
+TblStyle.text-center td,
+TblStyle.text-center th {
+    text-align: center;
+}
+
+.TblStyle.align th {
+    text-align: left;
+}
+
+.TblStyle.align td {
+    text-align: right;
+}
+
+#DivBigRemarks {
+    position: absolute;
+    width: 425px !important;
+    padding-bottom: 2%;
+    z-index: 100;
+    margin-top: 0px;
+    margin-left: -383px !important;
+    height: 148px;
+}
+
+select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #CCC;
+    width: 120px;
+    height: 18px;
+    height: 24px;
+}
+
+
+
+.MainDdl {
+    width: 183px;
+    height: 200px;
+    /*overflow: auto;*/
+    border-radius: 0px;
+    border: 1px solid #6bbad7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 0px #6bbad7;
+    background-color: white;
+    position: absolute;
+    margin-top: -3px;
+    /*z-index:1;*/
+}
+
+.select-editable select {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    font-size: 14px;
+    border: none;
+    width: 120px;
+    margin: 0;
+    height: 20px;
+}
+
+.select-editable input {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 113px;
+    padding: 0px;
+    font-size: 12px;
+    /*border: none;*/
+    height: 20px;
+}
+
+    .select-editable select:focus, .select-editable input:focus {
+        outline: none;
+    }
+
+
+body {
+    font-family: "Lato", sans-serif;
+}
+
+/* Style the tab */
+.DvTab {
+    overflow: hidden;
+    border: 1px solid #ccc;
+    /*background-color: #f1f1f1;*/
+    width: 492px;
+}
+
+    /* Style the links inside the tab */
+    .DvTab a {
+        float: left;
+        display: block;
+        color: black;
+        text-align: center;
+        padding: 10px 20px;
+        text-decoration: none;
+        transition: 0.3s;
+        font-size: 13px;
+    }
+
+        /* Change background color of links on hover */
+        .DvTab a:hover {
+            background-color: #ddd;
+        }
+
+        /* Create an active/current tablink class */
+        .DvTab a:focus, .active {
+            background-color: #ccc;
+        }
+
+.DvTabactive {
+    /*background-color: #ccc;*/
+    background-color: #579DCC;
+}
+
+.DvTabDeactive {
+    background-color: #ccc;
+}
+
+
+/* Style the tab content */
+.tabcontent {
+    /*padding: 6px 12px;*/
+    -webkit-animation: fadeEffect 1s;
+    animation: fadeEffect 1s;
+}
+
+/* Fade in tabs */
+@-webkit-keyframes fadeEffect {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeEffect {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+.ui-th-column, .ui-jqgrid .ui-jqgrid-htable th.ui-th-column {
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: left !important;
+    border-top: 0px none;
+    border-bottom: 0px none;
+}
+#GrdIssueChallan_TotalRequired,#GrdIssueChallan_AlreadyIssue,#GrdIssueChallan_BalQty,#GrdIssueChallan_CurrQty{
+     text-align: right !important;
+}

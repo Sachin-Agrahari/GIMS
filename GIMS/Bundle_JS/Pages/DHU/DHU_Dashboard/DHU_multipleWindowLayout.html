@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="../../../Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../../../Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="../../_Layout/menu.css" />
+    <link
+      rel="stylesheet"
+      href="../../../Font awesome/fontawesome-free-6.4.2-web/css/all.css"
+    />
+    <link rel="stylesheet" href="../../../Bootstrap/Select2/select2.min.css" />
+  
+   
+
+
+    <style>
+      *,
+      *::after,
+      *::before {
+        padding: 0;
+        margin: 0;
+      }
+      body {
+        height: 100%;
+        width: 100%;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+        transition: all .3s ease;
+        /* background-color: #1b7fb5; */
+      }
+
+      .page-topbar {
+        height: 3rem;
+        /* width: 100%; */
+        color: "white";
+        top: 0;
+        left: 0;
+        z-index: 400 !important;
+        /* position: absolute; */
+      }
+      
+      
+      iframe {
+        height: 45dvh;
+        width: 100%;
+        /* padding-top: .3rem; */
+        border-radius: 10px;
+      }
+
+
+      
+      #multipleParentWindowContainer > div{
+        
+        border: 1px solid rgb(255, 183, 28);
+      }
+      .select2 {
+        font-size: 0.7rem !important;
+        padding: 0 !important;
+        margin-left: 1rem !important;
+        width: 75% !important;
+      }
+
+      .select2 span {
+        padding: 0 !important;
+        font-size: 0.75rem !important;
+      }
+
+      .select2-container--default
+        .select2-selection--multiple
+        .select2-selection__choice {
+        background-color: rgb(74, 116, 206) !important;
+        color: white !important;
+        font-weight: 600 !important;
+        font-size: .7rem !important;
+      }
+      .select2-container--default
+        .select2-selection--multiple
+        .select2-selection__choice__remove {
+        color: white !important;
+      }
+      .windowcontainer.row > *{
+        padding-left:  0 !important;
+        padding-right:  0 !important;
+      }
+
+    
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row p-0 d-flex align-items-center bg-dark page-topbar" >
+        <div class="col-md-9 col-lg-9 col-xl-9 p-0">
+          <select
+            class="select2"
+            multiple="multiple"
+            data-placeholder="Select a State"
+            id="selectLineLayout"
+          ></select>
+        </div>
+        <div class=" col-md-1 col-lg-1 col-xl-1"></div>
+        <div class="col-md-2 col-lg-2 d-xl-2 text-white ">
+          <div
+            class="col-lg-12 col-md-12 col-sm-12 col-12 text-start my-1 d-none justify-content-end"
+            id="timerInputBox"
+          >
+            <input
+              class="border-0 rounded-1 outline-0 col-lg-12 col-md-6 col-sm-6 px-3"
+              placeholder="Timer"
+              id="timerInput"
+            />
+          </div>
+          <div
+            class="col-lg-12 col-md-12 col-sm-12 col-12 d-flex align-items-center justify-content-between"
+            id="timerDataBox"
+          >
+            <div
+              class="col-lg-11 col-md-11 col-sm-11 col-11 text-end fw-bold"
+              style="font-size: 0.8rem"
+              id="refreshTimerItem"
+            ></div>
+            
+            <div
+              class="col-lg-1 col-md-1 col-sm-1 col-1 text-end cursor-pointer"
+              style="cursor: pointer"
+            >
+              <i class="fa-regular fa-clock"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="windowcontainer row " id="multipleParentWindowContainer"></div>
+    </div>
+
+    <script src="../../../Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script
+      type="text/javascript"
+      src="../../../Bootstrap/jquery/jquery-3.7.1.min.js"
+    ></script>
+    <script src="../../../Bootstrap/Select2/select2.min.js"></script> 
+    <script src="./DHU_multipleWindowLayout.js" type="module"></script>
+    
+    <script type="module">
+      import fetchingDataCompCode from "./DHU_multipleWindowLayout.js"
+    fetchingDataCompCode("GG236", "2024-02-16")
+
+    </script>
+    
+  </body>
+</html>

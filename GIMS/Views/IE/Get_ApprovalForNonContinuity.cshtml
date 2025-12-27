@@ -1,0 +1,216 @@
+﻿@{
+    Layout = null;
+}
+
+@Styles.Render("~/bundles/theme")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/jquery")
+
+<script src="/JS/CommnUserControl/jquery-1.7.2.js" type="text/javascript"></script>
+<link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+<script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>
+<script src="/JS/CommnUserControl/grid.locale-en.js" type="text/javascript"></script>
+<script src="/JS/CommnUserControl/jquery.jqGrid.min.js" type="text/javascript"></script>
+<link href="/JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />
+
+<style>
+    .ui-jqgrid .ui-jqgrid-htable th div {
+        overflow: hidden;
+        position: relative;
+        height: 40px;
+    }
+</style>
+
+<div id="Dv_Plan">
+    <div class="form-group text-right  col-md-12">
+        <button id="BtnSavePlanEntry" class="btn btn-primary">Save</button>
+
+    </div>
+    <div class="form-group col-md-12">
+        <table id="Grd_PlanList"></table>
+        <div id="pager"></div>
+    </div>
+</div>
+
+<style>
+    #Dv_Plan, thead {
+        font: 12px/21px "HelveticaNeue","Helvetica Neue",Helvetica,Arial,sans-serif;
+        font-weight: normal;
+        font-size: 12px;
+        font-family: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    td {
+        white-space: normal !important;
+        font-size: 12px;
+    }
+</style>
+<script>
+    var MailURL = "/IE";
+
+    $(function () {
+        PlanListGrid();
+
+        $("#BtnSavePlanEntry").click(function () {
+
+
+            var GridJdata = new Array();
+
+            var idDetails = $("#Grd_PlanList").getDataIDs();
+
+            var Arrindex = 0;
+            for (var j = 0; j < idDetails.length; j++) {
+                var CurrRow = j + 1;
+
+                var Id = $('#Grd_PlanList').jqGrid('getCell', CurrRow, 'Id');
+                var PlanPCS = $("#txtPlanPCS-" + CurrRow).val();
+                //var Eff = $("#txtEff-" + CurrRow).find("option:selected").val();
+                var Eff = $("#txtEff-" + CurrRow).val();
+                var Reason = $("#txtReason-" + CurrRow).val();
+
+                if (Eff == "" || Eff == "0") {
+                    alert("Eff Can't be Blank");
+                    return;
+                }
+
+                if (PlanPCS == "" || PlanPCS == "0") {
+                    alert("Plan PCS Can't be Blank");
+                    return;
+                }
+
+                if (Reason == "" || Reason == "0") {
+                    alert("Enter Reason");
+                    return;
+                }
+
+                if ($('#ckb-' + CurrRow).is(":checked") == true) {
+                    GridJdata[Arrindex] = {
+                        "Id": Id
+                        , "PlanQty": PlanPCS
+                        , "Eff": Eff
+                        , "Reason": Reason
+                    }
+
+                    Arrindex += 1;
+                }
+            }
+
+
+            $.ajax({
+                type: 'POST',
+                url: "/IE/ApprovedProductionBreak",
+                data: "{Manual_Plan:" + JSON.stringify(GridJdata) + "}",
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                success: function (r) {
+
+                    PlanListGrid();
+
+                }
+            });
+
+        });
+
+    });
+
+    function PlanListGrid() {
+        $('#Grd_PlanList').jqGrid('GridUnload');
+        $("#Grd_PlanList").jqGrid({
+            url: "/IE/Get_ApprovalForNonContinuityData",
+            datatype: 'json',
+            mtype: 'Get',
+            colNames: ['', 'Plan Date', 'Premises', 'Style<br/>(FR Style)', 'Key#', 'Description', 'Line No', 'OP', 'Hour', 'Running<br/>Days', 'Eff As<br/>Per Days '
+                , 'Plan As<br/>Per Days ', 'Remark', 'Eff As<br/>Per FR', 'Target As<br/>Per FR', 'Reason', '', ''],
+            colModel: [
+                {
+                    name: 'Check_Box', index: 'Check_Box', editable: false, index: 'Check_Box', width: 20, align: 'center', resizable: false
+                    , edittype: 'checkbox', formatoptions: { disabled: false }, editoptions: { value: "True:False" }
+                    , formatter: checkboxFormatter, sortable: false, search: false
+                },
+                { name: 'PlanDate', index: 'PlanDate', align: 'Left', width: 90, formatter: lblPlanDate },
+                { name: 'N_CompCode', index: 'N_CompCode', align: 'Left', width: 90, hidden: true },
+                { name: 'StyleNo', index: 'StyleNo', align: 'Left', width: 120, },
+                { name: 'Key_no', index: 'Key_no', align: 'Left', width: 60, },
+                { name: 'Desc', index: 'Desc', align: 'Left', width: 80, },
+                { name: 'Line_No', index: 'Line_No', align: 'Left', width: 60, },
+
+                { name: 'OP', index: 'OP', align: 'right', width: 40, },
+                { name: 'hours', index: 'hours', align: 'right', width: 40, },
+                { name: 'Days', index: 'Days', align: 'right', width: 40, },
+
+                { name: 'Eff_Days', index: 'Eff_Days', align: 'right', width: 60, },
+                { name: 'Plan_Days', index: 'Plan_Days', align: 'right', width: 60, },
+                { name: 'Remark', index: 'Remark', align: 'Left', width: 100 },
+                { name: 'Eff', index: 'Eff', align: 'right', width: 60, formatter: txtEff },
+
+                { name: 'PlanPCS', index: 'PlanPCS', align: 'right', width: 60, formatter: txtPlanPCS },
+                { name: 'txtReason', index: 'txtReason', align: 'right', width: 130, formatter: txtReason },
+                { name: 'PlanDate', index: 'PlanDate', align: 'Left', width: 90, hidden: true },
+                { name: 'Id', index: 'Id', hidden: true },
+            ],
+            height: 300,
+            width: 750,
+            //height: '90%',
+            rowNum: 100,
+            //pager: $('#pager'),
+          //  rowList: [10, 20, 30, 40],
+            viewrecords: true,
+            caption: '',
+            emptyrecords: 'No records found.',
+            jsonReader:
+            {
+                root: "rows",
+                page: "page",
+                total: "total",
+                records: "records",
+                repeatitems: false,
+                Id: "0"
+            },
+            autowidth: true,
+        }).navGrid('#pager', {
+            edit: true,
+            add: true,
+            del: true,
+            search: true,
+            refresh: true,
+            closeAfterSearch: true
+        });
+
+
+    }
+    function lblPlanDate(cellvalue, options, rowObject) {
+        return rowObject.PlanDate + ' <br/> ' + rowObject.N_CompCode + '';
+    }
+    function checkboxFormatter(cellvalue, options, rowObject) {
+        return '<input type="checkbox" id="ckb-' + options.rowId + '"  class="check" style="margin-left: 2px;" name="checkboxIsCC" >';
+    }
+
+    function txtEff(cellvalue, options, rowObject) {
+        if (typeof cellvalue === "undefined") {
+            cellvalue = "0";
+        }
+        return '<input type="text" onkeypress="return restrictInput(this, event);"    style="text-align:right;width:90%;"    class="txtPer"  value="' + cellvalue + '" id="txtEff-' + options.rowId + '" />';
+    }
+    function txtPlanPCS(cellvalue, options, rowObject) {
+        if (typeof cellvalue === "undefined") {
+            cellvalue = "0";
+        }
+        return '<input type="text" onkeypress="return restrictInput(this, event);"    style="text-align:right;width:90%;"    class="txtPer"  value="' + cellvalue + '" id="txtPlanPCS-' + options.rowId + '" />';
+    }
+
+    function txtReason(cellvalue, options, rowObject) {
+        if (typeof cellvalue === "undefined") {
+            cellvalue = "";
+        }
+        var str = '<select id="txtReason-' + options.rowId + '" style="text-align:right;width:90%;" >'
+        str += '<option value="Different Body" selected="selected" >Different Body</option>'
+        str += '<option value="Cutting Not Available" >Cutting Not Available</option>'
+        str += '<option value="Fabric Problem" >Fabric Problem</option>'
+        str += '<option value="Accessory Problem" >Accessory Problem</option>'
+        str += '</select>'
+        return str;
+       // return '<input type="text" onkeypress="return restrictInput(this, event);"    style="text-align:left;width:100%;"    class="txtPer"  value="' + cellvalue + '" id="txtReason-' + options.rowId + '" />';
+    }
+
+</script>

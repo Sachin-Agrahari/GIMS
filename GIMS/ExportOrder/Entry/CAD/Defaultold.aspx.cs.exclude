@@ -1,0 +1,254 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using Microsoft.ApplicationBlocks.Data;
+using System.Data;
+using System.Configuration;
+using Telerik.Web.UI;
+using System.Data.SqlClient;
+using System.IO;
+
+
+public partial class ExportOrder_BuyerOrder_ConsolidateManage : System.Web.UI.Page
+{
+    #region Gloable
+    BuyerOrder buyer_order = new BuyerOrder();
+    public static int sorttyp = 1;
+    Globle Globle = new Globle();
+
+    GGWebService WService = new GGWebService();
+    //string Prod_IDs = "";
+    //string Prod_Types = "";
+    //string Prod_Cost = "";
+    //string Other_IDs = "";
+    //string Other_Types = "";
+    //string Other_Cost = "";
+    // bool PermissionExtraPer = false;        
+    System.Data.DataTable dt_GarmentDress = new System.Data.DataTable();
+    //string str_Garments = "";
+    public static string StyleEntryPermission = "Yes";
+    public static string LoginCompCode = "";
+    #endregion
+
+    public static string GetCompCode_PremisesID(string premisesid)
+    {
+
+        string strget = "select id,PREMISES , CompCode from PREMISES where SHOWINLOGIN ='1' and id='" + premisesid + "'";
+        DataTable dt = SqlHelper.ExecuteDataset(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString, CommandType.Text, strget).Tables[0];
+        return dt.Rows[0]["CompCode"].ToString();
+
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        LoginCompCode = Session["CookieConnection"].ToString();
+
+        if (!IsPostBack)
+        {
+
+            RadComboBox ddl_ShippedStatus = (RadComboBox)FillterWebControl1.FindControl("RCB_ShippedStatus");
+            ddl_ShippedStatus.SelectedValue = "1";
+            Session["LastCompCode"] = Session["CookieConnection"].ToString();
+            SetPermision();
+          
+           
+        }
+        else
+        {
+            try
+            {
+                DropDownList DDL_Premisis = (DropDownList)Master.FindControl("DDL_Premisis"); ;
+                Session["CookieConnection"] = GetCompCode_PremisesID(DDL_Premisis.SelectedValue.ToString().Trim()).Trim();
+
+                string strget = "select id,PREMISES , CompCode from PREMISES where SHOWINLOGIN ='1' and id='" + DDL_Premisis.SelectedValue.ToString().Trim() + "'";
+                DataTable dt = SqlHelper.ExecuteDataset(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString, CommandType.Text, strget).Tables[0];
+                Session["CompanyUnit"] = dt.Rows[0]["PREMISES"].ToString();
+            }
+            catch
+            { }
+            if (Session["LastCompCode"].ToString() != Session["CookieConnection"].ToString())
+            {
+                LoginCompCode = Session["CookieConnection"].ToString();
+
+                SetPermision();             
+              
+               
+                Session["LastCompCode"] = Session["CookieConnection"].ToString();
+            }
+        }
+    }
+  
+    void SetPermision()
+    {
+        DataTable dt = new DataTable();
+        dt = WService.GetPermissions("LEFT OVER", Session["LoginName"].ToString());
+
+        DataView Dv = dt.DefaultView;
+
+        Dv.RowFilter = " PermissionName = 'FABRIC' ";
+        PermissionFabric.Value = Dv.Count == 0 ? "false" : "true";
+
+        Dv.RowFilter = " PermissionName = 'FABRICDetail' ";
+        PermissionFabricP.Value = Dv.Count == 0 ? "false" : "true";
+
+        Dv.RowFilter = " PermissionName = 'ACCESSORY' ";
+        PermissionAccessory.Value = Dv.Count == 0 ? "false" : "true";
+
+    }
+    #region Rendering Method for Export
+    public override void VerifyRenderingInServerForm(Control control)
+    {
+        return;
+    }
+    #endregion
+    protected void GrdBuyerOrderManage_ItemCommand(object source, Telerik.Web.UI.GridCommandEventArgs e)
+    {
+
+        System.Web.UI.WebControls.Label lblkey_Number = (System.Web.UI.WebControls.Label)e.Item.FindControl("lblKeyNumber");
+        if (e.CommandName.Equals("Detail") || e.CommandName.Equals("BillSummary") || e.CommandName.Equals("TPNO"))
+        {
+            System.Web.UI.WebControls.LinkButton lnkTP_No = (System.Web.UI.WebControls.LinkButton)e.Item.FindControl("lnkTP_No");
+            string str = string.Empty;
+            if (e.CommandName.Equals("Detail"))
+                str = "Sp_SelectFabAccPoDetail '" + lblkey_Number.Text + "'";
+            else
+                str = "Sp_SelectFabAccBillSummary '" + lblkey_Number.Text + "',''";
+
+            DataSet ds = new DataSet();
+            ds = SqlHelper.ExecuteDataset(ConfigurationManager.ConnectionStrings["ConnectionString"].ToString(), CommandType.Text, str);
+            System.Data.DataTable dt = SqlHelper.ExecuteDataset(ConfigurationManager.ConnectionStrings["ConnectionString"].ToString(), CommandType.Text, str).Tables[0];
+
+
+            DataGrid1.DataSource = dt;
+            DataGrid1.DataBind();
+            if (DataGrid1.Rows.Count > 0)
+            {
+                Response.ClearContent();
+                Response.Buffer = true;
+                Response.AddHeader("content-disposition", string.Format("attachment; filename={0}", "BuyerWise.xls"));
+                Response.ContentType = "application/ms-excel";
+                StringWriter sw = new StringWriter();
+                HtmlTextWriter htw = new HtmlTextWriter(sw);
+                DataGrid1.Visible = true;
+                DataGrid1.AllowPaging = false;
+                DataGrid1.HeaderRow.Style.Add("background-color", "#6B696B");
+                DataGrid1.RenderControl(htw);
+                Response.Write(sw.ToString());
+                Response.End();
+                DataGrid1.Visible = false;
+            }
+            else
+            {
+                ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "key_name", "alert('No Data to Download')", true);
+            }
+        }
+
+        if (e.CommandName.Equals("CAD"))
+        {
+            string url = "CAD_Marker.aspx?Key_Number=" + lblkey_Number.Text + "";
+            // string s = "window.open('" + url + "', 'POPopupnew', 'resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1,fullscreen=yes');";
+            string s = "window.open('" + url + "', 'POPopup', 'width=860,height=500,left=200,top=150,resizable=no,dialog=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1');";
+
+            ScriptManager.RegisterStartupScript(this, GetType(), "script", s, true);
+        }
+
+        if (e.CommandName.Equals("DeadStock"))
+        {
+            string url = "../../../Production/Report/DeadStock/DefaultPopup.aspx?KeyNumber=" + lblkey_Number.Text + "&Compcode=" + LoginCompCode + "&MatType=F";
+            string s = "window.open('" + url + "', 'POPopup', 'width=930,height=400,left=200,top=180,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1');";
+            ScriptManager.RegisterStartupScript(this, GetType(), "script", s, true);
+        }
+        if (e.CommandName.Equals("Sort"))
+        {
+            if (sorttyp == 1)
+            {
+                ViewState["Sort"] = "asc";
+                sorttyp = 0;
+            }
+            else
+            {
+                ViewState["Sort"] = "desc";
+                sorttyp = 1;
+            }
+            string ArgNae = e.CommandArgument.ToString();
+
+            DataView DV = new DataView();
+            DV = new DataView((DataTable)ViewState["olddt"], "", "" + ArgNae + "" + " " + ViewState["Sort"].ToString() + "", DataViewRowState.CurrentRows);
+
+            GrdBuyerOrderManage.DataSource = DV;
+            GrdBuyerOrderManage.DataBind();
+        }
+
+    }
+    protected void btn_Done_Click(object sender, EventArgs e)
+    {
+        
+    } 
+    public void GetKeyNumber(string Key_numbers)
+    {
+        DataTable dt = new DataTable();
+        try
+        {
+     
+             SqlParameter[] paramsToStore = new SqlParameter[1];
+            paramsToStore[0] = new SqlParameter("@KeyNumbers", SqlDbType.NVarChar);
+            paramsToStore[0].Value = Key_numbers;          
+
+            dt = SqlHelper.ExecuteDataset(ConfigurationManager.ConnectionStrings["ConnectionString"].ToString(), CommandType.StoredProcedure, "sp_LeftOverFilterCase", paramsToStore).Tables[0];
+
+            GrdBuyerOrderManage.Visible = true;
+
+
+
+            GrdBuyerOrderManage.DataSource = dt;
+            ViewState["olddt"] = dt;
+            GrdBuyerOrderManage.DataBind();
+        }
+        catch
+        {
+        }
+    }    
+    protected void GrdBuyerOrderManage_PageIndexChanged(object source, GridPageChangedEventArgs e)
+    {
+        GrdBuyerOrderManage.CurrentPageIndex = e.NewPageIndex;
+        DataTable dt = (DataTable)ViewState["olddt"];       
+
+        GrdBuyerOrderManage.DataSource = dt;
+        GrdBuyerOrderManage.DataBind();
+    }   
+    protected void GrdBuyerOrderManage_ItemDataBound(object sender, GridItemEventArgs e)
+    {
+        //if (e.Item.ItemType == GridItemType.Item)
+        if (e.Item is GridDataItem)
+        {
+            // ((Label)e.Item.FindControl("lblKeyNumber")).Visible = PermissionOrderEdit ? true : false;
+            HiddenField HdSr = (HiddenField)e.Item.FindControl("HdSr");
+            HiddenField HDFabCut = (HiddenField)e.Item.FindControl("HDFabCut");
+            HiddenField hdShip = (HiddenField)e.Item.FindControl("hdShip");
+            Label lblKeyNumber = (Label)e.Item.FindControl("lblKeyNumber");
+
+          
+        }
+    }
+    protected void GrdBuyerOrderManage_ItemCreated(object sender, GridItemEventArgs e)
+    {
+
+        //if (PermissionFabric.Value == "false" && PermissionFabricP.Value == "false" && PermissionAccessory.Value == "false")
+        //    ((GridTemplateColumn)GrdBuyerOrderManage.Columns
+        //    .Cast<GridTemplateColumn>()
+        //    .Where(fld => fld.HeaderText == "Fabric")
+        //    .SingleOrDefault()).Visible = false;
+    }
+    protected void GrdBuyerOrderManage_SortCommand(object source, GridSortCommandEventArgs e)
+    {
+
+    }
+    public void CommonFunction(string Key)
+    {
+        GetKeyNumber(Key);
+    }
+
+
+}

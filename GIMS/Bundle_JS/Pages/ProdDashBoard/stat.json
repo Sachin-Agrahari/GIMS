@@ -1,0 +1,53 @@
+{
+  "stats": [
+    {
+      "TragetEff": "70",
+      "TragetActual": "62",
+      "StyleID": "155429",
+      "Style": "760900-P_SPR-24",
+      "Operator": "63",
+
+      "DHU": "2.55",
+      "Target": "609",
+      "Actual": "475",
+      "Alter": "5",
+      "Repair": "2",
+      "Reject": "0",
+      "H1_Pass": 25,
+      "H1_Alter": 3,
+      "H2_Pass": 40,
+      "H2_Alter": 2,
+      "H3_Pass": 40,
+      "H3_Alter": 0,
+      "H4_Pass": 40,
+      "H4_Alter": 0,
+      "H5_Pass": 40,
+      "H5_Alter": 0,
+      "H6_Pass": 40,
+      "H6_Alter": 0,
+      "H7_Pass": 40,
+      "H7_Alter": 0,
+      "H8_Pass": 40,
+      "H8_Alter": 0,
+      "H9_Pass": 40,
+      "H9_Alter": 0,
+      "H10_Pass": 40,
+      "H10_Alter": 0,
+      "H11_Pass": 40,
+      "H11_Alter": 0,
+      "H12_Pass": 50,
+      "H12_Alter": 0,
+      "chartData"  : [
+        {
+          "title": "BALANCENING OUT",
+          "count": 8
+        }
+        ,
+        {
+          "title": "PINCHING",
+          "count": 5
+        }
+      ]
+    }
+  ]
+}

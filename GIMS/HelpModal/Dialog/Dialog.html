@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Help Dialog</title>
+		<meta charset="UTF-8">
+		<link rel="stylesheet" href="boot/fancybox.css" />
+		<script src="boot/fancyboxjquery.js"></script>
+		<script src="boot/fancybox.js"></script>
+		<script type="text/javascript">
+			$('[data-fancybox]').fancybox({
+			toolbar  : false,
+			smallBtn : true,
+			iframe : {
+				preload : false
+			}
+		})
+		</script>
+</head>
+<body>
+
+<a data-fancybox data-type="iframe" data-src="http://127.0.0.1:8887/HelpModalContent.html" href="javascript:;">
+Help
+</a>
+
+</body>
+</html>

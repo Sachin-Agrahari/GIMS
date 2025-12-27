@@ -1,0 +1,150 @@
+﻿@{
+    ViewBag.Title = "SendMail";
+    //Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+    Layout = "";
+}
+<link rel="stylesheet"
+      href="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css" />
+<link rel="stylesheet"
+      href="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.min.css" />
+<link href="/css/Budgeting_Css/Budgeting_css.css" rel="stylesheet" />
+<link rel="stylesheet" href="/JS/jqwidgets/styles/jqx.base.css" type="text/css" />
+<script src="~/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js?v=@DateTime.Now"></script>
+
+<script src="/JS/jqwidgets/jqxcore.js"></script>
+<script src="/JS/jqwidgets/jqxdata.js"></script>
+<script src="/JS/jqwidgets/jqxbuttons.js"></script>
+<script src="/JS/jqwidgets/jqxscrollbar.js"></script>
+<script src="/JS/jqwidgets/jqxlistbox.js"></script>
+<script src="/JS/jqwidgets/jqxcombobox.js"></script>
+<script src="/JS/jqwidgets/jqxdropdownlist.js"></script>
+<script src="/JS/jqwidgets/jqxdropdownbutton.js"></script>
+<script src="/JS/jqwidgets/jqxcolorpicker.js"></script>
+<script src="/JS/jqwidgets/jqxwindow.js"></script>
+<script src="/JS/jqwidgets/jqxeditor.js"></script>
+<script src="/JS/jqwidgets/jqxtooltip.js"></script>
+<script src="/JS/jqwidgets/jqxcheckbox.js"></script>
+<script src="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+<script src="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
+
+<div class="card shadow-lg">
+    <div class="card-header">
+        <h4 class="mb-0">Send Email</h4>
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="txtEmail" class="form-label" style="font-size: large;">To</label>
+                <input class="form-control" required type="email" placeholder="Enter recipient email" id="txtEmail" />
+                <label id="txtEmailerr" class="form-label text-danger">Email is required</label>
+            </div>
+            <div class="col-md-6">
+                <label for="txtFromEmail" class="form-label" style="font-size: large;">From</label>
+                <input class="form-control" required type="email" placeholder="Enter sender email" value="@ViewBag.EmailFrom" id="txtFromEmail" readonly />
+                <label id="txtFromEmailerr" class="form-label text-danger" style="display:none;">
+                    Email is required
+                </label>
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <label for="txtSubject" class="form-label" style="font-size: large;">Subject</label>
+                <input class="form-control" required type="text" placeholder="Enter email subject" id="txtSubject" />
+                <label id="txtSubjecterr" class="form-label text-danger">Subject is required</label>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-12 row">
+                <div class="col-md-6 text-start">
+                    <label for="txtBody" class="form-label" style="font-size: large;">Body</label>
+                </div>
+                <div class="col-md-6 text-end mb-2">
+                    <button type="button" class="btn" style="background-color: #12A1D1; color:white" onclick="SendMail()">Send Mail</button>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <textarea id="txtMailbody"></textarea>
+                <label id="txtBodyerr" class="form-label text-danger">Email Body is required</label>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<script>
+    var sessionEmailBody = `@Html.Raw(Session["htmlContent"] ?? "")`;
+
+    $(document).ready(function () {
+        $('#txtEmailerr').hide();
+        $('#txtFromEmailerr').hide();
+        $('#txtSubjecterr').hide();
+        $('#txtBodyerr').hide();
+
+        $('#txtMailbody').jqxEditor({
+            height: "1000px",
+            width: '100%'
+        });
+
+        if (sessionEmailBody && sessionEmailBody.trim() !== '') {
+            $('#txtMailbody').jqxEditor('val', sessionEmailBody);
+        }
+    });
+
+    function SendMail() {
+        debugger
+        let ToEmail = $('#txtEmail').val();
+        let FromEmail = $('#txtFromEmail').val();
+        let EmailSubject = $('#txtSubject').val();
+        let EmailBody = $('#txtMailbody').jqxEditor('val');
+
+        if (!ToEmail) {
+            $('#txtEmailerr').show()
+            setTimeout(function () {
+                $('#txtEmailerr').hide()
+            }, 3000)
+            return;
+        }
+        if (!FromEmail) {
+            $('#txtFromEmailerr').show()
+            setTimeout(function () {
+                $('#txtFromEmailerr').hide()
+            }, 3000)
+            return;
+        }
+        if (!EmailSubject) {
+            $('#txtSubjecterr').show()
+            setTimeout(function () {
+                $('#txtSubjecterr').hide()
+            }, 3000)
+            return;
+        }
+        if (!EmailBody || EmailBody.trim() === '') {
+            $('#txtBodyerr').show()
+            setTimeout(function () {
+                $('#txtBodyerr').hide()
+            }, 3000)
+            return;
+        }
+
+        $.ajax({
+            url: '/Utils/Sendmails',
+            type: 'POST',
+            data: {
+                ToEmail: ToEmail,
+                FromEmail: FromEmail,
+                EmailSubject: EmailSubject,
+                EmailBody: EmailBody
+            },
+            success: function (response) {
+                alert(response);
+            },
+            error: function () {
+                alert("Something went wrong while sending the email.");
+            }
+        });
+    }
+</script>

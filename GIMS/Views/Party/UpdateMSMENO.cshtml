@@ -1,0 +1,77 @@
+﻿@model EntityClass.tblPTY_MT
+
+@{
+    ViewBag.Title = "UpdateMSMENO";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+@Styles.Render("~/bundles/css")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/jquery")
+<h3>Update Detail</h3>
+
+@using (Html.BeginForm())
+{
+   // @Html.AntiForgeryToken()
+
+    <div class="container">
+
+        <hr />
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.id)
+
+        <div class="row mb-3 ">
+            @Html.Label("Party Name", htmlAttributes: new { @class = "control-label col-12" })
+            <div class="col-xl-10">
+                @Html.TextBoxFor(model => model.Name, htmlAttributes: new { disabled = "disabled", @class = "control-label col-12" })
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label class="control-label col-12">MSME No. </label>
+            <div class="col-xl-10">
+                @Html.TextBoxFor(model => model.MSME_No, htmlAttributes: new { @class = "control-label col-12",required = (string)null })
+            </div>
+        </div>
+        <div class="row mb-3">
+            @Html.Label("Category", htmlAttributes: new { @class = "control-label col-12" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Category,
+                    new List<SelectListItem> {
+                         new SelectListItem { Value="", Text="" },
+                         new SelectListItem { Value="MANUFACTURING", Text="MANUFACTURING" },
+                         new SelectListItem { Value ="TRADING", Text="TRADING" },
+                         new SelectListItem { Value ="SERVICES", Text="SERVICES" }
+                }, htmlAttributes: new { @class = "control-label col-12", required = (string)null })
+                
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-xl-offset-10 col-xl-2">
+              
+                <label class="alert-danger">@(ViewData["Data"] == null ? "" : ViewData["Data"]) </label>
+               
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+                    }
+    <script>
+        function Save()
+        {
+          $.ajax({
+                type: 'POST',
+                url: "/party/UpdateMSMENO",
+                data: "{id:" + JSON.stringify(id) + ",Category:" + JSON.stringify(Category) + ",MSME_No:" + JSON.stringify(MSME_No) + "}",
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    var PO_No = response.d;
+
+                    $("#TxtPONo").val(PO_No);
+                    $("#TxtPONo").prop('title', PO_No);
+                    var LeftPO_No = PO_No.split('-');
+                    $('#LblPONo').text(LeftPO_No[0]);
+                }
+            });
+        }
+    </script>

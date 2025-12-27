@@ -1,0 +1,117 @@
+﻿
+
+@model IEnumerable<EntityClass.Ol_CutParts>
+@{
+    ViewBag.Title = "Product List";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+    var currentPage = ViewBag.CurrentPage;
+    var totalPages = ViewBag.TotalPages;
+    var searchQuery = ViewBag.SearchQuery;
+}
+<div class="container mt-4" >
+    <form method="get">
+        <div class="row col-sm-12">
+            <div class="col-sm-6" style="margin-left:93px; padding-left:67px;">
+                <h4>Cut Parts Master</h4>
+            </div>
+            <div class="col-sm-4">
+                <div class="input-group  col-sm-12">
+                    <input type="text" name="searchQuery" class="form-control" value="@searchQuery" placeholder="Search" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                    <button type="submit" class="btn me-2 text-white " style="background-color: #12A1D1;"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <a href="/CutParts/AddCutParts" class="btn text-white" style="background-color: #12A1D1;">Add Parts</a>
+                </div>
+
+            </div>
+        </div>
+    </form>
+    <div class="table-responsive mt-3" style="max-height: 1000px; max-width: 1000px; overflow-y: auto; margin: 0 auto;">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 100px; text-align: center; font-size:15px;">Sr No</th>
+                    <th style="width: 300px; text-align: center; font-size:15px;">Part Name</th>
+                    <th style="width: 120px; text-align: center; font-size:15px;">Status</th>
+                    <th style="width: 200px; text-align: center; font-size:15px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="tbody">
+                @foreach (var parts in Model.Select((value, index) => new { value, index }))
+                {
+                    double SrNo = (currentPage - 1) * 10 + parts.index + 1;
+                    <tr>
+                        <td style="text-align: left; font-size:14px;">@SrNo</td>
+                        <td style="text-align: left; font-size:14px;">@parts.value.PartsName</td>
+                        <td style="text-align: left; font-size:14px;">
+                            @(parts.value.Active ? "Active" : "")
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="/CutParts/AddCutParts?ID=@parts.value.CutPartid" style="background-color: #12A1D1;" class="text-white btn px-1 py-1 ">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+    <div class="col-sm-12 row">
+        <div class="col-sm-12 text-right">
+            <nav aria-label="Page navigation example" style="padding-right: 120px;">
+                <ul class="pagination justify-content-end mt-3">
+                    @if (currentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a style="background-color: #12A1D1;"  class="page-link text-white"  href="@Url.Action("CutParts", new { page = currentPage - 1, searchQuery })" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    }
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a style="background-color: #12A1D1;" class="page-link text-white" href="@Url.Action("CutParts", new { page = i, searchQuery })">@i</a>
+                        </li>
+                    }
+                    @if (currentPage < totalPages)
+                    {
+                        <li class="page-item">
+                            <a style="background-color: #12A1D1;" class="page-link text-white" href="@Url.Action("CutParts", new { page = currentPage + 1, searchQuery })" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">Add Employee</h4>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="PartID">ID</label>
+                        <input type="text" class="form-control" id="PartID" placeholder="Id" disabled="disabled" />
+                    </div>
+                    <div class="form-group">
+                        <label for="PartName">Part Name</label>
+                        <input type="text" class="form-control" id="PartName" placeholder="Name" />
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="btnAdd" onclick="return Add();">Add</button>
+                <button type="button" class="btn btn-primary" id="btnUpdate" style="display:none;" onclick="Update();">Update</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

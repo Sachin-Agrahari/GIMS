@@ -1,0 +1,164 @@
+﻿
+.TdLeftHeader {
+    text-align: left;
+    vertical-align: middle;
+    font-weight: bold;
+    width: 150px;
+    padding-left: 5px;
+}
+
+.TdRightHeader {
+    text-align: right;
+    vertical-align: middle;
+    font-weight: bold;
+    width: 60px;
+    padding-right: 5px;
+}
+
+.TdLeft {
+    text-align: left;
+    vertical-align: middle;
+    font-weight: normal;
+    width: 150px;
+    padding-left: 5px;
+}
+
+.TdRight {
+    text-align: right;
+    vertical-align: middle;
+    font-weight: normal;
+    width: 60px;
+    padding-right: 5px;
+}
+
+.TRGroup {
+    text-align: left;
+    vertical-align: middle;
+    font-weight: bold;
+    padding-left: 5px;
+}
+
+.TRGroupHead {
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+    padding-left: 5px;
+    border-top: 2px solid black !important;
+    border-bottom: 2px solid !important;
+}
+
+.TRGroupTotal {
+    text-align: right;
+    vertical-align: middle;
+    font-weight: bold;
+    padding-right: 5px;
+}
+
+.TextDate {
+    position: relative;
+    border-radius: 3px;
+    background-color: white;
+    border: solid grey 1px;
+    width: 115px;
+    height: 18px;
+    font-weight: 200;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+.TdHead {
+    font-family: Calibri;
+    font-size: 11px;
+    width: 150px;
+}
+
+.TdHeadname {
+    font-family: Calibri;
+    font-size: 11px;
+    text-align: left;
+}
+
+.TdHead2 {
+    font-family: Calibri;
+    font-size: 11px;
+}
+
+.DropDown {
+    position: relative;
+    border-radius: 3px;
+    background-color: white;
+    width: 120px;
+    height: 22px;
+    font-weight: 200;
+    box-shadow: 1px 1px 5px #CCC;
+    top: 1px;
+    left: 0px;
+}
+
+.btnNew {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 75px;
+    height: 25px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png);
+}
+
+.btnNewHighlighted {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: white;
+    text-align: center;
+    width: 75px;
+    height: 25px;
+    cursor: pointer;
+    background-color: red;
+}
+
+@media only print {
+    #DvSummary {
+        width: auto;
+        height: auto;
+        overflow: visible;
+        background-color: white;
+    }
+}
+
+#wait {
+    text-align: center;
+    display: none;
+    width: 200px;
+    height: 89px;
+    border: 0px solid black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 2px;
+}
+
+#ChkWithZero {
+    height: 20px;
+}
+
+
+.table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    /*table-layout: fixed;*/
+    /*white-space: nowrap;*/
+    font-family: Calibri;
+    font-size: 12px;
+}
+
+    .table td {
+        padding-left: 5px;
+        padding-top: 5px;
+        padding-right: 5px;
+        padding-bottom: 5px;
+    }
+
+.BorderNone {
+    border-left: none !important;
+    border-right: none !important;
+    border-top: 2px solid black !important;
+    border-bottom: 2px solid black !important;
+}

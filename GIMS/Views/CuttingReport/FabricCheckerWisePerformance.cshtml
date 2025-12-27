@@ -1,0 +1,318 @@
+﻿
+@{
+    ViewBag.Title = "FabricCheckerWisePerformance";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    .spPrintViewRemark {
+        display: none;
+    }
+
+    .select2-container .select2-selection--single {
+        width: 205px !important;
+    }
+</style>
+
+
+<div class="container-xl mt-4">
+    <div class="card shadow-lg" style="min-width:1390px;margin-left: -73px;">
+        <div class="card-header bg-light text-black">
+            <div class="row col-sm-12">
+                <div class="col-sm-5">
+                    <h4 class="m-0">Fabric Checker Wise Performance</h4>
+                </div>
+                <div class="col-sm-7  text-end " style="font-size:15px;">
+                    <a href="#" class="btn btn-sm btn-danger" onclick="GetFabricCheckerWiseDetails()">View</a>
+                    <a href="#" class="btn btn-sm btn-success" onclick="printSection('dvPrint')">Print</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="col-sm-12 row">
+                <div class="col-sm-2" style="padding-top:4px;">
+                    <label class="form-label" style="font-size: 15px;">Premises</label>
+                    <select onchange="GetCheckerName()" class="form-control" id="ddlpremises"><option value="0">--Select Premises--</option></select>
+                </div>
+
+                <div class="col-sm-2" style="padding-top:4px;">
+                    <label class="form-label" style="font-size: 15px;">Checker Name</label>
+                    <select class="form-control" id="ddlCheckerName">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+                <!-- From Date -->
+                <div class="col-sm-2" style="padding-top:4px;">
+                    <label class="form-label" style="font-size: 15px;">From Date</label>
+                    <input type="date" style="height:28px;font-size: 13px; " class="form-control" id="fromDate">
+                </div>
+
+                <!-- To Date -->
+                <div class="col-sm-2" style="padding-top:4px;">
+                    <label class="form-label" style="font-size: 15px;">To Date</label>
+                    <input type="date" style="height:28px; font-size: 13px;" class="form-control" id="toDate">
+                </div>
+            </div>
+
+            <hr />
+            <div id="dvPrintFabricCheckerWiseRpt" class="mt-3" style="height: 550px; display:none;">
+                <div id="dvPrint" class="mt-2" style="height: 550px; overflow-y: auto; overflow-x: hidden;">
+                    <table style="width:1330px; margin-bottom:10px;font-weight:bold; ">
+                        <tr>
+                            <td style="text-align: left; color: black; padding-bottom:0px; margin-bottom: 10px;">
+                                <h6 style="font-weight:700; margin:0;">
+                                    Richaco Export Pvt. Ltd (<span class="tdpremises"></span>)
+                                </h6>
+                                FABRIC CHECKER WISE PERFORMANCE
+                            </td>
+                            <td style="text-align: right;">
+                                <span style="padding: 5px;" id="txtFromdate"></span>
+                                <label style="font-weight:bold;color: black;">To</label><span style="padding: 5px;" id="txtTodate"></span>
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width:1330px; border:2px solid black ; border-collapse: collapse;  font-weight:bold;" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th style="background-color: lightgrey; font-weight:bold; width: 10%;">Buyer</th>
+                                <th style="background-color: lightgrey; font-weight:bold; width: 10%;">Style</th>
+                                <th style="background-color: lightgrey; font-weight:bold; width: 15%;">Fabric / Colour / Print / Quality</th>
+                                <th style="background-color: lightgrey; font-weight:bold; width: 7%;">Total Roll Checked</th>
+                                <th style="background-color: lightgrey; font-weight:bold; width: 3%;">Total Mtr</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody_Tbl_FabricCheckerWisePerf"></tbody>
+                        <tfoot id="tfoot_Tbl_FabricCheckerWisePerf">
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td style="font-weight:bold; text-align:right;" ><label>Total :-</label></td>
+                                <td style="text-align:right;font-weight:bold;"><label  id="lblTotalRollChk"></label></td>
+                                <td style="text-align:right;font-weight:bold;"><label  id="lblTotalRollMtr"></label></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+     var CmpCode = '@Session["CookieConnection"]';
+    var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+        $('#tbody_Tbl_FabricCheckerWisePerf').hide();
+        $('#ddlpremises').select2();
+        $('#ddlCheckerName').select2();
+        $('#dvPrintFabricCheckerWiseRpt').hide();
+        GetPremises();
+    })
+
+    function GetPremises() {
+        $.ajax({
+            url: BaseURL + '/Premises/BindPremises?Fillter=PROD',
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlpremises').empty();
+                var Options = '<option value="0">--Premises--</option>';
+                $.each(data, function (index, item) {
+                    Options += '<option value="' + item.CompCode + '">' + item.N_CompCode + '</option>';
+                });
+                $('#ddlpremises').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.log("Error fetching data: " + error);
+            }
+        });
+    }
+
+    function GetCheckerName() {
+        var Premisse = $('#ddlpremises option:selected').val();
+        $.ajax({
+            url: '/CuttingReport/GetCheckerName',
+            dataType: "json",
+            type: "GET",
+            data: { Premisse: Premisse},
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlCheckerName').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlCheckerName').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + (item.CODE == null ? 0 : item.CODE) + '" >' + (item.CheckerMan == null ? '' : item.CheckerMan) + '</option>';
+                });
+                $('#ddlCheckerName').append(Options);
+                $('#ddlCheckerName').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+
+    }
+
+    function GetFabricCheckerWiseDetails() {
+        $('#dvPrintFabricCheckerWiseRpt').show();
+        var EmpCode = $('#ddlCheckerName option:selected').val();
+        var CompCode = $('#ddlpremises option:selected').val();
+        var FromDate = $('#fromDate').val();
+        var ToDate = $('#toDate').val();
+        $('#tbody_Tbl_FabricCheckerWisePerf').empty();
+
+        if (!FromDate) {
+            Swal.fire({ text: "Please select From date", icon: "error" });
+            return; 
+        }
+        if (!ToDate) {
+            Swal.fire({ text: "Please select To date", icon: "error" });
+            return;
+        }
+
+
+        var htmldata = `
+                        <tr><td style=" font-size: 15px; text-align:center" >Data Not Found !!</td></tr>
+                    `;
+        if (EmpCode != "0" || CompCode != "0") {
+            $.ajax({
+                url: '/CuttingReport/FabricCheckerWisePerformanceRPT',
+                dataType: "json",
+                type: "GET",
+                data: { EmpCode: EmpCode, FromDate: FromDate, ToDate: ToDate, CompCode: CompCode },
+                beforeSend: function () {
+                    $('#tbody_Tbl_FabricCheckerWisePerf').append(`
+                         <tr>
+                            <td colspan="8" class="text-center py-5">
+                              <div class="d-flex justify-content-center align-items-center">
+                                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                                  <span class="sr-only">Loading...</span>
+                                </div>
+                                <div class="ms-3 fs-5 text-muted">Please wait, loading data...</div>
+                              </div>
+                            </td>
+                          </tr>
+                    `)
+                },
+                success: function (data) {
+                    var Data = JSON.parse(data);
+                    var lastEmpName = "";
+                    let TotalRollMtr  = 0;
+                    let TotalRollChk = 0;
+                    if (Data.length > 0) {
+                        htmldata = ``;
+                        
+                    }
+                    Data.sort((a, b) => {
+                        let empA = (a.EMPL_NAME || "").trim().toUpperCase();
+                        let empB = (b.EMPL_NAME || "").trim().toUpperCase();
+                        return empA.localeCompare(empB);
+                    });
+
+                    $.each(Data, function (i, v) {
+                        let currentEmpName = (v.EMPL_NAME || "UNKNOWN").trim();
+                        if (currentEmpName !== lastEmpName) {
+
+                            htmldata += `
+                                    <tr class="emp-group-row">
+                                              <td colspan="5"
+                                                 style="font-weight:bold; font-size:15px; background-color:#f0f0f0;">
+                                                            ${currentEmpName}
+                                               </td>
+                                     </tr>
+                             `;
+
+                            lastEmpName = currentEmpName;
+                        }               
+
+                            htmldata += `
+                                     <tr>
+                                         <td>${v.BuyerName || ""}</td>
+                                         <td>${v.StyleName || ""}</td>
+                                         <td>${v.FABRIC || ""} / ${v.ColourName || ""} / ${v.PrintName || ""} / ${v.QUALITY || ""} </td>
+                                         <td style="text-align:right;">${v.TotalRollChecked || 0}</td>
+                                         <td style="text-align:right;">${v.TotalMtr > 0 ? v.TotalMtr.toFixed(2) : "0.00"}</td>
+                                     </tr>             
+                                           
+                        `;
+                        TotalRollMtr += parseFloat(v.TotalMtr || 0);
+                        TotalRollChk += parseFloat(v.TotalRollChecked || 0);
+                    });
+
+                    $('#tbody_Tbl_FabricCheckerWisePerf').html(htmldata);
+
+                    $('#lblTotalRollMtr').text(TotalRollMtr.toFixed(2));
+                    $('#lblTotalRollChk').text(TotalRollChk.toFixed(2));
+                    $('#tbody_Tbl_FabricCheckerWisePerf').show();
+                    $('.tdpremises').text(Data[0].CompCode);
+                    $('#txtFromdate').text(Data[0].FromDate);
+                    $('#txtTodate').text(Data[0].ToDate);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching key data:", error);
+                }
+            })
+        }
+        else {
+            alert("Please Select Unit !!")
+        }
+    }
+
+    function printSection(sectionId) {
+        const section = document.getElementById(sectionId);
+            if (!section) {
+                console.error("Section not found:", sectionId);
+                return;
+            }
+
+            const printWindow = window.open('', '', 'height=1000,width=1200');
+            let styles = '';
+
+
+            document.querySelectorAll('link[rel="stylesheet"], style').forEach(link => {
+                styles += link.outerHTML;
+            });
+
+
+            styles += `
+                <style>
+                  @@page {
+
+                    @@bottom-center {
+                      content: "Page " counter(page) " of " counter(pages);
+                      font-size: 12px;
+                      color: black;
+                    }
+                  }
+                </style>
+            `;
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    ${styles}
+                </head>
+                <body>
+                    ${section.innerHTML}
+                </body>
+                </html>
+            `);
+
+            setTimeout(() => {
+                printWindow.document.close();
+                printWindow.focus();
+                printWindow.print();
+                printWindow.close();
+            }, 500);
+    }
+
+</script>

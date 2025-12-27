@@ -1,0 +1,383 @@
+﻿
+@{
+    Layout = null;
+}
+
+
+
+<div class="box box-warning">
+
+
+    <div class="box-body">
+        @*@Styles.Render("~/bundles/theme")
+            @Scripts.Render("~/bundles/bootstrap")
+            @Scripts.Render("~/bundles/jquery")
+
+            @Styles.Render("~/bundles/DataTable")
+            @Scripts.Render("~/bundles/JSDataTable")
+
+            <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+            <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />*@
+
+        @Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/bootstrap")
+        @Scripts.Render("~/bundles/JSModelPopup")
+
+        @Styles.Render("~/bundles/DataTable")
+        @Styles.Render("~/bundles/css")
+        @Styles.Render("~/bundles/theme")
+
+
+        <script src="/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+        <link href="/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+        @Scripts.Render("~/bundles/JSDataTable")
+        <style>
+            table.dataTable td, th {
+                font-size: 0.9em;
+                border: 1px solid #ddd;
+            }
+        </style>
+
+        <div class="form-group  has-success">
+            <div class="row">
+                <div class="col-lg-9">
+
+
+                </div>
+                <div class="col-lg-3">
+                    <button id="btnSave" type="button" class="btn btn-primary  " style="display:none;">Save</button>
+
+                    <button id="btnChangeResponsible" type="button" class="btn btn-primary" style="display:none;">Change Responsible</button>
+
+                    <button id="btnExport" type="button" class="btn btn-primary  ">Export</button>
+
+                </div>
+                <div class="col-lg-12">
+                    <table id="tblProductionReport" class="table  table-bordered nowrap cell-border ">
+                        <thead>
+                            <tr>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: right; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+                                <th style='text-align: Left; vertical-align: top;'></th>
+
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                        <tfoot>
+                            <tr>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: right; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                                <td style='text-align: Left; vertical-align: top;'></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
+        </div><!-- /.box-body -->
+
+
+
+
+    </div><!-- /.box -->
+
+    <div id="dvResposible" style="display:none;">
+        <div id="tbResposible">
+
+        </div>
+        <button id="btnResposibleSave" type="button" class="btn btn-primary float-end">Save</button>
+    </div>
+
+
+
+
+</div>
+
+
+<script>
+
+        $(document).ready(function () {
+
+
+
+            $("#btnExport").click(function () {
+                $("#tblProductionReport").DataTable().buttons(0, 0).trigger();
+            });
+
+            $('#btnChangeResponsible').click(function () {
+
+                var $dialog = $('#dvResposible').dialog({
+                        autoOpen: false,
+                        modal: false,
+                        //show: 'blind',
+                        //hide: 'blind',
+                        height: 450 ,
+                        width: "400px",
+                        title: "Change Responsible"
+                    });
+                $dialog.prev(".ui-dialog-titlebar").css("background", "SkyBlue").css("padding-left", "15px").css("font-family", "Calibri");
+                $dialog.dialog('open');
+
+
+            })
+
+            $("#btnSave").click(function () {
+                var Maindata = [];//new Array();
+                $('#tblProductionReport').find('tr').each(function () {
+                    var Sp_PatternSummary_En = {};
+                    if ($(this).find('input[type="checkbox"]').is(':checked')) {
+                        var KeyNumber = $(this).find('input[type="checkbox"]').attr("KeyNumber");
+                        var CompCode = $(this).find('input[type="checkbox"]').attr("CompCode");
+                        var status = $(this).find('select').find("option:selected").val();
+                        var ResponsibleID = $(this).find('.ResponsibleID').val();
+                        var OrderwiseID = $(this).find('input[type="checkbox"]').attr("OrderwiseID");//$(this).find('.OrderwiseID').val();
+
+                        Sp_PatternSummary_En.KeyNumber = KeyNumber;
+                        Sp_PatternSummary_En.CompCode = CompCode;
+                        Sp_PatternSummary_En.Status = status;
+                        Sp_PatternSummary_En.ResponsibleID = ResponsibleID;
+                        Sp_PatternSummary_En.OrderwiseID = OrderwiseID;
+                        Maindata.push(Sp_PatternSummary_En);
+
+                    }
+                });
+
+                var GridMaindata = JSON.stringify({ 'GridMaindata': Maindata });
+
+                $.ajax({
+                    type: "POST",
+                    url: "/PatternRequest/DeleteSampleRequest",
+                    data: GridMaindata,
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (r) {
+                        alert("Record Saved");
+                        Reload();
+                    }
+                });
+
+
+            });
+
+            $("#btnResposibleSave").click(function () {
+                var Maindata = [];//new Array();
+                 
+
+                //alert($("input[type='radio']:checked").val());
+
+                $('#tblProductionReport').find('tr').each(function () {
+                    var Sp_PatternSummary_En = {};
+                    if ($(this).find('input[type="checkbox"]').is(':checked')) {
+                        var KeyNumber = $(this).find('input[type="checkbox"]').attr("KeyNumber");
+                        var CompCode = $(this).find('input[type="checkbox"]').attr("CompCode");
+                        var status = $(this).find('select').find("option:selected").val();
+                        var ResponsibleID = $(this).find('.ResponsibleID').val();
+                      //  var OrderwiseID = $(this).find('.OrderwiseID').val();
+                        var OrderwiseID = $(this).find('input[type="checkbox"]').attr("OrderwiseID");//$(this).find('.OrderwiseID').val();
+
+                        Sp_PatternSummary_En.KeyNumber = KeyNumber;
+                        Sp_PatternSummary_En.CompCode = CompCode;
+                        Sp_PatternSummary_En.Status = status;
+                        Sp_PatternSummary_En.ResponsibleID = $("input[type='radio']:checked").val() ;
+                        Sp_PatternSummary_En.OrderwiseID = OrderwiseID;
+                        Maindata.push(Sp_PatternSummary_En);
+                         
+                    }
+                });
+
+                var GridMaindata = JSON.stringify({ 'GridMaindata': Maindata  });
+
+                $.ajax({
+                    type: "POST",
+                    url: "/PatternRequest/UpdateResponsibleSampleOrder",
+                    data: GridMaindata,
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (r) {
+                        alert("Record Saved");
+                        Reload();
+                    }
+                });
+
+               
+            });
+
+            GetData();
+        });
+
+
+
+    function Reload() {
+
+        $("#tblProductionReport").DataTable().rows().remove().draw();
+     
+        $('#tblProductionReport').DataTable().ajax.url( "/PatternRequest/PatternSummaryReportDetailData?Type=@ViewBag.Type&CompCode=@ViewBag.CompCode&Date=@ViewBag.Date&ToDate=@ViewBag.ToDate&ReportType=@ViewBag.ReportType&ReportValue=@ViewBag.ReportValue&Merchant=@ViewBag.Merchant&Act_Name=@ViewBag.Act_Name&PatternMaster=@ViewBag.PatternMaster").load();
+    }
+
+    function GetData() {
+
+
+        var oTableRoleUser = "";
+        oTableRoleUser = $("#tblProductionReport").dataTable({
+            "bRetrieve": true,
+            "bProcessing": true,
+            "sAjaxSource": "/PatternRequest/PatternSummaryReportDetailData?Type=@ViewBag.Type&CompCode=@ViewBag.CompCode&Date=@ViewBag.Date&ToDate=@ViewBag.ToDate&ReportType=@ViewBag.ReportType&ReportValue=@ViewBag.ReportValue&Merchant=@ViewBag.Merchant&Act_Name=@ViewBag.Act_Name&PatternMaster=@ViewBag.PatternMaster",// "/PatternRequest/PatternSummaryReportData?Date=" + ViewBag.Type,
+            "bPaginate": false,
+            //"dom": 'lBfrtip',
+            "bFilter": false,
+            "scrollCollapse": true,
+            buttons: [
+                {
+                    extend: 'excel'
+                },
+                //{
+                //    extend: 'csv'
+                //},
+            ],
+            columnDefs: [
+                { targets: [6], className: "text-right" },
+            ],
+            columns: [
+                {
+                    title: "", data: "Check"
+                    , render: function (data, type, row, meta) {
+                        var ctl = "";
+                        if (type === "display") {
+                            ctl = " <input type='checkbox' id='chkRow-" + (meta.row + 1) + "' KeyNumber='" + row.KeyNumber + "' OrderwiseID='" + row.OrderwiseID + "'onclick='CheckClick(" + (meta.row + 1)+")'   compcode='" + row.CompCode +"'  /> ";
+
+                        }
+                        return ctl;
+                    }
+                },
+                { title: "Premises", data: "N_CompCode" },
+                { title: "Buyer", data: "Buyer" },
+                { title: "Style", data: "Style" },
+                { title: "Ref. No.", data: "KeyNumber" },
+                { title: "Ref. Date.", data: "OrderDate" },
+                { title: "Qty", data: "Qty" },
+                { title: "Merchant", data: "Merchant" },
+                { title: "Responsible", data: "PatternMaster" },
+                //{ title: "Status", data: "Status" },
+                {
+                    title: "Status", data: "Status"
+                    , render: function (data, type, row, meta) {
+                        var ctl = "";
+                        if (type === "display") {
+
+                            if ((meta.row + 1) == 1) {
+                                $("#tbResposible").html(row.Responsible_List);
+
+                                $("#tbl_Responsible").dataTable({
+                                    "scrollCollapse": true,
+                                    "bPaginate": false,
+                                    "bFilter": false,
+                                    scrollY: '38vh',
+
+                                });
+                            }
+
+                            //  ctl = " <input type='checkbox' id='chkRow-" + (meta.row + 1) + "' style='display:none;'  /> ";
+                            if ('@ViewBag.mode' == 1) {
+                                ctl += " <input type='hidden' class='ResponsibleID' id='hdResponsibleID-" + (meta.row + 1) + "' value='" + row.ResponsibleID + "' /> ";
+                                ctl += " <input type='hidden'  class='OrderwiseID' id='hdOrderwiseID-" + (meta.row + 1) + "' value='" + row.OrderwiseID + "' /> ";
+                                ctl += " <select id='ddlStatus-" + (meta.row + 1) + "' onchange='SelectRow(" + (meta.row + 1) + ")'  style='width:120px;' > ";
+                                ctl += " <option value='" + data + "' selected='selected'   >" + data + "</option> ";
+                                ctl += " <option value='Delete' style='color:red;' >Delete</option> ";
+                                ctl += " </select>";
+                            }
+                            else {
+                                ctl =data ;
+                            }
+
+                        }
+                        return ctl;
+                    }
+                },
+                { title: "Remark", data: "Remark" },
+                { title: "Description", data: "Description" },
+               
+            ],
+            "footerCallback": function (row, data, start, end, display) {
+                var api = this.api(), data;
+
+                // converting to interger to find total
+                var intVal = function (i) {
+                    return typeof i === 'string' ?
+                        i.replace(/[\$,]/g, '') * 1 :
+                        typeof i === 'number' ?
+                            i : 0;
+                };
+              
+                var friTotalProd = api
+                    .column(6)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                // Update footer by showing the total with the reference of the column index
+                $(api.column(2).footer()).html('<b>Total</b>'); 
+                $(api.column(6).footer()).html(friTotalProd);
+            },
+            scrollY: '50vh',
+            "sScrollX": "99%",
+            "sScrollXInner": "99.9%",
+
+            "destroy": true,
+            'processing': true,
+            'language': {
+                'loadingRecords': '&nbsp;',
+                'processing': 'Loading...'
+            }
+        });
+
+        if ("@ViewBag.ReportType" == 'S') {
+            oTableRoleUser.DataTable().column(6).visible(false);
+            oTableRoleUser.DataTable().column(7).visible(false);
+        }
+        if ('@ViewBag.mode' == '1') {
+            oTableRoleUser.DataTable().column(0).visible(true);
+            $("#btnChangeResponsible").hide();
+            $("#btnSave").show();
+        }
+        else if ('@ViewBag.mode' == '2') {
+            oTableRoleUser.DataTable().column(0).visible(true);
+            $("#btnChangeResponsible").show();
+            $("#btnSave").hide();
+        }
+        else {
+            oTableRoleUser.DataTable().column(0).visible(false);
+            $("#btnChangeResponsible").hide();
+            $("#btnSave").hide();
+        }
+
+    };
+
+    function CheckClick(row) {
+        if ('@ViewBag.mode' == 1)
+            $("#ddlStatus-" + row).val('Delete').find("option:selected");
+    }
+
+    function SelectRow(row) {
+        $("#chkRow-" + row).prop("checked", true);
+    }
+</script>
+

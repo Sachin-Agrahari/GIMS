@@ -1,0 +1,447 @@
+﻿
+@{
+    Layout = null;
+}
+
+<html lang="en" class="h-100">
+<head>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>ProductionTracker</title>
+    @Styles.Render("~/bundles/theme")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jquery")
+
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+
+
+    <style>
+        body {
+            overflow: hidden;
+            background-color: #f8f8f8;
+        }
+
+        #content {
+            max-height: calc(100% - 120px);
+            overflow-y: scroll;
+            /*margin-top: 60px !important;*/
+        }
+
+        .bg-white {
+            padding: 5px 5px;
+            transition: all .4s ease-in-out;
+            cursor: pointer;
+        }
+
+            .bg-white:hover {
+                box-shadow: 2px 2px 10px #a5a5a5;
+                transform: scale(1.03);
+            }
+
+        a:hover {
+            text-decoration: none;
+        }
+
+        img {
+            object-fit: contain;
+            width: 100%;
+            height: 150px;
+            /* padding: 20px; */
+        }
+
+        p.text-muted {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        b {
+            font-size: 1.12rem;
+        }
+
+        .rounded-circle {
+            width: 60px;
+            height: 60px;
+            background-color: red;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            width: 100%;
+            height: 60px;
+            background: #3d9970;
+            position: fixed;
+            top: 0;
+        }
+
+        footer {
+            width: 100%;
+            height: 80px;
+            background: #3d9970;
+            position: fixed;
+            bottom: 0;
+        }
+
+        .header {
+            -webkit-border-top-left-radius: 4px;
+            -webkit-border-top-right-radius: 4px;
+            -webkit-border-bottom-right-radius: 0;
+            -webkit-border-bottom-left-radius: 0;
+            -moz-border-radius-topleft: 4px;
+            -moz-border-radius-topright: 4px;
+            -moz-border-radius-bottomright: 0;
+            -moz-border-radius-bottomleft: 0;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+            background: #3d9970;
+            /*background: #378091;*/
+            font-size: 26px;
+            font-weight: 300;
+            color: #fff;
+        }
+
+        .daterangepicker .calendar {
+            display: none;
+            max-width: 370px;
+        }
+
+        @@media screen and (max-width: 700px) {
+            body {
+                font-size: 12px;
+            }
+
+            table.dataTable thead th, table.dataTable thead td {
+                padding: 1px 5px;
+                /*padding: 8px 10px;*/
+            }
+
+            table.dataTable tfoot th, table.dataTable tfoot td {
+                padding: 1px 1px 1px 1px;
+                /*padding: 10px 18px 6px 18px;*/
+            }
+        }
+    </style>
+</head>
+<body>
+    @*<header>
+            <div class="container-fluid header text-center">
+                <h4> Production Summary </h4>
+            </div>
+        </header>*@
+    <main class="container-fluid" id="content">
+        <div style="overflow-y:auto;">
+
+            <div class="row m-3" style="margin-top:20px;">
+                <div class="col-lg-8 col-md-8 my-3 ">
+                    <div class="card-header">
+                        @Html.ActionLink("Back", null, null, null, new { href = Request.UrlReferrer, @class = "btn btn-primary" })
+                        @using (Html.BeginForm("DailyProductionExportToExcel", "Production", FormMethod.Post))
+                        {
+                            <h3 class="card-heading p-1 pl-3" style="font-size: 1.5rem; padding-left: 15px; padding-right: 15px;display:none;" id="txtHeadEff">
+                                <label id="lblPremises" style="color: black;"></label>
+                                @*<button id="btnExport" class="btn btn-block btn-primary" style="width: 60px; float: right; "> Export </button>*@
+                                <input id="lblDate" name="lblAttenDate" type="text" style="width: 120px; border: none; text-decoration: underline; float: right;" value="28-May-2022" />
+
+                            </h3>
+
+                            @Html.Hidden("CompCode")
+
+                        }
+                    </div>
+
+                </div>
+                <div class="col-lg-1 col-md-1" style="padding-right: 0px;">
+                    <select class="form-control" id="ddlDesc"></select>
+                </div>
+                <div class="col-lg-1 col-md-1 my-3" style="padding-right: 0px;padding-left: 0px;">
+                    <select class="form-control" id="ddlType" style="display:@(ViewBag.AdminLogin == 1 ? "block": "none") ">
+                        <option value="0" selected="selected">Production</option>
+                        <option value="1">Delv. Date</option>
+                        <option value="2">Notification (Delv. Date)</option>
+                    </select>
+                </div>
+                <div class="col-lg-1 col-md-1" style="padding-right: 0px;">
+                    <input type="text" class="form-control pull-right" id="reservation">
+                </div>
+                <div class="col-lg-1 col-md-1 Todate" style="padding-right: 0px;display:none;">
+                    <input type="text" class="form-control pull-right" id="ToDate">
+                </div>
+
+
+                <div class="col-lg-12 col-md-12 ">
+                    <div class="box-body">
+
+                        <div class="bg-light rounded " id="DvReportArea">
+
+                            <div class="row">
+                                <div class="col-lg-2 col-md-2 my-lg-0 my-3">
+                                    <div class="box bg-white">
+                                        <div class="d-flex align-items-center">
+                                            <div class="align-items-center justify-content-center">
+
+                                                <img src="/ExportOrder/Search/ImageHander.ashx?StyleID=142433" alt="">
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <b>Public Speech</b>
+                                                <a href="#">
+                                                    <p class="text-muted">23 classes</p>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+
+                    </div><!-- /.box -->
+
+
+                </div>
+            </div>
+        </div>
+    </main>
+    @*<footer class="footer mt-auto py-3  ">
+            <div class="container-fluid  text-center">
+                <div class="Row" style="margin-top: 12px;">
+                    <div class="col-md-12 my-2">
+                        @Html.ActionLink("Back to previous page", null, null, null, new { href = Request.UrlReferrer, @class = "btn btn-primary" })
+                    </div>
+                </div>
+            </div>
+        </footer>*@
+    <script>
+
+        $(document).ready(function () {
+            $("#CompCode").val('@ViewBag.CompCode');
+
+            $('#lblDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            $('#reservation').datepicker({
+                dateFormat: 'dd-M-yy',
+                max:0
+            }).datepicker("setDate", "0");
+
+            $('#ToDate').datepicker({
+                dateFormat: 'dd-M-yy',
+                max: 0
+            }).datepicker("setDate", "0");
+
+
+            if ('@ViewBag.Date' != "")
+                $('#lblDate').val('@ViewBag.Date');
+
+
+            $('#reservation').change(function () {
+               // var AttenDate = $("#lblDate").val();
+               // window.open('/Production/GetProductionStyleList?Date=' + AttenDate, '_self');
+             
+                GetData();
+            });
+
+            $('#ToDate').change(function () {
+                // var AttenDate = $("#lblDate").val();
+                // window.open('/Production/GetProductionStyleList?Date=' + AttenDate, '_self');
+                
+                GetData();
+
+            });
+
+            $('#ddlDesc').change(function () {
+                GetData();
+            });
+
+            $('#ddlType').change(function () {
+                var Type = $('#ddlType').find("option:selected").val();
+                if (Type == 0) {
+                    $('.ToDate').hide()
+
+                }
+                else {
+                    $('.ToDate').show()
+                }
+                //if (Type == 0) {
+                //    $('#reservation').daterangepicker("destroy");
+                //    $('#reservation').datepicker({
+                //        dateFormat: 'dd-M-yy',
+                //    }).datepicker("setDate", "0");
+                //}
+                //else {
+
+                //    var CurrentDate = $("#reservation").val();
+
+                //    $("#reservation").datepicker("destroy")
+                //  //  $('#reservation').daterangepicker();
+
+                //    var start = moment().startOf('month');
+                //    var end = moment().endOf('month');
+
+                //    $('#reservation').daterangepicker(
+                //        {
+                //            format: 'DD MMM YYYY',
+                //            startDate: moment(start),
+                //            endDate: moment(end),
+                //        },
+                //        function (start, end) {
+                //            $('#reservation').val(start.format('DD MMM YYYY') + ' To ' + end.format('DD MMM YYYY'));
+                //                //$('#reservation span').html(start.format('DD MMM YYYY') + ' To ' + end.format('DD MMM YYYY'));
+                //                 GetData();
+
+                //        }
+                //    );
+                //    //$('#reservation').change(function () {
+                //    //    GetData();
+                //    //});
+                //    $('#reservation').val(CurrentDate + ' To ' + CurrentDate);
+
+                //}
+                GetData();
+            });
+            GetDesc();
+            GetData();
+        });
+
+        function GetDesc() {
+ 
+            $("#ddlDesc").empty();
+            $("#ddlDesc").append("<option value=''></option");
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("GetProductionStyleListDescData", "Production")',
+                dataType: 'json',
+                data: { 
+                },
+                async: false,
+                success: function (mems) {       
+                    $.each(mems.aaData, function (i, member) {
+                        $("#ddlDesc").append("<option value='" + member.DESCRIPTION +"'>" + member.DESCRIPTION +"</option")
+                    })
+                }
+            });
+        }
+
+        function GetData() {
+           // var AttenDate = $("#lblDate").val();
+            var ddlType = $('#ddlType').find("option:selected").val();
+            var Date = $("#reservation").val();
+            var FromDate = Date;
+            //var ToDate = Date;
+            var ToDate = $("#ToDate").val();
+            var ddlDesc = $('#ddlDesc').find("option:selected").val();
+            if (Date != "") {
+
+                //if (ddlType == 1) {
+                //    FromDate = Date.split('To')[0];
+                //    ToDate = Date.split('To')[1];
+                //}
+
+            }
+
+             $("#DvReportArea").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetProductionStyleListData", "Production")',
+                dataType: 'json',
+                data: {
+                    compcode: ''
+                    , FromDate: FromDate
+                    , ToDate: ToDate
+                    , Type: ddlType
+                    , Desc: ddlDesc
+                },
+                async: false,
+                success: function (mems) {
+                    let hml ="";
+                    let Unit= "";
+                    let cnt =0;
+                    $.each(mems.aaData, function (i, member) {
+
+                         if(Unit != member.N_CompCode ){
+                            if(cnt > 0)
+                                hml += '</div>'
+                            hml += '<div class="row" >'
+                            hml += '<div class="h4 font-weight-bold text-center py-3">'+ member.N_CompCode +'</div>'
+                            hml += '</div>'
+                            hml += '<div class="row" >'
+                            Unit =  member.N_CompCode;
+                         }
+                         hml += '<div class="col-lg-2 col-md-4     my-3">'
+                         hml += '<div class="box bg-white">'
+                         hml += '    <div class="d-flex align-items-center">'
+                         hml += '         <div class="align-items-center justify-content-center">'
+
+
+                        var responsehtml = '';
+                        $.ajax({
+                            type: "POST",
+                            async: false,
+                            url: "/StyleDetail/GarmentImage",
+                            data: '{StyleId: "' + member.Style + '",upload:0,KeyNumber:"' + member.Key_Number + '",Ctrl:"img' + member.Style + '"  }',
+                            contentType: "application/json; charset=utf-8",
+                            dataType: "html",
+                            success: function (response) {
+                                responsehtml = response;
+                            },
+                            failure: function (response) {
+
+                            },
+                            error: function (response) {
+
+                            }
+                        });
+
+                        hml +=  responsehtml
+
+                       // hml += ' <img src="/ImageGenerator/getBOMimg2.aspx?Key_number=' + member.Key_Number +'&Style=' + member.Style + '&Default=1" alt="">'
+
+                      //   hml += '            <img src="/ExportOrder/Search/ImageHander.ashx?StyleID='+member.Style+'" alt="">'
+                         hml += '        </div>'
+                         hml += '        <div class="d-flex flex-column">'
+                         hml += '            <b>'+member.StyleNo+'</b>'
+                        hml += '            <b style="float:right">' + member.N_CompCode + '</b>'
+                        hml += '        </div>'
+                        hml += '        <div class="d-flex flex-column " style="font-size: 0.9rem;" >'
+                         //hml += '            <a href="#">'
+                        //hml += '                <p class="text-muted">' + member.Line_No + ' (Qty ' + member.Qty + ')  </p>'
+                        hml += '                <span class="text-muted flex-column">' + member.StyleDesc + '   </span>'
+                        hml += '                <span class="text-muted flex-column" style="float:right">' + member.BuyerAlias + '   </span>'
+                       //  hml += '            </a>'
+                         hml += '        </div>'
+                         hml += '    </div>'
+                         hml += '</div>'
+                         hml += '</div>'
+                         cnt++;
+
+                    });
+                    hml += '</div>'
+                    $("#DvReportArea").append(hml);
+
+
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+
+        };
+
+
+    </script>
+</body>
+</html>
+
+

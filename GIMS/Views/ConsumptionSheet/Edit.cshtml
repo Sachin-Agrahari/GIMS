@@ -1,0 +1,311 @@
+﻿@model EntityClass.tblConsumptionSheet
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "";
+}
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/JSDataTable")
+@Scripts.Render("~/bundles/JSModelPopup")
+
+@Styles.Render("~/bundles/theme")
+@Styles.Render("~/bundles/DataTable")
+@Styles.Render("~/bundles/ModelPopup")
+
+
+<script type="text/javascript">
+    $(document).ready(function (e) {
+        var frm = $('#frmConsumptionSheet');
+        frm.on('submit', (function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: frm.attr('action'),
+                type: frm.attr('method'),
+                data: new FormData(this),
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function (data) {
+                    if (data == "Sumitted") {
+
+                        $.sticky('<br/> Save Successfully ', { stickyClass: 'success' });
+                        $(".ui-dialog-titlebar-close").click();
+                        $('#starkloader').hide();
+                    }
+                    else if (data.indexOf("Error") >= 0) {
+                        $.sticky('<br/> ! Something is went wrong. <br/> ' + data + '', { stickyClass: 'error' });
+                        $('#starkloader').hide();
+                    }
+                    else {
+                        $.sticky('<br/> Read Warnings Alert.  <br/> <b>' + data + ' <b>', { stickyClass: 'error' });
+                        $('#starkloader').hide();
+                    }
+                },
+                error: function (data) {
+                    $.sticky('<br/> ! Something is went wrong. <br/> <b>Error:<b>' + data + '', { stickyClass: 'error' });
+                    $('#starkloader').hide();
+                }
+            });
+        }));
+
+        $("#Sampling_Width_inch").blur(function () {
+            var Sampling_Width_inch = parseFloat($("#Sampling_Width_inch").val() == "" ? "0" : $("#Sampling_Width_inch").val());
+            if (Sampling_Width_inch > 0) {
+                $("#Sampling_Width_CM").val((Sampling_Width_inch * 2.54).toFixed(2));
+            }
+        })
+        $("#Sampling_Width_CM").blur(function () {
+            var Sampling_Width_CM = parseFloat($("#Sampling_Width_CM").val() == "" ? "0" : $("#Sampling_Width_CM").val());
+            if (Sampling_Width_CM > 0) {
+                $("#Sampling_Width_inch").val((Sampling_Width_CM * 0.393701).toFixed(0));
+            }
+        })
+
+        $("#Docket_Width_inch").blur(function () {
+            var Docket_Width_inch = parseFloat($("#Docket_Width_inch").val() == "" ? "0" : $("#Docket_Width_inch").val());
+            if (Docket_Width_inch > 0) {
+                $("#Docket_Width_CM").val((Docket_Width_inch * 2.54).toFixed(2));
+            }
+        })
+        $("#Docket_Width_CM").blur(function () {
+            var Docket_Width_CM = parseFloat($("#Docket_Width_CM").val() == "" ? "0" : $("#Docket_Width_CM").val());
+            if (Docket_Width_CM > 0) {
+                $("#Docket_Width_inch").val((Docket_Width_CM * 0.393701).toFixed(0));
+            }
+        })
+
+        $("#Cutting_Width_inch").blur(function () {
+            var Cutting_Width_inch = parseFloat($("#Cutting_Width_inch").val() == "" ? "0" : $("#Cutting_Width_inch").val());
+            if (Cutting_Width_inch > 0) {
+                $("#Cutting_Width_CM").val((Cutting_Width_inch * 2.54).toFixed(2));
+            }
+        })
+        $("#Cutting_Width_CM").blur(function () {
+            var Cutting_Width_CM = parseFloat($("#Cutting_Width_CM").val() == "" ? "0" : $("#Cutting_Width_CM").val());
+            if (Cutting_Width_CM > 0) {
+                $("#Cutting_Width_inch").val((Cutting_Width_CM * 0.393701).toFixed(0));
+            }
+        })
+
+
+    });
+    function printReport(key_number, StyleID, FabricID, PrintID, ColourID, QualityID, Process) {
+        var page = "";
+
+        page = "/Reports/ReportGetData.aspx?ReportName=ConsumptionSheet&key_number=" + key_number + "&StyleID=" + StyleID + "&FabricID="
+            + FabricID + "&PrintID=" + PrintID + "&ColourID=" + ColourID + "&QualityID=" + QualityID + "&Process=" + Process + "";
+
+        window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=1200,height=800,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+    }
+    function CalSampleAvg() {
+        var Sampling_Avg = parseFloat($("#Sampling_Avg").val() == "" ? "0" : $("#Sampling_Avg").val());
+        var Sampling_Wastage = parseFloat($("#Sampling_Wastage").val() == "" ? "0" : $("#Sampling_Wastage").val());
+        var Sampling_CPL_Shrink = parseFloat($("#Sampling_CPL_Shrink").val() == "" ? "0" : $("#Sampling_CPL_Shrink").val());
+
+        if (Sampling_Avg > 0) {
+            $("#Sampling_Total_Avg").val((Sampling_Avg + (Sampling_Avg * (Sampling_Wastage + Sampling_CPL_Shrink) / 100)).toFixed(3));
+        }
+    }
+
+    function CalDocketPPAvg() {
+        var Docket_Avg = parseFloat($("#Docket_Avg").val() == "" ? "0" : $("#Docket_Avg").val());
+        var Docket_Wastage = parseFloat($("#Docket_Wastage").val() == "" ? "0" : $("#Docket_Wastage").val());
+        var Docket_CPL_Shrink = parseFloat($("#Docket_CPL_Shrink").val() == "" ? "0" : $("#Docket_CPL_Shrink").val());
+
+        if (Docket_Avg > 0) {
+            $("#Docket_Total_Avg").val((Docket_Avg + (Docket_Avg * (Docket_Wastage + Docket_CPL_Shrink) / 100)).toFixed(3));
+        }
+    }
+
+    function CalCuttingAvg() {
+        var Cutting_Avg = parseFloat($("#Cutting_Avg").val() == "" ? "0" : $("#Cutting_Avg").val());
+        var Cutting_Wastage = parseFloat($("#Cutting_Wastage").val() == "" ? "0" : $("#Cutting_Wastage").val());
+        var Cutting_CPL_Shrink = parseFloat($("#Cutting_CPL_Shrink").val() == "" ? "0" : $("#Cutting_CPL_Shrink").val());
+
+        if (Cutting_Avg > 0) {
+            $("#Cutting_Total_Avg").val((Cutting_Avg + (Cutting_Avg * (Cutting_Wastage + Cutting_CPL_Shrink) / 100)).toFixed(3));
+        }
+    }
+
+</script>
+
+
+@using (Html.BeginForm("Edit", "ConsumptionSheet", null, FormMethod.Post, new { @id = "frmConsumptionSheet", @name = "frmConsumptionSheet" }))
+{
+    @Html.AntiForgeryToken()
+
+    <section class="content">
+        <!-- Small boxes (Stat box) -->
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box box-solid box-primary">
+                    <div class="box-header">
+                        <h3 class="box-title">Consumption Sheet</h3>
+                    </div><!-- /.box-header -->
+                    <!-- form start -->
+                    @Html.ValidationSummary(true)
+                    @Html.HiddenFor(model => model.id)
+                    @Html.HiddenFor(model => model.Key_number)
+                    @Html.HiddenFor(model => model.StyleID)
+                    @Html.HiddenFor(model => model.FabricID)
+                    @Html.HiddenFor(model => model.PrintID)
+                    @Html.HiddenFor(model => model.ColourID)
+                    @Html.HiddenFor(model => model.QualityID)
+                    @Html.HiddenFor(model => model.Process)
+                    <div role="form">
+                        <div class="box-body">
+                            <div class="alert alert-success alert-dismissable" id="dvMsgUserPersonalInfo" style="display:none;">
+                                <i class="fa fa-apple"></i>
+                                <b> Create Successfully. </b>
+                            </div>
+
+                            <div class="row">
+
+
+                                @Html.LabelFor(model => model.StyleNo, new { @class = "control-label col-md-2" })
+
+                                <div class="col-md-4">
+                                    @Model.StyleNo
+                                </div>
+
+                                @Html.LabelFor(model => model.Key_number, new { @class = "control-label col-md-2" })
+
+                                <div class="col-md-4">
+                                    @Model.Key_number
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                @Html.Label("Fabric", new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+
+                                    @Html.Raw(HttpUtility.HtmlDecode(@Model.Item.Replace("<br/>", " "))) @Model.Process
+
+                                </div>
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-8">
+                                    <table class="table">
+                                        <tr>
+                                            <td rowspan="2" class="col-md-2" style="vertical-align: middle; font-weight: bold;">Sampling</td>
+                                            <td style="text-align:right;" class="col-md-1">Width(Inch)</td>
+                                            <td style="text-align:right;" class="col-md-1">Width(cm)</td>
+                                            <td style="text-align:right;" class="col-md-1">Avg.</td>
+                                            <td style="text-align:right;" class="col-md-1">Wastage</td>
+                                            <td style="text-align:right;" class="col-md-1">CPL/Shrink</td>
+                                            <td style="text-align:right;" class="col-md-1">Total Avg</td>
+                                        </tr>
+                                        <tr>
+                                            <td>@Html.TextBoxFor(model => model.Sampling_Width_inch, new { @class = "pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Sampling_Width_CM, new { @class = "pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Sampling_Avg, new { @class = "pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalSampleAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Sampling_Wastage, new { @class = "pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalSampleAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Sampling_CPL_Shrink, new { @class = "pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalSampleAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Sampling_Total_Avg, new { @class = "pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.ValidationMessageFor(model => model.Sampling_Width_inch)
+                                    @Html.ValidationMessageFor(model => model.Sampling_Width_CM)
+                                    @Html.ValidationMessageFor(model => model.Sampling_Avg)
+                                    @Html.ValidationMessageFor(model => model.Sampling_Wastage)
+                                    @Html.ValidationMessageFor(model => model.Sampling_CPL_Shrink)
+                                    @Html.ValidationMessageFor(model => model.Sampling_Total_Avg)
+                                </div>
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-8">
+                                    <table class="table">
+                                        <tr>
+                                            <td rowspan="2" class="col-md-2" style="vertical-align: middle; font-weight: bold;">Docket(PP)</td>
+                                            <td style="text-align:right;" class="col-md-1">Width(Inch)</td>
+                                            <td style="text-align:right;" class="col-md-1">Width(cm)</td>
+                                            <td style="text-align:right;" class="col-md-1">Avg.</td>
+                                            <td style="text-align:right;" class="col-md-1">Wastage</td>
+                                            <td style="text-align:right;" class="col-md-1">CPL/Shrink</td>
+                                            <td style="text-align:right;" class="col-md-1">Total Avg</td>
+                                        </tr>
+                                        <tr>
+                                            <td>@Html.TextBoxFor(model => model.Docket_Width_inch, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Docket_Width_CM, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Docket_Avg, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalDocketPPAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Docket_Wastage, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalDocketPPAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Docket_CPL_Shrink, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalDocketPPAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Docket_Total_Avg, new { @class = "pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.ValidationMessageFor(model => model.Docket_Width_inch)
+                                    @Html.ValidationMessageFor(model => model.Docket_Width_CM)
+                                    @Html.ValidationMessageFor(model => model.Docket_Avg)
+                                    @Html.ValidationMessageFor(model => model.Docket_Wastage)
+                                    @Html.ValidationMessageFor(model => model.Docket_CPL_Shrink)
+                                    @Html.ValidationMessageFor(model => model.Docket_Total_Avg)
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <table class="table">
+                                        <tr>
+                                            <td rowspan="2" class="col-md-2" style="vertical-align: middle; font-weight: bold;">Cutting</td>
+                                            <td style="text-align:right;" class="col-md-1">Width(Inch)</td>
+                                            <td style="text-align:right;" class="col-md-1">Width(cm)</td>
+                                            <td style="text-align:right;" class="col-md-1">Avg.</td>
+                                            <td style="text-align:right;" class="col-md-1">Wastage</td>
+                                            <td style="text-align:right;" class="col-md-1">CPL/Shrink</td>
+                                            <td style="text-align:right;" class="col-md-1">Total Avg</td>
+                                        </tr>
+                                        <tr>
+                                            <td>@Html.TextBoxFor(model => model.Cutting_Width_inch, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Cutting_Width_CM, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Cutting_Avg, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalCuttingAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Cutting_Wastage, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalCuttingAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Cutting_CPL_Shrink, new { @class = "pmtallocated pull-right", @dir = "rtl", @onkeypress = "javascript:return ValidateNmber(this,event);", @onchange = "CalCuttingAvg();" })</td>
+                                            <td>@Html.TextBoxFor(model => model.Cutting_Total_Avg, new { @class = "pmtallocated pull-right", @dir = "rtl", @readonly = "readonly", @onkeypress = "javascript:return ValidateNmber(this,event);" })</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.ValidationMessageFor(model => model.Cutting_Width_inch)
+                                    @Html.ValidationMessageFor(model => model.Cutting_Width_CM)
+                                    @Html.ValidationMessageFor(model => model.Cutting_Avg)
+                                    @Html.ValidationMessageFor(model => model.Cutting_Wastage)
+                                    @Html.ValidationMessageFor(model => model.Cutting_CPL_Shrink)
+                                    @Html.ValidationMessageFor(model => model.Cutting_Total_Avg)
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                        <div class="box-footer">
+                            <input type="submit" value="Submit" class="btn btn-primary" onclick="try { StarkL() } catch (e) { }" />
+                            <a class="btn btn-primary" href="/ConsumptionSheet/FabricView?Key_number=@Model.Key_number&StyleID=@Model.StyleID&StyleNo=@Model.StyleNo">Back to List</a>
+
+                            @if (@Model.id != 0)
+                            {
+                                <a class="btn btn-primary" href="javascript:void(0);" onclick="printReport('@Model.Key_number',@Model.StyleID,@Model.FabricID,@Model.PrintID,@Model.ColourID,@Model.QualityID,'@Model.Process')"> Print</a>
+                            }
+
+
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+}
+

@@ -1,0 +1,56 @@
+﻿
+@{
+    /**/
+
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>Stitch</title>
+
+    @Styles.Render("~/bundles/bootstrap5.3")
+    @Scripts.Render("~/bundles/JSbootstrap5.3")
+    @Scripts.Render("~/bundles/jquery")
+
+    @*@Scripts.Render("~/bundles/bootstrap")
+        @Styles.Render("~/bundles/select2")*@
+    @Styles.Render("~/bundles/theme")
+
+    <link href="~/Content/theme/dist/css/AdminLTE.css" rel="stylesheet" />
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div>
+        <section class="content">
+
+            @Html.Partial("_Tile")
+            @*@Html.Action("StitchHourWiseGraph", "Stitch")*@
+            @Html.Action("AlterReasonGraph", "Stitch")
+
+        </section>
+    </div>
+    <script>
+        $(function () {
+            $('#ddlProdPremses').change(function () {
+                BindLine();
+                BindStyle();
+                BindAlterRemark();
+                BindProdDashboard();
+                BindDHUDashboard('');
+                BindDHUDashboard($("#ddlProdPremses").val());
+
+                $(".unit").text($('#ddlProdPremses').find("option:selected").val());
+            });
+        });
+
+    </script>
+</body>
+</html>

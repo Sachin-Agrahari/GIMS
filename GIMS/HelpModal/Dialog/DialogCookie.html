@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Dialog Cookie</title>
+	<meta charset="UTF-8">
+		<link rel="stylesheet" href="boot/fancybox.css" />
+		<link rel="stylesheet" href = "boot/DialogCookie.css">
+		<script src="boot/fancyboxjquery.js"></script>
+		<script src="boot/fancybox.js"></script>
+		<script type="text/javascript" src="boot/cookie.js"></script>
+		<script type="text/javascript">
+			$(document).ready(function() {
+
+			   var active = Cookies.get('active');
+			   if (active == 'yes') {
+			     return false; // cookie active do nothing
+			   } else { //trigger popup and set a cookie
+			     setTimeout(function() {
+			       $('[data-fancybox]').eq(0).trigger('click');
+			     }, 500);
+			     $('[data-fancybox]').attr('rel', 'group').fancybox({
+					toolbar  : false,
+					smallBtn : true,
+					iframe : {
+					preload : false
+			}
+		})
+			     Cookies.set('active', 'yes', {
+			     expires: 1 // the number of days cookie  will be effective
+			   });
+			   }
+			   
+
+			 });
+</script>
+</head>
+<body>
+
+<a data-fancybox data-type="iframe" data-src="http://127.0.0.1:8887/HelpModalContent.html" href="javascript:;">
+Help
+</a>
+
+</body>
+</html>

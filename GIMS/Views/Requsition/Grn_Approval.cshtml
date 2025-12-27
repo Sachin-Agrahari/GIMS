@@ -1,0 +1,1038 @@
+﻿
+@{
+    ViewBag.Title = "Grn_Approval";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+<link href="/JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />
+<script src="~/JS/CommnUserControl/jquery-1.7.2.js"></script>
+<link href="~/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+<script src="~/JS/CommnUserControl/jquery-ui-1.9.2.custom.js"></script>
+<script src="~/JS/CommnUserControl/grid.locale-en.js"></script>
+<script src="~/JS/CommnUserControl/jquery.jqGrid.min.js"></script>
+<link href="~/JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />
+
+<style>
+    #jqgh_GrdApproveRecord_grn_no, #jqgh_GrdApproveRecord_PO_NO, #jqgh_GrdApproveRecord_Vendor, #jqgh_GrdApproveRecord_buyer, #jqgh_GrdApproveRecord_StyleNo, #jqgh_GrdApproveRecord_Item, #jqgh_GrdApproveRecord_Process, #jqgh_GrdApproveRecord_UOM,
+    #jqgh_GrdApproveRecord_Challanno, #jqgh_GrdApproveRecord_Buyer, #jqgh_GrdApproveRecord_STYLENO, #jqgh_GrdApproveRecord_FABRIC, #jqgh_GrdApproveRecord_Print, #jqgh_GrdApproveRecord_Colour, #jqgh_GrdApproveRecord_QUALITY, #jqgh_GrdApproveRecord_Remark, #jqgh_GrdApproveRecord_BUYER, #jqgh_GrdApproveRecord_ItemName, #jqgh_GrdApproveRecord_Req_no, #jqgh_GrdApproveRecord_StyleNO, #jqgh_GrdApproveRecord_Key_Number {
+        text-align: left !important;
+    }
+
+    .txtNumeric {
+        width: 90%;
+        text-align: right;
+        border: 1px solid gray;
+    }
+
+    
+
+        .txtNumeric:focus {
+            text-align: right;
+            resize: none;
+            text-transform: uppercase;
+            border: 1px solid gray;
+            border-radius: 5px;
+            height: 25px;
+            width: 60px;
+            position: absolute;
+            z-index: 110;
+            margin-left: calc(7% - 150px);
+            -webkit-animation: fadeIn 1s;
+            animation: fadeIn 1s;
+        }
+
+    @@-webkit-keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /*.ui-jqgrid tr.jqgrow td {
+            padding: 0 1px 0 0px !important;
+        }*/
+
+    .ui-jqgrid tr.jqgrow td {
+        font-weight: normal;
+        white-space: normal !important;
+    }
+
+    .txtNormal {
+        width: 100%;
+        text-align: left;
+        resize: none;
+        text-transform: uppercase;
+        border: 1px solid gray;
+        box-sizing: border-box;
+    }
+
+        .txtNormal:focus {
+            text-align: left;
+            resize: none;
+            text-transform: uppercase;
+            border: 1px solid gray;
+            border-radius: 5px;
+            height: 10em;
+            width: 30em;
+            position: absolute;
+            z-index: 110;
+            margin-left: calc(5% - 450px);
+            -webkit-animation: fadeIn 1s;
+            animation: fadeIn 1s;
+        }
+
+    .ExtraReason {
+        width: 90%;
+    }
+
+    .Btn {
+        background-color: #008CBA;
+        border: medium none;
+        color: #FFF;
+        padding: 4px 4px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 14px;
+        font-family: Calibri;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .tdHead1 {
+        font-weight: bold;
+        font-family: Calibri;
+        width: 150px;
+    }
+
+    .select-editable {
+        position: relative;
+        background-color: white;
+        border: 1px solid #D1C7AC;
+        height: 21px;
+    }
+
+        .select-editable select {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            font-size: 12px;
+            border: none;
+            font-family: Calibri;
+            margin: 0;
+            height: 21px;
+        }
+
+        .select-editable input {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 131px;
+            padding: 1px;
+            font-size: 12px;
+            border: none;
+            height: 19px;
+        }
+
+            .select-editable select:focus, .select-editable input:focus {
+                outline: none;
+            }
+
+
+    label.myLabel input[type="file"] {
+        position: fixed;
+        top: -1000px;
+    }
+
+    /***** Example custom styling *****/
+    .myLabel {
+        border: 2px solid #AAA;
+        border-radius: 4px;
+        padding: 2px 5px;
+        margin: 2px;
+        background: #DDD;
+        display: inline-block;
+    }
+
+        .myLabel:hover {
+            background: #CCC;
+        }
+
+        .myLabel:active {
+            background: #CCF;
+        }
+
+        .myLabel :invalid + span {
+            color: #555;
+        }
+
+        .myLabel :valid + span {
+            color: #555;
+        }
+
+    .ui-jqgrid .ui-jqgrid-htable th div {
+        overflow: hidden;
+        position: relative;
+        height: 34px;
+    }
+</style>
+<input type="hidden" id="HCompcode" />
+<input type="hidden" id="HUserName" />
+<input type="hidden" id="HMattype" />
+<input type="hidden" id="HCompName" />
+<input type="hidden" id="HCUserName" />
+
+<input type="hidden" id="HKeyNo" />
+<table style="min-height: 300px">
+    <tr>
+        <td style="text-align: left; font-weight: bold; font-size: 15px;">
+            <label id="lblHeader">Approve(REQ /PO / GRN / ISSUE)</label>
+        </td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td class="align">
+            <span style="display:none">Approval Type :</span>
+
+            <select class="DropSelection" id="DDLSelectItem" style="display:none">
+                <option value="-1">-Select-</option>
+                <option value="0">Accessory Requsition Approval</option>
+                <option value="1">Accessory Purchase Order Approval</option>
+                <option value="2">Fabric Purchase Order Approval</option>
+                <option value="3">Accessory GRN Approval</option>
+                <option value="4">Fabric GRN Approval</option>
+                <option value="5">BOM Rate Updation </option>
+                <option value="6">Fabric Requsition Approval </option>
+                <option value="7">Accessory Requsition Approval Extra</option>
+                <option value="10">Accessory Req. Approval Budgeting</option>
+                <option value="8">Accessory Issue Approval Extra</option>
+                <option value="9">Fabric Issue Approval Extra</option>
+                <option value="11">Accessory PO Approval</option>
+                <option value="12">Fabric PO Approval</option>
+                <option value="13">Accessory Liability Approval</option>
+                <option value="14">Fabric Liability Approval</option>
+            </select>
+
+        </td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td align="right">
+            <input type="button" value="Approve" id="btnApprove1" class="Btn btnApprove" />
+            <input type="button" value="Refresh" id="btnQuitRefresh1" class="Btn Refresh" />
+        </td>
+    </tr>
+    <tr>
+        <td colspan="5">
+            <table id="GrdApproveRecord"></table>
+            <div id="GrdApproveRecordPagging"></div>
+
+        </td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td align="right">
+            <input type="button" value="Approve" id="btnApprove" class="Btn btnApprove" />
+            <input type="button" value="Refresh" id="btnQuitRefresh" class="Btn Refresh" />
+
+        </td>
+
+    </tr>
+</table>
+
+<div id="dv_PO_popup" style="display: none">
+    <table id="GrdPOLock"></table>
+    <div id="GrdPOLockpaging"></div>
+</div>
+
+<div id="DialogDebitDetail" style="display: none">
+    <table>
+        <tr>
+            <td class="tdHead1">Qty Return</td>
+            <td>
+                <select id="DDLQtyReturn" style="width: 150px">
+                    <option value="0" selected="selected">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tdHead1">Debit Challan#</td>
+            <td>
+                <div class="select-editable" style="width: 148px;">
+                    <select id="DDlChallano" style="width: 150px" disabled="disabled"></select>
+                    <input type="text" id="TxtChallano" disabled="disabled" value="-Select-"
+                           onfocus="if(this.value.trim()=='-Select-') this.value='';"
+                           onblur="if(this.value.trim()=='') this.value='-Select-';" onclick="this.select();" />
+                </div>
+
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tdHead1">Debit Challan Dt.</td>
+            <td>
+                <input type="text" id="txtChallandate" style="width: 145px" disabled="disabled" readonly="readonly" />
+
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tdHead1">Debit Note#</td>
+            <td>
+                <input type="text" id="txtDebitnoteno" style="width: 145px" />
+
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tdHead1">Debit Note Dt.</td>
+            <td>
+                <input type="text" id="txtDebitnotedate" style="width: 145px" readonly="readonly" />
+
+            </td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td align="right">
+                <input type="button" id="BtnOk" value="Ok" class="Btn" style="width: 60px" />
+                <input type="button" id="BtnCancel" value="Cancel" class="Btn" style="width: 60px" />
+
+            </td>
+        </tr>
+
+    </table>
+</div>
+
+<div id="DialogSearchDebitNote" style="display: none" align="center">
+    <table id="GrdSearchDebitNote"></table>
+</div>
+
+<div id="ConfirmDialog">
+    <label id="LblConfirm"></label>
+</div>
+
+<script>
+    var URL = "Requsition";
+    var digitsOnly = /[1234567890]/g;
+    var integerOnly = /[0-9\.]/g;
+    var alphaOnly = /[A-Za-z]/g;
+    var usernameOnly = /[0-9A-Za-z\._-]/g;
+    var test = new FormData();
+    var CountFileAppend = 0;
+    $(document).ready(function () {
+
+        const urlParams = new URLSearchParams(window.location.search);
+        var ReportType = urlParams.get('ReportType') || "4";
+        var KeyNo = urlParams.get('KeyNo') || "";
+
+        var MatType = "F";
+        var CUserName = "";
+        var Compname = "";
+
+       
+
+    
+        OnLoadJquery(ReportType, MatType, CUserName, Compname, KeyNo);
+
+
+
+        $("#TxtChallano").change(function () {
+            if ($(this).val() != '')
+                $("#txtChallandate").prop("disabled", false);
+            else
+                $("#txtChallandate").prop("disabled", true);
+        });
+        $("#DDlChallano").change(function () {
+            $("#txtChallandate").prop("disabled", true);
+            $("#txtChallandate").val($(this).find('option:selected').val());
+        });
+        $("#BtnCancel").click(function () {
+            $("#DialogDebitDetail").dialog('close');
+        });
+
+        $("#DDLQtyReturn").change(function () {
+            if ($(this).find('option:selected').text() == 'Yes') {
+                $("#DDlChallano").prop("disabled", false);
+                $("#TxtChallano").prop("disabled", false);
+            }
+            else {
+                $("#DDlChallano").prop("disabled", true);
+                $("#TxtChallano").val('-Select-');
+                $("#TxtChallano").prop("disabled", true);
+                $("#txtChallandate").val('');
+                $("#txtChallandate").prop("disabled", true);
+            }
+        });
+
+        $("#txtDebitnoteno").keypress(function (e) {
+            if (e.which == 13) {
+                $("#DialogSearchDebitNote").dialog({
+                    title: "Approval",
+                    width: 600,
+                    height: 'auto',
+                    resizable: false,
+                    modal: true,
+                    autoOpen: true,
+                    position: ['center', 100],
+                }).prev(".ui-dialog-titlebar").css("background", "SkyBlue").css("padding-left", "15px").css("font-family", "Calibri");
+
+
+                BindOldDebitNote();
+            }
+        });
+        $("#BtnOk").click(function () {
+            var CurrRow = $("#DialogDebitDetail").data('SelRow');
+            var reptype = $("#DialogDebitDetail").data('OpenFrom');
+
+
+            var ChallanNo = ($("#TxtChallano").val() == '-Select-' ? '' : $("#TxtChallano").val());
+            var ChallanDate = $("#txtChallandate").val();
+            var Debitnoteno = $("#txtDebitnoteno").val();
+            var Debitnotedate = $("#txtDebitnotedate").val();
+
+            if (reptype == 'Debit') {
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'QtyReturn', $("#DDLQtyReturn").find('option:selected').text());
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'DebitChallanNo', ChallanNo);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'DebitChallanDt', ChallanDate);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'DebitNoteNo', Debitnoteno);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'DebitNoteDt', Debitnotedate);
+                $("#DialogDebitDetail").dialog('close');
+            }
+
+            if (reptype == 'FOC') {
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'QtyReturn', $("#DDLQtyReturn").find('option:selected').text());
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'FOCChallanNo', ChallanNo);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'FOCChallanDt', ChallanDate);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'FOCNoteNo', Debitnoteno);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'FOCNoteDt', Debitnotedate);
+                $("#DialogDebitDetail").dialog('close');
+            }
+
+            if (reptype == 'CutWaste') {
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'QtyReturn', $("#DDLQtyReturn").find('option:selected').text());
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'CutWasteChallanNo', ChallanNo);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'CutWasteChallanDt', ChallanDate);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'CutWasteNoteNo', Debitnoteno);
+                $('#GrdApproveRecord').jqGrid('setCell', CurrRow, 'CutWasteNoteDt', Debitnotedate);
+                $("#DialogDebitDetail").dialog('close');
+            }
+
+
+
+        });
+        $(".btnApprove").click(function () {
+
+            if (ValidateSave() == false)
+                return;
+
+            $("#LblConfirm").text('Are you sure to save record ?');
+
+            var ReportType = $("#DDLSelectItem").find('option:selected').val();
+
+
+
+            $("#ConfirmDialog").dialog({
+                autoOpen: true,
+                modal: true,
+                draggable: false,
+                resizable: false,
+                position: ['center', 'center'],
+                title: 'Confirmation',
+                buttons: {
+                    "Confirm": function () {
+                        if (ReportType == 13) {
+                            ApproveAccLibRecord();
+                        }
+                        else if (ReportType == 14) {
+                            ApproveAccLibRecord();
+                        }
+                        $(this).dialog("option", "hide", { effect: "explode", duration: 500 }).dialog("close");
+                    },
+                    "Cancel": function () {
+                        $(this).dialog("option", "hide", { effect: "explode", duration: 500 }).dialog("close");
+                    }
+                }
+            }).prev(".ui-dialog-titlebar").css("background", "SkyBlue").css("padding-left", "15px").css("font-family", "Calibri");
+
+
+        });
+        $(".Refresh").click(function () {
+            location.reload();
+        });
+        $("#DDLSelectItem").change(function () {
+            if ($(this).find('option:selected').val() == 4 || $(this).find('option:selected').val() == 3 || $(this).find('option:selected').val() == 13)
+                location.href = "Grn_Approval.aspx?ReportType=" + $(this).find('option:selected').val() + ""
+            else
+                location.href = "/ExportOrder/Entry/Approval/Approval.aspx?ReportType=" + $(this).find('option:selected').val() + ""
+        });
+        $('#test label').on('click', function (event) {
+            var row = $(this).closest('tr');
+            ROwHighLighted(row);
+
+        });
+    });
+
+    function OnLoadJquery( ReportType, MatType, CUserName, Compname, KeyNo) {
+
+        $("#DDLSelectItem").val(ReportType).find('option:selected');
+        $("#HCUserName").val(CUserName);
+        $("#HCompName").val(Compname)
+        $("#HMattype").val(MatType);
+
+        $('#txtChallandate').datepicker({
+            dateFormat: 'dd-M-yy',
+            maxDate: 0,
+        });//.datepicker("setDate", "0");
+
+        $('#txtDebitnotedate').datepicker({
+            dateFormat: 'dd-M-yy',
+            maxDate: 0,
+        });//.datepicker("setDate", "0");
+        $("#HKeyNo").val(KeyNo);
+
+     
+
+        if (ReportType == 13) {
+            AcceLiability();
+            $("#lblHeader").text("");
+        }
+        else if (ReportType == 14) {
+            FabLiability();
+            $("#lblHeader").text("");
+        }
+        if (KeyNo != "") {
+            $("#DDLSelectItem").prop("disabled", true);
+            $("#lblHeader").hide();
+        }
+    }
+
+
+    var isGridInitialized = false;  // Make sure this is declared globally or at an appropriate scope
+
+    function AcceLiability() {
+        var MatType = $("#HMattype").val();
+        var ReportType = $("#DDLSelectItem").find('option:selected').val();
+        var KeyNo = $("#HKeyNo").val();
+
+        if (KeyNo != "") {
+            $("#2Div1024").hide();
+            $("#Mastermainmenu").hide();
+        }
+
+        $.ajax({
+            url: '/Requsition/BindGrid',
+            dataType: "json",
+            type: "GET",
+            data: {
+                MatType: MatType,
+                ReportType: ReportType,
+                KeyNo: KeyNo
+            },
+            success: function (data) {
+                // `data` might be a JSON string, parse if necessary
+                var records = Array.isArray(data) ? data : JSON.parse(data);
+
+                $('#GrdApproveRecord').show();
+
+                if (!isGridInitialized) {
+                    $("#GrdApproveRecord").jqGrid({
+                        datatype: "local",
+                        data: records,
+                        colNames: ['', 'REQ#/Date', 'REQ Date', 'Style', 'Key#', 'Order Qty', 'PD Merchant', 'Accessory', 'Type', 'Size', 'Colour', 'Req Qty', 'Lib Type', 'Lib Qty', 'Lib Reason', '', ''],
+                        colModel: [
+                            { name: 'Select', index: 'Select', align: 'Left', width: 20, search: false, formatter: ChkSelect },
+                            { name: 'Req_no', index: 'Req_no', align: 'Left', width: 70, search: true, formatter: funReq_no },
+                            { name: 'Req_date', index: 'Req_date', align: 'Left', width: 50, search: true, hidden: true },
+                            { name: 'STYLENO', index: 'STYLENO', align: 'Left', width: 80, search: true },
+                            { name: 'Key_Number', index: 'Key_Number', align: 'Left', width: 60, search: false },
+                            { name: 'OrderQty', index: 'OrderQty', align: 'right', width: 60, search: false },
+                            { name: 'MERCHANTName', index: 'MERCHANTName', align: 'Left', width: 60, search: false },
+                            { name: 'ACCESSORY', index: 'ACCESSORY', align: 'Left', width: 70, search: false },
+                            { name: 'Type', index: 'Type', align: 'Left', width: 50, search: false },
+                            { name: 'SIZEs', index: 'SIZEs', align: 'Left', width: 30, search: false },
+                            { name: 'Colour', index: 'Colour', align: 'Left', width: 50, search: false },
+                            { name: 'Quantity', index: 'Quantity', align: 'right', width: 50, search: false },
+                            { name: 'Lib_Type', index: 'Lib_Type', align: 'right', width: 50, search: false },
+                            { name: 'Lib_Qty', index: 'Lib_Qty', align: 'right', width: 50, search: false },
+                            { name: 'Lib_Reason', index: 'Lib_Reason', align: 'right', width: 50, formatter: txtLib_Reason, search: false },
+                            { name: 'Req_id', index: 'Req_id', align: 'Left', width: 80, hidden: true, search: false },
+                            { name: 'StyleNO', index: 'StyleNO', align: 'left', color: 'black', width: 80, formatter: LinkBudStyle, search: false },
+                        ],
+                        height: 300,
+                        width: 1100,
+                        rowNum: 20000,
+                        rowList: [10, 20, 40, 60, 100, 500, 1000, 10000],
+                        sortorder: 'desc',
+                        emptyrecords: 'Record Not Found',
+                        shrinkToFit: true,
+                        viewrecords: true,
+                        gridview: true,
+                        cmTemplate: { sortable: false },
+
+
+                        onSelectRow: function (id) {
+                            const rowData = $("#GrdApproveRecord").jqGrid('getRowData', id);
+                            const dialogHtml = `
+                            <div id="dynamicDialog" title="Row Details" class="container p-3" style="font-family: Arial, sans-serif; font-size: 14px; max-width: 1000px;">
+                                <form>
+                                    <!-- Row 1 -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="qty" class="form-label">Qty</label>
+                                            <input type="number" class="form-control" id="qty">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="rate" class="form-label">Rate</label>
+                                            <input type="number" class="form-control" id="rate" step="0.01">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="amount" class="form-label">Amount</label>
+                                            <input type="number" class="form-control" id="amount" step="0.01">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="duedate" class="form-label">Due Date</label>
+                                            <input type="date" class="form-control" id="duedate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="reason" class="form-label">Reason Drop</label>
+                                            <input type="text" class="form-control" id="reason">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="remarks" class="form-label">Remarks</label>
+                                            <input class="form-control" id="remarks" rows="3" />
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="supplier" class="form-label">Supplier</label>
+                                            <input type="text" class="form-control" id="supplier">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="materialLocation" class="form-label">Material Location</label>
+                                            <input type="text" class="form-control" id="materialLocation">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="quantityCommitted" class="form-label">Quantity Committed</label>
+                                            <input type="number" class="form-control" id="quantityCommitted">
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 2 -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="quantityAvailable" class="form-label">Quantity Available</label>
+                                            <input type="number" class="form-control" id="quantityAvailable">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="readyDate" class="form-label">Full Quantity Ready Date</label>
+                                            <input type="date" class="form-control" id="readyDate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="pricePerUnit" class="form-label">Price/Unit</label>
+                                            <input type="number" class="form-control" id="pricePerUnit" step="0.01">
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 3 -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="commitDate" class="form-label">Commit Date</label>
+                                            <input type="date" class="form-control" id="commitDate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="orderCancelDate" class="form-label">Order Cancel Date</label>
+                                            <input type="date" class="form-control" id="orderCancelDate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="materialExpDate" class="form-label">Material Exp Date</label>
+                                            <input type="date" class="form-control" id="materialExpDate">
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 4 -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="liabilityDueDate" class="form-label">Liability Debit Note Due Date</label>
+                                            <input type="date" class="form-control" id="liabilityDueDate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="styleCanceledFrom" class="form-label">Style / Body Canceled From</label>
+                                            <input type="text" class="form-control" id="styleCanceledFrom">
+                                        </div>
+                                    </div>
+
+                                   
+                                </form>
+                            </div>
+                            `;
+
+
+
+
+                            $("#dynamicDialog").remove();
+
+                            $("body").append(dialogHtml);
+
+
+                            $("#dynamicDialog").dialog({
+                                modal: true,
+                                width: 800,
+                                buttons: {
+                                    "Save": function () {
+                                        $(this).dialog("close");
+                                    }
+                                },
+                                open: function () {
+                                    $(this).parent().find("button:contains('Save')").css({
+                                        "background-color": "#008CBA",
+                                        "color": "white",
+                                        "padding": "4px 10px",
+                                        "border": "none",
+                                        "border-radius": "4px",
+                                        "font-size": "16px",
+                                        "cursor": "pointer"
+                                    });
+                                    $('.ui-dialog-titlebar').css({
+                                        'background-color': '#008CBA',
+                                        'color': 'white',
+                                        'padding': '6px'
+                                    });
+                                }
+                            });
+                        },
+                        // You can add onSelectRow or other jqGrid events here
+                    });
+
+                    $("#GrdApproveRecord").jqGrid('filterToolbar', {
+                        autosearch: true,
+                        reloadAfterSubmit: false,
+                        stringResult: true,
+                        searchOnEnter: false,
+                        defaultSearch: "cn"
+                    });
+
+                    isGridInitialized = true;
+                } else {
+                    $("#GrdApproveRecord").jqGrid("clearGridData");
+                    $("#GrdApproveRecord").jqGrid("setGridParam", { data: records });
+                    $("#GrdApproveRecord").trigger("reloadGrid");
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("Error loading data: " + error);
+            }
+        });
+    }
+
+    function txtLib_Reason(cellvalue, options, rowObject) {
+        StrText = '<input id="txtLib_Reason-' + options.rowId + '" value="' + rowObject.Lib_Reason + '" />'
+        return StrText;
+    }
+
+
+    function FabLiability() {
+        var MatType = $("#HMattype").val();
+        var ReportType = $("#DDLSelectItem").find('option:selected').val();
+        var KeyNo = $("#HKeyNo").val();
+        if (KeyNo != "") {
+            $("#2Div1024").hide();
+            $("#Mastermainmenu").hide();
+        }
+
+
+        $.ajax({
+            url: '/Requsition/BindGrid',
+            dataType: "json",
+            type: "GET",
+            data: {
+                MatType: MatType,
+                ReportType: ReportType,
+                KeyNo: KeyNo
+            },
+            success: function (data) {
+                // `data` might be a JSON string, parse if necessary
+                var records = Array.isArray(data) ? data : JSON.parse(data);
+
+                $('#GrdApproveRecord').show();
+
+                if (!isGridInitialized) {
+                    $("#GrdApproveRecord").jqGrid({
+                        datatype: "local",
+                        data: records,
+                        colNames: ['', 'REQ#/Date', 'REQ Date', 'Style', 'Key#', 'Order Qty', 'PD Merchant', 'Fabric', 'Print', 'Colour', 'Quality', 'Process', 'Req. Qty'
+                            , 'Lib Qty', 'Lib Reason', '', ''],
+                        colModel: [
+                            { name: 'Select', index: 'Select', align: 'Left', width: 20, formatter: ChkSelect },
+                            { name: 'Req_no', index: 'Req_no', align: 'Left', width: 70, formatter: funReq_no },
+                            { name: 'Req_date', index: 'Req_date', align: 'Left', width: 50, hidden: true },//, formatter: 'date', formatoptions: { srcformat: 'd/m/Y', newformat: 'd/m/Y' }
+                            { name: 'STYLENO', index: 'STYLENO', align: 'Left', width: 80 },
+                            { name: 'Key_Number', index: 'Key_Number', align: 'Left', width: 60 },
+                            { name: 'OrderQty', index: 'OrderQty', align: 'right', width: 60 },
+                            { name: 'MERCHANTName', index: 'MERCHANTName', align: 'Left', width: 60 },
+                            { name: 'Fabric', index: 'Fabric', align: 'Left', width: 70 },
+                            { name: 'Print', index: 'Print', align: 'Left', width: 50 },
+                            { name: 'Colour', index: 'Colour', align: 'Left', width: 50 },
+                            { name: 'Quality', index: 'Quality', align: 'Left', width: 50 },
+                            { name: 'Process', index: 'Process', align: 'Left', width: 50 },
+                            { name: 'Quantity', index: 'Quantity', align: 'right', width: 50 },
+                            { name: 'Lib_Qty', index: 'Lib_Qty', align: 'right', width: 50 },
+                            { name: 'Lib_Reason', index: 'Lib_Reason', align: 'right', width: 50, formatter: txtLib_Reason },
+                            { name: 'Req_id', index: 'Req_id', align: 'Left', width: 80, hidden: true },
+                            { name: 'StyleNO', index: 'StyleNO', align: 'left', width: 80, formatter: LinkBudStyle },
+                        ],
+                        height: 300,
+                        width: 1100,
+                        rowNum: 20000,
+                        rowList: [10, 20, 40, 60, 100, 500, 1000, 10000],
+                        sortorder: 'desc',
+                        emptyrecords: 'Record Not Found',
+                        shrinkToFit: true,
+                        viewrecords: true,
+                        gridview: true,
+                        cmTemplate: { sortable: false },
+                        // You can add onSelectRow or other jqGrid events here
+                        gridComplete: function () {
+                            //  BindExtraReason();
+                        },
+                        onSelectRow: function (id) {
+                            const rowData = $("#GrdApproveRecord").jqGrid('getRowData', id);
+                            const dialogHtml = `
+                            <div id="dynamicDialog" title="Row Details" class="container p-3" style="font-family: Arial, sans-serif; font-size: 14px; max-width: 1000px;">
+                                <form>
+                                    <!-- Row 1 -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="qty" class="form-label">Qty</label>
+                                            <input type="number" class="form-control" id="qty">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="rate" class="form-label">Rate</label>
+                                            <input type="number" class="form-control" id="rate" step="0.01">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="amount" class="form-label">Amount</label>
+                                            <input type="number" class="form-control" id="amount" step="0.01">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="duedate" class="form-label">Due Date</label>
+                                            <input type="date" class="form-control" id="duedate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="reason" class="form-label">Reason Drop</label>
+                                            <input type="text" class="form-control" id="reason">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="remarks" class="form-label">Remarks</label>
+                                            <input class="form-control" id="remarks" rows="3" />
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="supplier" class="form-label">Supplier</label>
+                                            <input type="text" class="form-control" id="supplier">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="materialLocation" class="form-label">Material Location</label>
+                                            <input type="text" class="form-control" id="materialLocation">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="quantityCommitted" class="form-label">Quantity Committed</label>
+                                            <input type="number" class="form-control" id="quantityCommitted">
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 2 -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="quantityAvailable" class="form-label">Quantity Available</label>
+                                            <input type="number" class="form-control" id="quantityAvailable">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="readyDate" class="form-label">Full Quantity Ready Date</label>
+                                            <input type="date" class="form-control" id="readyDate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="pricePerUnit" class="form-label">Price/Unit</label>
+                                            <input type="number" class="form-control" id="pricePerUnit" step="0.01">
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 3 -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="commitDate" class="form-label">Commit Date</label>
+                                            <input type="date" class="form-control" id="commitDate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="orderCancelDate" class="form-label">Order Cancel Date</label>
+                                            <input type="date" class="form-control" id="orderCancelDate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="materialExpDate" class="form-label">Material Exp Date</label>
+                                            <input type="date" class="form-control" id="materialExpDate">
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 4 -->
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="liabilityDueDate" class="form-label">Liability Debit Note Due Date</label>
+                                            <input type="date" class="form-control" id="liabilityDueDate">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="styleCanceledFrom" class="form-label">Style / Body Canceled From</label>
+                                            <input type="text" class="form-control" id="styleCanceledFrom">
+                                        </div>
+                                    </div>
+
+                                   
+                                </form>
+                            </div>
+                            `;
+
+
+                            $("#dynamicDialog").remove();
+
+                            $("body").append(dialogHtml);
+
+
+                            $("#dynamicDialog").dialog({
+                                modal: true,
+                                width: 600,
+                                buttons: {
+                                    "Save": function () {
+                                        $(this).dialog("close");
+                                    }
+                                },
+                                open: function () {
+                                    $('.ui-dialog-titlebar').css({
+                                        'background-color': '#008CBA',
+                                        'color': 'white',
+                                        'padding': '6px'
+                                    });
+                                }
+                            });
+                        },
+                        jsonReader: {
+                            page: function (obj) { return 1; },
+                            total: function (obj) { return 1; },
+                            records: function (obj) { return obj.d.length; },
+                            root: function (obj) { return obj.d; },
+                            repeatitems: false,
+                        },
+                        afterEditCell: function (id, name, val, IRow, ICol) {
+                            saverow = IRow;
+                            savecol = ICol;
+
+                        }
+                    });
+
+                    $("#GrdApproveRecord").jqGrid('filterToolbar', {
+                        autosearch: true,
+                        reloadAfterSubmit: false,
+                        stringResult: true,
+                        searchOnEnter: false,
+                        defaultSearch: "cn"
+                    });
+
+                    isGridInitialized = true;
+                } else {
+                    $("#GrdApproveRecord").jqGrid("clearGridData");
+                    $("#GrdApproveRecord").jqGrid("setGridParam", { data: records });
+                    $("#GrdApproveRecord").trigger("reloadGrid");
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("Error loading data: " + error);
+            }
+        });
+    }
+
+
+    function OpenBudStyleDet(Ctrl, Rowno) {
+
+        var KeyNo = $('#GrdApproveRecord').jqGrid('getCell', Rowno, 'Key_Number');
+
+        var page = "";
+        var MatType = $("#HMattype").val();
+        if (MatType == "A")
+            page = "/TandAapproval/FabricPop.aspx?Key=" + KeyNo + "&Key1=A";
+        else
+            page = "/TandAapproval/FabricPop.aspx?Key=" + KeyNo + "&Key1=F";
+        page = "/ExportOrder/Report/Budgeting/BudgetComparison.aspx?KeyNumber=" + KeyNo + "&Key1=F";
+
+        var $dialog = $('<div></div>')
+            .html('<iframe style="border: 0px; " src="' + page + '" width="780px" height="100%"></iframe>')
+            .dialog({
+                autoOpen: false,
+                modal: true,
+                height: 570,
+                width: 800,
+                title: ""
+            });
+        $dialog.dialog('open').prev(".ui-dialog-titlebar").css("background", "SkyBlue").css("padding-left", "15px").css("font-family", "Calibri");
+    }
+
+
+    function funReq_no(cellvalue, options, rowObject) {
+        var CtrlString = '<label>' + rowObject.Req_no + '</label><br/><br/>';
+        CtrlString += '<label>' + rowObject.Req_date + '</label>';
+        return CtrlString;
+    }
+
+    function LinkBudStyle(cellvalue, options, rowObject) {
+        return '<a id="astyle' + options.rowId + '" class=""  onclick="OpenBudStyleDet(this,' + options.rowId + ');" title="Click to open display Style detail ( ' + cellvalue + ' ) ! " >Budgeting</a>';
+    }
+
+    function ChkSelect(cellvalue, options, rowObject) {
+        var ReportType = $("#DDLSelectItem").find('option:selected').val();
+        if (ReportType == 3 || ReportType == 4)
+            return ' <input type="checkbox" id="ChkSelect-' + options.rowId + '" onchange="GRNcheckBox(event,this,' + options.rowId + ')"> ';
+        else
+            return ' <input type="checkbox" id="ChkSelect-' + options.rowId + '">';
+    }
+    function LblBuyerStyle(cellvalue, options, rowObject) {
+        return ' <label id="LblBuyer-' + options.rowId + '">' + rowObject.buyer + '</label><br />  <label id="LblStyleNo-' + options.rowId + '">' + rowObject.StyleNo + '</label>';
+    }
+    function LblGrnNoDate(cellvalue, options, rowObject) {
+        return ' <label id="LblGrnNo-' + options.rowId + '">' + rowObject.grn_no + '</label><br />  <label id="LblGrnDate-' + options.rowId + '">' + rowObject.Grn_DT + '</label>';
+    }
+    function TxtDebitQty(cellvalue, options, rowObject) {
+        var Type = "Debit";
+        return ' <input type="text" id="txtDebitQty-' + options.rowId + '" class="txtNumeric" value=' + cellvalue + ' onkeyup="ChangeDebitQty(event,this,' + options.rowId + ',\'' + Type + '\');" onkeypress="return restrictInput(this, event, integerOnly);">';
+    }
+    function TxtFOCQty(cellvalue, options, rowObject) {
+        var Type = "FOC";
+        return ' <input type="text" id="txtFOCQty-' + options.rowId + '" class="txtNumeric" value=' + cellvalue + ' onkeyup="ChangeFOCQty(event,this,' + options.rowId + ',\'' + Type + '\');" onkeypress="return restrictInput(this, event, integerOnly);">';
+    }
+    function TxtCutWasteQty(cellvalue, options, rowObject) {
+        var Type = "CutWaste";
+        return ' <input type="text" id="txtCutWasteQty-' + options.rowId + '" class="txtNumeric" value=0 onkeyup="ChangeCutWaste(event,this,' + options.rowId + ',\'' + Type + '\');" onkeypress="return restrictInput(this, event, integerOnly);">';
+    }
+    function DDLExtraReason(cellvalue, options, rowObject) {
+        return '<select id="DDLExtraReason-' + options.rowId + '" class="ExtraReason" onchange="ChangeExtrareason(this,' + options.rowId + ');"><option value="0">-Select-</option></select> ';
+    }
+    function TxtRemark(cellvalue, options, rowObject) {
+        return ' <textarea rows="3" cols="5" id="txtRemarks-' + options.rowId + '" class="txtNormal" onkeypress="ChangeRemarks(this,' + options.rowId + ');"></textarea>';
+    }
+
+
+
+</script>

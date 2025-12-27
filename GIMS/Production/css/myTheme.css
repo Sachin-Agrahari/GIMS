@@ -1,0 +1,89 @@
+.divider {
+	margin-top: 40px;
+	}
+	
+
+
+
+.myTableWrapper {
+	width: 1000px;
+	height: 800px;
+	}
+
+.height250 {
+        height: 750px;
+        overflow-x: auto;
+        overflow-y: auto;
+}
+
+.height400 {
+        height: 600px;
+        overflow-x: auto;
+        overflow-y: auto;
+}
+
+.fancyTable td, .fancyTable th {
+	/* appearance */
+	border: 1px solid #778899;
+	
+	/* size */
+	padding: 5px;
+	}
+
+.fancyTable {
+	/* text */
+	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	}
+
+
+	
+
+
+
+.fancyDarkTable td, .fancyDarkTable th {
+	border: 1px solid #000000;
+	padding: 5px;
+}
+
+.fancyDarkTable thead tr th {
+	padding: 10px 5px 10px 5px;
+	}
+
+.fancyDarkTable {
+	/*border-collapse: separate;*/
+	
+	/* text */
+	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	}
+
+.fancyDarkTable tbody tr td {
+	
+
+
+	/* size */
+	padding: 10px 5px 30px 5px;
+
+	/* text */
+	font-size: 11px;
+	font-weight: bold;
+	text-shadow: 0 -1px 1px #000000;
+	}
+
+
+
+.fancyDarkTable thead tr th,
+.fancyDarkTable tfoot tr td {
+
+
+	/* text */
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: bold;
+	text-shadow: 0 -1px 1px #000;
+	}
+	
+.fancyDarkTable .fht-head {
+	-webkit-box-shadow: 0 5px 10px #000;
+	z-index: 1;
+	position: relative;
+	}

@@ -1,0 +1,277 @@
+﻿<div class="row mb-3">
+
+
+    <div class="col-md-2 col-sm-12 col-xs-12 ">
+        @Html.DropDownList("ddlProdPremses", ViewBag.ProdPremses as SelectList, new { @class = "form-control" })
+    </div>
+    <div class="col-md-2 col-sm-12 col-xs-12">
+
+        <div class="input-group">
+            <input type="text" class="form-control" id="txtProdDate" />
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-12 col-xs-12 ">
+        <div class="input-group">
+            <button class="btn btn-success" onclick="OpenProd();">Production Monitoring</button>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-12 col-xs-12 ">
+        <div class="input-group">
+            <button class="btn btn-info" onclick="OpenProdDashBoard();">Production Dashboard</button>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-12 col-xs-12 ">
+        <div class="input-group">
+
+            @if (GIMS.Models.VaildCheck.CheckLogin() == 1)
+            {
+                GIMS.Models.General ObjG = new GIMS.Models.General();
+                if (ObjG.GetAdmin() == 1)
+                {
+                    <button class="btn btn-dropbox" onclick="OpenGarmentView();">Garment View</button>
+                }                 
+            }
+        </div>
+    </div>
+</div>
+<div class="row mb-3">
+    <div class="col-md-4 col-sm-6 col-xs-12">
+        <div class="card-group shadow">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-block">
+
+                        <div class="h6 fw-normal mb-2 info-box-text">Group Efficiency</div>
+                        <h2 class="h3" id="lblEff"></h2>
+                        <div class="small mt-2" id="lblEffPer"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-block">
+                        <div class="h6 fw-normal mb-2 info-box-text"><label class="unit">GI236</label> Efficiency</div>
+                        <h2 class="h3" id="lblUnitEff"></h2>
+                        <div class="small mt-2" id="lblUnitEffPer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6 col-xs-12">
+        <div class="card-group shadow">
+            <div class="card">
+                <div class="card-body  align-items-center ">
+                    <div class="fw-normal info-box-text">Group Output</div>
+                    <div class="d-flex flex-row  align-items-center ">
+                        <div class="d-block">
+                            <h2 class="h3" id="lblProd"></h2>
+                        </div>
+                        <div class="d-block ms-auto">
+                            <div class="small mt-2" id="lblProdPer">
+                                <span class="fas fa fa-arrow-circle-o-up"></span>
+                                <span class="text-success fw-bold"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="small mt-2" id="lblPlan">
+                            <span class="fas fa fa-arrow-circle-o-up"></span>
+                            <span class="text-success fw-bold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body  align-items-center ">
+                    <div class="fw-normal info-box-text"><label class="unit">GI236</label> Output</div>
+                    <div class="d-flex flex-row  align-items-center ">
+                        <div class="d-block">
+                            <h2 class="h3" id="lblUnitProdQty"></h2>
+                        </div>
+                        <div class="d-block ms-auto">
+                            <div class="small mt-2" id="lblUnitProdQtyPer">
+                                <span class="fas fa fa-arrow-circle-o-up"></span>
+                                <span class="text-success fw-bold"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="small mt-2" id="lblUnitPlanQty">
+                            <span class="fas fa fa-arrow-circle-o-up"></span>
+                            <span class="text-success fw-bold"></span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6 col-xs-12">
+        <div class="card-group shadow">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-block">
+                        <div class="h6 fw-normal mb-2 info-box-text">Group DHU</div>
+                        <h2 class="h3" id="lblDHU"></h2>
+                        <div class="small mt-2">
+                            <span class="fas fa fa-arrow"></span>
+                            <span class="text-success fw-bold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-block">
+                        <div class="h6 fw-normal mb-2 info-box-text"><label class="unit">GI236</label> DHU</div>
+                        <h2 class="h3" id="lblUnitDHU"></h2>
+                        <div class="small mt-2">
+                            <span class="fas fa fa-arrow"></span>
+                            <span class="text-success fw-bold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="row mb-3">
+    <div id="dvDHUSummary">
+
+    </div>
+</div>
+<style>
+    /*.h3 {
+            margin-top: 5px;
+        }*/
+</style>
+<script>
+    $(function () {
+            $("#ddlProdPremses").val('GG236').find("option:selected");
+            $('#txtProdDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            $("#txtProdDate").change(function () {
+                BindProdDashboard();
+
+               // BindDHUDashboard('');
+               // BindDHUDashboard($("#ddlProdPremses").val());
+            });
+        BindProdDashboard();
+
+          //  BindDHUDashboard('');
+         //   BindDHUDashboard($("#ddlProdPremses").val());
+        });
+     function OpenProd() {
+            window.open("/Production/GetProductionTrackerSummary", "_Popop", 'height=650,width=1200,scrollbars=1');
+     }
+     function OpenProdDashBoard() {
+         window.open("/Stitch/ProdDashBoard?CompCode=" + $("#ddlProdPremses").val() + "&Line=&StyleID=0&ChangeUnit=1&Date=" + $("#txtProdDate").val(), "_PopopProdDash", 'height=700,width=1400,scrollbars=1');
+    }
+    function OpenGarmentView() {
+        window.open("/Production/GetProductionStyleList", "_PopGarmentView", 'height=700,width=1400,scrollbars=1');
+    }
+    function StitchReport() {
+        var url = '@Url.Content("~/")' + "stitch/GetStitchReport?CompCode=" + $("#ddlProdPremses").val() + "&Date=" + $("#txtProdDate").val();
+        $.ajax({
+            type: "GET",
+            url: url,
+            contentType: "application/json; charset=utf-8",
+            dataType: "html",
+            success: function (response)
+            {
+                $('#dvDHUSummary').html(response);
+
+            },
+            failure: function (response) {
+                alert(response.responseText);
+            },
+            error: function (response) {
+                alert(response.responseText);
+            }
+        });
+    }
+
+    async function fetchData() {
+        let url = '';
+        var result = await fetch("/ProductionDashboard/GetProdDashboard?CompCode=" + $("#ddlProdPremses").val() + "&Date=" + $("#txtProdDate").val());
+        result = await result.json();
+        setdata(result.aaData);
+    }
+
+    function BindProdDashboard() {
+        StitchReport();
+        fetchData();
+
+            @*$.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetProdDashboard", "ProductionDashboard")',
+                dataType: 'json',
+                data: {
+                    CompCode: $("#ddlProdPremses").val()
+                    , Date: $("#txtProdDate").val()
+                },
+                async: false,
+                success: function (mems) {
+                    var aaData = mems.aaData;
+                    setdata(aaData);
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });*@
+            return false;
+    }
+
+    function setdata(aaData) {
+        $('#lblEff').html('<a href="/Production/GetProductionTrackerSummary">' + aaData.Eff.toFixed(0) + '%</a>');
+
+        if (aaData.Eff_Per < 0)
+            $('#lblEffPer').html('<span class="fas fa fa-arrow-circle-o-down text-danger"></span><span class="text-danger fw-bold"> ' + Math.abs(aaData.Eff_Per.toFixed(2)) + '%' + '</span>')
+        else
+            $('#lblEffPer').html('<span class="fas fa fa-arrow-circle-o-up text-success"></span><span class="text-success fw-bold"> ' + aaData.Eff_Per.toFixed(2) + '%' + '</span>')
+
+
+        $('#lblUnitEff').html('<a href="/Production/GetProductionEntryTracker?CompCode=' + $("#ddlProdPremses").val() + '&Date=' + $("#txtProdDate").val() + '">' + aaData.UnitEff.toFixed(0) + '%</a>');
+        if (aaData.UnitEff_Per < 0)
+            $('#lblUnitEffPer').html('<span class="fas fa fa-arrow-circle-o-down text-danger"></span><span class="text-danger fw-bold"> ' + Math.abs(aaData.UnitEff_Per.toFixed(2)) + '%' + '</span>')
+        else
+            $('#lblUnitEffPer').html('<span class="fas fa fa-arrow-circle-o-up text-success"></span><span class="text-success fw-bold"> ' + aaData.UnitEff_Per.toFixed(2) + '%' + '</span>')
+
+
+        $('#lblProd').html('<a href="/Production/GetProductionTrackerSummary?Date=' + $("#txtProdDate").val() + '">' + aaData.ProdQty.toFixed(0) + '</a>');
+        if (aaData.ProdQty_per < 0)
+            $('#lblProdPer').html('<span class="fas fa fa-arrow-circle-o-down text-danger"></span><span class="text-danger fw-bold"> ' + Math.abs(aaData.ProdQty_per.toFixed(2)) + '%' + '</span>')
+        else
+            $('#lblProdPer').html('<span class="fas fa fa-arrow-circle-o-up text-success"></span><span class="text-success fw-bold"> ' + aaData.ProdQty_per.toFixed(2) + '%' + '</span>')
+
+
+        $('#lblUnitProdQty').html('<a href="/Production/GetProductionEntryTracker?CompCode=' + $("#ddlProdPremses").val() + '&Date=' + $("#txtProdDate").val() + '">' + aaData.UnitProdQty.toFixed(0) + '</a>');
+        if (aaData.UnitProdQty_Per < 0)
+            $('#lblUnitProdQtyPer').html('<span class="fas fa fa-arrow-circle-o-down text-danger"></span><span class="text-danger fw-bold"> ' + Math.abs(aaData.UnitProdQty_Per.toFixed(2)) + '%' + '</span>')
+        else
+            $('#lblUnitProdQtyPer').html('<span class="fas fa fa-arrow-circle-o-up text-success"></span><span class="text-success fw-bold"> ' + aaData.UnitProdQty_Per.toFixed(2) + '%' + '</span>')
+
+        if (aaData.Today == 1) {
+            $('#lblUnitPlanQty').html("Planned : " + aaData.UnitPlanQty + " UPTO " + aaData.UnitCurrentTimeSlot);
+            $('#lblPlan').html("Planned : " + aaData.PlanQty + " UPTO " + aaData.UnitCurrentTimeSlot )
+        } else {
+            $('#lblUnitPlanQty').html("Planned : " + aaData.UnitPlanQty );
+            $('#lblPlan').html("Planned : " + aaData.PlanQty);
+        }
+
+
+        $('#lblDHU').text(aaData.DHU.toFixed(2) + '%');
+        $('#lblUnitDHU').html('<a href="/stitch/GetStitchReport?CompCode=' + $("#ddlProdPremses").val() + '&Date=' + $("#txtProdDate").val() + '">' + aaData.UnitDHU.toFixed(2) + '%</a>');
+
+
+    }
+
+
+</script>

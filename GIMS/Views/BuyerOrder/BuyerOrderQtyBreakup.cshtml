@@ -1,0 +1,108 @@
+﻿
+@{
+    Layout = null;
+}
+@Styles.Render("~/bundles/bootstrapCss")
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>BuyerOrderQtyBreakup</title>
+
+    <style>
+        body,html{
+            font-family:'Segoe UI'
+        }
+      
+
+        .table thead {
+        
+            font-size: .85rem;
+            background-color: #12A1D1;
+        }
+        .table tbody{
+            font-size: .8rem;
+
+        }
+        .table tfoot {
+            font-size: .8rem;
+            font-weight: 600;
+
+        }
+    </style>
+</head>
+<body>
+    <div id="table-container">
+        test
+    </div>
+</body>
+</html>
+
+<script type="module">
+    import { GetBuyerOrderBreakUpQty } from "/Bundle_JS/GlobalApi/BuyerOrderApi/allBuyerOrderApi.js"
+    let tableContainer = document.getElementById("table-container")
+    GetBuyerOrderBreakUpQty('@ViewBag.KeyNumber')
+        .then(data => renderTable(data))
+
+    let total = 0
+    let totalProjected = 0
+    let totalUnshipped= 0
+    let totalCancelled= 0
+    let totalShipped= 0
+    
+
+    function renderTable(data) {
+        let html = ` <table class="table table-bordered">
+                        <thead class=" text-white">
+                            <tr>
+                                <th>Style</th>
+                                <th class="text-end">Projected </th>
+                                <th class="text-end">Unshipped </th>
+                                <th class="text-end">Cancelled </th>
+                                <th class="text-end">Shipped </th>
+                                <th class="text-end">Total Qty.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                    `
+
+        data.forEach(el => {
+            total += el ?.TotalQty
+           totalProjected += el ?.Projected_Qty
+           totalUnshipped += el ?.UnShipped_Qty
+           totalCancelled += el ?.Cancelled_Qty
+           totalShipped += el ?.Shipped_Qty
+            
+            html += `
+                        <tr>
+                            <td >${el?.StyleNO}</td>
+                            <td class="text-end">${el?.Projected_Qty || ""}</td>
+                            <td class="text-end">${el?.UnShipped_Qty || ""}</td>
+                            <td class="text-end">${el?.Cancelled_Qty || ""}</td>
+                            <td class="text-end">${el?.Shipped_Qty || ""}</td>
+                            <td class="text-end">${el?.TotalQty || ""}</td>
+                        </tr>
+                    `
+        })
+
+
+
+
+        html += `    </tbody>
+                    <tfoot >
+                        <tr>
+                            <td class="fw-bold">Total</td>
+                            <td class="text-end">${totalProjected || ""}</td>
+                            <td class="text-end">${totalUnshipped ||""}</td>
+                            <td class="text-end">${totalCancelled || ""}</td>
+                            <td class="text-end">${totalShipped || ""}</td>
+                            <td class="text-end">${total || ""}</td>
+                        </tr>
+                    </tfoot>
+                 </table>
+`
+        tableContainer.innerHTML = html
+    }
+</script>

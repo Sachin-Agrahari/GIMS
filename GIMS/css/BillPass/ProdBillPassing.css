@@ -1,0 +1,405 @@
+﻿
+body {
+}
+
+.txtbillpass {
+    border-radius: 2px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 15px;
+    font-family: Calibri;
+    box-shadow: 1px 1px 5px #CCC;
+    resize: none;
+    width: 100px;
+    height: 22px;
+}
+
+.btnbillpass {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 63px;
+    height: 27px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+    border: 1px solid grey;
+}
+
+.dllbillpass {
+    border-radius: 2px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 15px;
+    font-family: Calibri;
+    box-shadow: 1px 1px 5px #CCC;
+    width: 265px;
+    height: 24px;
+    margin-left: 34px;
+}
+
+.dllbillpasstype {
+    border-radius: 2px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 15px;
+    font-family: Calibri;
+    box-shadow: 1px 1px 5px #CCC;
+    width: 105px;
+    height: 24px;
+}
+
+label.custom-select {
+    position: relative;
+    display: inline-block;
+}
+
+.custom-select select {
+    border-style: solid;
+    height: 22px;
+    font-size: 13px;
+    padding-top: 0px;
+    border: 1px solid #a79f9f;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-select .txtUnit {
+    border-style: solid;
+    height: 22px;
+    font-size: 13px;
+    padding-top: 0px;
+    border: 1px solid #a79f9f;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-select:after {
+    content: "▼";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    font-size: 55%;
+    line-height: 23px;
+    padding: 0 5.5px;
+    background: #3498db;
+    color: white;
+    pointer-events: none;
+    -webkit-border-radius: 0 6px 6px 0;
+    -moz-border-radius: 0 6px 6px 0;
+    border-radius: 0 0px 0px 0;
+}
+
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #a79f9f;
+    width: 120px;
+    height: 18px;
+    height: 21px;
+}
+
+.select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 112px;
+        padding: 0px;
+        font-size: 12px;
+        border: none;
+        height: 21px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 12px;
+        border: none;
+        width: 120px;
+        font-family: Calibri;
+        margin: 0;
+        height: 20px;
+    }
+
+.SmalltextBox {
+    width: 40px;
+    text-align: right;
+    font-family: Calibri;
+    font-size: 12px;
+}
+
+
+
+.lblbilpass {
+    font-size: 13px;
+    font-family: Verdana;
+    vertical-align: top;
+    padding-left: 7px;
+    color: #444444;
+    font-weight: 700;
+}
+
+.txtNumericOuter {
+    text-align: right;
+    width: 74px;
+    border-radius: 2px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 15px;
+    font-family: Calibri;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+.TxtRemark {
+    Width: 600px;
+    border-radius: 2px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 15px;
+    font-family: Calibri;
+    box-shadow: 1px 1px 5px #CCC;
+    /*text-transform: uppercase;*/
+    height: 21px;
+}
+
+.tdHead {
+    font-family: Calibri;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 2px;
+    color: #444;
+}
+
+.btncssadd {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 22px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+    border: 1px solid grey;
+    margin-right: 9px;
+}
+
+.ui-widget-header .ui-icon {
+    background-image: url("/JS/FabReqJs/ui-icons_d8e7f3_256x240.png") !important;
+    background-color: #243838 !important;
+    border-radius: 20px !important;
+}
+
+/*.ui-jqgrid tr.jqgrow td {
+    white-space: normal !important;
+}*/
+
+#gbox_GrdDebitNote th.ui-th-column div {
+    white-space: normal !important;
+    height: auto !important;
+}
+
+#gbox_GrdDebitNote .ui-search-toolbar {
+    display: none;
+}
+
+
+/*tab*/
+
+/*Fun begins*/
+.tab_container {
+    width: 100%;
+    margin: 0 auto;
+    outline: none;
+    border: none;
+    border-radius: 3px;
+    /*box-shadow: 0 4px #97CAEA;*/
+}
+
+.tab1, section {
+    clear: both;
+    padding-top: 10px;
+    display: none;
+}
+
+.lbltab {
+    font-weight: bold;
+    font-size: 13px;
+    display: block;
+    float: left;
+    padding: 5px;
+    color: #3D6950;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    background: #DFEFFC;
+    border: none;
+    border-radius: 3px;
+    box-shadow: 0 3px #89CFF6;
+    width: 152px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#tab1:checked ~ #content1,
+#tab2:checked ~ #content2,
+#tab3:checked ~ #content3,
+#tab4:checked ~ #content4,
+#tab5:checked ~ #content5 {
+    display: block;
+    padding: 5px;
+    color: #999;
+    border-bottom: 2px solid #f0f0f0;
+    border-top: 2px solid #89cff6;
+}
+
+.tab_container .tab-content p,
+.tab_container .tab-content h3 {
+    -webkit-animation: fadeInScale 0.7s ease-in-out;
+    -moz-animation: fadeInScale 0.7s ease-in-out;
+    animation: fadeInScale 0.7s ease-in-out;
+}
+
+.tab_container .tab-content h3 {
+    text-align: center;
+}
+
+.tab_container [id^="tab"]:checked + label {
+    background: #fff;
+    box-shadow: inset 0 3px #0CE;
+    border: none;
+    border-radius: 3px;
+    box-shadow: 0 3px #97CAEA;
+}
+
+    .tab_container [id^="tab"]:checked + label .fa {
+        color: #0CE;
+    }
+
+.lbltab .fa {
+    font-size: 1.3em;
+    margin: 0 0.4em 0 0;
+}
+
+/*Media query*/
+@media only screen and (max-width: 930px) {
+    .lbltab span {
+        font-size: 14px;
+    }
+
+    .lbltab .fa {
+        font-size: 14px;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .lbltab span {
+        display: none;
+    }
+
+    .lbltab .fa {
+        font-size: 16px;
+    }
+
+    .tab_container {
+        width: 98%;
+    }
+}
+
+/*Content Animation*/
+@keyframes fadeInScale {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.MainDdl {
+    width: 183px;
+    height: 200px;
+    /*overflow: auto;*/
+    border-radius: 0px;
+    border: 1px solid #6bbad7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 0px #6bbad7;
+    background-color: white;
+    position: absolute;
+    margin-top: -3px;
+    /*z-index:1;*/
+}
+
+#tab-outer {
+    position: relative;
+    font: normal 12px Arial,Sans-Serif;
+}
+
+    #tab-outer * {
+        margin: 0px 0px;
+        padding: 0px 1px;
+        top: 0px;
+        left: 0px;
+    }
+
+#tab-wrapper {
+    list-style: none;
+    height: 30px;
+}
+
+    #tab-wrapper li {
+        margin: 0px 0px 0px 0px;
+        float: left;
+        font-weight: bold;
+    }
+
+        #tab-wrapper li a {
+            display: block;
+            padding: 0px 11px;
+            line-height: 30px;
+            text-decoration: none;
+            color: black;
+            background-color: #dbe2e9;
+        }
+
+        #tab-wrapper li.active a {
+            /*background-color: #;*/
+            background: url(../../../images/btn1.png) 0px 0px no-repeat;
+            border: 1px solid grey;
+            color: white;
+            height: 28px;
+        }
+
+#tab-body > div {
+    background-color: transparent;
+    /*color: white;*/
+    padding: 7px 0px;
+    /*border-bottom: 4px solid #CD4A07;*/
+    /*height: 200px; /* Contoh */ */;
+}
+
+.Summary {
+    font-family: tahoma;
+    /*font-family: 'Open Sans', sans-serif;*/
+    color: #555;
+    text-decoration: none;
+    /*text-transform: uppercase;*/
+    /*font-size: 150px;*/
+    font-weight: 800;
+    /*letter-spacing: -3px;*/
+    /*line-height: 1;*/
+    /*text-shadow: #EDEDED 3px 2px 0;*/
+    position: relative;
+}
+
+#jqgh_GrdReceiving_CurrQty {
+    height: 36px;
+}
+#jqgh_GrdReceiving_Rate {
+    height: 36px;
+}

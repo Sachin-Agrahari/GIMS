@@ -1,0 +1,105 @@
+﻿.MainHeading {
+    font-family: Tahoma;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.Heading {
+    font-family: Tahoma;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.MDropDown {
+    width: 100px;
+    height: 25px;
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 1px;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+    margin-top: 3px;
+}
+
+.SDropDown {
+    width: 120px;
+    height: 25px;
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.DateText {
+    width: 80px;
+    font-size: 13px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 4px;
+    height: 21px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+
+
+/*TextBoxWithSelect Tag*/
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #CCC;
+    width: 120px;
+    height: 18px;
+    height: 24px;
+}
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: none;
+        width: 120px;
+        margin: 0;
+        height: 24px;
+    }
+
+    .select-editable input {
+        border-style: none;
+        border-color: inherit;
+        border-width: medium;
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100px;
+        padding: 1px;
+        font-size: 12px;
+        height: 22px;
+        right: 16px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+
+.Typemultiselect {
+    width: 183px;
+    height: 200px;
+    /*overflow: auto;*/
+    border-radius: 0px;
+    border: 1px solid #6bbad7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 0px #6bbad7;
+    background-color: white;
+    position: absolute;
+    margin-top: -3px;
+    /*z-index:1;*/
+}

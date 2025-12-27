@@ -1,0 +1,294 @@
+﻿
+@{
+    ViewBag.Title = "UserRoles";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+    .form-control {
+        height: 31px !important;
+        font-size: 0.8rem !important;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black d-flex justify-content-between align-items-center col-sm-12">
+            <div class="col-sm-6">
+                <h5>User Roles Permission</h5>
+            </div>
+            <div class="col-sm-6 text-end">
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="col-sm-12 row">
+                <div class="col-sm-12 row pb-3">
+                    <div class="col-sm-2">
+                        <label for="txtPaycode" style="width:70px;">
+                            PayCode
+                            <input type="checkbox" id="chkPayCode" style="margin-left:3%;" onchange="toggleLoginFields(this)" />
+                        </label>
+                        <input type="text" onkeyup="SetLoginData()" class="form-control" placeholder="Enter Your PayCode" id="txtPaycode" />
+                        <label id="lblchkvalidcode"></label>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <label for="ddlLogin" style="width:70px;">
+                            Login
+                            <input type="checkbox" id="chkLogin" style="margin-left:3%;" onchange="toggleLoginFields(this)" />
+                        </label>
+                        <select class="form-control" onchange="SetPaycode()" id="ddlLogin">
+                            <option value="0">--Select Login--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlRoles">Roles</label>
+                        <select class="form-control" id="ddlRoles">
+                            <option value="0">--Select Roles--</option>
+                            <option value="FOURPOINT">FOURPOINT</option>
+                            <option value="ITENG">ITENG</option>
+                            <option value="ADMIN">ADMIN</option>
+                            <option value="MACHINEENG">MACHINEENG</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlType">Type</label>
+                        <select onchange="SetDefaultPage()" class="form-control" id="ddlType">
+                            <option value="0">--Select Type--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlPage">Default Pages</label>
+                        <select class="form-control" id="ddlPage">
+                            <option value="0">--Select Page--</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-light text-black d-flex justify-content-between align-items-center col-sm-12">
+            <div class="col-sm-6">
+            </div>
+            <div class="col-sm-6 text-end">
+                <input type="button" class="btn btn-sm text-white" style="background-color:#12A1D1; font-weight:bold" value="Save" onclick="ManageAssignPageRoles()" />
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+<script>
+
+    var ApiPort = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+        $('#dvAsignPageList').hide();
+        $('#ddlLogin').select2();
+        $('#ddlRoles').select2();
+        $('#ddlType').select2();
+        $('#ddlPage').select2();
+        GetUserRightDetails();
+        SetTypedata();
+        $('#chkPayCode').prop('checked', true);
+        $('#ddlLogin').prop('disabled', true);
+    })
+
+    function GetUserRightDetails() {
+        $.ajax({
+            url: '/Permission/GetUserRightDetails',
+            datatype: 'JSON',
+            type: 'GET',
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlLogin').empty();
+                var Options = '<option value="0" >--Select Login--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.DataValue + ' >' + v.DataText + '</option>';
+                })
+                $('#ddlLogin').append(Options);
+            }
+        })
+    }
+
+    function SetPaycode() {
+        $('#lblchkvalidcode').text('');
+        var LoginCode = $('#ddlLogin option:selected').val();
+        $('#txtPaycode').val(((LoginCode == "null" || LoginCode == "0") ? "" : LoginCode));
+        SetUserRoles(((LoginCode == "null" || LoginCode == "0") ? "" : LoginCode))
+    }
+
+    function SetLoginData() {
+        $('#ddlPage').val(0).trigger('change');
+        $('#ddlType').val(0).trigger('change');
+        $('#ddlRoles').val(0).trigger('change');
+        $('#Tbody_Tbl_AsignPageRoles').empty();
+        var paycode = $('#txtPaycode').val().toUpperCase();
+        $.ajax({
+            url: `${ApiPort}Employee/GetEmployee?Code=${paycode}&Status=1`,
+            datatype: 'JSON',
+            type: 'GET',
+            success: function (res) {
+                if (res.Code != "") {
+                    $('#lblchkvalidcode').text('Valid Code !!').css('color', 'green');
+                    $('#ddlLogin').select2('destroy');
+                    $('#ddlLogin').val('0');
+
+                    if ($('#ddlLogin option[value="' + paycode + '"]').length > 0) {
+                        $('#ddlLogin').val(paycode);
+                        SetUserRoles(paycode);
+                        SetAssignPageRoles();
+                    } else {
+                        $('#ddlLogin').val('0');
+                    }
+                    $('#ddlLogin').select2();
+
+                } else {
+                    $('#lblchkvalidcode').text('InValid Code !!');
+                }
+            },
+            error: function (xhr, status, error) {
+                $('#lblchkvalidcode').text('InValid Code !!').css('color', 'red');
+            }
+        })
+    }
+
+    function SetUserRoles(paycode) {
+        $.ajax({
+            url: '/Permission/GetUserRoles',
+            datatype: 'JSON',
+            type: 'GET',
+            data: { paycode: paycode },
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    if (Data.length > 0) {
+                        $('#ddlRoles').val(v.UserRoll).trigger('change');
+                    }
+                })
+            },
+        })
+    }
+
+    function SetTypedata() {
+        $('#ddlPage').empty();
+        $.ajax({
+            url: '/Permission/GetTypedata',
+            datatype: 'JSON',
+            type: 'GET',
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlType').empty();
+                var options = '<option>--Please Type--</option>';
+                $.each(Data, function (i,v) {
+                    options += '<option value=' + v.DataValue + ' >' + v.DataValue + '</option>';
+                })
+                $('#ddlType').append(options);
+            },
+        })
+    }
+
+    function SetDefaultPage() {
+        var Type = $('#ddlType').val();
+        $.ajax({
+            url: '/Permission/GetDefaultPage',
+            datatype: 'JSON',
+            type: 'GET',
+            data: { Type: Type},
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlPage').empty();
+                var options = '<option>--Please Type--</option>';
+                $.each(Data, function (i, v) {
+                    options += '<option value=' + v.DataValue + ' >' + v.DataText + '</option>';
+                })
+                $('#ddlPage').append(options);
+                SetAssignPageRoles();
+            },
+        })
+    }
+
+    function ManageAssignPageRoles() {
+        var Login = "";
+        var Paycode = $('#txtPaycode').val();
+        var Roles = $('#ddlRoles').val();
+        var Pages = $('#ddlPage').val();
+        var Types = $('#ddlType').val();
+        var UserCode = $('#ddlLogin option:selected').text();
+        if (Paycode != "") {
+            Login = Paycode;
+        }
+        else {
+            Login = UserCode;
+        }
+        $.ajax({
+            url: '/Permission/ManageAssignPageRoles',
+            type: 'POST',
+            dataType: 'json',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({
+                Roles: Roles,
+                Pages: Pages,
+                Types: Types,
+                Login: Login
+            }),
+            success: function (res) {
+                if (res.status === "success") {
+                    SavedAlertSwal('Data Saved Successfully !!');
+                    closeModal();
+                } else {
+                    alert("An error occurred: " + res.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error:", error, xhr.responseText);
+                alert("AJAX error: " + error + "\n" + xhr.responseText);
+            }
+        });
+
+    }
+
+    function SetAssignPageRoles() {
+        var Login = "";
+        var Paycode = $('#txtPaycode').val();
+        var Types = $('#ddlType').val();
+        var UserCode = $('#ddlLogin option:selected').text();
+        if (Paycode != "") {
+            Login = Paycode;
+        }
+        else {
+            Login = UserCode;
+        }
+        $.ajax({
+            url: '/Permission/GetAssignPageRoles',
+            datatype: 'JSON',
+            type: 'GET',
+            data: { Login: Login, Types: Types },
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#ddlPage').val(v.Pages).trigger('change');
+                });
+            },
+        })
+    }
+
+    function toggleLoginFields(clickedCheckbox) {
+        var chkPayCode = document.getElementById("chkPayCode");
+        var chkLogin = document.getElementById("chkLogin");
+
+        if (clickedCheckbox === chkPayCode) {
+            chkLogin.checked = false;
+        } else {
+            chkPayCode.checked = false;
+        }
+
+        document.getElementById("txtPaycode").disabled = !chkPayCode.checked;
+        document.getElementById("ddlLogin").disabled = !chkLogin.checked;
+    }
+
+</script>

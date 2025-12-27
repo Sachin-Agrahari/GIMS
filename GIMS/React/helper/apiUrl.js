@@ -1,0 +1,1 @@
+export  const apiOrigin = "http://192.168.41.148/Vgems_WebApi/Api"

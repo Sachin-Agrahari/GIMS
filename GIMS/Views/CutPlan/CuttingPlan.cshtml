@@ -1,0 +1,2577 @@
+﻿
+@{
+    ViewBag.Title = "CuttingPlan";
+    Layout = Request.QueryString["PopupEnable"] == "1" ? "~/Views/Shared/_LayoutBlank.cshtml" : "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+
+    th {
+        height: 10px;
+        padding: 1px !important;
+        text-align: right;
+    }
+
+    #Tbl_CuttingPlanDetails th {
+        position: sticky;
+        top: 0;
+        background: white; /* required to cover content below */
+        border: 1px solid #ccc; /* your desired border */
+        z-index: 2; /* make sure it’s above content */
+    }
+
+    #Thead_Tbl_CuttingPlanDetails {
+        position: sticky;
+    }
+
+    .tableBd td {
+        height: 10px !important;
+        border-width: 2px !important;
+    }
+
+    .BreakUpView {
+        /*display:none;*/
+        display: block;
+    }
+
+    .BreakUpViewPrint {
+        /*display:block;*/
+        display: none;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-lg" style="min-width: 1430px;margin-left: -73px;">
+        <div class="card-header bg-light text-black">
+            <div class="row col-sm-12">
+                <div class="col-sm-5 mt-3">
+                    <h4 class="m-0">Cut Plan Maker #</h4>
+                </div>
+                <div class="col-sm-4 mt-3">
+                    <h4 class="m-0"><span id="spMode"></span></h4>
+                </div>
+                <div class="col-sm-3  mt-3" style="font-size:17px;">
+                    <b>
+                        <span>Document No:-</span>
+                        <label id="lblDocumentNo"></label>
+                    </b>
+                </div>
+            </div>
+        </div>
+        <div class="card-body col-sm-12 row">
+            <div class="col-sm-12 row ">
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Buyer</b></label>
+                    <select class="form-control" onchange="GetBuyerStyle()" id="ddlBuyer"><option value="0">--Select Bayer--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Style</b></label>
+                    <select onchange="GetKeyID()" class="form-control" id="ddlStyle"><option value="0">--Select Style--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Key</b></label>
+                    <input id="hdnLayerNo" type="hidden" />
+                    <input id="hdnCurrentLayerNo" type="hidden" />
+                    <select onchange="BindDocektNo()" class="form-control" id="ddlkey">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Description</label>
+                    <select class="form-control" id="ddlDescription"><option value="">--Select Description--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; float:left; margin-right: 20px;"><b>Docket No.</b></label><label class="form-label" style="font-weight:bold;float:left; font-size: 12px; " id="lblPremises"></label>
+                    <select onchange="BindFabric()" class="form-control" id="ddldocektNo">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Mat Type</b></label>
+                    <select class="form-control" onchange="MatTypeChange()" id="ddlMattype">
+                        <option value="0">--Select MatType--</option>
+                        <option value="A">Accessory</option>
+                        <option value="F">Fabric</option>
+                    </select>
+                </div>
+                
+
+            </div>
+            <div class="col-sm-12 row mt-2">
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;" id="lblonChangefabricLabel">Fabric</label>
+                    <select class="form-control" onchange="BindColor()" id="ddlFabric"><option value="0">--Select Fabric--</option></select>
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;" id="lblonChangeColorLabel">Color</label>
+                    <select class="form-control" onchange="BindPrint()" id="ddlColor"><option value="0">--Select Color--</option></select>
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;" id="lblonChangePrintLabel">Print</label>
+                    <select onchange="BindQuality()" class="form-control" id="ddlPrint">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;" id="lblonChangeQualityLabel">Quality</label>
+                    <select class="form-control" onchange="BindType()" id="ddlQuality">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-1">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;"><b>Type</b></label>
+                    <select class="form-control" onchange="SetSizeAndOrderQty()" id="ddlType"></select>
+                    <input type="hidden" id="hdOldLogic" />
+                </div>
+                <div class="col-sm-3 mt-4">
+                    <div class="text-end">
+                        <a href="#" class="btn btn-danger m-1 p-1" id="btnView" style=" font-size: 12px;" onclick="SetSizeAndOrderQty()">
+                            View <i class="fa fa-eye" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="btn btn-danger m-1 p-1" id="btnAddRow" style="display:none; font-size: 12px;" onclick="SetAddRow()">
+                            Add <i class="fa-solid fa-plus"></i>
+                        </a>
+                        <a href="#" class="btn mx-2 text-white m-1 p-1" style="background-color:green; display:none; font-size: 12px;" id="btnprint" onclick="PrintData();">
+                            Print <i class="fa-solid fa-print"></i>
+                        </a>
+                        <a href="#" class="btn mx-2 text-white m-1 p-1" id="btnsubmit" style="background-color:deepskyblue; font-size: 12px;" onclick="ManageCuttingPlanData();">
+                            Save <i class="fa-solid fa-bookmark"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            <input type="hidden" id="txtN_CompCode" class="form-control" />
+            <input type="hidden" id="txtCompCode" class="form-control" />
+
+            <div class="col-sm-12 row mt-2">
+                <div class="table-responsive" style="max-height:500px;" id="dvTableData">
+                    <table id="Tbl_CuttingPlanDetails" class="table table-bordered   table-striped mt-2" style="border-collapse: collapse;  border-spacing: 0;  table-layout: fixed;">
+                        <thead id="Thead_Tbl_CuttingPlanDetails" style="background-color: lightgrey;   top: 0; z-index: 1;">
+                        </thead>
+                        <tbody id="Tbody_Tbl_CuttingPlanDetails"></tbody>
+                        <tfoot id="Tfoot_Tbl_CuttingPlanDetails">
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-sm-12 row mt-2">
+    <div class="table-responsive" style="max-height:500px; display:none;" id="dvSetPrintViewdata">
+        <table id="Tbl_SetPrintViewdata" class="table table-bordered   table-striped mt-2" style="border-collapse: collapse;  border-spacing: 0;  table-layout: fixed;">
+            <thead id="Thead_Tbl_SetPrintViewdata" style="background-color: lightgrey;   top: 0; z-index: 1;">
+            </thead>
+            <tbody id="Tbody_Tbl_SetPrintViewdata"></tbody>
+            <tfoot id="Tfoot_Tbl_SetPrintViewdata">
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<!--Modal Start-->
+<div class="modal fade" id="mdlSetQuantity" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle" style="font-size:15px;">No Of Plies :- <span id="spNoOfPlies"></span></h5>
+                <button type="button" class="close btn btn-sm btn-secondary" data-dismiss="modal" onclick="closeModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive" style="max-height:375px;">
+                    <div id="dvDynamicTable">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Modal End-->
+
+
+<script>
+    var TableData = [];
+    var SaveType = 0;
+    let AvgValue = 0;
+    let TotalLengthNoOfLayer = 0;
+    var deleteCutplanIDs = [];
+    $(document).ready(function () {
+        $('#ddlBuyer').select2();
+        $('#ddlStyle').select2();
+        $('#ddldocektNo').select2();
+        $('#ddlkey').select2();
+        $('#ddlFabric').select2();
+        $('#ddlColor').select2();
+        $('#ddlPrint').select2();
+        $('#ddlType').select2();
+        $('#ddlMattype').select2();
+        $('#ddlQuality').select2();
+        $('#ddlDescription').select2();
+        $('#btnsubmit').hide();
+        GetBuyer();
+    })
+
+
+    function MatTypeChange() {
+        var matType = $('#ddlMattype').val();
+        if (matType == "A") {
+            $('#lblonChangefabricLabel').text('Accessory');
+            $('#lblonChangePrintLabel').text('Acc Type');
+            $('#lblonChangeQualityLabel').text('Size');
+        }
+        else {
+            $('#lblonChangefabricLabel').text('Fabric');
+            $('#lblonChangePrintLabel').text('Print');
+            $('#lblonChangeQualityLabel').text('Quality');
+        }
+        BindFabric();
+    }
+
+
+    function GetBuyer() {
+        $('#ddlStyle').empty();
+        $('#ddldocektNo').empty();
+        $('#ddlkey').empty();
+        $('#ddlDescription').empty();
+
+
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+
+
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $.ajax({
+            url: "/CutPlan/GetBuyer",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerId: @ViewBag.BuyerID },
+            success: function (res) {
+                $('#ddlBuyer').empty();
+                var Data = JSON.parse(res);
+                var Options = '<option value="0">--Select Buyer--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.BuyerID + ' >' + v.Buyer + '</option>';
+                })
+                $('#ddlBuyer').append(Options);
+                $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+    function GetBuyerStyle() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        $('#ddldocektNo').empty();
+        $('#ddlkey').empty();
+
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlDescription').empty();
+        $('#lblDocumentNo').text('');
+        $('#ddlType').val("0");
+        $('#ddlType').select2('destroy');
+        $('#ddlType').select2();
+
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $.ajax({
+            url: "/CutPlan/GetStyleBuyerWise",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleId: @ViewBag.StyleID },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlStyle').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlStyle').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.StyleId + ' >' + item.STYLENO + '</option>';
+                });
+                $('#ddlStyle').append(Options);
+                $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+                //$('#ddlStyle').val(Data[0].StyleId).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetKeyID() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        $('#ddldocektNo').empty();
+
+
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlDescription').empty();
+        $('#lblDocumentNo').text('');
+        $('#ddlType').val("0");
+        $('#ddlType').select2('destroy');
+        $('#ddlType').select2();
+
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $.ajax({
+            url: "/CutPlan/GetKeyNumberStyleWise",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: '@ViewBag.Key_number' },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlkey').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlkey').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.KEY_NUMBER + ' >' + item.KEY_NUMBER + '</option>';
+                });
+                $('#ddlkey').append(Options);
+                if('@ViewBag.Key_number' != '')
+                    $('#ddlkey').val('@ViewBag.Key_number').trigger('change');
+                else
+                    $('#ddlkey').val(Data[0].KEY_NUMBER).trigger('change');
+                    $('#ddlkey').val(Data[0].KEY_NUMBER).trigger('change');
+                
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+
+    function GetDescription(KeyId) {
+
+        var StyleID = $('#ddlStyle option:selected').val();
+
+        $('#ddlGRN').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlDescription').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+        $.ajax({
+            url: '/CutPlan/GetDescription',
+            dataType: "json",
+            data: { StyleID: StyleID, KeyNo: KeyId },
+            type: "GET",
+            success: function (data) {
+
+                var Data = JSON.parse(data);
+                var Options = '';
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlDescription').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.Description + '" >' + (value.Description || "0") + '</option>';
+                    }
+                })
+                $('#ddlDescription').append(Options);
+                MatTypeChange();
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function BindDocektNo() {
+        
+        $('#ddlMattype').val("0");
+        $('#ddlMattype').select2('destroy');
+        $('#ddlMattype').select2();
+        GetGenerateDocumentNo();
+       
+        //$("#ddlMattype").val(0).find("option:selected");
+
+        var KeyId = $('#ddlkey option:selected').val();
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        GetDescription(KeyId);
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#lblDocumentNo').text('');
+        $('#ddlType').val("0");
+        $('#ddlType').select2('destroy');
+        $('#ddlType').select2();
+
+        $.ajax({
+            url: "/CutPlan/BindDocektNo",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyId: KeyId },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddldocektNo').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddldocektNo').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.Ch_Ord_No + ' >' + item.Ch_Ord_No + '</option>';
+                });
+                $('#ddldocektNo').append(Options);
+                $('#ddldocektNo').val(Data[0].Ch_Ord_No);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function BindFabric() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var DocketNo = $('#ddldocektNo option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#lblDocumentNo').text('');
+        $('#ddlType').val("0");
+        $('#ddlType').select2('destroy');
+        $('#ddlType').select2();
+
+        $.ajax({
+            url: "/CutPlan/GetFabric",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, DocketNo: DocketNo, MatType: MatType },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $.each(Data, function (index, value) {
+                    if (index == "Table") {
+                        $('#ddlFabric').empty();
+                        var Options = '<option value="0" >--Please Select--</option>'
+                        if (!Data || Data.length === 0) {
+                            $('#ddlFabric').append('<option value="">No data available</option>');
+                            return;
+                        }
+                        $.each(value, function (i, item) {
+                            Options += '<option value=' + item.DataValue + ' >' + item.DataText + '</option>';
+                        });
+                        $('#ddlFabric').append(Options);
+                        $('#ddlFabric').val(value[0].DataValue).trigger('change');
+                    }
+                    else if (index == "Table1") {
+                        //$.each(value, function (i, item) {
+                        //    $('#hdnLayerNo').val(item.LayerNo);
+                        //    $('#hdnCurrentLayerNo').val(item.LayerNo);
+                        //});
+                    }
+                })
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function BindColor() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var ChallanNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $('#ddlPrint').empty();
+        $('#lblDocumentNo').text('');
+        $('#ddlType').val("0");
+        $('#ddlType').select2('destroy');
+        $('#ddlType').select2();
+
+        $.ajax({
+            url: "/CutPlan/GetColor",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, ChallanNo: ChallanNo, Fabric: Fabric, MatType: MatType },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlColor').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlColor').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.DataValue + ' >' + item.DataText + '</option>';
+                });
+                $('#ddlColor').append(Options);
+                $('#ddlColor').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function BindPrint() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var ChallanNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $('#lblDocumentNo').text('');
+
+
+
+        $.ajax({
+            url: "/CutPlan/GetPrint",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, ChallanNo: ChallanNo, Fabric: Fabric, Color: Color, MatType: MatType },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlPrint').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlPrint').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.DataValue == null ? 0 : item.DataValue) + ' >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlPrint').append(Options);
+                $('#ddlPrint').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function BindQuality() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var ChallanNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $('#lblDocumentNo').text('');
+
+
+
+        $.ajax({
+            url: "/CutPlan/GetQuality",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, ChallanNo: ChallanNo, Fabric: Fabric, Color: Color, MatType: MatType, Print: Print },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlQuality').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlQuality').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.DataValue == null ? 0 : item.DataValue) + ' >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlQuality').append(Options);
+                $('#ddlQuality').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function BindType() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var ChallanNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+
+        $('#lblPremises').text('');
+        $('#txtCompCode').val('');
+        $('#txtN_CompCode').val('');
+        $('#btnAddRow').hide();
+        $('#btnsubmit').hide();
+        $('#btnprint').hide();
+        $('#lblDocumentNo').text('');
+
+
+
+        $.ajax({
+            url: "/CutPlan/GetType",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, ChallanNo: ChallanNo, Fabric: Fabric, Color: Color, Print: Print, Quality: Quality, MatType: MatType },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlType').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlType').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + (item.DataValue == null ? 0 : item.DataValue) + '" >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlType').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function SetSizeAndOrderQty() {
+        var DocektNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Type = $('#ddlType option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        var QualityID = $('#ddlQuality option:selected').val();
+        var Description = $('#ddlDescription option:selected').val();
+
+        $('#Thead_Tbl_CuttingPlanDetails').html('');
+        $('#Tbody_Tbl_CuttingPlanDetails').empty();
+        $('#Tfoot_Tbl_CuttingPlanDetails').empty();
+
+        $('.Thead_Tbl_SetPrintViewdata').html('');
+        $('.Tfoot_Tbl_SetPrintViewdata').empty();
+
+        $.ajax({
+            url: "/CutPlan/SetSizeAndOrderQty",
+            type: 'GET',
+            dataType: 'json',
+            data: { DocektNo: DocektNo, Fabric: Fabric, Color: Color, Print: Print, Type: Type, StyleID: StyleID, BuyerID: BuyerID, MatType: MatType, Quality: QualityID, Description: Description },
+            success: function (data) {
+                SetPrintViewdata(data);
+                if (data.length > 0) {
+
+                    $('#spMode').text("Add Mode");
+                    SaveType = 0;
+                    $('#btnsubmit').show();
+
+                    var Data = JSON.parse(data);
+
+                    $('#lblPremises').text('');
+                    $('#txtCompCode').val('');
+                    $('#txtN_CompCode').val('');
+                    $('#btnAddRow').show('');
+                    var addFooter = `
+                    <tr>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_1"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_2"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_3"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_4"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_5"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_6"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_7"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_8"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_9"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_10"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_11"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_12"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_13"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_14"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_15"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_16"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_17"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_18"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_19"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_20"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_21"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_22"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_23"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;" id="lbltfoot_25"></label></td>
+                        <td style="text-align:right;""><label style="margin-left: -2px;" id="lbltfoot_24"></label></td>
+                    </tr>`;
+
+                    $('#Tfoot_Tbl_CuttingPlanDetails').append(addFooter);
+
+                    var PliesData = [];
+
+                    $.each(Data, function (index, value) {
+                        var tableHeader1 = `<tr style="background-color: lightgrey;">`;
+                        var tableHeader2 = `<tr style="background-color: lightgrey;">`;
+                        var tableHeader3 = `<tr style="background-color: lightgrey;">`;
+                        tableHeader1 += `<th style="background-color: lightgrey; width: 11%; text-align:left;">Size</th><th style="background-color: lightgrey; width: 6%;"></th>`;
+                        tableHeader2 += `<th style="background-color: lightgrey; width: 5%; text-align:left;">Order Qty</th><th style="background-color: lightgrey; width: 5%;"></th>`;
+                        tableHeader3 += `<th style="background-color: lightgrey; width: 5%; text-align:left;">Balance To Plan</th><th style="background-color: lightgrey; width: 5%;"></th>`;
+                        var TotalOrdQty = 0;
+
+                        if (index == "Table") {
+                            $.each(value, function (i, v) {
+                                tableHeader1 += '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS1_' + i + '" >' + v.s1 + '</label>' +
+                                    '<input type="hidden" id="hdnSizeType" value="' + v.SIZE_TYPE + '" />' +
+                                    '</th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS2_' + i + '" >' + v.s2 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS3_' + i + '">' + v.s3 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS4_' + i + '">' + v.s4 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS5_' + i + '">' + v.s5 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS6_' + i + '">' + v.s6 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS7_' + i + '">' + v.s7 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS8_' + i + '">' + v.s8 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS9_' + i + '">' + v.s9 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS10_' + i + '">' + v.s10 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS11_' + i + '">' + v.s11 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS12_' + i + '">' + v.s12 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS13_' + i + '">' + v.s13 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS14_' + i + '">' + v.s14 + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS15_' + i + '">' + v.s15 + '</label></th>';
+                                tableHeader2 += '<th style="background-color: lightgrey; width: 5%;"><label id="lblS1_' + (i + 1) + '" >' + (v.Size1 == 0 ? '' : v.Size1) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS2_' + (i + 1) + '" >' + (v.Size2 == 0 ? '' : v.Size2) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS3_' + (i + 1) + '">' + (v.Size3 == 0 ? '' : v.Size3) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS4_' + (i + 1) + '">' + (v.Size4 == 0 ? '' : v.Size4) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS5_' + (i + 1) + '">' + (v.Size5 == 0 ? '' : v.Size5) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS6_' + (i + 1) + '">' + (v.Size6 == 0 ? '' : v.Size6) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS7_' + (i + 1) + '">' + (v.Size7 == 0 ? '' : v.Size7) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS8_' + (i + 1) + '">' + (v.Size8 == 0 ? '' : v.Size8) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS9_' + (i + 1) + '">' + (v.Size9 == 0 ? '' : v.Size9) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS10_' + (i + 1) + '">' + (v.Size10 == 0 ? '' : v.Size10) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS11_' + (i + 1) + '">' + (v.Size11 == 0 ? '' : v.Size11) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS12_' + (i + 1) + '">' + (v.Size12 == 0 ? '' : v.Size12) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS13_' + (i + 1) + '">' + (v.Size13 == 0 ? '' : v.Size13) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS14_' + (i + 1) + '">' + (v.Size14 == 0 ? '' : v.Size14) + '</label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS15_' + (i + 1) + '">' + (v.Size15 == 0 ? '' : v.Size15) + '</label></th>';
+
+                                TotalOrdQty = parseFloat(v.Size1) + parseFloat(v.Size2) + parseFloat(v.Size3) + parseFloat(v.Size4) + parseFloat(v.Size5) +
+                                    parseFloat(v.Size6) + parseFloat(v.Size7) + parseFloat(v.Size8) + parseFloat(v.Size9) + parseFloat(v.Size10) + parseFloat(v.Size11) +
+                                    parseFloat(v.Size12) + parseFloat(v.Size13) + parseFloat(v.Size14) + parseFloat(v.Size15);
+
+
+
+
+                                tableHeader3 += '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size1 * 0.01) + '" id="hdnExtraQtyS1_' + (i + 2) + '"/><label id="lblBalanceS1_' + (i + 2) + '" ></label></th>' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size2 * 0.01) + '" id = "hdnExtraQtyS2_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS2_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size3 * 0.01) + '" id = "hdnExtraQtyS3_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS3_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size4 * 0.01) + '" id = "hdnExtraQtyS4_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS4_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size5 * 0.01) + '" id = "hdnExtraQtyS5_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS5_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size6 * 0.01) + '" id = "hdnExtraQtyS6_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS6_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size7 * 0.01) + '" id = "hdnExtraQtyS7_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS7_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size8 * 0.01) + '" id = "hdnExtraQtyS8_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS8_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size9 * 0.01) + '" id = "hdnExtraQtyS9_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS9_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size10 * 0.01) + '" id = "hdnExtraQty10_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS10_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size11 * 0.01) + '" id = "hdnExtraQty11_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS11_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size12 * 0.01) + '" id = "hdnExtraQty12_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS12_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size13 * 0.01) + '" id = "hdnExtraQty13_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS13_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size14 * 0.01) + '" id = "hdnExtraQty14_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblBalanceS14_' + (i + 2) + '"></label></th > ' +
+                                    '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size15 * 0.01) + '" id="hdnExtraQty15_' + (i + 2) + '"/><label style="padding-right: 2px;" id="lblBalanceS15_' + (i + 2) + '"></label></th>';
+
+
+                            });
+                            tableHeader1 += `<th style="background-color: lightgrey; width: 5%;">Total</th>`;
+                            tableHeader2 += `<th style="background-color: lightgrey; width: 5%;">` + TotalOrdQty + `</th>
+                                <th style="background-color: lightgrey; width: 40px; text-align:center;" rowspan="2">Layer No.</th>
+                                <th style="background-color: lightgrey; width: 40px; text-align:center;" rowspan="2">No. Plies</th>
+                                <th style="background-color: lightgrey; width: 80px; text-align:center;" rowspan="2">Table No</th>
+                                    `;
+
+                            tableHeader1 += `
+                                <th style="background-color: lightgrey; width: 10%; text-align:center;" rowspan="3">Total Plies</th>
+                                <th style="background-color: lightgrey; width: 170px; text-align:center;"  colspan="3">Plies Breakup</th>
+
+
+                                <th style="background-color: lightgrey; width: 6%; text-align:center;" rowspan="2">Marker Length</th>
+                                <th style="background-color: lightgrey; width: 5%; text-align:center;" rowspan="3">Width</th>
+                                <th style="background-color: lightgrey; width: 5%; text-align:center;" rowspan="2">Total</th></tr>`;
+
+                            tableHeader2 += `</tr>`;
+
+                            tableHeader3 += '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblBalanceTotalQty_2"></label></th>' +
+
+                                '<th style="background-color: lightgrey; width: 5%; text-align:center;">Layer Length</th>' +
+                                '<th style="background-color: lightgrey; width: 5%; text-align:center;">Meter</th></tr>';
+
+
+                            $('#Thead_Tbl_CuttingPlanDetails').html(tableHeader1 + tableHeader2 + tableHeader3);
+                            SetBalanceQty();
+
+                        }
+
+
+
+
+                        else if (index == "Table1") {
+                            $.each(value, function (i, v) {
+                                $('#lblPremises').text('(' + v.PREMISES + ')');
+                                $('#txtCompCode').val(v.CompCode);
+                                $('#txtN_CompCode').val(v.N_CompCode);
+                                SetTableNo("main", v.CompCode);
+                                SetAddRow(1);
+                            })
+
+                        }
+                        else if (index == "Table2") {
+                            PliesData = value;
+                            $("#hdOldLogic").val(PliesData[0].OldLogic);
+
+                        }
+                        else if (index == "Table3") {
+                            SaveType = 1;
+                            $('#btnprint').show();
+                            $('#spMode').text("Edit Mode");
+                            $('#Tbody_Tbl_CuttingPlanDetails').empty();
+                            var RowNum = 0;
+                            var disabledRow = "";
+                            $.each(value, function (i, v) {
+
+                                if (v.CutPlanDate != null) {
+                                    disabledRow = "pointer-events: none; opacity: 0.5";
+                                }
+                                else {
+                                    disabledRow = "";
+                                }
+                                console.log(value)
+                                var disabled = '';
+                                $("#lblDocumentNo").text(v.Ch_ord_no)
+                                // var MarkerNo = Math.floor(RowNum / 2) + 1;
+                                var AddRow = '<tr  id="Row_' + RowNum + '" ' + (v.CloseMarker != 0 && v.CloseMarker != null ? "style='background-color: #f0f0f0; color: #999; pointer-events: none; opacity: 0.6;'" : "") + ' >';
+
+                                AddRow += '<td class="m-1 p-1"><a href="#" onclick="ViewReportMarkerWise(\'' + v.Ch_ord_no + '\',\'' + v.HeadID + '\')" ><label id="lblMasterNo_' + RowNum + '" ><b>Marker No :- ' + v.HeadID + '</b></label></a></td>';
+                                AddRow += '<td class="m-1 p-0"><b>RATIO</b></td>';
+
+                                for (var k = 1; k <= 15; k++) {
+                                    var QrdrQty = parseFloat($('#lblS' + (k) + '_1').text() || 0);
+                                    disabled = (QrdrQty == 0) ? 'disabled' : '';
+                                    var ratioQty = v['S' + k];
+                                    AddRow += '<td style="' + disabledRow +'" class="m-1 p-1"><input type="text" ' + disabled +
+                                        ' value="' + (ratioQty == 0 ? '' : ratioQty) + '" class="numeric" style="height: 21px; font-size: 14px; width: 40px; text-align:right;" ' +
+                                        'oninput="validateNumeric(this, ' + RowNum + ')" id="Ratio_' + RowNum + '_' + k + '" /></td>';
+                                }
+                                AddRow += '<td></td>'
+                                //AddRow += '<td class="m-1 p-1" rowspan="2"><input type="text" class="mt-3 p-1 numeric" value="' + v.LayerNo + '" style="height: 21px; width: 40px; font-size: 14px; text-align:right" id="Ratio_' + RowNum + '_18" oninput="validateNumeric(this, ' + RowNum + ')" /></td>';
+                                AddRow += '<td style="' + disabledRow +'" class="m-3 p-1" rowspan="2" ><input type="text" class="mt-3 p-1 numeric" value="' + v.TotalNoOfPlies
+                                    + '" style="height: 21px; width: 40px; font-size: 14px; text-align:right" id="Ratio_' + RowNum
+                                    + '_19" oninput="validateNumeric(this, ' + RowNum + ',\'SetBreakupQty\')" /><a href="javascript:void(0);" onclick="OpenModal(' + RowNum + ')" data-bs-toggle="modal" data-bs-target="#exampleModalCenter" style="height: 28px;width: 30px;font-size: 14px;text-align:center" class="btn btn-danger m-1 p-1" ><i class="fa-solid fa-plus"></i></a> </td>';
+
+                                AddRow += '<td rowspan="2" colspan="3" style="padding:0px;">'
+
+
+
+
+                                //BreakupTable Start
+                                var SubIndex = 0;
+                                var rowcnt = 0;
+                                $.each(PliesData, function (i, p) {
+                                    console.log("Pliesdata", PliesData)
+                                    if (p.HeadID == v.HeadID) {
+                                        rowcnt++;
+                                    }
+                                })
+
+                                AddRow += '<div id="dvSetBreakdata_' + RowNum + '" class="table-responsive BreakUpView" style="max-height:168px;text-align: justify; ">'
+
+                                AddRow += '<table id="tbl_SetBreakQuantity_' + RowNum + '" class="tblsetBreakQty" ' +
+                                    'style="border-collapse: collapse; border-spacing: 0; min-width:168px;">' +
+                                    '<tbody id="tbody_tbl_SetBreakQuantity_' + RowNum + '" style="text-align:right;">'
+
+                                var StartBreakNo = 0;
+                                $.each(PliesData, function (i, p) {
+                                    if (p.HeadID == v.HeadID) {
+                                        if (SubIndex == 0)
+                                            StartBreakNo = p.LayerNo;
+                                        AddRow += '<tr id="trRowid_' + i + '"   ><input type="hidden" id="hdnCutPlanID_' + RowNum + '_' + SubIndex + '" value="' + p.CutPlanId + '" />' +
+                                            '<td style="text-align:right; width:30%;" >' +
+                                            '<a href="#"  onclick="PrintReportLayerWise(\'' + p.Ch_ord_no + '\',\'' + v.HeadID + '\',\'' + p.LayerNo + '\')" >' +
+                                            '<label id="txtBreakNo_' + RowNum + '_' + SubIndex + '" class="classtr_Layer">' + p.LayerNo + '</label>' +
+                                            '<input id="hdLayPlan_' + RowNum + '_' + SubIndex + '" type="hidden" value="' + p.LayerNo + '" />' +
+                                            '</a>' +
+                                            '</td>' +
+                                            '<td style="width:30%;" ><label id="txtBreakNoOfPlies_' + RowNum + '_' + SubIndex + '">' + p.NoOfPlies + '</label></td>'
+                                        if (rowcnt == 1)
+                                            AddRow += '<td style="width:40%;" > <select id = "ddlLine_' + RowNum + '_' + SubIndex + '" class="ddlLine" style="width:55px; padding-top: 3px;padding-bottom: 1px; margin-top: 12px;"></select> <input id="hdtableNo_' + SubIndex + '_' + RowNum + '" type="hidden" value="' + p.LineID + '" "> </td>'
+                                        else
+                                            AddRow += '<td style="width:40%;" ><label id="lbltableNo_' + RowNum + '_' + SubIndex + '" >' + p.lineNo + '</label><input id="hdtableNo_' + RowNum + '_' + SubIndex + '" type="hidden" value="' + p.LineID + '" > </td>'
+
+                                        AddRow += '</tr>';
+                                        SubIndex++;
+                                    }
+                                })
+                                AddRow += '</tbody > </table>';
+                                AddRow += '<input type="hidden" id="hdStartBreakNo_' + RowNum  + '" value="' + StartBreakNo + '" />'
+
+                                AddRow += '</div>';
+
+                                AddRow += '<div id="dvSetBreakdata_' + RowNum + '" class="table-responsive BreakUpViewPrint" style="max-height:168px;text-align: justify; ">'
+                                var PrintSubIndex = 0;
+                                $.each(PliesData, function (i, p) {
+                                    if (p.HeadID == v.HeadID) {
+                                        AddRow += '<div style="width: ' + (rowcnt == 1 ? "100%" : "40%") + ';float: left;text-align:' + (rowcnt == 1 ? "center" : "right") + ';padding-right:10px;">' + p.LayerNo + '/' + p.NoOfPlies + '/' + p.lineNo + '</div> ';
+                                        PrintSubIndex++;
+                                        if (PrintSubIndex % 2 == 0) {
+                                            AddRow += '<br/>'
+                                        }
+                                    }
+                                })
+
+                                AddRow += '</div>';
+                                AddRow += '</td >'
+                                //BreakupTable End
+
+
+
+
+                                AddRow += '<td style="' + disabledRow +'" class="m-1 p-1" rowspan="2">' +
+                                    '<input type = "text" class="mt-3 p-1 numeric" value = "' + v.MarkerLength + '" style = "height: 21px; width: 40px; font-size: 14px; text-align:right" id = "Ratio_' + RowNum + '_21" oninput = "validateNumeric(this, ' + RowNum + ')" /></br> ' +
+                                    '<input type = "text" class="mt-3 p-1 numeric" value = "' + (v.LayerLength || "") + '" style = "height: 21px; width: 40px; font-size: 14px; text-align:right" id = "Ratio_' + RowNum + '_24"  /></td > ';
+                                AddRow += '<td style="' + disabledRow +'" class="m-1 p-1" rowspan="2"><input type="text" class="mt-3 p-1 numeric" value="' + v.Width + '" style="height: 21px; width: 40px; font-size: 14px; text-align:right" id="Ratio_' + RowNum + '_22" oninput="validateNumeric(this, ' + RowNum + ')" /></td>';
+                                AddRow += '<td class="m-1 p-1 " style="text-align:right;" rowspan="2"><label style="margin-top: 18px;" id="lblRatio_' + RowNum + '_23">' + v.TotalMeter + '</label></td>';
+
+                                AddRow += '</tr>';
+
+                                RowNum++;
+
+                                var AddRow2 = '<tr id="Row_' + (RowNum) + '">';
+                                //AddRow2 += '<td class="m-1 p-1"><label id="lblCh_ord_no_' + RowNum + '">' + (v['Ch_Ord_No']) + '</label></td>';
+                                AddRow2 += '<td class="m-1 p-1">' + '<lable id="lblCh_ord_no_' + RowNum + '"></lable></td>';
+                                AddRow2 += '<td  class="m-1 p-1"><b>CUT</b><input type="hidden" id="txtExtraQtytotal_' + (RowNum) + '" /></td>';
+                                for (var j = 1; j <= 15; j++) {
+                                    AddRow2 += '<td class="m-1 p-1"style="text-align:right;"> <input type="hidden" id="hdUseExtraCutQty_' + RowNum + '_' + j + '" /> <label id="lblCut_' + RowNum + '_' + j + '">' + (v['S' + j + 'Qty'] == 0 ? '' : v['S' + j + 'Qty']) + '</label></td>';
+                                }
+                                AddRow2 += '<td><label id="lblCutTotal_' + RowNum + '"></label></td>';
+                                AddRow2 += '</tr>';
+                                $('#Tbody_Tbl_CuttingPlanDetails').append(AddRow);
+                                $('#Tbody_Tbl_CuttingPlanDetails').append(AddRow2);
+                                // MarkerNo++;
+                                SetCutValue(RowNum - 1)
+                                CalculateTotalValue((RowNum - 1));
+                                SetTableFooterdata();
+                                SetBalanceQty();
+                                RowNum++;
+                            });
+
+                            setTimeout(function () {
+                                var tbodyLength = $('#Tbody_Tbl_CuttingPlanDetails > tr').length;
+                                for (var i = 0; i < tbodyLength; i++) {
+                                    SetTableNo("", null, i)
+                                }
+
+                            }, 400)
+
+                        }
+
+                    })
+
+                }
+
+
+            }
+
+
+        });
+    }
+
+    async function PrintReportLayerWise(ChallanNo, HeadID, LayerNo) {
+        //GetPrintData(LayerNo, ChalanNo, HeadID);
+
+        var strReport = ""
+        strReport = await PrintCuttingReport(ChallanNo, HeadID, LayerNo);
+        $("#divCuttingReport").append(strReport);
+        await printSection("divCuttingReport");
+
+        $('#divCuttingReport').empty();
+
+    }
+
+    function formatNumber(val1, val2) {
+        if (val1 == null) return ''.padStart(val2, '0');
+        return val1.toString().padStart(val2, '0');
+    }
+
+
+    function ViewReportMarkerWise(ChallanNo, HeadID) {
+        $.ajax({
+            url: "/CutPlan/GetlayerNoMarkerWise",
+            dataType: "json",
+            type: "GET",
+            data: { ChallanNo: ChallanNo, HeadID: HeadID },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                var LayerCount = Data[0].LayerNo;
+                GetPrintData(LayerCount, ChallanNo, HeadID);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    async function GetPrintData(LayerCount, ChallanNo, HeadID) {
+        
+        var strReport = ""
+        for (let i = 1; i <= LayerCount; i++) {
+            strReport += await PrintCuttingReport(ChallanNo, HeadID, i);
+        };
+        $("#divCuttingReport").append(strReport);
+        await printSection("divCuttingReport");
+        $('#divCuttingReport').empty();
+    }
+
+
+    function GetGenerateDocumentNo() {
+        $.ajax({
+            url: "/CutPlan/GenerateDocumentNo",
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#lblDocumentNo').text('');
+                var Data = JSON.parse(data);
+                $('#lblDocumentNo').text(Data[0].DocumentNo);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function SetAddRow(Rowlength) {
+        var Layers = parseFloat($('#hdnLayerNo').val());
+        $('#btnsubmit').show();
+        if (Rowlength == 0 || Rowlength == undefined) {
+            Rowlength = 1;
+            $('#hdnLayerNo').val(Layers + 1)
+            $('#hdnCurrentLayerNo').val(Layers + 1)
+        }
+        var disabled = '';
+        var tbodyLength = $('#Tbody_Tbl_CuttingPlanDetails > tr').length;
+        var MarkerNo = Math.floor(tbodyLength / 2) + 1;
+        var i = 0;
+        Rowlength = tbodyLength;
+        var AddRow = '<tr id="Row_' + (tbodyLength + i) + '">';
+        AddRow += '<td class="m-1 p-1"><label id="lblMasterNo_' + (tbodyLength + i) + '" ><b>Marker No :- ' + MarkerNo + '</b></label></td>';
+        AddRow += '<td class="m-1 p-0"><b>RATIO</b></td>';
+
+        for (var k = 1; k <= 15; k++) {
+            var QrdrQty = parseFloat($('#lblS' + (k) + '_1').text() || 0);
+            if (QrdrQty == '') {
+                disabled = 'disabled';
+            }
+            else {
+                disabled = '';
+            }
+
+            AddRow += '<td class="m-1 p-1"><input type="text" ' + disabled + ' class="numeric" style="height: 21px; font-size: 14px; width: 40px; text-align:right;" oninput="validateNumeric(this,' + (tbodyLength + i) + ')" id="Ratio_' + (tbodyLength + i) + '_' + k + '" /></td>';
+
+        }
+
+        var index = tbodyLength + i;
+        AddRow += '<td class="m-1 p-0"> </td>';
+
+
+        AddRow += '<td class="m-1 p-1" rowspan="2"  ><input type="text" class="mt-3 p-1 numeric" ' +
+            'style="height: 21px; width: 35px; font-size: 14px; text-align:right;" ' +
+            'id="Ratio_' + index + '_19" oninput="validateNumeric(this,' + index + ',\'SetBreakupQty\')" />' +
+            '<a href="javascript:void(0);" style="height: 21px;width: 33px;font-size: 9px;text-align:center" ' +
+            'onclick="OpenModal(' + index + ')" data-bs-toggle="modal" data-bs-target="#exampleModalCenter" ' +
+            'class="btn btn-danger m-1 p-1"><i class="fa-solid fa-plus"></i></a>' +
+            '</td >' +
+
+
+            '<td rowspan="2" colspan="3" style="padding:0px;">' +
+            '<div id="dvSetBreakdata_' + index + '" class="table-responsive" style="max-height:145px; display:none;">' +
+            '<input type="hidden" id="hdStartBreakNo_' + index + '" value="0" />' +
+            '<table id="tbl_SetBreakQuantity_' + index + '" class="tblsetBreakQty" ' +
+            'style="border-collapse: collapse; border-spacing: 0; min-width:168px;">' +
+            '<tbody id="tbody_tbl_SetBreakQuantity_' + index + '" style="text-align:right;"></tbody>' +
+            '</table></div>' +
+            '</td >' +
+
+
+            //'<td rowspan="2">' +
+            //'</td>' +
+            '<td class="m-1 p-1" rowspan="2"><input type="text" class="mt-3 p-1 numeric" ' +
+            'style="height: 21px; width: 40px; font-size: 14px; text-align:right;" ' +
+            'id="Ratio_' + index + '_21" oninput="validateNumeric(this,' + index + ')" /><hidden id="hdLine_' + index + '" value="" /><input type="text" class="mt-3 p-1 numeric" ' +
+            'style="height: 21px; width: 40px; font-size: 14px; text-align:right;" ' +
+            'id="Ratio_' + index + '_24" />' +
+            '</td>' +
+
+
+            '<td class="m-1 p-1" rowspan="2"><input type="text" class="mt-3 p-1 numeric" ' +
+            'style="height: 21px; width: 40px; font-size: 14px; text-align:right;" ' +
+            'id="Ratio_' + index + '_22" oninput="validateNumeric(this,' + index + ')" /></td>' +
+            '<td class="m-1 p-1" rowspan="2" style="text-align:right;">' +
+            '<label style="margin-top: 18px;" id="lblRatio_' + index + '_23"></label></td>';
+
+        AddRow += '</tr>';
+
+        var AddRow2 = '<tr id="Row_' + (tbodyLength + i + 1) + '">';
+        AddRow2 += '<td class="m-1 p-1"></td>';
+        AddRow2 += '<td class="m-1 p-1"><b>CUT</b></td>';
+        for (var j = 1; j <= 15; j++) {
+
+            AddRow2 += '<td class="m-1 p-1" style="text-align:right;"><input type="hidden" id="hdUseExtraCutQty_'
+                + (tbodyLength + i + 1) + '_' + j + '" /><label id="lblCut_' + (tbodyLength + i + 1) + '_' + j + '" ></label></td>';
+
+        }
+        AddRow2 += '<td><label id="lblCutTotal_' + (tbodyLength + i + 1) + '"></label></td>';
+
+        $('#Tbody_Tbl_CuttingPlanDetails').append(AddRow);
+        $('#Tbody_Tbl_CuttingPlanDetails').append(AddRow2);
+        MarkerNo++;
+
+
+        SetTableNo("main", null, Rowlength);
+
+    }
+
+    async function validateNumeric(inputElement, i, val) {
+
+        const value = inputElement.value;
+        if (value.includes("-")) {
+            alert("Value contains a minus sign, do not insert.");
+            inputElement.value = 0;
+        } else {
+            if (!isNaN(value)) {
+            } else {
+                alert('Enter Numeric Value')
+                inputElement.value = 0;
+            }
+
+
+            if (val == "SetBreakupQty") {
+                await SetBreakTable(i, 1);
+                //setTimeout(function () {
+                //      SetTableNo("main", "", i);
+                //}, 500)
+
+
+            }
+
+            SetCutValue(i);
+            CalculateTotalValue(i);
+            SetTableFooterdata();
+            SetBalanceQty();
+        }
+
+    }
+
+    function CalculateTotalValue(i) {
+        var NoOfPlies = parseFloat($('#Ratio_' + i + '_19').val());
+        var MarkerLength = parseFloat($('#Ratio_' + i + '_21').val());
+        var TotalMeter = MarkerLength * NoOfPlies;
+        if (isNaN(TotalMeter)) {
+            $('#lblRatio_' + i + '_23').text('');
+            $('#lblPrintViewRatio_' + i + '_23').text('');
+        }
+        else {
+            $('#lblRatio_' + i + '_23').text(TotalMeter.toFixed(0));
+            $('#lblPrintViewRatio_' + i + '_23').text(TotalMeter.toFixed(0));
+        }
+        var TotalRatioValue = 0;
+        for (k = 2; k < 17; k++) {
+            TotalRatioValue += parseFloat($('#Ratio_' + i + '_' + k).val() || 0);
+        }
+        $('#Ratio_' + i + '_17').val(TotalRatioValue || '');
+        $('#PrintViewRatio_' + i + '_17').text(TotalRatioValue || '');
+
+    }
+    // SetTableNo("main", null, Rowlength);
+    async function SetTableNo(SubMain, CompCode, row, subIndex, SelID) {
+        if (CompCode != null && CompCode != "") {
+            $.ajax({
+                url: "/CutPlan/GetLineNo",
+                type: "JSON",
+                data: { CompCode: CompCode },
+                success: function (data) {
+                    var Data = JSON.parse(data);
+                    TableData = [];
+                    $.each(Data, function (i, v) {
+                        TableData.push({
+                            ID: v.ID,
+                            lineNo: v.lineNo
+                        })
+                    })
+                    console.log(TableData);
+
+                }
+            })
+        }
+        else {
+            if (SubMain.toLowerCase() == "sub") {
+                var Options = '<option value="0" > </option>';
+                $('#ddlLine_' + row).empty();
+                //  setTimeout(function () {
+                $.each(TableData, function (i, v) {
+                    if (SelID == v.ID) {
+                        Options += '<option value=' + v.ID + ' selected >' + v.lineNo + '</option>';
+                    }
+                    else
+                        Options += '<option value=' + v.ID + ' >' + v.lineNo + '</option>';
+                })
+                $('#ddlLine_' + row).append(Options);
+                //   }, 400);
+            }
+            else {
+
+
+                var Options = '<option value="0" > </option>';
+                $('#ddlLine_' + row + '_' + (subIndex == undefined ? 0 : subIndex)).empty();
+                var hdtableNo = $('#hdtableNo_' + row + '_' + (subIndex == undefined ? 0 : subIndex)).val();
+                //$('#ddlLine_0_' + row).empty();
+                // var SelID = $("#hdLine_" + row).val();
+                // setTimeout(function () {
+                $.each(TableData, function (i, v) {
+                    if (SelID == v.ID || hdtableNo == v.ID) {
+                        Options += '<option value=' + v.ID + ' selected >' + v.lineNo + '</option>';
+                    }
+                    else
+                        Options += '<option value=' + v.ID + ' >' + v.lineNo + '</option>';
+                })
+                $('#ddlLine_' + row + '_' + (subIndex == undefined ? 0 : subIndex)).append(Options);
+                //  $('#ddlLine_0_' + row).append(Options);
+                //  }, 400);
+
+            }
+
+        }
+
+    }
+
+    function SetCutValue(i) {
+        var TotalCutValue = 0;
+        var NoOfPlies = parseFloat($('#Ratio_' + i + '_19').val() || 0);
+        var tbodyLength = $('#Tbody_Tbl_CuttingPlanDetails > tr').length;
+        for (var col = 1; col <= 15; col++) {
+            $('#lblCut_' + (i + 1) + '_' + col).text('');
+            $('#lblPrintViewCut_' + (i + 1) + '_' + col).text('');
+            $('#hdUseExtraCutQty_' + (i + 1) + '_' + col).val('0');
+        }
+
+        for (var col = 1; col <= 15; col++) {
+            var UsedcutQty = 0;
+            var UsedExtraCutQty = 0;
+
+            for (var index = 0; index < tbodyLength; index++) {
+                if (i != index) {
+                    UsedcutQty += parseFloat($('#lblCut_' + (index + 1) + '_' + col).text() || 0);
+                    UsedExtraCutQty += parseFloat($('#hdUseExtraCutQty_' + (index + 1) + '_' + col).val() || 0);
+                }
+            }
+
+            var RatioValue = parseFloat($('#Ratio_' + i + '_' + col).val() || 0);
+            var TobeAllocated = (RatioValue * NoOfPlies) || 0;
+
+            var AllowedExtraQty = parseFloat($('#hdnExtraQtyS' + (col) + '_2').val()) - UsedExtraCutQty;
+
+            var AllowedOrderSizeQty = (parseFloat($('#lblS' + (col) + '_1').text())) - (UsedcutQty - UsedExtraCutQty);
+
+
+            if (TobeAllocated >= AllowedOrderSizeQty) {
+                if ((TobeAllocated - AllowedOrderSizeQty) >= AllowedExtraQty) {
+                    $('#lblCut_' + (i + 1) + '_' + col).text(AllowedOrderSizeQty + AllowedExtraQty);
+                    $('#lblPrintViewCut_' + (i + 1) + '_' + col).text(AllowedOrderSizeQty + AllowedExtraQty);
+                    $('#hdUseExtraCutQty_' + (i + 1) + '_' + col).val(AllowedExtraQty);
+                }
+                else {
+                    $('#lblCut_' + (i + 1) + '_' + col).text(TobeAllocated);
+                    $('#lblPrintViewCut_' + (i + 1) + '_' + col).text(TobeAllocated);
+                    $('#hdUseExtraCutQty_' + (i + 1) + '_' + col).val(TobeAllocated - AllowedOrderSizeQty);
+                }
+            }
+            else {
+                $('#lblCut_' + (i + 1) + '_' + col).text(TobeAllocated || '');
+                $('#lblPrintViewCut_' + (i + 1) + '_' + col).text(TobeAllocated || '');
+                $('#hdUseExtraCutQty_' + (i + 1) + '_' + col).val(0);
+            }
+
+
+            CalculateTotalValue(i);
+            SetTableFooterdata();
+
+        }
+
+        for (var col = 1; col <= 15; col++) {
+            var SumCutValue = parseFloat($('#lblCut_' + (i + 1) + '_' + col).text() || 0);
+            TotalCutValue += SumCutValue || 0;
+        }
+        $('#lblCutTotal_' + (i + 1)).text(TotalCutValue || 0);
+    }
+
+
+    function SetTableFooterdata() {
+
+        var tbodyLength = $('#Tbody_Tbl_CuttingPlanDetails > tr').length;
+        //for (var i = 1; i <= 15; i++) {
+        //    var CutQty=0
+        //    for (var index = 0; index < tbodyLength; index++) {
+        //        CutQty += parseFloat($('#lblCut_' + (index + 1) + '_' + i).text() || 0);
+        //    }
+        //    $('#lbltfoot_S' + i).text((sumValues[i - 1] == 0 ? '' : sumValues[i - 1].toFixed(0)));
+        //}
+
+        var sumValues = Array(24).fill(0);
+        let TotalSumvalue = 0;
+        for (var index = 0; index < tbodyLength; index++) {
+            for (var i = 1; i <= 24; i++) {
+                if (i == 18 || i == 19) {
+                    sumValues[i] += parseFloat($('#Ratio_' + index + '_' + i).val() || 0);
+                }
+                else if (i == 23) {
+                    sumValues[i] += parseFloat($('#lblRatio_' + index + '_' + i).text() || 0);
+                }
+                else {
+                    sumValues[i] += parseFloat($('#lblCut_' + (index + 1) + '_' + i).text() || 0);
+                }
+            }
+            TotalSumvalue += parseFloat($('#lblCutTotal_' + (index + 1)).text() || 0);
+        }
+        AvgValue = sumValues[23] / TotalSumvalue
+
+        for (var i = 3; i <= 24; i++) {
+            if (i == 24) {
+                $('#lbltfoot_' + i).text((sumValues[i - 1] == 0 ? '' : sumValues[i - 1].toFixed(0)));
+                $('#lblPrintViewtfoot_' + i).text((sumValues[i - 1] == 0 ? '' : sumValues[i - 1].toFixed(0)));
+            }
+            else if (i == 18) {
+                $('#lblPrintViewtfoot_' + i).text(TotalSumvalue);
+            }
+            else if (i == 19) {
+                $('#lblPrintViewtfoot_' + i).text((sumValues[i] == 0 ? '' : sumValues[i]));
+                sumValues[i] = 0;
+            }
+            else if (i == 23) {
+                $('#lblPrintViewtfoot_' + i).text(AvgValue.toFixed(2));
+            }
+            else if (i == 20 || i == 21 || i == 22) {
+                $('#lblPrintViewtfoot_' + 20).text('Total Layer :');
+                $('#lblPrintViewtfoot_' + 21).text(TotalLengthNoOfLayer);
+                $('#lblPrintViewtfoot_' + 22).text('PerPcsAvg :');
+            }
+            else
+            {
+                $('#lbltfoot_' + i).text((sumValues[i - 2] == 0 ? '' : sumValues[i - 2]));
+                $('#lblPrintViewtfoot_' + i).text((sumValues[i - 2] == 0 ? '' : sumValues[i - 2]));
+             }
+        }
+
+    }
+
+    function SetBalanceQty() {
+        var TotalBalanceQty = 0;
+        for (var i = 3; i <= 24; i++) {
+            var OrderQty = parseFloat($('#lblS' + (i - 2) + '_1').text() || 0);
+            var TotalFoot = parseFloat($('#lbltfoot_' + i).text() || 0);
+            $('#lblBalanceS' + (i - 2) + '_2').text(OrderQty - TotalFoot || '');
+            $('#lblPrintViewBalanceS' + (i - 2) + '_2').text(OrderQty - TotalFoot || '');
+            TotalBalanceQty += parseFloat($('#lblBalanceS' + (i - 2) + '_2').text() || 0);
+        }
+        $('#lblBalanceTotalQty_2').text(TotalBalanceQty || '');
+        $('#lblPrintViewBalanceTotalQty_2').text(TotalBalanceQty || '');
+    }
+
+    function ManageCuttingPlanData() {
+
+        var OldLogic = Number($("#hdOldLogic").val());
+        if (OldLogic != 1) {
+            var TotalNoOflayers = $('.classtr_Layer').length;
+
+            var maxNoOflayers = Math.max.apply(null, $('.classtr_Layer').map(function () {
+                var val = 0;
+                val = parseInt($(this).text(), 10);
+                return val;
+            }).get());
+
+            if (TotalNoOflayers != maxNoOflayers) {
+                alert("Layers not matched");
+                return;
+            }
+        } 
+ 
+
+        $("#btnsubmit").hide();
+        var deleteCutPlanId = deleteCutplanIDs.join(',');
+        var CutRatioData = [];
+        var DocektNo = $('#ddldocektNo option:selected').val();
+        var Type = $('#ddlType option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Buyer = $('#ddlBuyer option:selected').val();
+        var Style = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlkey option:selected').val();
+        var SizeType = $('#hdnSizeType').val();
+        var DocumentNo = $('#lblDocumentNo').text();
+        var MatType = $('#ddlMattype option:selected').val();
+        var QualityID = $('#ddlQuality option:selected').val();
+        var Description = $('#ddlDescription option:selected').val();
+
+        if (Type != "0" || MatType == 'A') {
+            let isValid = true;
+            $('#Tbody_Tbl_CuttingPlanDetails > tr').each(function (i, v) {
+                if (!isValid) return false;
+                if (i % 2 === 0) {
+                    var breakdataLength = $('#tbody_tbl_SetBreakQuantity_' + i + ' > tr').length;
+                    var rowData = {};
+                    var Breakdata = [];
+
+                    rowData['DocketNo'] = DocektNo;
+                    rowData['SizeType'] = SizeType;
+                    var masterText = $('#lblMasterNo_' + i).text();
+                    var masterData = masterText.split('Marker No :- ');
+                    var MasterID = masterData.length > 1 ? masterData[1].trim() : '';
+                    rowData['ID'] = parseFloat(MasterID);
+                    var RatioS1 = $('#Ratio_' + i + '_1').val();
+                    var RatioS2 = $('#Ratio_' + i + '_2').val();
+                    var RatioS3 = $('#Ratio_' + i + '_3').val();
+                    var RatioS4 = $('#Ratio_' + i + '_4').val();
+                    var RatioS5 = $('#Ratio_' + i + '_5').val();
+                    var RatioS6 = $('#Ratio_' + i + '_6').val();
+                    var RatioS7 = $('#Ratio_' + i + '_7').val();
+                    var RatioS8 = $('#Ratio_' + i + '_8').val();
+                    var RatioS9 = $('#Ratio_' + i + '_9').val();
+                    var RatioS10 = $('#Ratio_' + i + '_10').val();
+                    var RatioS11 = $('#Ratio_' + i + '_11').val();
+                    var RatioS12 = $('#Ratio_' + i + '_12').val();
+                    var RatioS13 = $('#Ratio_' + i + '_13').val();
+                    var RatioS14 = $('#Ratio_' + i + '_14').val();
+                    var RatioS15 = $('#Ratio_' + i + '_15').val();
+
+                    var LayerNo = $('#Ratio_' + i + '_18').val();
+                    var NoOfPlies = $('#Ratio_' + i + '_19').val();
+                    var CheckNoOfPliesQty = 0;
+                    for (var b = 0; b < breakdataLength; b++) {
+
+                        var SrNo = $('#txtBreakNo_' + i + '_' + b).text();
+                        var BreakNoOfPlies = $('#txtBreakNoOfPlies_' + i + '_' + b).text();
+                        // var hdLayPlan = parseInt($('#hdLayPlan_' + b + '_' + i).val() || 0);
+                        CheckNoOfPliesQty += parseFloat(BreakNoOfPlies) || 0;
+                        // var BreaktableLine = $('#lbltableNo_' + b + '_' + i).text();
+
+                        var BreakLine = $('#hdtableNo_' + i + '_' + b).val();
+                        var CutPlanID = $('#hdnCutPlanID_' + i + '_' + b).val();
+
+                        Breakdata.push({
+                            No: SrNo,
+                            NoOfPliesQty: BreakNoOfPlies,
+                            lineNo: BreakLine,
+                            CutPlanID: CutPlanID
+                            // editLayPlan: hdLayPlan
+                        })
+                    }
+
+
+                        if (parseFloat(NoOfPlies) != CheckNoOfPliesQty) {
+                            alert("MarkerNo :-" + MasterID + " Mismatch NoOf Plies Qty Please Check !!");
+                            $("#btnsubmit").show();
+                            isValid = false;
+                            return false;
+                        }
+
+
+                    var MarkerLength = parseFloat($('#Ratio_' + i + '_21').val() || 0);
+                    var Width = $('#Ratio_' + i + '_22').val();
+                    var TotalMeter = parseFloat($('#lblRatio_' + i + '_23').text() || 0);
+                    var LayerLength = parseFloat($('#Ratio_' + i + '_24').val() || 0);
+
+
+                    rowData['RatioS1'] = RatioS1;
+                    rowData['RatioS2'] = RatioS2;
+                    rowData['RatioS3'] = RatioS3;
+                    rowData['RatioS4'] = RatioS4;
+                    rowData['RatioS5'] = RatioS5;
+                    rowData['RatioS6'] = RatioS6;
+                    rowData['RatioS7'] = RatioS7;
+                    rowData['RatioS8'] = RatioS8;
+                    rowData['RatioS9'] = RatioS9;
+                    rowData['RatioS10'] = RatioS10;
+                    rowData['RatioS11'] = RatioS11;
+                    rowData['RatioS12'] = RatioS12;
+                    rowData['RatioS13'] = RatioS13;
+                    rowData['RatioS14'] = RatioS14;
+                    rowData['RatioS15'] = RatioS15;
+                    rowData['LayerNo'] = LayerNo;
+                    rowData['NoOfPlies'] = NoOfPlies;
+                    rowData['MarkerLength'] = MarkerLength;
+                    rowData['Width'] = Width;
+                    rowData['TotalMeter'] = TotalMeter;
+                    rowData['LayerLength'] = LayerLength;
+                    rowData['CutPlanID'] = CutPlanID;
+
+
+                    rowData['Ch_Ord_No'] = $("#lblCh_ord_no_" + (i + 1)).text();
+                    var CutS1 = $('#lblCut_' + (i + 1) + '_1').text();
+                    var CutS2 = $('#lblCut_' + (i + 1) + '_2').text();
+                    var CutS3 = $('#lblCut_' + (i + 1) + '_3').text();
+                    var CutS4 = $('#lblCut_' + (i + 1) + '_4').text();
+                    var CutS5 = $('#lblCut_' + (i + 1) + '_5').text();
+                    var CutS6 = $('#lblCut_' + (i + 1) + '_6').text();
+                    var CutS7 = $('#lblCut_' + (i + 1) + '_7').text();
+                    var CutS8 = $('#lblCut_' + (i + 1) + '_8').text();
+                    var CutS9 = $('#lblCut_' + (i + 1) + '_9').text();
+                    var CutS10 = $('#lblCut_' + (i + 1) + '_10').text();
+                    var CutS11 = $('#lblCut_' + (i + 1) + '_11').text();
+                    var CutS12 = $('#lblCut_' + (i + 1) + '_12').text();
+                    var CutS13 = $('#lblCut_' + (i + 1) + '_13').text();
+                    var CutS14 = $('#lblCut_' + (i + 1) + '_14').text();
+                    var CutS15 = $('#lblCut_' + (i + 1) + '_15').text();
+
+                    rowData['CutS1'] = CutS1;
+                    rowData['CutS2'] = CutS2;
+                    rowData['CutS3'] = CutS3;
+                    rowData['CutS4'] = CutS4;
+                    rowData['CutS5'] = CutS5;
+                    rowData['CutS6'] = CutS6;
+                    rowData['CutS7'] = CutS7;
+                    rowData['CutS8'] = CutS8;
+                    rowData['CutS9'] = CutS9;
+                    rowData['CutS10'] = CutS10;
+                    rowData['CutS11'] = CutS11;
+                    rowData['CutS12'] = CutS12;
+                    rowData['CutS13'] = CutS13;
+                    rowData['CutS14'] = CutS14;
+                    rowData['CutS15'] = CutS15;
+                    //  rowData['lineNo'] = ddlLine;
+
+
+
+                    var ExtraQtyS1 = $('#hdUseExtraCutQty_' + (i + 1) + '_1').val();
+                    var ExtraQtyS2 = $('#hdUseExtraCutQty_' + (i + 1) + '_2').val();
+                    var ExtraQtyS3 = $('#hdUseExtraCutQty_' + (i + 1) + '_3').val();
+                    var ExtraQtyS4 = $('#hdUseExtraCutQty_' + (i + 1) + '_4').val();
+                    var ExtraQtyS5 = $('#hdUseExtraCutQty_' + (i + 1) + '_5').val();
+                    var ExtraQtyS6 = $('#hdUseExtraCutQty_' + (i + 1) + '_6').val();
+                    var ExtraQtyS7 = $('#hdUseExtraCutQty_' + (i + 1) + '_7').val();
+                    var ExtraQtyS8 = $('#hdUseExtraCutQty_' + (i + 1) + '_8').val();
+                    var ExtraQtyS9 = $('#hdUseExtraCutQty_' + (i + 1) + '_9').val();
+                    var ExtraQtyS10 = $('#hdUseExtraCutQty_' + (i + 1) + '_10').val();
+                    var ExtraQtyS11 = $('#hdUseExtraCutQty_' + (i + 1) + '_11').val();
+                    var ExtraQtyS12 = $('#hdUseExtraCutQty_' + (i + 1) + '_12').val();
+                    var ExtraQtyS13 = $('#hdUseExtraCutQty_' + (i + 1) + '_13').val();
+                    var ExtraQtyS14 = $('#hdUseExtraCutQty_' + (i + 1) + '_14').val();
+                    var ExtraQtyS15 = $('#hdUseExtraCutQty_' + (i + 1) + '_15').val();
+
+                    rowData['ExtraQtyS1'] = ExtraQtyS1;
+                    rowData['ExtraQtyS2'] = ExtraQtyS2;
+                    rowData['ExtraQtyS3'] = ExtraQtyS3;
+                    rowData['ExtraQtyS4'] = ExtraQtyS4;
+                    rowData['ExtraQtyS5'] = ExtraQtyS5;
+                    rowData['ExtraQtyS6'] = ExtraQtyS6;
+                    rowData['ExtraQtyS7'] = ExtraQtyS7;
+                    rowData['ExtraQtyS8'] = ExtraQtyS8;
+                    rowData['ExtraQtyS9'] = ExtraQtyS9;
+                    rowData['ExtraQtyS10'] = ExtraQtyS10;
+                    rowData['ExtraQtyS11'] = ExtraQtyS11;
+                    rowData['ExtraQtyS12'] = ExtraQtyS12;
+                    rowData['ExtraQtyS13'] = ExtraQtyS13;
+                    rowData['ExtraQtyS14'] = ExtraQtyS14;
+                    rowData['ExtraQtyS15'] = ExtraQtyS15;
+                    rowData['BreakData'] = Breakdata;
+
+                    CutRatioData.push(rowData);
+                    //  rowID++;
+                }
+            });
+
+            if (!isValid) return;
+
+            $.ajax({
+                url: '/CutPlan/ManageCuttingPlanData',
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                method: 'POST',
+                data: JSON.stringify({
+                    CutRatioData: CutRatioData,
+                    DocektNo: DocektNo,
+                    Type: Type,
+                    Fabric: Fabric,
+                    Color: Color,
+                    Print: Print,
+                    Style: Style,
+                    Buyer: Buyer,
+                    KeyNo: KeyNo,
+                    DocumentNo: DocumentNo,
+                    SaveMode: SaveType,
+                    Quality: QualityID,
+                    MatType: MatType,
+                    deleteCutPlanId: deleteCutPlanId,
+                    Description: Description
+                }),
+                success: function (data) {
+                    if (data.status === "success") {
+                        SavedAlertSwalWitFunction(data.message, '/CutPlan/CuttingPlan');
+                        SetSizeAndOrderQty();
+                    }
+                    else {
+                        alert(data.message);
+                    }
+                    $("#btnsubmit").show();
+                }
+            })
+        }
+        else {
+            alert('Please Select Type !!')
+        }
+    }
+
+
+    //function ChackPlieseQuantity(i, ChackTotalPlieseQuantity, CheckNoOfPliesQty) {
+    //    if (ChackTotalPlieseQuantity != CheckNoOfPliesQty) {
+    //        alert("MarkerNo =" + i + "Mismach NoOf Plies Qty Please Check !!");
+    //    }
+    //}
+
+
+    //function PrintData() {
+    //    var Buyer = $('#ddlBuyer option:selected').text();
+    //    var KeyNo = $('#ddlkey option:selected').val();
+    //    var DocketNo = $('#ddldocektNo option:selected').val();
+    //    var Premisses = $('#lblPremises').text();
+    //    var Type = $('#ddlType option:selected').text();
+    //    var Fabric = $('#ddlFabric option:selected').text();
+    //    var Color = $('#ddlColor option:selected').text();
+    //    var Print = $('#ddlPrint option:selected').text();
+    //    var Style = $('#ddlStyle option:selected').text();
+    //    var PlanNo = $('#lblDocumentNo').text();
+    //    var PrintLable = "";
+    //    var ColorLable = "";
+    //    if (Print != "--Please Select--") {
+    //        PrintLable = "<label style='padding - left: 20px;'><b>Print :-" + Print + "</b></label>";
+    //    }
+    //    else if (Color != "--Please Select--") {
+    //        ColorLable = "<label style='padding - left: 20px;'><b>Color :-" + Color + "</b></label>";
+    //    }
+    //    const divToPrint = document.getElementById("dvTableData");
+    //    const clone = divToPrint.cloneNode(true);
+
+    //    const originalInputs = divToPrint.querySelectorAll("input, textarea, select");
+    //    const clonedInputs = clone.querySelectorAll("input, textarea, select");
+
+    //    clonedInputs.forEach((input, index) => {
+    //        const originalInput = originalInputs[index];
+
+    //        if (originalInput.type === "hidden") return;
+
+    //        const span = document.createElement("label");
+
+    //        if (input.tagName.toLowerCase() === 'select') {
+    //            const selectedOption = originalInput.options[originalInput.selectedIndex];
+    //            span.textContent = selectedOption ? selectedOption.text : '';
+    //        } else {
+    //            span.textContent = originalInput.value;
+    //        }
+
+    //        input.parentNode.replaceChild(span, input);
+    //    });
+
+    //    const newWin = window.open("", "_blank");
+
+
+
+    //    newWin.document.write(`
+    //    <html>
+    //    <head>
+    //        <title>Print Table</title>
+    //        <style>
+    //            table {
+    //                width: 100%;
+    //                border-collapse: collapse;
+    //                font-size: 11px;
+    //                margin-top: 10px;
+    //            }
+    //            table, th, td {
+    //                border: 1px solid black;
+    //            }
+    //            th, td {
+    //                padding: 1px;
+    //                text-align: right;
+    //                padding-right: 5px;
+    //            }
+    //            thead {
+    //                background-color: lightgrey;
+    //            }
+    //            /* Adjusting the alignment rules to avoid conflicts */
+    //            th, td {
+    //                text-align: right;
+    //                padding-right: 2px;
+    //            }
+
+
+
+    //            #Tbl_CuttingPlanDetails th {
+    //                top: 0;
+    //                background: white; /* required to cover content below */
+    //                border: 1px solid black; /* your desired border */
+    //                z-index: 2; /* make sure it’s above content */
+    //            }
+
+    //            .BreakUpView{
+    //                display:block;
+    //            }
+
+    //            .BreakUpViewPrint{
+    //                display:none;
+    //            }
+    //    </style>
+    //    </head>
+    //    <body>
+    //        <h2 style="text-align:center;" ><label>CUTTING MARKER PLANNING ${Premisses}</label></h2>
+    //        <label style=" padding-left:20px; padding-bottom:50px;"><b>Buyer :-</b> ${Buyer}</label>
+    //        <label style=" padding-left:20px; padding-bottom:50px;"><b>Style :-</b> ${Style}</label>
+    //        <label style=" padding-left:20px; padding-bottom:50px;"><b>Key No :-</b> ${KeyNo}</label>
+    //        <label style=" padding-left:20px; padding-bottom:50px;"><b>Docket NO :-</b> ${DocketNo}</label><br/>
+    //        <label style=" padding-left:20px;"><b>Fabric :-</b> ${Fabric}</label>
+    //        ${ColorLable}
+    //        ${PrintLable}
+    //        <label style=" padding-left:20px;"><b>Type :-</b> ${Type}</label>
+    //        <label style=" padding-right:20px; float:right; "><b>Plan NO :-</b> ${PlanNo}</label><br/>
+    //        ${clone.innerHTML}
+    //    </body>
+    //    </html>
+    //`);
+
+    //    newWin.document.close();
+    //    newWin.focus();
+    //    newWin.print();
+    //    newWin.close();
+    //}
+
+    function PrintData() {
+        var Buyer = $('#ddlBuyer option:selected').text();
+        var KeyNo = $('#ddlkey option:selected').val();
+        var DocketNo = $('#ddldocektNo option:selected').val();
+        var Premisses = $('#lblPremises').text();
+        var Type = $('#ddlType option:selected').text();
+        var Fabric = $('#ddlFabric option:selected').text();
+        var Color = $('#ddlColor option:selected').text();
+        var Print = $('#ddlPrint option:selected').text();
+        var Style = $('#ddlStyle option:selected').text();
+        var PlanNo = $('#lblDocumentNo').text();
+        var PrintLable = "";
+        var ColorLable = "";
+        if (Print != "--Please Select--") {
+            PrintLable = "<label style='padding - left: 20px;'><b>Print :-" + Print + "</b></label>";
+        }
+        else if (Color != "--Please Select--") {
+            ColorLable = "<label style='padding - left: 20px;'><b>Color :-" + Color + "</b></label>";
+        }
+        const divToPrint = document.getElementById("dvSetPrintViewdata");
+        const clone = divToPrint.cloneNode(true);
+
+        const originalInputs = divToPrint.querySelectorAll("input, textarea, select");
+        const clonedInputs = clone.querySelectorAll("input, textarea, select");
+
+        clonedInputs.forEach((input, index) => {
+            const originalInput = originalInputs[index];
+
+            if (originalInput.type === "hidden") return;
+
+            const span = document.createElement("label");
+
+            if (input.tagName.toLowerCase() === 'select') {
+                const selectedOption = originalInput.options[originalInput.selectedIndex];
+                span.textContent = selectedOption ? selectedOption.text : '';
+            } else {
+                span.textContent = originalInput.value;
+            }
+
+            input.parentNode.replaceChild(span, input);
+        });
+
+        const newWin = window.open("", "_blank");
+
+
+
+        newWin.document.write(`
+        <html>
+        <head>
+            <title>Print Table</title>
+            <style>
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-size: 11px;
+                    margin-top: 10px;
+                }
+                table, th, td {
+                    border: 1px solid black;
+                }
+                th, td {
+                    padding: 1px;
+                    text-align: right;
+                    padding-right: 5px;
+                }
+                thead {
+                    background-color: lightgrey;
+                }
+                /* Adjusting the alignment rules to avoid conflicts */
+                th, td {
+                    text-align: right;
+                    padding-right: 2px;
+                }
+
+
+
+                #Tbl_CuttingPlanDetails th {
+                    top: 0;
+                    background: white; /* required to cover content below */
+                    border: 1px solid black; /* your desired border */
+                    z-index: 2; /* make sure it’s above content */
+                }
+
+                .BreakUpView{
+                    display:block;
+                }
+
+                .BreakUpViewPrint{
+                    display:none;
+                }
+        </style>
+        </head>
+        <body>
+            <h2 style="text-align:center;" ><label>CUTTING MARKER PLANNING ${Premisses}</label></h2>
+            <label style=" padding-left:20px; padding-bottom:50px;"><b>Buyer :-</b> ${Buyer}</label>
+            <label style=" padding-left:20px; padding-bottom:50px;"><b>Style :-</b> ${Style}</label>
+            <label style=" padding-left:20px; padding-bottom:50px;"><b>Key No :-</b> ${KeyNo}</label>
+            <label style=" padding-left:20px; padding-bottom:50px;"><b>Docket NO :-</b> ${DocketNo}</label><br/>
+            <label style=" padding-left:20px;"><b>Fabric :-</b> ${Fabric}</label>
+            ${ColorLable}
+            ${PrintLable}
+            <label style=" padding-left:20px;"><b>Type :-</b> ${Type}</label>
+            <label style=" padding-left:20px;"><b>Color :-</b> ${Color}</label>
+            <label style=" padding-right:20px; float:right; "><b>Plan NO :-</b> ${PlanNo}</label><br/>
+            ${clone.innerHTML}
+        </body>
+        </html>
+    `);
+        //newWin.open();
+        newWin.document.close();
+        newWin.focus();
+        newWin.print();
+        newWin.close();
+    }
+
+
+    function SetPrintViewdata(data) {
+
+        $('#Tfoot_Tbl_SetPrintViewdata').empty();
+        if (data.length > 0) {
+            var Data = JSON.parse(data);
+            var addFooter = `
+                    <tr>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_1"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_2"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_3"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_4"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_5"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_6"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_7"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_8"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_9"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_10"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_11"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_12"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_13"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_14"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_15"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_16"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_17"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_18"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_19"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_20"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_21"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_22"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_23"></label></td>
+                        <td style="text-align:right; "><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_25"></label></td>
+                        <td style="text-align:right;""><label style="margin-left: -2px;font-size:12; font-weight:bold;" id="lblPrintViewtfoot_24"></label></td>
+                    </tr>`;
+
+            $('#Tfoot_Tbl_SetPrintViewdata').append(addFooter);
+            var PliesData = [];
+
+            $.each(Data, function (index, value) {
+                var tableHeader1 = `<tr style="background-color: lightgrey;">`;
+                var tableHeader2 = `<tr style="background-color: lightgrey;">`;
+                var tableHeader3 = `<tr style="background-color: lightgrey;">`;
+                tableHeader1 += `<th style="background-color: lightgrey; width: 11%; text-align:left;">Size</th><th style="background-color: lightgrey; width: 6%;"></th>`;
+                tableHeader2 += `<th style="background-color: lightgrey; width: 5%; text-align:left;">Order Qty</th><th style="background-color: lightgrey; width: 5%;"></th>`;
+                tableHeader3 += `<th style="background-color: lightgrey; width: 5%; text-align:left;">Balance To Plan</th><th style="background-color: lightgrey; width: 5%;"></th>`;
+                var TotalOrdQty = 0;
+
+                if (index == "Table") {
+                    $.each(value, function (i, v) {
+                        tableHeader1 += '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS1_' + i + '" >' + v.s1 + '</label>' +
+                            '<input type="hidden" id="hdnSizeType" value="' + v.SIZE_TYPE + '" />' +
+                            '</th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS2_' + i + '" >' + v.s2 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS3_' + i + '">' + v.s3 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS4_' + i + '">' + v.s4 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS5_' + i + '">' + v.s5 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS6_' + i + '">' + v.s6 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS7_' + i + '">' + v.s7 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS8_' + i + '">' + v.s8 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS9_' + i + '">' + v.s9 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS10_' + i + '">' + v.s10 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS11_' + i + '">' + v.s11 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS12_' + i + '">' + v.s12 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS13_' + i + '">' + v.s13 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS14_' + i + '">' + v.s14 + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS15_' + i + '">' + v.s15 + '</label></th>';
+                        tableHeader2 += '<th style="background-color: lightgrey; width: 5%;"><label id="lblS1_' + (i + 1) + '" >' + (v.Size1 == 0 ? '' : v.Size1) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS2_' + (i + 1) + '" >' + (v.Size2 == 0 ? '' : v.Size2) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS3_' + (i + 1) + '">' + (v.Size3 == 0 ? '' : v.Size3) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS4_' + (i + 1) + '">' + (v.Size4 == 0 ? '' : v.Size4) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS5_' + (i + 1) + '">' + (v.Size5 == 0 ? '' : v.Size5) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS6_' + (i + 1) + '">' + (v.Size6 == 0 ? '' : v.Size6) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS7_' + (i + 1) + '">' + (v.Size7 == 0 ? '' : v.Size7) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS8_' + (i + 1) + '">' + (v.Size8 == 0 ? '' : v.Size8) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS9_' + (i + 1) + '">' + (v.Size9 == 0 ? '' : v.Size9) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS10_' + (i + 1) + '">' + (v.Size10 == 0 ? '' : v.Size10) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS11_' + (i + 1) + '">' + (v.Size11 == 0 ? '' : v.Size11) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS12_' + (i + 1) + '">' + (v.Size12 == 0 ? '' : v.Size12) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS13_' + (i + 1) + '">' + (v.Size13 == 0 ? '' : v.Size13) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS14_' + (i + 1) + '">' + (v.Size14 == 0 ? '' : v.Size14) + '</label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblS15_' + (i + 1) + '">' + (v.Size15 == 0 ? '' : v.Size15) + '</label></th>';
+
+                        TotalOrdQty = parseFloat(v.Size1) + parseFloat(v.Size2) + parseFloat(v.Size3) + parseFloat(v.Size4) + parseFloat(v.Size5) +
+                            parseFloat(v.Size6) + parseFloat(v.Size7) + parseFloat(v.Size8) + parseFloat(v.Size9) + parseFloat(v.Size10) + parseFloat(v.Size11) +
+                            parseFloat(v.Size12) + parseFloat(v.Size13) + parseFloat(v.Size14) + parseFloat(v.Size15);
+
+
+
+
+                        tableHeader3 += '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size1 * 0.01) + '" id="hdnPrintViewExtraQtyS1_' + (i + 2) + '"/><label id="lblPrintViewBalanceS1_' + (i + 2) + '" ></label></th>' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size2 * 0.01) + '" id = "hdnPrintViewExtraQtyS2_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS2_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size3 * 0.01) + '" id = "hdnPrintViewExtraQtyS3_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS3_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size4 * 0.01) + '" id = "hdnPrintViewExtraQtyS4_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS4_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size5 * 0.01) + '" id = "hdnPrintViewExtraQtyS5_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS5_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size6 * 0.01) + '" id = "hdnPrintViewExtraQtyS6_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS6_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size7 * 0.01) + '" id = "hdnPrintViewExtraQtyS7_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS7_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size8 * 0.01) + '" id = "hdnPrintViewExtraQtyS8_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS8_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size9 * 0.01) + '" id = "hdnPrintViewExtraQtyS9_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS9_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size10 * 0.01) + '" id = "hdnPrintViewExtraQty10_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS10_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size11 * 0.01) + '" id = "hdnPrintViewExtraQty11_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS11_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size12 * 0.01) + '" id = "hdnPrintViewExtraQty12_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS12_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size13 * 0.01) + '" id = "hdnPrintViewExtraQty13_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS13_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size14 * 0.01) + '" id = "hdnPrintViewExtraQty14_' + (i + 2) + '" /> <label style="padding-right: 2px;" id="lblPrintViewBalanceS14_' + (i + 2) + '"></label></th > ' +
+                            '<th style="background-color: lightgrey; width: 5%;"><input type="hidden" value="' + Math.ceil(v.Size15 * 0.01) + '" id="hdnPrintViewExtraQty15_' + (i + 2) + '"/><label style="padding-right: 2px;" id="lblPrintViewBalanceS15_' + (i + 2) + '"></label></th>';
+
+
+                    });
+                    tableHeader1 += `<th style="background-color: lightgrey; width: 5%;">Total</th>`;
+                    tableHeader2 += `<th style="background-color: lightgrey; width: 5%;">` + TotalOrdQty + `</th>
+                                <th style="background-color: lightgrey; width: 40px; text-align:center;" rowspan="2">LayerNo.</br>/NoOfPlies/</br>TableNo</th>
+                                <th style="background-color: lightgrey; width: 40px; text-align:center;" rowspan="2">LayerNo.</br>/NoOfPlies/</br>TableNo</th>
+                                <th style="background-color: lightgrey; width: 80px; text-align:center;" rowspan="2">LayerNo.</br>/NoOfPlies/</br>TableNo</th>
+                                    `;
+
+                    tableHeader1 += `
+                                <th style="background-color: lightgrey; width: 6%; text-align:center;" rowspan="3">Total<br/> Plies</th>
+                                <th style="background-color: lightgrey; width: 230px; text-align:center;"  colspan="3">Plies Breakup</th>
+
+
+                                <th style="background-color: lightgrey; width: 6%; text-align:center;" rowspan="2">Marker Length</th>
+                                <th style="background-color: lightgrey; width: 5%; text-align:center;" rowspan="3">Width</th>
+                                <th style="background-color: lightgrey; width: 5%; text-align:center;" rowspan="2">Total</th></tr>`;
+
+                    tableHeader2 += `</tr>`;
+
+                    tableHeader3 += '<th style="background-color: lightgrey; width: 5%;"><label style="padding-right: 2px;" id="lblPrintViewBalanceTotalQty_2"></label></th>' +
+
+                        '<th style="background-color: lightgrey; width: 5%; text-align:center;">Layer Length</th>' +
+                        '<th style="background-color: lightgrey; width: 5%; text-align:center;">Meter</th></tr>';
+
+
+                    $('#Thead_Tbl_SetPrintViewdata').html(tableHeader1 + tableHeader2 + tableHeader3);
+                    SetBalanceQty();
+
+                }
+
+                else if (index == "Table2") {
+                    PliesData = value;
+                }
+                else if (index == "Table3") {
+
+                    $('#Tbody_Tbl_SetPrintViewdata').empty();
+                    var RowNum = 0;
+                    TotalLengthNoOfLayer = 0;
+                    $.each(value, function (i, v) {
+                        var AddRow = '<tr id="Row_' + RowNum + '">';
+
+                        AddRow += '<td class="m-1 p-1"><label id="lblMasterNo_' + RowNum + '" ><b>Marker No :- ' + v.HeadID + '</b></label></td>';
+                        AddRow += '<td class="m-1 p-0"><b>RATIO</b></td>';
+
+                        for (var k = 1; k <= 15; k++) {
+                            var QrdrQty = parseFloat($('#lblPrintViewS' + (k) + '_1').text() || 0);
+                            disabled = (QrdrQty == 0) ? 'disabled' : '';
+                            var ratioQty = v['S' + k];
+                            AddRow += '<td class="m-1 p-1"> ' +
+                                ' <label class="numeric" style="height: 21px; font-size: 14px; width: 40px; text-align:right;" ' +
+                                ' id="PrintViewRatio_' + RowNum + '_' + k + '" >' + (ratioQty == 0 ? '' : ratioQty) + '</label></td>';
+
+                        }
+                        AddRow += '<td></td>'
+                        AddRow += '<td class="m-3 p-1" rowspan="2" ><label class="mt-3 p-1 numeric" value="' +
+                            + '" style="height: 21px; width: 40px; font-size: 14px; text-align:right" id="PrintViewRatio_' + RowNum
+                            + '_19"  >' + v.TotalNoOfPlies + '</label></td>';
+
+
+
+
+
+
+                        //BreakupTable Start
+                        let filtered = PliesData.filter(p => p.HeadID == v.HeadID);
+                        let totalItems = filtered.length || 0;
+
+                        let group1 = [], group2 = [], group3 = [];
+
+                        if (totalItems <= 3) {
+                            group1 = filtered.slice(0, totalItems);
+                            group2 = [];
+                            group3 = [];
+                        } else {
+
+                            let group1Count = Math.ceil(totalItems / 3);
+                            let group2Count = Math.ceil((totalItems - group1Count) / 2);
+
+
+                            group1 = filtered.slice(0, group1Count);
+                            group2 = filtered.slice(group1Count, group1Count + group2Count);
+                            group3 = filtered.slice(group1Count + group2Count);
+                        }
+                        TotalLengthNoOfLayer += group1.length + group2.length + group3.length;
+
+                        let allGroups = [group1, group2, group3];
+
+                        let maxRows = Math.max(
+                            allGroups[0].length,
+                            allGroups[1].length,
+                            allGroups[2].length,
+                            3
+                        );
+
+                        $.each(allGroups, function (tdIndex, groupItems) {
+                            AddRow += '<td rowspan="2" style="padding-left:5px;text-align:left;  ">';
+                            for (let i = 0; i < maxRows; i++) {
+                                if (groupItems[i]) {
+                                    let p = groupItems[i];
+                                    //AddRow += '<label style="text-align:left; padding-right:5px; " id="txtBreakNo_' + RowNum + '_' + tdIndex + '_' + i + '">' + p.LayerNo +  (p.LayerNo.length == 1 ? " ":"") + '-' + p.NoOfPlies + '-' + (p.lineNo != null ? p.lineNo : "") + '</label><br>';
+                                    AddRow += '<label style="text-align:left; padding-right:5px; " id="txtBreakNo_' + RowNum + '_' + tdIndex + '_' + i + '">' + formatNumber(p.LayerNo, 2) + (formatNumber(p.LayerNo.length, 3) == 1 ? " " : "") + '-' + formatNumber(p.NoOfPlies, 3) + '-' + (p.lineNo != null ? p.lineNo : "") + '</label><br>';
+                                } else {
+                                    AddRow += '<label>&nbsp;</label><br>';
+                                }
+                            }
+                            AddRow += '</td>';
+                        });
+
+
+
+
+                        //BreakupTable End
+
+
+
+
+                        AddRow += '<td class="m-1 p-1" rowspan="2">' +
+                            '<label type = "text" class="mt-3 p-1 " style = "height: 21px; width: 40px; font-size: 14px; text-align:right" id = "PrintViewRatio_' + RowNum + '_24"  >' + (v.MarkerLength || "") + '</label</td > ';
+                        '<label type = "text" class="mt-3 p-1 " style = "height: 21px; width: 40px; font-size: 14px; text-align:right" id = "PrintViewRatio_' + RowNum + '_24"  >' + (v.LayerLength || "") + '</label</td > ';
+                        AddRow += '<td class="m-1 p-1" rowspan="2"><label class="mt-3 p-1 numeric"  style="height: 21px; width: 40px; font-size: 14px; text-align:right" id="PrintViewRatio_' + RowNum + '_22">' + v.Width + '</label></td>';
+                        AddRow += '<td class="m-1 p-1 " style="text-align:right;" rowspan="2"><label style="margin-top: 18px;" id="lblPrintViewRatio_' + RowNum + '_23">' + v.TotalMeter + '</label></td>';
+
+                        AddRow += '</tr>';
+
+                        RowNum++;
+
+                        var AddRow2 = '<tr id="Row_' + (RowNum) + '">';
+                        //AddRow2 += '<td class="m-1 p-1"><label id="lblCh_ord_no_' + RowNum + '">' + (v['Ch_Ord_No']) + '</label></td>';
+                        AddRow2 += '<td class="m-1 p-1">' + '<lable id="lblCh_ord_no_' + RowNum + '"></lable></td>';
+                        AddRow2 += '<td class="m-1 p-1"><b>CUT</b></td>';
+                        let SumCutQty = 0;
+                        for (var j = 1; j <= 15; j++) {
+                            AddRow2 += '<td class="m-1 p-1"style="text-align:right;"><label id="lblPrintViewCut_' + RowNum + '_' + j + '">' + (v['S' + j + 'Qty'] == 0 ? '' : v['S' + j + 'Qty']) + '</label></td>';
+                            SumCutQty += parseFloat((v['S' + j + 'Qty'] == 0 ? '' : v['S' + j + 'Qty']) || 0);
+                        }
+                        AddRow2 += '<td><label id="lblPrintViewCutTotal_' + RowNum + '">' + SumCutQty +'</label></td>';
+                        AddRow2 += '</tr>';
+                        $('#Tbody_Tbl_SetPrintViewdata').append(AddRow);
+                        $('#Tbody_Tbl_SetPrintViewdata').append(AddRow2);
+                        // MarkerNo++;
+                        SetCutValue(RowNum - 1)
+                        CalculateTotalValue((RowNum - 1));
+                        SetTableFooterdata();
+                        SetBalanceQty();
+                        RowNum++;
+                    });
+
+
+                }
+
+            })
+
+        }
+    }
+
+    //Break Data Start
+
+    function OpenModal(i) {
+        var NoOfPlies = parseInt($('#Ratio_' + i + '_19').val() || 0);
+        if (NoOfPlies != 0) {
+            $('#spNoOfPlies').text(NoOfPlies);
+            $('#mdlSetQuantity').modal('show');
+            SetQuantityModal(i);
+        }
+        else {
+            alert('Please fill in the NoofPlies first!');
+        }
+    }
+
+    function closeModal() {
+        var CuurentLayerNo = $('#hdnCurrentLayerNo').val();
+        $('#hdnLayerNo').val(CuurentLayerNo);
+        $('#mdlSetQuantity').modal('hide');
+    }
+
+    function SetQuantityModal(i) {
+        //var LayerNo = parseFloat($('#hdnLayerNo').val());
+        var LayerNo = $('#tbody_tbl_SetQuantity_' + i + '  tr').length;
+        var Breakdata = $('#tbody_tbl_SetBreakQuantity_' + i + ' > tr').length;
+        var OldLogic = Number($("#hdOldLogic").val());
+
+        $('#dvDynamicTable').empty('');
+        $('#spNoOfPlies').text('');
+        var NoOfPlies = $('#Ratio_' + i + '_19').val();
+        $('#spNoOfPlies').text(NoOfPlies);
+        var tablerow = i !== undefined ? i : 0;
+        var tableId = 'tbl_SetQuantity_' + tablerow;
+        var tbodyId = 'tbody_tbl_SetQuantity_' + tablerow;
+        var buttonId = 'btnAddRow_' + tablerow;
+
+        if ($('#' + tableId).length === 0) {
+            var tableHtml =
+                '<div style="max-width: 265px; max-height: 269px; overflow-y: auto; overflow-x: hidden;">' +
+                '<table id="' + tableId + '" class="table table-bordered table-striped mt-2 border-1" ' +
+                'style="border-collapse: collapse; border-spacing: 0; table-layout: fixed; width: 100%;">' +
+                '<thead id="Thead_tbl_SetQuantity_' + tablerow + '" style="background-color: lightgrey; position: sticky; top: 0; z-index: 1;">' +
+                '<tr>' +
+                '<th style="text-align:center;">Layer No.</th>' +
+                '<th style="text-align:center;">No Of Plies</th>' +
+                '<th style="text-align:center;">Table No</th>' +
+                '</tr>' +
+                '</thead>' +
+                '<tbody id="' + tbodyId + '"></tbody>' +
+                '</table>' +
+                '</div>' +
+                '<div class="d-flex flex-column align-items-end mt-0">' +
+                '<input type="button" value="+" id="' + buttonId + '" class="btn btn-sm btn-primary"/>' +
+                '<hr style="width: 100%; margin: 10px 0;">' +
+                '<input onclick="SetBreakTable(' + tablerow + ',0);" type="button" class="btn btn-sm btn-success" value="Save" />' +
+                '</div>';
+
+            $('#dvDynamicTable').append(tableHtml);
+
+            $('#' + buttonId).on('click', function () {
+
+                var len = $('#tbody_tbl_SetQuantity_' + tablerow + '  tr').length;
+                var ModalLayer  = $('tr.classModal_Layer').length;
+
+                var Layer = 0;
+                if (OldLogic == 1)
+                    Layer = len;
+                else
+                    Layer = getLastLayerNo(i) + (len - ModalLayer);
+
+                
+                addRowToTable(tbodyId, tablerow, Layer, i);
+
+            });
+        }
+
+        if (Breakdata > 0) {
+            $('#tbody_tbl_SetBreakQuantity_' + i + ' > tr').each(function (index) {
+                var layerValue = $("#txtBreakNo_" + i + "_" + index).text();//$(this).find('td:eq(0)').text().trim();
+                var qtyValue = $("#txtBreakNoOfPlies_" + i + "_" + index).text();// $(this).find('td:eq(1)').text().trim();
+                var TableID = $('#hdtableNo_' + i + "_" + index).val();
+                var CutPlanID = $('#hdnCutPlanID_' + i + "_" + index).val();
+
+                //if (TableNO == undefined || TableNO == "") {
+                //    TableNO = $(this).find('td:eq(2)').text().trim();
+                //}
+                var rowNumber = $('#' + tbodyId + ' tr').length;
+                var rowHtml =
+                    '<tr id="QtyRow_' + rowNumber + '" class="classModal_Layer"  ><input type="hidden" id="hdnmdlCutPlanID_' + rowNumber + '" value="' + CutPlanID + '">' +
+                    '<td style="text-align:right;" ><label  id="lblLayersNo_' + rowNumber + '" >' + layerValue + '<label></td>' +
+                    '<td style="text-align:right;"><input style="width:70px; text-align:right" oninput="CheckNoOfpliesQty(' + tablerow + ');" type="text" id="txtQty_' + rowNumber + '" value="' + qtyValue + '"></td>' +
+                    '<td style="text-align:right;"><select id = "ddlLine_' + rowNumber + '" class="ddlLine" style = "width:70px;text-align:center; height: 26px;" ></select></td>' +
+                    '</tr>';
+                $('#' + tbodyId).append(rowHtml);
+                SetTableNo("sub", "", rowNumber, 0, TableID);
+            });
+        } else {
+
+
+            var Layer = 0;
+            if (OldLogic == 1)
+                Layer = getLastLayerNo(i);
+            else
+                Layer = 0;
+
+            addRowToTable(tbodyId, tablerow, Layer, i);
+        }
+    }
+
+
+    function addRowToTable(tbodyId, tablerow, LayerNo, i) {
+        var rowNumber = $('#' + tbodyId + ' tr').length;
+        var rowHtml =
+            '<tr id="QtyRow_' + rowNumber + '"><input type="hidden" id="hdnmdlCutPlanID_' + rowNumber + '" value="0">' +
+            '<td style="text-align:right;"><label id="lblLayersNo_' + rowNumber + '" >' + (LayerNo + 1) + '</label></td>' +
+            '<td style="text-align:right;"><input style="width:70px;  text-align:right" oninput="CheckNoOfpliesQty(' + tablerow + ');"  type="text" id="txtQty_' + rowNumber + '"></td>' +
+            '<td style="text-align:right;"><select id = "ddlLine_' + rowNumber + '" class="ddlLine" style = "width:70px;text-align:center; height: 26px;" ></select></td>' +
+            '</tr>';
+        $('#' + tbodyId).append(rowHtml);
+        SetTableNo("sub", "", rowNumber, rowNumber);
+
+    }
+
+    function onlinechange(row, subrow) {
+        $("#hdtableNo_" + row + "_" + subrow).val($('#ddlLine_' + row + '_' + subrow + ' option:selected').val());
+    }
+
+    function getLastLayerNo(i) {
+        var chkclass = $('.classtr_Layer');
+        if (chkclass.length > 0) {
+            var max = Math.max.apply(null, $('.classtr_Layer').map(function () {
+
+                //var lblid = $(this).attr("id");
+                //console.log("id", lblid);
+                var val = 0;
+                //if (!lblid.includes('txtBreakNo_' + i + '_'))
+                val = parseInt($(this).text(), 10);
+
+                return val;
+            }).get());
+
+            return max;
+        }
+        else
+            return 0;
+    }
+
+    async function SetBreakTable(i, MainPlies) {
+      //  var LayerNo = parseFloat($('#hdnLayerNo').val());
+        //var LayerNo = $('#tbody_tbl_SetQuantity_' + i + '  tr').length;
+        
+        var LayerNo = "0";
+
+        var OldLogic = Number($("#hdOldLogic").val());
+        if (OldLogic == 1)
+            LayerNo = $('#tbody_tbl_SetQuantity_' + i + '  tr').length;
+        else
+            LayerNo = getLastLayerNo(i) + 1;
+
+        console.log("layercnt", LayerNo);
+
+        var BreakTableLength = $('#tbody_tbl_SetBreakQuantity_' + i + '  tr').length;
+
+        var NoOfQty = parseFloat($('#Ratio_' + i + '_19').val());
+
+        var Addrow = '';
+        var totalQtyNoOfPlies = 0;
+        if (MainPlies == 1) {
+
+            if (BreakTableLength > 1) {
+                return;
+            }
+            else {
+                var CutPlanID = parseFloat($('#hdnCutPlanID_' + i + '_0').val());
+
+                if (CutPlanID > 0) {
+                    $('#txtBreakNoOfPlies_' + i + '_0').text(NoOfQty);
+                    return;
+                }
+            }
+            //18-09-2025
+            //for (var index = 0; index < BreakTableLength; index++) {
+            //    var CutPlanID = parseFloat($('#hdnCutPlanID_' + i + '_' + index).val());
+
+            //    if (CutPlanID != 0) {
+            //        deleteCutplanIDs.push(CutPlanID);
+            //    }
+            //}
+
+            //$('#tbody_tbl_SetBreakQuantity_' + i).empty();
+        }
+
+
+        var tbodyLength = $('#tbody_tbl_SetQuantity_' + i + ' tr').length || 0;
+      
+
+        var cntRow = 0;
+        for (var index = 0; index < tbodyLength; index++) {
+            var NoOfpliesQty = parseFloat($('#txtQty_' + index).val());
+            if (NoOfpliesQty > 0) {
+                cntRow++;
+            }
+        }
+
+        if (tbodyLength <= 1 || cntRow == 1) {
+
+            //var NoOfpliesQty = parseFloat($('#txtQty_' + index).val());
+            //var layersNo = parseFloat($('#lblLayersNo_' + index).text());
+            //var TableNO = $('#ddlLine_' + i + '_' + index + ' option:selected').text();
+
+            var hdTableNO = $('#ddlLine_0 option:selected').val();
+            var CutPlanID = Number($('#hdnmdlCutPlanID_0').val());
+
+            var CurrentLayer = Number($('#hdStartBreakNo_' + i).val());
+
+            if (CurrentLayer > 0)
+                LayerNo = CurrentLayer;
+
+            Addrow += '<tr id="trRowid_' + i + '"  ><input type="hidden" id="hdnCutPlanID_' + i + '_0" value="' + CutPlanID + '">' +
+                '<td style="text-align:right; width:30%;"><a href="#" ><label id="txtBreakNo_' + i + '_0" class="classtr_Layer" >' + ((LayerNo == 0) ? 1 : LayerNo) + '</label> <input id = "hdLayPlan_0_' + i + '" type = "hidden" value = "" /> </a></td>' +
+                '<td style="width:30%;" ><label id="txtBreakNoOfPlies_' + i + '_0">' + NoOfQty + '</label></td>' +
+                '<td style="width:60%;" ><select id = "ddlLine_' + i + '_0" onchange="onlinechange(' + i + ',0)" class="ddlLine" ' +
+                'style="width:55px; padding-top: 3px;padding-bottom: 1px; margin-top: 12px;"></select> <input id="hdtableNo_' + i + '_0" type="hidden" value="' + hdTableNO + '"  /> </td>' +
+                '</tr>';
+            totalQtyNoOfPlies += NoOfQty;
+
+            $('#hdStartBreakNo_' + i).val(LayerNo);
+        }
+        else {
+            var NewRow = 0;
+            for (var index = 0; index < tbodyLength; index++) {
+                var NoOfpliesQty = parseFloat($('#txtQty_' + index).val() || 0);
+                var layersNo = parseFloat($('#lblLayersNo_' + index).text());
+                var CutPlanID = parseFloat($('#hdnmdlCutPlanID_' + index).val());
+
+                var TableNO = $('#ddlLine_' + index + ' option:selected').text();
+                var hdTableNO = $('#ddlLine_' + index + ' option:selected').val();
+                var editLayPlan = $('#hdLayPlan_' + index).val();
+                if (NoOfpliesQty > 0) {
+                    Addrow += '<tr id="trRowid_' + NewRow + '"   ><input type="hidden" id="hdnCutPlanID_' + i + '_' + NewRow + '" value="' + (CutPlanID || 0) + '">' +
+                        '<td style="width:30%"><a href="#" ><label id="txtBreakNo_' + i + '_' + NewRow + '" class="classtr_Layer">' + layersNo + '</label> <input id = "hdLayPlan_' + i + '_' + NewRow + '" type = "hidden" value = "' + editLayPlan + '"/></a></td>' +
+                        '<td style="width:30%"><label id="txtBreakNoOfPlies_' + i + '_' + NewRow + '">' + NoOfpliesQty + '</label></td>' +
+                        '<td style="width:40%"><label id="lbltableNo_' + i + '_' + NewRow + '" >' + TableNO + '</label> <input id="hdtableNo_' + i + '_' + NewRow + '" type="hidden" value="' + hdTableNO + '"  /> </td > ' +
+                        '</tr>';
+                    NewRow++;
+                }
+                totalQtyNoOfPlies += NoOfpliesQty;
+            }
+
+        }
+
+
+
+
+        if (totalQtyNoOfPlies == NoOfQty) {
+           
+
+            for (var index = 0; index < tbodyLength; index++) {
+                
+                var CutPlanID = parseFloat($('#hdnmdlCutPlanID_' + index).val());
+                var NoOfpliesQty = parseFloat($('#txtQty_' + index).val() || 0);
+                var LayersNo = parseFloat($('#lblLayersNo_' + index).text());
+
+                if (NoOfpliesQty <= 0 && CutPlanID != 0) {
+
+                    var TotalNoOflayers = $('.classtr_Layer').length;
+
+                    if (LayersNo != TotalNoOflayers) {
+                        alert(`Can't Delete Layer No. ${LayersNo} `);
+                        return;
+                    }
+                    else {
+                        deleteCutplanIDs.push(CutPlanID);
+                    }
+                }
+            }
+
+            $('#tbody_tbl_SetBreakQuantity_' + i).empty();
+
+
+            $('#mdlSetQuantity').modal('hide');
+            $('#tbody_tbl_SetBreakQuantity_' + i).append(Addrow);
+            $('#dvSetBreakdata_' + i).show();
+            $('#hdnCurrentLayerNo').val($('#hdnLayerNo').val());
+
+            if (tbodyLength <= 1 || cntRow == 1)
+                await SetTableNo("main", "", i, 0);
+
+            $('#tbody_tbl_SetQuantity_' + i).empty();
+
+            //SetTableNo("main", "", i, 0, TableNO);
+
+        }
+        else {
+            if (MainPlies == 0)
+                alert('Your Apply NoOf Plies Less then Total NoOfPlies !!')
+        }
+
+        $('#dvDynamicTable').empty('');
+
+    }
+
+    function CheckNoOfpliesQty(i) {
+        var TotalNoOfPlies = parseFloat($('#spNoOfPlies').text() || 0);
+        var balanceNoOfPlies = 0;
+        var tbodyLength = $('#tbody_tbl_SetQuantity_' + i + ' tr').length;
+        for (var index = 0; index < tbodyLength; index++) {
+
+            if (index == 0) {
+                if (parseFloat($('#txtQty_' + index).val()) == 0) {
+                    $('#txtQty_' + index).val(1);
+                    return;
+                }
+            }
+
+            balanceNoOfPlies += parseFloat($('#txtQty_' + index).val()) || 0;
+            if (balanceNoOfPlies > TotalNoOfPlies) {
+                alert('Your Qty Is Greater Then NoOfPlies !!');
+                $('#txtQty_' + index).val('0');
+            }
+        }
+    }
+
+
+
+</script>
+@Html.Partial("CuttingReport")

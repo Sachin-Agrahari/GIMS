@@ -1,0 +1,917 @@
+﻿@{
+    var controller = HttpContext.Current.Request.UrlReferrer;
+    string cLayout = "~/Views/Shared/_LayoutStitch.cshtml";
+    if (controller != null)
+    {
+        if (controller.AbsolutePath.Contains("ProductionDashboard"))
+        {
+
+            @Styles.Render("~/bundles/bootstrap5.3")
+            @Scripts.Render("~/bundles/JSbootstrap5.3")
+            @Scripts.Render("~/bundles/jquery")
+            @*@Styles.Render("~/bundles/select2")*@
+            @Styles.Render("~/bundles/theme")
+
+            <link href="~/Content/theme/dist/css/AdminLTE.css" rel="stylesheet" />
+            <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+            <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+            @*@Scripts.Render("~/bundles/select2js")*@
+
+            @*<style>
+                    .select2-results {
+                        color: #141313 !important;
+                    }
+
+                    .select2 {
+                        height: 38px;
+                    }
+
+                    .select2-container .select2-selection--single {
+                        height: 38px;
+                    }
+
+                    .header {
+                        border-top-left-radius: 4px;
+                        border-top-right-radius: 4px;
+                        border-bottom-right-radius: 0;
+                        border-bottom-left-radius: 0;
+                        box-shadow: inset 0px -3px 0px rgba(0, 0, 0, 0.2);
+                        padding: 10px 10px;
+                        font-size: 26px;
+                        font-weight: 300;
+                        color: #fff;
+                        height: 100px;
+                    }
+
+                    hr {
+                        margin: 1rem 0;
+                        color: inherit;
+                        background-color: #fd7014;
+                        border: 0;
+                        opacity: 0.25;
+                    }
+
+                    body {
+                        font-family: var(--bs-body-font-family);
+                        font-size: var(--bs-body-font-size);
+                        font-weight: var(--bs-body-font-weight);
+                        line-height: var(--bs-body-line-height);
+                        color: #fd7014;
+                        text-align: var(--bs-body-text-align);
+                        -webkit-text-size-adjust: 100%;
+                    }
+                </style>*@
+
+            cLayout = null;
+        }
+    }
+    Layout = cLayout;
+}
+
+
+@Styles.Render("~/bundles/DataTable")
+@Scripts.Render("~/bundles/JSDataTable")
+@*<script src="~/JS/CommnUserControl/jquery.dataTables.rowGrouping.js"></script>*@
+
+<script src="~/Content/DataTable/js/plugins/dataTables/dataTables.rowGroup.min.js"></script>
+
+<style>
+    .text-right {
+        text-align: right;
+    }
+
+    .td-success {
+        color: #198754;
+    }
+
+    .td-warning {
+        color: #ffc107;
+    }
+
+    .td-danger {
+        color: #dc3545;
+    }
+
+    #tblStitchReport_filter {
+        float: left;
+        margin-top: -30px;
+    }
+
+    input[type=search]::-webkit-search-cancel-button {
+        -webkit-appearance: searchfield-cancel-button;
+    }
+
+    .rounded1 {
+        display: inline;
+        margin: 0 auto;
+        height: 100%;
+        width: 100%;
+    }
+
+    .image-cropper1 {
+        width: 180px;
+        height: 140px;
+        position: relative;
+        overflow: hidden;
+        -webkit-border-radius: 30%;
+        border: 1px solid #ccc;
+    }
+
+
+    @@media screen and (max-width: 700px) {
+        body {
+            font-size: 12px;
+        }
+
+        table.dataTable thead th, table.dataTable thead td {
+            padding: 1px 1px;
+            /*padding: 8px 10px;*/
+        }
+
+        table.dataTable tfoot th, table.dataTable tfoot td {
+            padding: 1px 1px 1px 1px;
+            /*padding: 10px 18px 6px 18px;*/
+        }
+    }
+</style>
+
+<div class="container-fluid" id="login-box">
+    <div class="box">
+        <div class="card-header">
+            @*<h6 class="card-heading p-1 pl-3" style="font-size: 1.5rem; padding-left: 15px; padding-right: 15px;" id="txtHeadEff">
+                    <label id="lblPremises" style="color: black;"></label>
+                    <div style="color:black;float:right;text-align:center">
+                        <p class="message" id="txtCurrentTime"></p>
+                    </div>
+                </h6>*@
+            @*<div class="float-left">
+                <label>Search :</label>
+                <input id="txtSearch" name="txtSearch" type="text" style="width: 120px; text-decoration: underline;text-align:center;" value="" />
+            </div>*@
+            <div class="float-end" style="width:450px;">
+                <input id="FromDate" name="FromDate" type="text" style="width: 120px; border: none; text-decoration: underline;text-align:center;display: unset" value="" />
+                <label>To</label>
+                <input id="ToDate" name="ToDate" type="text" style="width: 120px; border: none; text-decoration: underline;text-align:center; display: unset" value="" />
+
+
+                <select id="ddlExport" class="btn btn-primary " style="width: 85px;display: unset">
+                    <option value=""> Export</option>
+                    <option value="Export"> Export Summary</option>
+                    <option value="Export Detail"> Export Detail</option>
+                </select>
+                <button type="button" id="btnPrint" class="btn btn-primary mx-3">Print</button>
+                @Html.Hidden("CompCode")
+            </div>
+
+        </div>
+
+        <div class="box-body">
+
+            <div class="form-group " id="DvReport" style="display:none;">
+                <table id="tblStitchReport" class=" table table-bordered nowrap cell-border " style=" border-collapse: collapse;" bordercolor="#7e7e7e" border="1">
+                    <thead>
+                        <tr>
+                            <th style='text-align: Left; vertical-align: top;'>Premises </th>
+                            <th style='text-align: Left; vertical-align: top;'>Date</th>
+                            <th style='text-align: Left; vertical-align: top;'>Line</th>
+                            <th style='text-align: Left; vertical-align: top;'>Buyer</th>
+                            <th style='text-align: Left; vertical-align: top;width:200px;'>Style</th>
+                            <th style='text-align: Left; vertical-align: top;width:135px;'>Time</th>
+                            <th style='text-align: right; vertical-align: top;'>Total<br />Output</th>
+                            <th style='text-align: right; vertical-align: top;' class="table-success">Pass</th>
+                            <th style='text-align: right; vertical-align: top;' class="table-warning">Alter</th>
+                            <th style='text-align: right; vertical-align: top;' class="table-success">Alter<br /> Pass</th>
+                            <th style='text-align: right; vertical-align: top;' class="table-danger">Reject</th>
+                            <th style='text-align: right; vertical-align: top;'>Deffects</th>
+                            <th style='text-align: right; vertical-align: top;'>DHU</th>
+                            <th style='text-align: Left; vertical-align: top;'> Deffects Remark</th>
+                            <th style='text-align: right; vertical-align: top;'></th>
+                            <th style='text-align: right; vertical-align: top;'></th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            
+                        </tr>
+                    </tfoot>
+                </table>
+            </div><!-- /.box-body -->
+
+        </div><!-- /.box -->
+        <div class="header text-center" style="padding-top: 15px;" class="text-right">
+            @*@Html.ActionLink("Back to previous page", null, null, null, new { href = Request.UrlReferrer, @class = "btn btn-primary" })*@
+        </div>
+        <div id="ImageHandle" style="display: none; position: absolute; max-width: 180px; height: 140px" onmouseout='MouseOut()'></div>
+    </div>
+</div>
+
+<script>
+    var Search = "";
+        $(document).ready(function () {
+            //var FromDate = $("#FromDate").val();
+            //var ToDate = $("#ToDate").val();
+
+            $('#FromDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            $('#ToDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            $("#CompCode").val('@ViewBag.CompCode');
+
+            $("#btnPrint").click(function () {
+                Popup($('.dataTables_scrollBody').html(), 1);
+            });
+
+            if ('@ViewBag.Date' != "") {
+                $('#FromDate').val('@ViewBag.Date');
+                $('#ToDate').val('@ViewBag.Date');
+            }
+
+            $('#FromDate').change(function () {
+                var FromDate = $("#FromDate").val();
+                var ToDate = $("#ToDate").val();
+                $("#tblStitchReport").DataTable().rows().remove().draw();
+                $('#tblStitchReport').DataTable().ajax.url("/Stitch/GetStitchReportData?compcode=@ViewBag.CompCode&FromDate=" + FromDate + "&ToDate=" + ToDate).load();
+
+                if ($("#FromDate").val() != $("#ToDate").val())
+                    $("#tblStitchReport").DataTable().column(1).visible(true);
+                else
+                    $("#tblStitchReport").DataTable().column(1).visible(false);
+
+                $("#tblStitchReport").DataTable().columns.adjust();
+            });
+
+            $('#ToDate').change(function () {
+                var FromDate = $("#FromDate").val();
+                var ToDate = $("#ToDate").val();
+                $("#tblStitchReport").DataTable().rows().remove().draw();
+                $('#tblStitchReport').DataTable().ajax.url("/Stitch/GetStitchReportData?compcode=@ViewBag.CompCode&FromDate=" + FromDate + "&ToDate=" + ToDate).load();
+
+                if ($("#FromDate").val() != $("#ToDate").val())
+                    $("#tblStitchReport").DataTable().column(1).visible(true);
+                else
+                    $("#tblStitchReport").DataTable().column(1).visible(false);
+
+                $("#tblStitchReport").DataTable().columns.adjust();
+            });
+
+            $('#ddlExport').change(function () {
+                var ExportType = $('#ddlExport').find("option:selected").val();
+                if (ExportType == "Export")
+                    Popup($('.dataTables_scroll').html(), 0);
+
+                if (ExportType == "Export Detail") {
+                    var FromDate = $("#FromDate").val();
+                    var ToDate = $("#ToDate").val();
+                    var CompCode = '@ViewBag.CompCode';
+                    var LineNo = '';
+                    var StyleId = null;
+                    var DownloadURL = "/Stitch/StitchDetailDownloadExcel?compcode=" + CompCode + "&FDate=" + FromDate + "&TDate=" + ToDate + "&LineNo=" + LineNo + "&StyleID=" + StyleId;
+
+                    window.open(DownloadURL, "_blank");
+                }
+
+
+                    //GetDetailData();
+                $('#ddlExport').val('').find("option:selected")
+            });
+
+            GetData();
+        });
+
+        function GetDetailData() {
+
+            var FromDate = $("#FromDate").val();
+            var ToDate = $("#ToDate").val();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetStitchReportDataDetail", "Stitch")',
+                dataType: 'json',
+                data: {
+                    compcode:'@ViewBag.CompCode'
+                    , Date: FromDate
+                },
+                async: false,
+                success: function (mems) {
+
+                    var ExportStr = ' <table style="font: Arial, Helvetica, sans-serif; border-collapse: collapse;" cellspacing = "0" cellpadding = "3"  border = "1" > '
+                    ExportStr += "<tr>"
+                    ExportStr += "<td rowspan='2' >Unit</td> "
+                    ExportStr += "<td rowspan='2' >Style</td> "
+                    ExportStr += "<td rowspan='2' >Line</td> "
+                    ExportStr += "<td rowspan='2' >Slot</td> "
+                    ExportStr += "<td rowspan='2' >Colour</td> "
+                    ExportStr += "<td rowspan='2' >Print</td> "
+                    ExportStr += "<td rowspan='2' >Description</td> "
+                    ExportStr += "<td rowspan='2' >Size</td> "
+                    ExportStr += "<td rowspan='2' style='text-align:right;'>Pass</td> "
+                    ExportStr += "<td Colspan='2' style='text-align:center;'>Alter</td> "
+                    ExportStr += "<td rowspan='2' style='text-align:right;' >Alter Pass</td> "
+                    ExportStr += "<td Colspan='2' style='text-align:center;'>Reject</td> "
+                    ExportStr += "<td rowspan='2' >Entry Time</td> "
+                    ExportStr += "</tr>"
+                    ExportStr += "<tr>"
+                    ExportStr += "<td>PCS</td> "
+                    ExportStr += "<td>Remark</td> "
+                    ExportStr += "<td>PCS</td> "
+                    ExportStr += "<td>Remark</td> "
+                    ExportStr += "</tr>"
+                    $.each(mems, function (i, member) {
+                        ExportStr += "<tr>"
+                        ExportStr += "<td>" + member.N_CompCode + '</td>'
+                        ExportStr += "<td>" + member.StyleNo + '</td>'
+                        ExportStr += "<td>" + member.Line_no + '</td>'
+                        ExportStr += "<td>" + member.Slot + '</td>'
+                        ExportStr += "<td>" + member.Colour + '</td>'
+                        ExportStr += "<td>" + member.Print + '</td>'
+                        ExportStr += "<td>" + member.Descr + '</td>'
+                        ExportStr += "<td>" + member.Size + '</td>'
+                        ExportStr += "<td style='text-align:right;' >" + member.Pass + '</td>'
+                        ExportStr += "<td style='text-align:right;' >" + member.AlterPCS + '</td>'
+                        ExportStr += "<td  >" + member.AlterReason + '</td>'
+                        ExportStr += "<td style='text-align:right;' >" + member.AlterPass + '</td>'
+                        ExportStr += "<td style='text-align:right;' >" + member.Reject + '</td>'
+                        ExportStr += "<td style='text-align:right;' >" + member.RejectReason + '</td>'
+                        ExportStr += "<td   >" + member.Entry_DT   + '</td>'
+                        ExportStr += "</tr>"
+                    });
+                    ExportStr += "</table>"
+                    window.open('data:application/vnd.ms-excel;filename=StitchSummary; ,' + encodeURIComponent(ExportStr));
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+    function OpenDetail(ProdDate ,Line_no,Style) {
+      //  var URL = "/Stitch/GetStitchAlterReasonSummary?compcode=@ViewBag.CompCode&FromDate=" + ProdDate + "&ToDate=" + ProdDate + "&LineNo=" + Line_no + "&StyleId=" + Style + "&AlterReason=&Summary=0";
+        //    var URL = "/Stitch/GetStitchStyleDetail?compcode=@ViewBag.CompCode&FromDate=" + ProdDate + "&LineNo=" + Line_no + "";
+        var URL = "/Stitch/ProdDashBoard?CompCode=@ViewBag.CompCode&Line=" + Line_no + "&StyleID=0&ChangeUnit=1&Date=" + ProdDate;
+         
+
+        window.open( URL , 'popup_window', 'width=600,height=500,left=100,top=100,resizable=no,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no');
+        //window.open("'"+ src +"'", 'popup_window', 'width=600,height=500,left=100,top=100,resizable=no,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no');
+    }
+    function OpenAlterPass(ProdDate, Line_no, Style) {
+      //  var URL = "/Stitch/GetStitchAlterReasonSummary?compcode=@ViewBag.CompCode&FromDate=" + ProdDate + "&ToDate=" + ProdDate + "&LineNo=" + Line_no + "&StyleId=" + Style + "&AlterReason=&Summary=0";
+        //    var URL = "/Stitch/GetStitchStyleDetail?compcode=@ViewBag.CompCode&FromDate=" + ProdDate + "&LineNo=" + Line_no + "";
+        var URL = "/Stitch/DefectList?compcode=@ViewBag.CompCode&Line=" + Line_no+"&FromDate=" + ProdDate + "&ToDate=" + ProdDate + "&TimeSlot=&StyleId=" + Style ;
+         
+
+        window.open( URL , 'popup_window', 'width=600,height=500,left=100,top=100,resizable=no,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no');
+        //window.open("'"+ src +"'", 'popup_window', 'width=600,height=500,left=100,top=100,resizable=no,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no');
+    }
+        function GetData() {
+            var FromDate = $("#FromDate").val();
+            var ToDate = $("#ToDate").val();
+            $("#DvReport").show();
+            $("#DvReportSummary").hide();
+            //$("#lblNewJoining").text(AttenDate);
+
+            var collapsedGroups = {};
+
+            var oTable = $('#tblStitchReport').DataTable({
+                paging: false,
+                @*"sAjaxSource": "/Stitch/GetStitchReportData?compcode=@ViewBag.CompCode&FromDate=" + FromDate + "&ToDate=" + ToDate+ "&Line=@ViewBag.Line",
+                //"bFilter": false,
+                "serverSide": true,
+                "bProcessing": true,*@
+
+                "processing": true,
+                "serverSide": true,
+                "ajax": {
+                    "url":  "/Stitch/GetStitchReportData?compcode=@ViewBag.CompCode&FromDate=" + FromDate + "&ToDate=" + ToDate+ "&Line=@ViewBag.Line",
+                    "type": "POST"
+                },
+
+                "bInfo": false,
+                "language": {
+                    "search": "Search: "
+                },
+
+                autoWidth: false ,
+                scrollY: '40vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+		        "ordering": false,
+                order: [
+                    [2, 'asc'], [5, 'asc']//, [5, 'asc']//, [3, 'asc'], [4, 'asc']
+                ],
+                columnDefs: [
+                    //{
+                    //    targets: 1,
+                    //    visible: ($("#FromDate").val() != $("#ToDate").val()? true:  false)
+                    //},
+                    { targets: [6, 11, 12], className: "text-right" },
+                    { targets: [7, 9], className: "td-success text-right" },
+                    { targets: [8], className: "td-warning text-right" },
+                    { targets: [10], className: "td-danger text-right" },
+                    {
+                        targets: [0,  2, 3,5, 14,15],
+                        visible: false
+                    }
+                ],
+                "aoColumns": [
+                    {}, {
+
+                    }, {}, {}, {
+                        "mRender": function (data, type, row) {
+                           // var URL = "/Stitch/GetStitchAlterReasonSummary?compcode=@ViewBag.CompCode&FromDate=" + row.ProdDate + "&ToDate=" + row.ProdDate + "&LineNo=" + row.Line_no + "&StyleId=" + row.Style + "&AlterReason=&Summary=0";
+                            data = '<a href="javascript:void(0)" onclick=OpenDetail(\"' + row[1] + '\",\"' + row[16] + '\",\"' + row[15] + '\") >' + data + '</a>';
+                         //   var buttons = "<div style='width:135px;'   >" + data + "</div>";
+                            return data;
+                        }
+                    }
+                    , {
+                        "mRender": function (data, type, row) {
+                            var buttons = "<div style='width:135px;'  >" + data + "</div>";
+                            return buttons;
+                        }
+                    }, {}, {}, {}
+                    , {   "mRender": function (data, type, row) {                           
+                        data = '<a href="javascript:void(0)" onclick=OpenAlterPass(\"' + row[1] + '\",\"' + row[16] + '\",\"' + row[15] + '\") >' + data + '</a>';
+                         
+                            return data;
+                    }
+                    }
+                    , {}
+                    , {}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = data + (data == "" ? "" : "%");
+                            return buttons;
+                        }
+                    }, {
+                    }, {
+                        "mRender": function (data, type, row) {
+                            var Remark = (data.replace(/,,/g, "") == "," ? "" : data.replace(/,,/g, ""));
+                            var buttons = "<div style='width:200px;white-space: normal;font-size:12;' title='" + Remark + "' >" + Remark + "</div>";
+                            return buttons;
+                        }
+                    }
+                ],
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api(), data;
+
+                    // converting to interger to find total
+                    var intVal = function (i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                                i : 0;
+                    };
+
+                    var fri6 = api
+                        .column(6)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var fri7 = api
+                        .column(7)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var fri8 = api
+                        .column(8)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var fri9 = api
+                        .column(9)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var fri10= api
+                        .column(10)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Update footer by showing the total with the reference of the column index
+                    $(api.column(5).footer()).html('Total');
+                    $(api.column(6).footer()).html(fri6);
+                    $(api.column(7).footer()).html(fri7);
+                    $(api.column(8).footer()).html(fri8);
+                    $(api.column(9).footer()).html(fri9);
+                    $(api.column(10).footer()).html(fri10);
+                },
+                //"drawCallback": function (settings) {
+                //    var api = this.api();
+                //    var rows = api.rows({ page: 'current' }).nodes();
+                //    var last = null;
+                //    var LineNo = null;
+
+                //    api.column(3, { page: 'current' }).data().each(function (group, i) {
+                //        var vals = api.row(api.row($(rows).eq(i)).index()).data();
+                //        var Line_no = vals[1];
+                //        var Buyer = vals[2];
+                //        var Style = vals[3];
+                //        if (last !== group || LineNo !== Line_no) {
+                //            $(rows).eq(i).before(
+                //                '<tr class="group"><td class="nowrap" colspan="13"><b> Buyer : </b>' + Buyer + '    <b> Style : </b>' + Style + '</td></tr>'
+                //            );
+                //            last = group;
+                //            LineNo = Line_no
+                //        }
+                //    });
+                //},
+                rowGroup: {
+                    dataSrc:  2,//14,
+                    startRender: function (rows, group) {
+                        var ProdDate = rows.data().pluck(1).reduce(function (a, b) { return b }, '');
+
+                        var LineNo = rows.data().pluck(2).reduce(function (a, b) { return b }, '');
+                        var StyleNo = rows.data().pluck(4).reduce(function (a, b) { return b }, '');
+                        var Sub_Total = rows.data().pluck(6).reduce(function (a, b) { return a + b*1; }, 0);
+                        var Sub_Pass = rows.data().pluck(7).reduce(function (a, b) { return a + b * 1; }, 0);
+                        var Sub_Alter = rows.data().pluck(8).reduce(function (a, b) { return a + b * 1; }, 0);
+                        var Sub_AlterPass = rows.data().pluck(9).reduce(function (a, b) { return a + b * 1; }, 0);
+                        var Sub_Reject = rows.data().pluck(10).reduce(function (a, b) { return a + b * 1; }, 0);
+                        var Remark = rows.data().pluck(13).reduce(function (a, b) { return a + b; }, '');
+                        var Style = rows.data().pluck(15).reduce(function (a, b) { return b }, '');
+
+                        var Sub_Remark = [];
+
+                        $.each(Remark.split(','), function (i, e) {
+                            if ($.inArray(e, Sub_Remark) == -1 && e.trim() != "")
+                                Sub_Remark.push(e.trim());
+                        });
+
+
+                        //if (rows.data().pluck(1)[0] == group) {
+                        //    return $('<tr/>')
+                        //        .append('<td  class="table-secondary" > ' + group + ' </td><td style="text-align: right;"   class="table-secondary" >' + Sub_Total + '</td>' +
+                        //            '<td style="text-align:right;"  class="table-secondary">' + Sub_Pass
+                        //            + '</td><td style="text-align:right;"  class="table-secondary" >' + Sub_Alter + '</td><td style="text-align:right;"   class="table-secondary" >' + Sub_AlterPass
+                        //            + '</td><td style="text-align:right;"   class="table-secondary" >' + Sub_Reject + '</td><td style="text-align:right;"  class="table-secondary">' + Sub_Alter
+                        //            + '</td><td style="text-align:right;"  class="table-secondary">' + (Sub_Alter == '0' ? '' : (Sub_Alter * 100 / Sub_Total).toFixed(0) + '%') + '</td><td  class="table-secondary"></td>')
+                        //   // .attr('data-name', group)
+                        //       // .toggleClass('collapsed', collapsed);
+                        //} else if (rows.data().pluck(13)[0] == group) {
+                        //    var collapsed = !!collapsedGroups[group];
+                        //    rows.nodes().each(function (r) {
+                        //        r.style.display = 'none';
+                        //        if (collapsed) {
+                        //            r.style.display = '';
+                        //        }
+                        //    });
+                        //    return $('<tr/>')
+                        //        .append('<td style="padding-left:25px;" > ' + group + ' </td><td style="text-align: right;"  >' + Sub_Total + '</td>' +
+                        //            '<td style="text-align:right;"  >' + Sub_Pass
+                        //            + '</td><td style="text-align:right;"   >' + Sub_Alter + '</td><td style="text-align:right;" >' + Sub_AlterPass
+                        //            + '</td><td style="text-align:right;"   >' + Sub_Reject + '</td><td style="text-align:right;" >' + Sub_Alter
+                        //            + '</td><td style="text-align:right;"  >' + (Sub_Alter == '0' ? '' : (Sub_Alter * 100 / Sub_Total).toFixed(0) + '%') + '</td><td></td>')
+                        //        .attr('data-name', group)
+                        //        .attr('style',"background-color:#ece6d1")
+                        //    .toggleClass('collapsed', collapsed);
+                        //}
+
+                        var collapsed = !!collapsedGroups[group];
+                        rows.nodes().each(function (r) {
+                            r.style.display = 'none';
+                            if (collapsed) {
+                                r.style.display = '';
+                            }
+                        });
+                        var cols = "";
+                        var CustHeader = "";
+                        if ($("#FromDate").val() != $("#ToDate").val()) {
+                           // CustHeader = ProdDate + ", ";
+                            cols = "colspan=2 ";
+                        }
+                        CustHeader += "<a herf='#' onclick='SearchData(\"" + LineNo + "\")'><u>" + LineNo + "</u></a>";//,<a herf='#' onclick='SearchData(\"" + StyleNo + "\")' onmouseover='MouseOver(" + Style+ ", event)'  ><u>" + StyleNo + "</u></a>";
+
+
+                        return $('<tr/>')
+                            .append('<td role="row" class="even" style="" ' + cols + '> ' + CustHeader + ' </td><td style="text-align: right;" class="Group"  >' + Sub_Total + '</td>' + 
+                                '<td style="text-align:right;"  class="Group" >' + Sub_Pass
+                            + '</td><td style="text-align:right;"  class="Group" >' + Sub_Alter + '</td><td style="text-align:right;" class="Group" >' + Sub_AlterPass
+                            + '</td><td style="text-align:right;" class="Group"  >' + Sub_Reject + '</td><td style="text-align:right;" class="Group" >' + Sub_Alter
+                            + '</td><td style="text-align:right;"  class="Group" >' + (Sub_Alter == '0' ? '' : (Sub_Alter * 100 / Sub_Total).toFixed(0) + '%') + '</td><td style="word-wrap: break-word;" class="Group" title="' + Sub_Remark +'" >' + Sub_Remark+'</td>')
+                            .attr('data-name', group)
+                            .attr('style', "background-color:#ece6d1")
+                            .toggleClass('collapsed', collapsed);
+                    }
+                }
+
+
+            });
+
+            oTable.columns.adjust().draw();
+
+
+            if ($("#FromDate").val() != $("#ToDate").val())
+                oTable.column(1).visible(true);
+            else
+                oTable.column(1).visible(false);
+
+            $('#tblStitchReport tbody').on('click', 'tr.dtrg-start', function () {
+                var name = $(this).data('name');
+                collapsedGroups[name] = !collapsedGroups[name];
+                oTable.draw(false);
+              //  $('.dataTables_filter input').val(Search);
+
+                oTable.search(Search).draw();
+                oTable.columns.adjust();
+            });
+            $('#tblStitchReport_filter input').keyup(function () {
+
+                Search = "";
+            });
+
+            @*var oTableRoleUser = "";
+            oTableRoleUser = $("#tblStitchReport").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": "/Stitch/GetStitchReportData?compcode=@ViewBag.CompCode&Date=" + AttenDate,
+                "bPaginate": false,
+                //"dom": 'lBfrtip',
+                "bFilter": false,
+                "bInfo": false,
+                rowGroup: {
+                    dataSrc: 'group'
+                },
+
+
+                "scrollCollapse": false,
+                rowGroup: {
+                    dataSrc: [1, 2]
+                },
+                "order": [[0, 'asc'], [1, 'asc'], [4, 'asc'], [2, 'asc'], [3, 'asc']],
+
+                columnDefs: [
+                    //{ targets: [0], className: "hidden-xs" },
+                    { targets: [5, 10, 11], className: "text-right" },
+                    { targets: [6, 8], className: "td-success text-right" },
+                    { targets: [7], className: "td-warning text-right" },
+                    { targets: [9], className: "td-danger text-right" },
+                    //{ targets: [6, 8], className: "table-success text-right" },
+                    //{ targets: [7], className: "table-warning text-right" },
+                    //{ targets: [9], className: "table-danger text-right" },
+                    {
+                        targets: [0,1, 2,3,13],
+                        visible: false
+                    }
+                ],
+                "aoColumns": [
+                    {}, {}, {}, {}
+                    , {}, {}, {}, {}, {}
+                    , {}
+                    , {}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = data + (data == "" ?"": "%");
+                            return buttons;
+                        }}, {
+                    }, {
+                        "mRender": function (data, type, row) {
+                            var buttons = "<div style='width:200px;white-space: normal;font-size:12;'>" + (data.replace(/,,/g, "") == "," ? "" : data.replace(/,,/g, "")) + "</div>";
+                            return buttons;
+                        }
+                    }
+                ],
+                "drawCallback": function (settings) {
+                    var api = this.api();
+                    var rows = api.rows({ page: 'current' }).nodes();
+                    var last = null;
+                    var LineNo = null;
+                    var aData = new Array();
+                    var Total =0;
+                    var Pass = 0;
+                    var Alter = 0;
+                    var AlterPass =  0;
+                    var Reject =  0;
+                    var Defect =  0;
+
+                    api.column(1, { page: 'current' }).data().each(function (group, i) {
+                        var vals = api.row(api.row($(rows).eq(i)).index()).data();
+                        var LineData = vals[1];
+
+                        Total = vals[5] ? parseFloat(vals[5]) : 0;
+                        Pass = vals[6] ? parseFloat(vals[6]) : 0;
+                        Alter = vals[7] ? parseFloat(vals[7]) : 0;
+                        AlterPass = vals[8] ? parseFloat(vals[8]) : 0;
+                        Reject = vals[9] ? parseFloat(vals[9]) : 0;
+                      //  Defect = vals[11] ? parseFloat(vals[11]) : 0;
+
+                        if (typeof aData[group] == 'undefined') {
+                            aData[group] = new Array();
+                            aData[group].rows = [];
+                            aData[group].Total = [];
+                            aData[group].Pass = [];
+                            aData[group].Alter = [];
+                            aData[group].AlterPass = [];
+                            aData[group].Reject = [];
+                            aData[group].Defect = [];
+                        }
+
+                        aData[group].rows.push(i);
+                        aData[group].Total.push(Total);
+                        aData[group].Pass.push(Pass);
+                        aData[group].Alter.push(Alter);
+                        aData[group].AlterPass.push(AlterPass);
+                        aData[group].Reject.push(Reject);
+                       // aData[group].Defect.push(Defect);
+
+                        if (last !== group) {
+
+                            $(rows).eq(i).before(
+                                '<tr class="odd"><td class="nowrap" colspan="13"><b> Line : </b>' + LineData + '</td></tr>'
+                            );
+
+                            last = group;
+                        }
+                    });
+
+                    var idx = 0;
+
+
+                    for (var lineRow in aData) {
+
+                       var Sub_Total = 0;
+                        var Sub_Pass = 0;
+                        var Sub_Alter = 0;
+                        var Sub_AlterPass = 0;
+                        var Sub_Reject = 0;
+                        var Sub_Defect = 0;
+
+                        idx = Math.max.apply(Math, aData[lineRow].rows);
+
+
+
+                        $.each(aData[lineRow].Total, function (k, v) {
+                            Sub_Total = Sub_Total + v;
+                        });
+                        $.each(aData[lineRow].Pass, function (k, v) {
+                            Sub_Pass = Sub_Pass + v;
+                        });
+                        $.each(aData[lineRow].Alter, function (k, v) {
+                            Sub_Alter = Sub_Alter + v;
+                        });
+                        $.each(aData[lineRow].AlterPass, function (k, v) {
+                            Sub_AlterPass = Sub_AlterPass + v;
+                        });
+                        $.each(aData[lineRow].Reject, function (k, v) {
+                            Sub_Reject = Sub_Reject + v;
+                        });
+                        $.each(aData[lineRow].Defect, function (k, v) {
+                            Sub_Defect = Sub_Defect + v;
+                        });
+
+
+                        $(rows).eq(idx).after(
+                            '<tr class="group" style="font-weight: bold;background: #b6b6b6;" ><td  class="table-secondary" > ' + lineRow + ' Total</td><td style="text-align: right;"   class="table-secondary" >' + Sub_Total + '</td>' +
+                            '<td style="text-align:right;"  class="table-secondary">' + Sub_Pass
+                            + '</td><td style="text-align:right;"  class="table-secondary" >' + Sub_Alter + '</td><td style="text-align:right;"   class="table-secondary" >' + Sub_AlterPass
+                            + '</td><td style="text-align:right;"   class="table-secondary" >' + Sub_Reject + '</td><td style="text-align:right;"  class="table-secondary">' + Sub_Alter
+                            + '</td><td style="text-align:right;"  class="table-secondary">' + (Sub_Alter == '0' ? '' : (Sub_Alter * 100 / Sub_Total).toFixed(0) + '%') + '</td><td  class="table-secondary"></td></tr>'
+                        );
+
+                    };
+
+                    api.column(3, { page: 'current' }).data().each(function (group, i) {
+                        var vals = api.row(api.row($(rows).eq(i)).index()).data();
+                        var Line_no = vals[1];
+                        var Buyer = vals[2];
+                        var Style = vals[3];
+                        if (last !== group || LineNo !== Line_no) {
+                            $(rows).eq(i).before(
+                                '<tr class="group"><td class="nowrap" colspan="13"><b> Buyer : </b>' + Buyer + '    <b> Style : </b>' + Style + '</td></tr>'
+                            );
+                            last = group;
+                            LineNo = Line_no
+                        }
+                    });
+
+
+
+
+                },
+                scrollY: '50vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });*@
+
+
+        };
+
+        function SearchData(val) {
+            Search = val;
+
+        }
+       function Popup(data,type) {
+           var ReportDate = $("#FromDate").val();
+          // var ToDate = $("#ToDate").val();
+          //  var ReportDate = $('#lblDate').val();
+
+            var ReportData = "";
+
+            ReportData += '<html><head><title>Stitch ' + ReportDate+' </title>';
+           ReportData += "<link rel=\"stylesheet\" href=\"bootstrap-5.3.0/css/bootstrap.css\" type=\"text/css\" media=\"print\" />";
+           ReportData += "<link rel=\"stylesheet\" href=\"Content/DataTable/new/dataTables.bootstrap.css\" type=\"text/css\" media=\"print\" />";
+           ReportData += "<link rel=\"stylesheet\" href=\"Content/DataTable/new/jquery.dataTables.min.css\" type=\"text/css\" media=\"print\" />";
+           ReportData += "<link rel=\"stylesheet\" href=\"Content/DataTable/new/buttons.dataTables.min.css\" type=\"text/css\" media=\"print\" />";
+           ReportData += " <style> @@media print{ @@page {size: landscape}}  ";
+           ReportData += "   .text-right { text - align: right; } ";
+           ReportData += "   .td-success { color: #198754; } ";
+           ReportData += "    .td-warning { color: #ffc107; } ";
+           ReportData += "    .td-danger { color: #dc3545; } ";
+           ReportData += "    .text-right { text-align: right; } ";
+           ReportData += "    table { width:100% !important} ";
+           ReportData += "    th { width:auto !important } ";
+           ReportData += "    .G_FixedTableHeader { ";
+           ReportData += "  text-align: left; ";
+           ReportData += "    position: relative; ";
+           ReportData += "    border-collapse: collapse; ";
+           ReportData += " } ";
+           ReportData += "  .G_FixedTableHeader thead { ";
+           ReportData += "      background: #c0c0c0; ";
+           ReportData += "      position: sticky; ";
+           ReportData += "      top: 0; ";
+           ReportData += "      box-shadow: 0 1px 1px 1px rgba(0, 0, 0, 0.4; ";
+           ReportData += "      z-index: 1; ";
+           ReportData += "  } ";
+           ReportData += "  body{";
+           ReportData += "      -webkit-print-color-adjust: exact!important;";
+           ReportData += "      print-color-adjust: exact!important;";
+           ReportData += "  }";
+           ReportData += " </style > ";
+           ReportData += '</head><body >';
+           ReportData += ' <b>@ViewBag.Unit</b>';
+           ReportData += " <b style='float:right;'>" + ReportDate+"</b>";
+           ReportData += data
+           ReportData += '</body></html>';
+
+            if (type == 1) {
+                var mywindow = window.open('', 'StitchSummary', 'height=400,width=600');
+                mywindow.document.write(ReportData.replace("overflow: auto;", "").replace(/\overflow:hidden;/g, "").replace(/\height:0;/g, ""));
+               // mywindow.open();
+                mywindow.print();
+                mywindow.close();
+            }
+            else {
+                window.open('data:application/vnd.ms-excel;filename=StitchSummary; ,' + encodeURIComponent(ReportData));
+               // window.open('data:application/vnd.ms-excel;filename=StitchSummary; ,' + encodeURIComponent($('.dataTables_scroll').html()));
+            }
+            return true;
+        }
+
+    function MouseOver(StyleID, e) {
+        var src = "/ExportOrder/Search/ImageHander.ashx?StyleID=" + StyleID;
+        $("#ImageHandle").html('');
+        $("#ImageHandle").append("<div align='center' style='background-color: white; position:absolute' id='DivShow' class='image-cropper1'>"
+            + "<a onclick='OpenImage(" + StyleID + ")' href='javascript:void(0)'><img id='Scontent-" + StyleID + "' align='center'  src='" + src + "' class='rounded1' /></a></div>")
+        var o = {
+            left: e.pageX,//e.pageX + 50,
+            top: e.pageY - 10
+        };
+        $("#ImageHandle").fadeIn("slow").offset(o);
+    }
+    function OpenImage(StyleID) {
+
+        var src = "/ExportOrder/Search/ImageHander.ashx?StyleID=" + StyleID;
+        window.open(src, 'popup_window', 'width=600,height=500,left=100,top=100,resizable=no,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no');
+        $("#ImageHandle").fadeOut("slow")
+        return;
+    }
+    function MouseOut() {
+        $("#ImageHandle").fadeOut("slow")
+    }
+
+
+</script>

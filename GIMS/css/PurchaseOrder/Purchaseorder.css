@@ -1,0 +1,259 @@
+﻿body {
+}
+
+.MDropDown {
+    width: 120px;
+    height: 25px;
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 1px;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+    margin-top: 3px;
+}
+
+.SDropDown {
+    width: 120px;
+    height: 25px;
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.HeadTD {
+    font-size: 14px;
+    font-family: Calibri;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 0px;
+}
+
+.HeadTDSmall {
+    font-size: 14px;
+    font-family: Calibri;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 5px;
+    width: 100px;
+}
+
+.Headtyle {
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 5px;
+}
+.MainHeading {
+    font-size: 20px;
+    font-family: Calibri;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 5px;
+}
+
+
+.textDate {
+    width: 115px;
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 0px;
+    height: 20px;
+    border-radius: 4px;
+    /*box-shadow: 1px 1px 5px #CCC;*/
+    border: 1px solid #CCC;
+}
+
+.textNormal {
+    width: 113px;
+    font-size: 13px;
+    font-family: Calibri;
+    text-align: left;
+    height: 21px;
+    border-radius: 4px;
+    /*box-shadow: 1px 1px 5px #CCC;*/
+    border: 1px solid #CCC;
+}
+
+.TxtNumeric {
+    width: 113px;
+    font-size: 13px;
+    font-family: Calibri;
+    text-align: right;
+    height: 21px;
+    border-radius: 4px;
+    /*box-shadow: 1px 1px 5px #CCC;*/
+    border: 1px solid #CCC;
+}
+
+.textRemarks {
+    font-size: 13px;
+    font-family: Calibri;
+    text-align: left;
+    border-radius: 4px;
+    /*box-shadow: 1px 1px 5px #CCC;*/
+    border: 1px solid #CCC;
+    resize: none;
+}
+
+.SmalltextBox {
+    width: 45px;
+    font-size: 13px;
+    font-family: Calibri;
+    text-align: right;
+    padding-left: 4px;
+    height: 21px;
+    border-radius: 4px;
+    /*box-shadow: 1px 1px 5px #CCC;*/
+    border: 1px solid #CCC;
+}
+
+.textGrid {
+    width: 50px;
+    font-size: 13px;
+    font-family: Calibri;
+    text-align: right;
+    padding-left: 4px;
+    height: 21px;
+    border-radius: 4px;
+    /*box-shadow: 1px 1px 5px #CCC;*/
+    border: 1px solid #CCC;
+}
+
+.input-group-addon {
+    padding-top: 6px;
+    font-weight: normal;
+    line-height: 1;
+    color: #555;
+    text-align: center;
+    background-color: #EEE;
+    border: 1px solid #CCC;
+    height: 6px;
+    padding-bottom: 5px;
+    padding-right: 1px;
+    margin-left: -4px;
+}
+
+
+.Button {
+    background: #3498DB linear-gradient(to bottom, #3498DB, #2980B9) repeat scroll 0% 0%;
+    border-radius: 6px;
+    font-family: Arial;
+    color: #FFF;
+    font-size: 12px;
+    padding: 5px 5px 5px 5px;
+    text-decoration: none;
+    vertical-align: middle;
+    width: 80px;
+}
+
+.CReqno {
+    width: 183px;
+    height: 200px;
+    /*overflow: auto;*/
+    border-radius: 0px;
+    border: 1px solid #6bbad7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 0px #6bbad7;
+    background-color: white;
+    position: absolute;
+    margin-top: -3px;
+    /*z-index:1;*/
+}
+
+/*TextBoxWithSelect Tag*/
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #CCC;
+    width: 120px;
+    height: 18px;
+    height: 24px;
+}
+
+
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: none;
+        width: 120px;
+        margin: 0;
+        height: 24px;
+    }
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 99px;
+        padding: 1px;
+        font-size: 12px;
+        border: none;
+        height: 22px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+
+.DvPOdetail {
+    width: 100%;
+    overflow: auto;
+}
+
+.HrStyle {
+    border: none;
+    height: 1px;
+    /* Set the hr color */
+    color: #333; /* old IE */
+    background-color: #333; /* Modern Browsers */
+}
+
+.CPONo {
+    font-family: Tahoma;
+    color: red;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.TdContant {
+    width: 160px;
+}
+
+.Hide {
+    display: none;
+}
+
+.Show {
+    display: normal;
+}
+
+.DvRemarks {
+    z-index: 999999;
+    width: 400px;
+    height: 200px;
+    background: white;
+    transition: width 2s;
+    -webkit-transition: width 2s;
+    position: absolute;
+    Border: 1px solid #3498DB;
+    /*border-radius: 15px;*/
+    margin-left: -5%;
+    padding-top: 10px;
+    display: none;
+    border-top-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    margin-top:11px;
+}
+

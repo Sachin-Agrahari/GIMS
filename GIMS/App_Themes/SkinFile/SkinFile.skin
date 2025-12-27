@@ -1,0 +1,7 @@
+﻿<%@ Register Assembly="Telerik.Web.UI" Namespace="Telerik.Web.UI" TagPrefix="telerik" %>
+<telerik:RadTextBox  runat="server" BorderColor="Silver" Font-Size="10"  style=" font-size: small; font-family: arial, tahoma, sans-serif; text-align:right; 
+padding-right:5px"/>
+     <asp:DropDownList runat="server"
+                                Font-Size="10px" ForeColor="#333333" Font-Names="Vrinda" 
+                                style="font-size: small; font-family: arial, tahoma, sans-serif">
+                            </asp:DropDownList>

@@ -1,0 +1,396 @@
+﻿@{
+    ViewBag.Title = "PartyMaster";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div class="container mt-4 mb-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <h4 class="m-0 text-start">Party Master ( <label id="lblPartyType"></label> ) </h4>
+        </div>
+        <div class="card-body">
+            <div class="row col-sm-12 ">
+                <lable style=" font-size: 15px;"><b>Management Information & Address</b></lable><hr />
+                <div class="col-sm-4 mb-3">
+                    <label for="txtName" class="form-label">Name</label>
+                    <input type="hidden" id="hdnId" />
+                    <input type="text" name="Name" class="form-control" placeholder="Enter Name" id="txtName" />
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <label for="txtAliasName" class="form-label">Alias Name</label>
+                    <input type="text" name="AliasName" class="form-control" placeholder="Enter Alias Name" id="txtAliasName" />
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <label for="ddlType" class="form-label">Type</label>
+                    <select multiple="multiple" class="form-control" id="ddlType">
+                        <option value="0">--Please Select--</option>
+                        <option value="15011">15011</option>
+                        <option value="Accessory Supplier">Accessory Supplier</option>
+                        <option value="Bank">Bank</option>
+                        <option value="Buyer">Buyer</option>
+                        <option value="Fabric Supplier">Fabric Supplier</option>
+                        <option value="Freight">Freight</option>
+                        <option value="General Supplier">General Supplier</option>
+                        <option value="Jobber">Jobber</option>
+                        <option value="Loan and Advance">Loan and Advance</option>
+                        <option value="Order Debtor">Order Debtor</option>
+                        <option value="Packer">Packer</option>
+                        <option value="Pkg and Forwarding Supplier">Pkg and Forwarding Supplier</option>
+                        <option value="Store">Store</option>
+                        <option value="Transporter">Transporter</option>
+                        <option value="Vehicle">Vehicle</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-3 mb-3">
+                    <label for="txtTelephone" class="form-label">Telephone</label>
+                    <input name="Telephone" type="text" class="form-control text-end" id="txtTelephone" />
+                </div>
+                <div class="col-sm-3 mb-3">
+                    <label for="txtCountry" class="form-label">Country</label>
+                    <input type="text" class="form-control" placeholder="Enter Country" id="txtCountry" name="Country" />
+                </div>
+                <div class="col-sm-3 mb-3">
+                    <label for="txtState" class="form-label">State</label>
+                    <input type="text" class="form-control" placeholder="Enter State" id="txtState" name="State" />
+                </div>
+                <div class="col-sm-3 mb-3">
+                    <label for="txtCity" class="form-label">City</label>
+                    <input type="text" class="form-control" placeholder="Enter City" id="txtCity" name="City" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-3 mb-3">
+                    <label for="txtFirstAddress" class="form-label">First Address</label>
+                    <input id="txtFirstAddress" type="text" placeholder="Enter FirstAddress" class="form-control" name="FirstAddress" />
+                </div>
+                <div class="col-sm-3 mb-3">
+                    <label for="txtSecondAddress" class="form-label">Second Address</label>
+                    <input id="txtSecondAddress" placeholder="Enter SecondAddress" type="text" class="form-control" name="SecondAddress" />
+                </div>
+                <div class="col-sm-3 mb-3">
+                    <label for="txtThirdAddress" class="form-label">Third Address</label>
+                    <input id="txtThirdAddress" placeholder="Enter ThirdAddress" type="text" class="form-control" name="ThirdAddress" />
+                </div>
+                <div class="col-sm-3 mb-3">
+                    <label for="txtFourthAddress" class="form-label">Fourth Address</label>
+                    <input id="txtFourthAddress" placeholder="Enter FourthAddress" type="text" class="form-control" name="FourthAddress" />
+                </div>
+            </div>
+            <lable style=" font-size: 15px;"><b>Basic</b></lable><hr />
+            <div class="row col-sm-12">
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlPremises" class="form-label">Premises</label>
+                    <select class="form-control" id="ddlPremises">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="txtStore" class="form-label">Store</label>
+                    <input name="Store" type="text" class="form-control" id="txtStore" placeholder="Enter Your Store" />
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlBuyingHouse" class="form-label">Buying House</label>
+                    <select name="BuyingHouse" class="form-control" id="ddlBuyingHouse">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlIncCost" class="form-label">Inc Cost</label>
+                    <select class="form-control" id="ddlIncCost">
+                        <option value="0">--Please Select--</option>
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlUnitintertransfer" class="form-label">UnitInter Transfer</label>
+                    <select class="form-control" id="ddlUnitintertransfer">
+                        <option value="2">--Please Select--</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlMvRecBill" class="form-label">MvRec Bill</label>
+                    <select class="form-control" id="ddlMvRecBill">
+                        <option value="0">--Please Select--</option>
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                    </select>
+                </div>
+            </div>
+            <lable style=" font-size: 15px;"><b>Identification Details</b></lable><hr />
+            <div class="row col-sm-12">
+                <div class="col-sm-2 mb-3">
+                    <label for="txtStNo" class="form-label">ST No</label>
+                    <input type="text" class="form-control" id="txtStNo" placeholder="Enter ST No" name="StNo" />
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="txtpostalcode" class="form-label">Postal Code</label>
+                    <input type="text" class="form-control" id="txtpostalcode" placeholder="Enter Postal Code" name="PostalCode" />
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="txtCategory" class="form-label">Category</label>
+                    <input type="text" class="form-control" id="txtCategory" placeholder="Enter Category" name="Category" />
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlPImport" class="form-label">P Import</label>
+                    <select class="form-control" id="ddlPImport">
+                        <option value="2">--Please Select--</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlSampling" class="form-label">Sampling</label>
+                    <select class="form-control" id="ddlSampling">
+                        <option value="2">--Please Select--</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="txtMsMeNumber" class="form-label">MSME Number</label>
+                    <input type="text" class="form-control" id="txtMsMeNumber" placeholder="Enter MSME Number" name="MSME" />
+                </div>
+            </div>
+            <lable style=" font-size: 15px;"><b>Bank and Tax Details</b></lable><hr />
+            <div class="row col-sm-12">
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlIEParty" class="form-label">IE Party</label>
+                    <select class="form-control" id="ddlIEParty">
+                        <option value="0">--Please Select--</option>
+                        <option value="P">P</option>
+                        <option value="Y">Yes</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlIssuechk" class="form-label">Issue Check</label>
+                    <select class="form-control" id="ddlIssuechk">
+                        <option value="0">--Please Select--</option>
+                        <option value="N">No</option>
+                        <option value="Y">Yes</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="txtGstNo" class="form-label">GST No</label>
+                    <input type="text" class="form-control" id="txtGstNo" placeholder="Enter GST No" name="GSTNo" />
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlExcludeItc" class="form-label">ITC 4</label>
+                    <select class="form-control" id="ddlExcludeItc">
+                        <option value="0">--Please Select--</option>
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlLocalSale" class="form-label">Local Sale</label>
+                    <select class="form-control" id="ddlLocalSale">
+                        <option value="2">--Please Select--</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="col-sm-2 mb-3">
+                    <label for="ddlProducesample" class="form-label">Produce Sample</label>
+                    <select class="form-control" id="ddlProducesample">
+                        <option value="2">--Please Select--</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+                <input id="btnsubmit" type="button" value="Save" onclick="ManagePartyMaster()" class="btn text-white mx-2" style="background-color: #12A1D1;" />
+                <a href="/Party/ViewPartyMaster" class="btn text-white" style="background-color: #12A1D1;">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        var PartyID = (new URLSearchParams(window.location.search)).get('ID')
+        var PartyType = (new URLSearchParams(window.location.search)).get('PartyType')
+
+        $('#lblPartyType').text(PartyType);
+        $('#ddlType').select2();
+        $('#ddlPremises').select2();
+        $('#ddlBuyingHouse').select2();
+        if (PartyID != null) {
+            SetPartyData(PartyID);
+        }
+        else {
+            GetMaster();
+        }
+    })
+
+    function GetMaster(PremisesSelected, BuyingHouseSelected) {
+        $.ajax({
+            url: "/Party/GetMaster",
+            type: "POST",
+            dataType: "JSON",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlPremises').empty();
+                $('#ddlBuyingHouse').empty();
+                var Premisses = '<Option>--Please Select--</Option>';
+                var BuyingHouse = '<Option>--Please Select--</Option>';
+                $.each(Data, function (index, value) {
+                    if (index == "Table1") {
+                        $.each(value, function (i, v) {
+                            Premisses += '<Option value=' + v.id + ' >' + v.PREMISES + '</Option>';
+                        })
+                    }
+                    if (index == "Table2") {
+                        $.each(value, function (i, v) {
+                            BuyingHouse += '<Option value=' + v.Id + ' >' + v.Buying_House + '</Option>';
+                        })
+                    }
+                })
+                $('#ddlPremises').append(Premisses);
+                $('#ddlBuyingHouse').append(BuyingHouse);
+                if (PremisesSelected != null && PremisesSelected != undefined && PremisesSelected != "") {
+                    $('#ddlPremises').val(PremisesSelected);
+                }
+                if (BuyingHouseSelected != null && BuyingHouseSelected != undefined && BuyingHouseSelected != "") {
+                    $('#ddlBuyingHouse').val(BuyingHouseSelected);
+                }
+            }
+        })
+    }
+
+    function ManagePartyMaster() {
+        var Name = $('#txtName').val();
+        if (Name == "") {
+            AlertSwal('Fill Name !!');
+            $('#txtName').focus();
+            return;
+        }
+        var obj = {
+            Name: Name,
+            Alias: $('#txtAliasName').val(),
+            Type: $('#ddlType option:selected')
+                .toArray().map(item => item.text).join(),
+            FirstAddress: $('#txtFirstAddress').val(),
+            SecondAddress: $('#txtSecondAddress').val(),
+            ThirdAddress: $('#txtThirdAddress').val(),
+            FourthAddress: $('#txtFourthAddress').val(),
+            City: $('#txtCity').val(),
+            State: $('#txtState').val(),
+            Country: $('#txtCountry').val(),
+            Telephone: $('#txtTelephone').val(),
+            Premises: $('#ddlPremises option:selected').val(),
+            Store: $('#txtStore').val(),
+            BuyingHouse: $('#ddlBuyingHouse option:selected').val(),
+            StNo: $('#txtStNo').val(),
+            PostalCode: $('#txtpostalcode').val(),
+            SampleFlag: $('#ddlsampleflag option:selected').val(),
+            IncCost: $('#ddlIncCost option:selected').val(),
+            UnitInterTransfer: $('#ddlUnitintertransfer option:selected').val(),
+            MvRecBill: $('#ddlMvRecBill option:selected').val(),
+            IEParty: $('#ddlIEParty option:selected').val(),
+            IssueCheck: $('#ddlIssuechk option:selected').val(),
+            GSTNo: $('#txtGstNo').val(),
+            ITC: $('#ddlExcludeItc option:selected').val(),
+            LocalSale: $('#ddlLocalSale').val(),
+            ProduceSample: $('#ddlProducesample').val(),
+            Sampling: $('#ddlSampling option:selected').val(),
+            MSME_No: $('#txtMsMeNumber').val(),
+            Category: $('#txtCategory').val(),
+            PartyID: $('#hdnId').val(),
+            PImport: $('#ddlPImport option:selected').val(),
+            PartyType: $('#lblPartyType').text()
+        }
+        $.ajax({
+            url: "/Party/ManageParty",
+            datatype: "json",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                if (res != null && res == "Party Update SuccessFuly !!") {
+                    SavedAlertSwalWitFunction(res, '/Party/ViewPartyMaster');
+                }
+                else if (res == "Duplicate Record") {
+                    AlertSwal(res);
+                    window.location.reload();
+                }
+                else if (res == "Party Saved SuccessFuly !!") {
+                    SavedAlertSwalWitFunction(res, '/Party/ViewPartyMaster');
+                }
+                else {
+                    AlertSwal(res);
+                }
+            },
+            error: function () {
+                alert("Error in saving data.");
+            }
+        });
+    }
+
+    function SetPartyData(PartyID) {
+        $.ajax({
+            url: "/Party/SetPartyData",
+            data: { PartyID: PartyID },
+            type: "Post",
+            datatype: "Json",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#txtName').val(v.NAME),
+                        $('#txtAliasName').val(v.Alias);
+                    if (v.TYPE != null) {
+                        var selectedOptions = v.TYPE.split(",");
+                        for (var i in selectedOptions) {
+                            $("#ddlType").find("option[value='" + selectedOptions[i].trim() + "']").prop("selected", true);
+                            $("#ddlType").trigger('change');
+                        }
+                    }
+                    $('#txtFirstAddress').val(v.ADDRESS_1),
+                        $('#txtSecondAddress').val(v.ADDRESS_2),
+                        $('#txtThirdAddress').val(v.ADDRESS_3),
+                        $('#txtFourthAddress').val(v.ADDRESS_4),
+                        $('#txtCity').val(v.CITY),
+                        $('#txtState').val(v.STATE),
+                        $('#txtCountry').val(v.COUNTRY),
+                        $('#txtTelephone').val(v.TELEPHONE),
+                        $('#txtStore').val(v.STORE),
+                        $('#txtStNo').val(v.ST_NO),
+                        $('#txtpostalcode').val(v.POSTAL_CODE);
+                    if (v.SAMPLE_FLAG == true) {
+                        $('#ddlsampleflag').val("1")
+                    }
+                    else if (v.SAMPLE_FLAG == false) {
+                        $('#ddlsampleflag').val("0")
+                    }
+                    $('#ddlIncCost').val(v.INC_COST);
+                    if (v.UNITINTERTRANSFER == true) {
+                        $('#ddlUnitintertransfer').val("1")
+                    }
+                    else if (v.UNITINTERTRANSFER == false) {
+                        $('#ddlUnitintertransfer').val("0")
+                    }
+                    $('#ddlMvRecBill').val(v.mvRec_bill),
+                        $('#ddlIEParty').val(v.IE_Party),
+                        $('#ddlIssuechk').val(v.IssueChk),
+                        $('#txtGstNo').val(v.GST_No),
+                        $('#ddlExcludeItc').val(v.Exclude_ITC4),
+                        $('#ddlLocalSale').val(v.Local_Sale),
+                        $('#ddlProducesample').val(v.Prod_Sample),
+                        $('#ddlSampling').val(v.Sampling),
+                        $('#txtMsMeNumber').val(v.MSME_No),
+                        $('#txtCategory').val(v.Category),
+                        $('#hdnId').val(v.Id),
+                        $('#ddlPImport').val(v.PImport),
+                        GetMaster(v.PREMISES, v.BUYING_HOUSE);
+                });
+                $('#btnsubmit').val('Update');
+            }
+        })
+    }
+</script>

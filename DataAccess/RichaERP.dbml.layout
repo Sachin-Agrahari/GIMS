@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 13.875, 15.5" name="RichaERP">
+  <DataContextMoniker Name="/RichaERPDataContext" />
+  <nestedChildShapes>
+    <classShape Id="69ca3789-ee77-4ad6-8b29-885a582d8eae" isExpanded="false" absoluteBounds="0.75, 0.75, 2, 0.44999999999999996">
+      <DataClassMoniker Name="/RichaERPDataContext/TBL_USER_AUTHORITY" />
+      <nestedChildShapes>
+        <elementListCompartment Id="899a1990-bd78-40e4-8fa1-419e5e4537e5" absoluteBounds="0.76499999999999968, 1.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="60feff49-1e69-4031-8493-f276563f19b7" isExpanded="false" absoluteBounds="3.75, 0.75, 2, 0.45000000000000007">
+      <DataClassMoniker Name="/RichaERPDataContext/company" />
+      <nestedChildShapes>
+        <elementListCompartment Id="46a2b105-2678-4448-93e0-0c317c1d6126" absoluteBounds="3.7649999999999997, 1.21, 1.9700000000000002, 9.4798583984375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="be2472f2-c8dd-45ef-8ca8-2027a9bb4a70" isExpanded="false" absoluteBounds="0.625, 4.625, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/RichaERPDataContext/Export_Order_Detail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c58e444c-37c4-44e3-a9ad-5cd09b2919e4" absoluteBounds="0.64000000000000012, 5.085, 1.9700000000000002, 8.9029541015625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="38b03c5f-f436-4a7f-8744-ba9864ab25c7" isExpanded="false" absoluteBounds="6.25, 0.75, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/TBL_T_N_A_STATUS_TEXT" />
+      <nestedChildShapes>
+        <elementListCompartment Id="102df940-2d02-474c-a652-f71dd277b07f" absoluteBounds="6.2650000000000006, 1.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2465e3b7-2e8e-4410-8f0e-32dd629781cf" isExpanded="false" absoluteBounds="0.75, 6.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/RichaERPDataContext/Usernm" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7ef51b13-3936-4e06-9111-302b52641531" absoluteBounds="0.76500000000000012, 7.21, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="602262f3-32a2-48a1-aaa9-faee93a7e114" isExpanded="false" absoluteBounds="6.75, 2.75, 2, 0.45000000000000018">
+      <DataClassMoniker Name="/RichaERPDataContext/SampleSMV" />
+      <nestedChildShapes>
+        <elementListCompartment Id="06a3ec9d-43fb-494a-a1f2-bed8e15c5367" absoluteBounds="6.765, 3.21, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ceb8f683-1e12-4e42-816c-1f66ea35ded1" isExpanded="false" absoluteBounds="3.75, 6.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/RichaERPDataContext/po_acc" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8c661ad6-b7e9-47c8-a730-c636f7314bae" absoluteBounds="3.765, 7.21, 1.9700000000000002, 26.017781575520832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="26af7950-4320-4f5b-9def-836145574ac0" isExpanded="false" absoluteBounds="6.75, 4.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/RichaERPDataContext/po_fab" />
+      <nestedChildShapes>
+        <elementListCompartment Id="829703e9-1c68-4f70-bbb4-a05363a1babb" absoluteBounds="6.7650000000000006, 5.21, 1.9700000000000002, 31.9791259765625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="09e6027c-6511-47ba-a9c6-fe655d703339" isExpanded="false" absoluteBounds="3.75, 1.5, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/STYLE_SIZE_DELIVERY" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ef91abc4-4ae5-4871-ae2d-e41a03c0ac26" absoluteBounds="3.7649999999999997, 1.96, 1.9700000000000002, 17.171915690104164" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a31fcf31-d9a8-41c1-87be-f5f7219ed71c" isExpanded="false" absoluteBounds="0.625, 5.625, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/PTY_MT" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3b0dd93c-20f1-4f49-bc09-987391ad886f" absoluteBounds="0.63999999999999968, 6.085, 1.9700000000000002, 21.979451497395832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0e746c6b-3880-4450-9065-d34d4d3b3eb4" isExpanded="false" absoluteBounds="9.25, 3.875, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/STYLE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e29e6346-4b8a-4760-a30e-6e957b9d118f" absoluteBounds="9.265, 4.335, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b900d037-3563-41f5-836a-cdc70d11cd8e" isExpanded="false" absoluteBounds="0.75, 1.5, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/OL_ProductionTracker" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0a84ceb9-3d7c-4d27-86e0-69ab33e3d563" absoluteBounds="0.76500000000000012, 1.96, 1.9700000000000002, 4.4800211588541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="383aadf2-bf76-4f00-98fd-d1273ec73fd8" isExpanded="false" absoluteBounds="9.25, 2.25, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/FABRIC" />
+      <nestedChildShapes>
+        <elementListCompartment Id="553ac3bd-ba10-4e1b-b422-b73edb4b21b0" absoluteBounds="9.265, 2.71, 1.9700000000000002, 6.2107340494791661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ceabdb1a-d7cf-472a-86b4-a150f427530c" isExpanded="false" absoluteBounds="9.25, 3.25, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/PRINT" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ee25ac69-310e-4724-9b1b-2da7db75aeb7" absoluteBounds="9.265, 3.71, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d85d7cf5-5d10-4ff3-825e-661b16eb326e" isExpanded="false" absoluteBounds="8.75, 4.75, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/COLOUR" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fb686977-6945-4b5f-98df-b09e7e619df2" absoluteBounds="8.765, 5.21, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1d1a60e5-ebf7-4a77-8b5d-7593cf14ef0a" isExpanded="false" absoluteBounds="9.125, 5.5, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/QUALITY" />
+      <nestedChildShapes>
+        <elementListCompartment Id="dd93beec-4a0c-4637-876b-63457461521e" absoluteBounds="9.14, 5.96, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ba1db923-dbc5-4952-b564-9a5f43e78410" isExpanded="false" absoluteBounds="0.625, 5.125, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Forwarder" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5a8e0e0a-7eef-4291-abc9-be07baa9fa51" absoluteBounds="0.63999999999999968, 5.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="88ca1376-65ec-436d-9f2c-b1288ba43e3f" isExpanded="false" absoluteBounds="6.125, 5.75, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/style_specsheet_Color" />
+      <nestedChildShapes>
+        <elementListCompartment Id="910c67a8-af2c-4576-90d5-6757283eb4bf" absoluteBounds="6.14, 6.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="43507196-828b-49e8-ab34-b83d8accf316" isExpanded="false" absoluteBounds="7.125, 3.5, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/lineNo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5b23f021-f305-4103-9e43-2b9c3d4125ff" absoluteBounds="7.14, 3.96, 1.9700000000000002, 4.672322591145833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="982aa5c1-9bb9-4300-a128-7829e9925748" isExpanded="false" absoluteBounds="7, 2, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Export_Order_Detail1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="748d9cbc-2dbe-4011-9b02-0351ace49cbb" absoluteBounds="7.015, 2.46, 1.9700000000000002, 13.902791341145832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1a3896e9-2b3f-4592-a445-98f77782a30c" isExpanded="false" absoluteBounds="6.375, 1.625, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/User" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bef06aa2-4ca8-4ae3-bb74-8e60c8b73f76" absoluteBounds="6.39, 2.085, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="807b7954-16ca-497e-9056-daf196bc4d69" isExpanded="false" absoluteBounds="3.75, 5.25, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Proforma_Invoice_Fab" />
+      <nestedChildShapes>
+        <elementListCompartment Id="aca96b7f-d1cb-42c0-b16c-7839f86290b2" absoluteBounds="3.7649999999999997, 5.71, 1.9700000000000002, 19.8641357421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="81a78133-a8e7-40bf-9547-291ef57634a5" isExpanded="false" absoluteBounds="9.25, 0.625, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/OL_StitchEntry" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5c0d2078-57c0-427e-85ed-086f20fb95c0" absoluteBounds="9.265, 1.085, 1.9700000000000002, 6.5953369140625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9d3e37d5-8e53-4342-aff6-894a40c1e4a0" isExpanded="false" absoluteBounds="7.25, 7, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/PREMISE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f6dcafcb-9a50-4939-ae2a-c2b8b7db0bd5" absoluteBounds="7.265, 7.46, 1.9700000000000002, 27.556193033854164" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="96a4d556-75ee-48f2-a813-c59d031a8963" isExpanded="false" absoluteBounds="0.625, 3.625, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Ol_FR_PlaningData" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5c3d39e3-f36b-46e2-b348-8d05debab52e" absoluteBounds="0.63999999999999968, 4.085, 1.9700000000000002, 4.8646240234375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="661bec13-2e4b-4192-add2-c3d4c69de856" isExpanded="false" absoluteBounds="0.625, 4.125, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/TblSampleBalData" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a23bf39e-1e5b-48b4-88d5-00c0bc7e5699" absoluteBounds="0.64000000000000012, 4.585, 1.9700000000000002, 6.403035481770833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0edd3550-7acc-47da-b0a0-a5bf61bdbdcd" isExpanded="false" absoluteBounds="4.625, 7.875, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/tblAppVersion" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5018ee4a-1884-4e39-bdb2-544fb93662e1" absoluteBounds="4.64, 8.335, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="66bea455-f92b-4ca0-8c6f-d42287b68217" isExpanded="false" absoluteBounds="3, 6, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Activity" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9586ab8a-1905-470d-b79a-94e8b66f5bb4" absoluteBounds="3.015, 6.46, 1.9700000000000002, 4.8646240234375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="df8698a7-cc58-42d8-ad08-638f543fa0a8" isExpanded="false" absoluteBounds="0.875, 2.125, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/USER_RIGHT" />
+      <nestedChildShapes>
+        <elementListCompartment Id="eebfa748-63e9-4f48-96c9-894f0625f87e" absoluteBounds="0.89000000000000012, 2.585, 1.9700000000000002, 21.0179443359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="95c5aa0e-fbc5-4809-be08-060dadb56d14" isExpanded="false" absoluteBounds="3.75, 4, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/ORDERWISE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="13d0e212-a3c5-4932-94dc-9bb41b5d07c4" absoluteBounds="3.7649999999999997, 4.46, 1.9700000000000002, 15.2489013671875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5794e231-c6d8-4f2b-97bd-d4cdcc6784bb" isExpanded="false" absoluteBounds="9.25, 1.375, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/EXPORT_ORDER" />
+      <nestedChildShapes>
+        <elementListCompartment Id="15f1558c-bd9b-4614-8395-9624a23e15e8" absoluteBounds="9.265, 1.835, 1.9700000000000002, 41.2095947265625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="87c60ae5-988e-4669-a78f-92be9e6f4027" isExpanded="false" absoluteBounds="0.625, 3.125, 2.75, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/RITREPORT_Status_ForDashBoard" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f16ed17f-5b7f-4172-854e-9297984379cf" absoluteBounds="0.64, 3.585, 2.7199999999999998, 18.902628580729164" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4e4d7482-cbc0-45da-a88f-0e6ebe1c7fd4" isExpanded="false" absoluteBounds="11.625, 1.375, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Bill_Type" />
+      <nestedChildShapes>
+        <elementListCompartment Id="83b1326e-772b-4648-bbea-de8212db24fa" absoluteBounds="11.64, 1.835, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b1f8f303-28b6-430c-8f93-c5d141f2c674" isExpanded="false" absoluteBounds="11.625, 0.625, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Bill_Type_Item" />
+      <nestedChildShapes>
+        <elementListCompartment Id="99698ad9-7d55-42d1-bc7a-1ba7d94b32ae" absoluteBounds="11.64, 1.085, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="269395ea-90dc-4f31-bb2b-c4e912169aac" isExpanded="false" absoluteBounds="3.75, 2, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Commercial_Invoice" />
+      <nestedChildShapes>
+        <elementListCompartment Id="292b2160-05d7-495e-bafb-aad409ea3a48" absoluteBounds="3.765, 2.46, 1.9700000000000002, 25.440877278645832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="724ad66f-f848-450d-9299-b5112b0657ca" isExpanded="false" absoluteBounds="3.75, 2.5, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Commercial_Invoice_Fab" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1fdd2d93-017a-4bf5-a055-755f6faed07b" absoluteBounds="3.7649999999999997, 2.96, 1.9700000000000002, 24.863972981770832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a0076cd3-49ea-4f05-86e7-879980082b96" isExpanded="false" absoluteBounds="3.75, 3, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/grn_acc" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f09767fe-1236-4834-a8b0-4d86a38fc598" absoluteBounds="3.7649999999999997, 3.46, 1.9700000000000002, 36.978963216145829" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="13ba4df0-4a17-4127-8ceb-93ae0926067d" isExpanded="false" absoluteBounds="3.75, 3.5, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/grn_fab" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8ddc475b-ac70-4b76-881b-0571f3ca487b" absoluteBounds="3.7649999999999997, 3.96, 1.9700000000000002, 43.5172119140625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4ffba110-448a-4293-839a-5eaf33f42a9c" isExpanded="false" absoluteBounds="11.625, 3.875, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/tblDeviceInfo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="54446bda-40ae-4144-b8a5-e9cf8c7e51ab" absoluteBounds="11.64, 4.335, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6b71cc65-4bdc-4288-b681-21013c329357" isExpanded="false" absoluteBounds="11.625, 2.25, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Receive_Bill" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c0d36c23-f031-43db-b9bb-88ea77fcff90" absoluteBounds="11.64, 2.71, 1.9700000000000002, 17.941121419270832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c072b429-b066-4707-ac56-41d4e10aa6cd" isExpanded="false" absoluteBounds="11.625, 3.25, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/Receive_Bill_AWB" />
+      <nestedChildShapes>
+        <elementListCompartment Id="178bf7de-b4b6-49d4-9d45-009bb9030622" absoluteBounds="11.64, 3.71, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a53ca83b-d339-4d72-bdba-1fededfc48d6" absoluteBounds="11.625, 4.75, 2, 1.3862939453125">
+      <DataClassMoniker Name="/RichaERPDataContext/ol_Fabric_Defect_Point" />
+      <nestedChildShapes>
+        <elementListCompartment Id="01972801-9d5d-4439-ad8c-5166382ba40f" absoluteBounds="11.64, 5.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="761a5592-c150-4321-9fd6-dbb9a8c59cbc" isExpanded="false" absoluteBounds="8.125, 7.875, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/TblProdBalData_Colour" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fb270f71-e71d-4437-b594-dce983f01947" absoluteBounds="8.14, 8.335, 1.9700000000000002, 6.403035481770833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a03d20e4-f622-4702-93f8-d6ffbf42f591" isExpanded="false" absoluteBounds="10, 6.625, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/bale_detail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="28f6c3c4-12b4-496b-b559-c932211355ff" absoluteBounds="10.015, 7.085, 1.9700000000000002, 8.1337483723958321" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a058311a-2fec-4839-b318-593bf72c1731" absoluteBounds="10.75, 8.875, 2, 6.3861311848958326">
+      <DataClassMoniker Name="/RichaERPDataContext/Ol_Defect_and_Solution_machine" />
+      <nestedChildShapes>
+        <elementListCompartment Id="df729dfc-01ca-4818-be99-ee0d2ed0486d" absoluteBounds="10.765, 9.335, 1.9700000000000002, 5.826131184895833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a39642a5-be13-401b-83d7-02399a01914d" isExpanded="false" absoluteBounds="3.75, 4.625, 2, 0.45">
+      <DataClassMoniker Name="/RichaERPDataContext/USER_RIGHT1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d617007f-241a-408b-b674-581d40768697" absoluteBounds="3.7649999999999997, 5.085, 1.9700000000000002, 21.402547200520832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

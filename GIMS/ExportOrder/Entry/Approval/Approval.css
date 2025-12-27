@@ -1,0 +1,66 @@
+﻿
+       .DropSelection
+       {
+          width:280px; font-family:Calibri; font-size:15px;
+       }
+       h1
+       {
+            font-family:Calibri; font-size:10px; font-weight:bold;
+       }
+    .align
+    {
+        font-family:Calibri; font-size:14px; padding-bottom:15px; float:left; font-weight:bold;
+    }
+   
+        .headerCss
+        {
+            font-size:11px; font-family:Calibri;font-weight:bold;  
+        }
+          .headerCssStr
+        {
+            font-size:11px; font-family:Calibri;padding-left:1px; 
+        }
+          .headerCssVal
+        {
+            font-size:11px; font-family:Calibri;float:right; padding-right:5px;
+    height: 8px;
+}
+           .Reason
+        {
+            font-size:11px; font-family:Calibri;text-align:center;  
+        }
+           .tab
+           {
+               font-size:11px; font-family:Calibri;font-weight:bold; 
+           }
+           .Button
+           {
+               font-size:13px; font-family:Calibri;float:right;font-weight:bold;
+           }
+           .Item
+           {
+               font-family:Calibri; font-size:8px; padding-left:1px;
+           }
+     .tt
+     {
+         display:normal;
+     }
+     .gridborder
+     {
+    border:solid;border-width:1px;border-color:#6297BC;  border-collapse:collapse
+     }
+     .remarks
+     {
+         font-size:10px!important; font-family:Calibri!important; width:100px!important;
+     }
+     .cssPager td
+        {
+           font-family:Calibri;
+            font-size: 14px;
+            padding-left: 4px;
+            padding-right: 4px;
+          color:green;
+          font-style:oblique
+        }
+
+    

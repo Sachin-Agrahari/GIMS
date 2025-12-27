@@ -1,0 +1,581 @@
+﻿
+<script src="~/Content/theme/plugins/daterangepicker/daterangepicker.js"></script>
+<style>
+    .inline-element {
+        display: inline-block;
+    }
+</style>
+<div class="row mb-3">
+    <div class="col-md-4 col-sm-12 col-xs-12">
+        @*<input type="text" class="form-control" id="txtAlterGraphDate">*@
+
+        <div class="input-group">
+            <input type="text" id="txtAlterGraphFromDate" class="form-control cssDate" placeholder="From Date" onchange="BindAlterRemark()" aria-label="From Date">
+            <span class="input-group-addon">To</span>
+            <input type="text" id="txtAlterGraphToDate" class="form-control cssDate" placeholder="To Date" onchange="BindAlterRemark()" aria-label="To Date">
+
+        </div>
+
+        @*<form>
+                <div class="input-group">
+                    <input id="txtAlterGraphFromDate" name="txtAlterGraphFromDate" class="cssDate form-control" type="text" value="" />
+                    <label class=" form-control">To</label>
+                    <input id="txtAlterGraphToDate" name="txtAlterGraphToDate" class="cssDate form-control" type="text" value="" />
+                </div>
+            </form>*@
+    </div>
+    <div class="col-md-2 col-sm-12 col-xs-12">
+        <div class="input-group">
+            @Html.DropDownList("LineNo", new List<SelectListItem>(), new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-12 col-xs-12">
+        <div class="input-group">
+            @Html.DropDownList("Style", new List<SelectListItem>(), new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-12 col-xs-12">
+        <div class="input-group">
+
+            <input type="button" class="btn btn-success" title="Next" id="btnStitchExport" value="Export" />
+
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-12 col-xs-12">
+        <div class="input-group">
+            <div id="dvLineDHU"></div>
+        </div>
+    </div>
+    @*<div class="col-md-2 col-sm-12 col-xs-12">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GraphDefactType" id="rdGraphDefacts" checked value="Defacts">
+                <label class="form-check-label" for="inlineRadio1">Defacts Wise</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GraphDefactType" id="rdGraphLine" value="Line">
+                <label class="form-check-label" for="inlineRadio2">Line Wise</label>
+            </div>
+        </div>
+        <div class="col-md-2 col-sm-12 col-xs-12">
+            <input type="text" id="txtAlterGraphFromDate" class="form-control" placeholder="Search" aria-label="Search">
+        </div>*@
+</div>
+<div class="row mb-3">
+    <div class="col-md-12 col-12" id="dv_LossGraph">
+        <canvas id="BarLossRevenue" style="z-index: 9999;" height="100"></canvas>
+        <ul id="bar_LossRevenue" class="contextMenu" style="display: none;"></ul>
+    </div>
+</div>
+
+<script src="~/Dashboard/assets/vendors/chartjs/Chart.js"></script>
+<script>
+    var valueDHU = [];
+    var ChartBarLossRevenue = new Chart(BarLossRevenue, {
+        type: 'bar',
+        data: {
+            labels: [],
+            datasets: [
+                {
+                    label: 'Bowser',
+                    data: [],
+                    backgroundColor: [],
+                    hoverBackgroundColor: "rgba(55, 160, 225, 0.7)",
+                    hoverBorderWidth: 2,
+                    hoverBorderColor: 'lightgrey'
+                }
+            ]
+        },
+        chart: {
+            type: 'bar',
+        },
+        options: {
+            responsive: true,
+            barRoundness: 1,
+            title: {
+                display: false,
+                text: "Chart.js - Bar Chart with Rounded Tops (drawRoundedTopRectangle Method)",
+                fontColor: "white"
+            },
+            legend: {
+                display: false,
+            },
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: true,
+                        //suggestedMax: 20,
+                        //padding: 10,
+                    },
+                    gridLines: {
+                        drawBorder: false,
+                    }
+                }],
+                xAxes: [{
+                    ticks: {
+                        beginAtZero: true
+                    },
+                    gridLines: {
+                        display: false,
+                        drawBorder: false
+                    }
+                }]
+            }, plugins: {
+                datalabels: {
+                    color: "white",
+                    labels: {
+                        title: { color: "white", font: { weight: "bold" } },
+                        value: { color: "green" }
+                    }
+                }
+            },
+            animation: {
+                onComplete: function () {
+                    var chartInstance = this.chart;
+                    var ctx = chartInstance.ctx;
+                    var scales = chartInstance.scales;
+                    var yScale = scales['y-axis-0'];
+                    console.log(chartInstance);
+                    var height = chartInstance.controller.boxes[0].bottom;
+                    ctx.textAlign = "center";
+                    //ctx.scaleFontColor = "#fff"
+                    //ctx.fillStyle = "#fff" ;
+              
+                    Chart.helpers.each(this.data.datasets.forEach(function (dataset, i) {
+                        var meta = chartInstance.controller.getDatasetMeta(i);
+                        Chart.helpers.each(meta.data.forEach(function (bar, index) {
+                            var Dval = valueDHU[index];
+                             
+                            ctx.fillText(valueDHU[index], bar._model.x, bar._model.y - 5);
+
+                            //var y =   height - ((height - bar._model.y) / 2) + 220;
+                           
+                            //ctx.fillText(Dval + "%", bar._model.x, y);//dataset.data[index] + 220
+
+                        }), this)
+                    }), this);
+
+                    //var chartInstanceMain = this;
+                    //var chartInstance = this.chart,
+                    //    ctx = chartInstance.ctx;
+                    //ctx.textAlign = 'center';
+                    //ctx.fillStyle = "rgba(0, 0, 0, 1)";
+                    //ctx.textBaseline = 'bottom';
+
+
+                    //// Loop through each data in the datasets
+                    //var meta = chartInstance.controller.getDatasetMeta(1);
+                    //meta.data.forEach(function (bar, index) { 
+                    //    ctx.fillText(valueDHU[index], bar._model.x, bar._model.y - 5);
+                    //});
+
+
+                    //var configOptions = this.chart.config.options;
+                    //if (configOptions.barValueDisplay) {
+                    //    var ctx = this.chart.chart.ctx;
+                    //    var scales = this.chart.scales;
+                    //    var datasets = this.chart.config.data.datasets;
+
+                    //    for (var i = 0; i < datasets.length; i++) {
+                    //        var meta = this.chart.getDatasetMeta(i);
+                    //        var elements = meta.data
+                    //        var yScale = scales['y-axis-0'];
+                    //        for (var j = 0; j < elements.length; j++) {
+                    //            var view = elements[j]._view;
+
+                    //            var text = valueDHU[j];
+                    //            var textWidth = ctx.measureText(text).width
+                    //            var x = view.x - textWidth / 2;
+                    //            var y = yScale.bottom - 30;
+                    //            ctx.save();
+                    //            ctx.fillStyle = "#fff";
+                    //            ctx.fillText(text, x, y);
+                    //            ctx.restore();
+                    //        }
+                    //    }
+                    //}
+                }
+            },
+            onClick: function (e) {
+                var FromDate = $('#txtAlterGraphFromDate').val();
+                var ToDate = $('#txtAlterGraphToDate').val();
+                var compcode = $("#ddlProdPremses").find("option:selected").val();
+                var LineNo = $("#LineNo").find("option:selected").val();
+                var StyleId = $("#Style").find("option:selected").val();
+
+                var activePointLabel = this.getElementsAtEvent(e)[0]._model.label;
+                activePointLabel = "/Stitch/GetStitchAlterReasonSummary?compcode=" + compcode + "&FromDate=" + FromDate + "&ToDate=" + ToDate + "&LineNo=" + LineNo + "&StyleId=" + StyleId + "&AlterReason=" + activePointLabel + "&Summary=1";
+
+               window.open(activePointLabel, 'popup_windko', 'width=500,height=300,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+
+
+                //var $dialog = $('<div></div>')
+                //    .html('<iframe style="border: 0px; " src="' +  activePointLabel  + '" width="100%" height="100%"></iframe>')
+                //    .dialog({
+                //        autoOpen: false,
+                //        position: { my: "center", at: "center top", },
+                //        modal: false,
+                //        height: 300,
+                //        width: '500px',
+
+                //        title: ""
+                //    });
+                //$dialog.prev(".ui-dialog-titlebar").css("background", "SkyBlue").css("padding-left", "15px").css("font-family", "Calibri");
+                //$dialog.dialog('open');
+
+            },
+            //hover: {
+            //    mode: 'label',
+            //},
+            //tooltips: {
+            //    enabled: true,
+            //    callbacks: {
+            //        label: function (tooltipItem, data) {
+            //            var label = data.labels[tooltipItem.index];
+            //            var val = data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index];
+            //            var row = tooltipItem.index;
+            //            Compcode,PlanDate,PlaningPer,PlanPCS,ProdQty,EFF,TotalDayCost,Revenue
+
+            //            var multistringText = [];
+            //             do some stuff
+            //            multistringText.push('Target Qty                     : ' + LostRevenueDate[row][3] + ' \n');
+            //            multistringText.push('Qty Produced               : ' + LostRevenueDate[row][4] + ' \n');
+            //            multistringText.push('Taregt Eff % by IE        : ' + LostRevenueDate[row][2] + ' \n');
+            //            multistringText.push('Act. Eff% on above      : ' + LostRevenueDate[row][5] + ' \n');
+            //            multistringText.push('Total Line Cost            : ' + LostRevenueDate[row][6] + ' \n');
+            //            multistringText.push('No of lines                    : ' + LostRevenueDate[row][8] + ' \n');
+            //            multistringText.push('Per line cost                 : ' + LostRevenueDate[row][9] + ' \n');
+            //            multistringText.push('Target per pcs cost     : ' + LostRevenueDate[row][10] + ' \n');
+            //            multistringText.push('Actual per pcs cost      : ' + LostRevenueDate[row][11] + ' \n');
+            //            multistringText.push('Lost Revenue               : ' + LostRevenueDate[row][7] + 'k \n');
+
+            //            return multistringText;
+            //        }
+            //    }
+            //},
+
+        }
+    });
+
+    function OpenDetailDHU(){
+        var FromDate = $('#txtAlterGraphFromDate').val();
+        var ToDate = $('#txtAlterGraphToDate').val();
+        var compcode = $("#ddlProdPremses").find("option:selected").val();
+        var LineNo = $("#LineNo").find("option:selected").val();
+        var StyleId = $("#Style").find("option:selected").val();
+
+        var URL = "/Stitch/GetStitchAlterReasonSummary?compcode=" + compcode + "&FromDate=" + FromDate + "&ToDate=" + ToDate + "&LineNo=" + LineNo + "&StyleId=" + StyleId + "&AlterReason=&Summary=0";
+
+        window.open(URL, 'popup_windko', 'width=500,height=300,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+
+    }
+
+    $(function () {
+
+        $('#txtAlterGraphFromDate').datepicker({
+            dateFormat: 'dd-M-yy',
+        }).datepicker("setDate", "0");
+
+        $('#txtAlterGraphToDate').datepicker({
+            dateFormat: 'dd-M-yy',
+        }).datepicker("setDate", "0");
+
+        //var start = new Date();
+        //start.setDate(start.getDate() - 7);
+        //var end = new Date();
+
+
+        //$('#txtAlterGraphDate').daterangepicker(
+        //    {
+        //        format: 'DD MMM YYYY',
+        //        startDate: moment(start),
+        //        endDate: moment(end),
+        //    },
+        //    function (start, end) {
+        //        $('#txtAlterGraphDate').val(start.format('DD MMM YYYY') + ' To ' + end.format('DD MMM YYYY'));
+        //        //$('#reservation span').html(start.format('DD MMM YYYY') + ' To ' + end.format('DD MMM YYYY'));
+        //       // GetData();
+
+        //        BindAlterRemark();
+        //    }
+        //);
+        BindLine();
+        BindStyle();
+        //$('#txtAlterGraphDate').val(($.datepicker.formatDate('dd M yy', start)) + ' To ' + ($.datepicker.formatDate('dd M yy', end)));
+        //$('#txtAlterGraphFromDate').change(function () {
+        //    BindAlterRemark();
+        //    //BindLine();
+        //    //BindStyle();
+        //})
+        //$('#txtAlterGraphToDate').change(function () {
+        //    BindAlterRemark();
+        //    //BindLine();
+        //    //BindStyle();
+        //})
+
+        $('#LineNo').change(function () {
+            BindStyle();
+            BindAlterRemark();
+            BindDHUDashboard();
+        })
+
+        $('#Style').change(function () {
+            BindAlterRemark();
+        })
+
+        $('#btnStitchExport').click(function () {
+            DownloadStitchDetail();
+        })
+
+        var BarLossRevenue = document.getElementById("BarLossRevenue").getContext("2d")
+
+        //if ($(window).width() < 700) {
+        //    BarLossRevenue.canvas.height = 300;
+        //}
+        //else {
+        //    BarLossRevenue.canvas.height = 100;
+        //}
+
+        $('input[name="GraphDefactType"]:checked').change(function () {
+            BindAlterRemark();
+        });
+
+
+        BindAlterRemark();
+    });
+
+    var LostRevenueDate = [];
+
+    async function fetchAlterData() {
+
+        var FromDate = $('#txtAlterGraphFromDate').val();
+        var ToDate = $('#txtAlterGraphToDate').val();
+        var GraphDefactType = $('input[name="GraphDefactType"]:checked').val();
+        var compcode = $("#ddlProdPremses").find("option:selected").val();
+        var LineNo = $("#LineNo").find("option:selected").val();
+        var StyleId = $("#Style").find("option:selected").val();
+
+        var result = await fetch("/Stitch/GetAlterReasonGraph?compcode=" + compcode + "&FromDate=" + FromDate + "&ToDate=" + ToDate
+            + "&GraphDefactType=" + GraphDefactType + "&LineNo=" + LineNo + "&StyleId=" + StyleId);
+
+        result = await result.json();
+
+        setgraph(result.aaData)
+    }
+
+    function BindAlterRemark() {
+
+        fetchAlterData();
+
+        @*var FromDate = $('#txtAlterGraphFromDate').val();
+        var ToDate = $('#txtAlterGraphToDate').val();
+        var GraphDefactType =  $('input[name="GraphDefactType"]:checked').val();
+
+        var LineNo = $("#LineNo").find("option:selected").val();
+        var StyleId = $("#Style").find("option:selected").val();
+
+           $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetAlterReasonGraph", "Stitch")',
+                dataType: 'json',
+                data: {
+                    compcode: $("#ddlProdPremses").find("option:selected").val()
+                    , FromDate: FromDate
+                    , ToDate: ToDate
+                    , GraphDefactType: GraphDefactType
+                    , LineNo: LineNo
+                    , StyleId: StyleId
+                },
+                async: false,
+               success: function (mems) {
+
+                   var sou = mems.aaData;
+
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+           });*@
+
+    }
+
+    function setgraph(sou) {
+
+        var region = [];
+        var valueAmount = [];
+        var valueAmount2 = [];
+        var Qty = 0;
+        var Name1 = "";
+        var Name2 = "";
+        var BackColour = [];
+        var j = 0;
+
+        LostRevenueDate = [];
+        for (var i in sou) {
+
+            region.push(sou[i].Defects);
+            valueAmount.push(Math.abs(sou[i].Times).toFixed(0));
+            valueDHU.push(Math.abs(sou[i].DHU));
+
+            BackColour.push("Blue");
+        }
+
+
+        ChartBarLossRevenue.data.labels = region;
+        ChartBarLossRevenue.data.datasets[0].label = "";
+        ChartBarLossRevenue.data.datasets[0].backgroundColor = BackColour;
+        ChartBarLossRevenue.data.datasets[0].data = valueAmount;// or you can iterate for multiple datasets
+
+        ChartBarLossRevenue.update();
+    }
+
+    function BindLine() {
+
+        var FromDate = $('#txtAlterGraphFromDate').val();
+        var ToDate = $('#txtAlterGraphToDate').val();
+        var CompCode = $("#ddlProdPremses").find("option:selected").val();
+
+        $("#LineNo").empty();
+        $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetLineNo", "Stitch")',
+                dataType: 'json',
+                data: {
+                    compcode: CompCode
+                    , FromDate: FromDate
+                    , ToDate: ToDate
+                },
+                async: false,
+                success: function (mems) {
+                    $("#LineNo").append('<option  value="">--Line--</option>');
+                    $.each(mems, function (i, member) {
+                        $("#LineNo").append('<option  value="'
+                            + member.Line_no + '">'
+                            + member.Line_no + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+    }
+
+     function DownloadStitchDetail() {
+
+        var FromDate = $('#txtAlterGraphFromDate').val();
+        var ToDate = $('#txtAlterGraphToDate').val();
+        var CompCode = $("#ddlProdPremses").find("option:selected").val();
+        var LineNo = $("#LineNo").find("option:selected").val();
+        var StyleId = $("#Style").find("option:selected").val();
+         if (StyleId != 0)
+             FromDate = "";
+         window.open("/Stitch/StitchDetailDownloadExcel?compcode=" + CompCode + "&FDate=" + FromDate + "&TDate=" + ToDate + "&LineNo=" + LineNo + "&StyleID=" + StyleId +"", "_blank");
+
+         @*$ajax({
+             cache: false,
+             url: '@Url.Action("StitchDetailDownloadExcel", "Stitch")',
+             data: {
+                 compcode: CompCode
+                 , FDate: FromDate
+                 , TDate: ToDate
+                 , LineNo: LineNo
+                 , StyleID: StyleId
+             },
+             success: function (data) {
+                 var response = JSON.parse(data);
+                 window.location = '/Report/Download?fileGuid=' + response.FileGuid
+                     + '&filename=' + response.FileName;
+             }
+         })*@
+
+
+        @*$.ajax({
+                type: 'POST',
+                url: '@Url.Action("StitchDetailDownloadExcel", "Stitch")',
+                dataType: 'json',
+                data: {
+                    compcode: CompCode
+                    , FDate: FromDate
+                    , TDate: ToDate
+                    , LineNo: LineNo
+                    , StyleID: StyleId
+                },
+                async: false,
+                success: function (mems) {
+
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });*@
+            return false;
+    }
+
+      function BindDHUDashboard() {
+          var LineNo = $("#LineNo").find("option:selected").text()
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetUnitDHU", "Stitch")',
+                dataType: 'json',
+                data: {
+                    CompCode: $("#ddlProdPremses").find("option:selected").val()
+                    , FromDate: $("#txtAlterGraphFromDate").val()
+                    , ToDate: $("#txtAlterGraphToDate").val()
+                    , LineNo: LineNo
+                },
+                async: false,
+                success: function (mems) {
+                    $('#dvLineDHU').html('');
+                    $.each(mems.aaData, function (i, member) {
+                        $('#dvLineDHU').html("<div  class='btn btn-block btn-default pull-right'>  <div class='row'> <div class='col-6'>" + LineNo + " DHU </div><div class='col-6' onclick='OpenDetailDHU()' >" + member.DHU.toFixed(2) + '% </div></div></div>');
+                   });
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+    }
+
+
+    function BindStyle() {
+
+        var FromDate = $('#txtAlterGraphFromDate').val();
+        var ToDate = $('#txtAlterGraphToDate').val();
+        var CompCode = $("#ddlProdPremses").find("option:selected").val();
+        var LineNo = $("#LineNo").find("option:selected").val();
+
+         $("#Style").empty();
+        $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetStyle", "Stitch")',
+                dataType: 'json',
+                data: {
+                    compcode: CompCode
+                    , FromDate: FromDate
+                    , ToDate: ToDate
+                    , LineNo: LineNo
+                },
+                async: false,
+                success: function (mems) {
+                    $("#Style").append('<option   value="0">--Style--</option>');
+                    $.each(mems, function (i, member) {
+                        $("#Style").append('<option   value="'
+                            + member.StyleId + '">'
+                            + member.StyleNo + ' </option>');
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+     }
+
+
+
+</script>

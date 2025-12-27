@@ -1,0 +1,230 @@
+﻿body {
+}
+
+.GridStyle {
+    width: 830px;
+    font-family: Calibri;
+    font-size: 7px;
+}
+
+.TdStyle {
+    width: 60px;
+}
+
+.TdStyleHead {
+    width: 60px;
+}
+
+.TdEDPNumber {
+    width: 100px;
+}
+
+.TdEDPNumberHead {
+    width: 100px;
+}
+
+.TdPONo {
+    width: 60px;
+}
+
+.TdPONoHead {
+    width: 60px;
+}
+
+.TdSizeType {
+    width: 110px;
+}
+
+.TdSizeTypeHead {
+    width: 110px;
+}
+
+.TdS {
+    width: 40px;
+}
+
+.TdSHead {
+    width: 40px;
+}
+
+.Pnl {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: none;
+}
+
+.Pnl_Show {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: normal;
+    width: 830px;
+}
+
+.TableMain {
+    width: 830px;
+}
+
+.Pnl {
+    display: none;
+}
+
+.text_value {
+    width: 25px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-right: 2px;
+    height: 15px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.none {
+    display: none;
+}
+
+
+
+.Label {
+    width: 30px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-right: 2px;
+}
+
+.labelTot {
+    width: 35px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-right: 2px;
+    font-weight: bold;
+}
+
+.LabelEdp {
+    width: 110px;
+    font-size: 13px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    font-weight: bold;
+}
+
+.Newcss {
+    font-family: Calibri;
+    font-size: 12px;
+    color: Black;
+    font-weight: bold;
+    background-color: gray;
+    width: 70px;
+    height: 30px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+}
+
+    .Newcss tr {
+        border: solid 1px black;
+    }
+
+.MasterTable_Office2007, .DetailTable_Office2007 {
+    border-collapse: separate !important;
+}
+
+.RadGrid_Office2007, .MasterTable_Office2007, .DetailTable_Office2007, .GroupPanel_Office2007 table, .GridEditForm_Office2007 table, .GridToolTip_Office2007 {
+    font: 11px tahoma,verdana,arial,sans-serif;
+}
+
+
+.Button {
+    font-family: Calibri;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+    background-color: gray;
+    width: 70px;
+    height: 30px;
+}
+
+
+
+
+
+.qsf-demo-canvas {
+}
+
+    .qsf-demo-canvas label {
+        padding-right: 10px;
+        width: 200px;
+        display: inline-block;
+        text-align: right;
+    }
+
+
+/** Columns */
+.rcbHeader ul,
+.rcbFooter ul,
+.rcbItem ul,
+.rcbHovered ul,
+.rcbDisabled ul {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: inline-block;
+    list-style-type: none;
+}
+
+.col1,
+.col2,
+.col3 {
+    margin: 0;
+    padding: 0 5px 0 0;
+    width: 30px;
+    line-height: 14px;
+    float: left;
+}
+
+
+/** Multiple rows and columns */
+.multipleRowsColumns .rcbItem,
+.multipleRowsColumns .rcbHovered {
+    float: left;
+    margin: 0 1px;
+    min-height: 13px;
+    overflow: hidden;
+    padding: 2px 19px 2px 6px;
+    width: 200px;
+}
+
+.Display {
+    display: none;
+}
+
+.show {
+    display: normal;
+    width: 30px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-right: 2px;
+}
+
+
+.RadGrid_MySkin {
+    border: 1px solid #688caf;
+    background: #fff;
+    color: #333;
+}
+#SizeBreakup{
+   width:905px;
+}

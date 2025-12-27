@@ -1,0 +1,202 @@
+﻿body {
+}
+
+.lblmanpower {
+    font-family: Calibri;
+    font-size: 11px;
+    font-weight: bold;
+    padding-left: 8px;
+}
+
+.ButtonNormal {
+    background: #3498db;
+    border-radius: 3px;
+    font-family: Arial;
+    color: #ffffff;
+    font-size: 12px;
+    padding: 2px 5px 2px 9px;
+    text-decoration: none;
+    width: 95px;
+    height: 31px;
+}
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #CCC;
+    width: 120px;
+    height: 18px;
+    height: 24px;
+}
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: none;
+        width: 120px;
+        margin: 0;
+        height: 24px;
+    }
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 99px;
+        padding: 0px;
+        font-size: 12px;
+        border: none;
+        height: 21px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+
+
+.tblFrezz {
+    table-layout: fixed;
+    width: 100%;
+    *margin-left: -100px; /*ie7*/
+    border-spacing: 0;
+}
+
+    .tblFrezz td, th {
+        vertical-align: top;
+        width: 70px;
+        border-bottom: solid 1px #DDEFEF;
+        border-left: solid 1px #DDEFEF;
+        border-right: solid 1px #DDEFEF;
+        font-family: Calibri;
+        font-size: 12px;
+        font-weight: bold;
+        padding: 3px;
+    }
+
+.hard_left {
+    position: absolute;
+    *position: relative; /*ie7*/
+    left: 0;
+    width: 100px;
+    background-color: #e4f5ef;
+    text-align: left;
+}
+
+.next_left {
+    position: absolute;
+    *position: relative; /*ie7*/
+    left: 100px;
+    width: 100px;
+    text-align: left;
+    background-color: #e4f5ef;
+}
+
+.Frezzouter {
+    position: relative;
+    overflow-y: scroll;
+    height: 430px;
+}
+
+.Frezzinner {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    width: 600px;
+    margin-left: 219px;
+}
+
+.frezztr {
+    background-color: #e4f5ef;
+}
+
+.tbldetails {
+    border-spacing: 0;
+}
+
+    .tbldetails tr td {
+        vertical-align: top;
+        border-bottom: solid 1px #DDEFEF;
+        border-left: solid 1px #DDEFEF;
+        border-right: solid 1px #DDEFEF;
+        font-family: Calibri;
+        font-size: 12px;
+        font-weight: bold;
+        padding: 3px;
+    }
+
+.txtmanpower {
+    width: 50px;
+    border: 1px solid #949f94;
+    text-align: right;
+}
+
+.hard_leftStyle {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.next_leftStyle {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.IEtxt {
+    border: 1px solid #949f94;
+    width: 50px;
+    text-align: right;
+}
+
+.Disabled {
+    border: none;
+    width: 50px;
+    text-align: right;
+    background-color:transparent;
+}
+
+label.custom-select {
+    position: relative;
+    display: inline-block;
+}
+
+.custom-select select {
+    border-style: solid;
+    height: 22px;
+    font-size: 13px;
+    padding-top: 0px;
+    border: 1px solid #a79f9f;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-select .txtUnit {
+    border-style: solid;
+    height: 22px;
+    font-size: 13px;
+    padding-top: 0px;
+    border: 1px solid #a79f9f;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-select:after {
+    content: "▼";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    font-size: 55%;
+    line-height: 23px;
+    padding: 0 5.5px;
+    background: #3498db;
+    color: white;
+    pointer-events: none;
+    -webkit-border-radius: 0 6px 6px 0;
+    -moz-border-radius: 0 6px 6px 0;
+    border-radius: 0 0px 0px 0;
+}
+
+.tableshadow {
+    box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -webkit-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -moz-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+    -o-box-shadow: inset 0px 0px 50px 0px #76D1EF,5px 5px 5px 1px #242424;
+}

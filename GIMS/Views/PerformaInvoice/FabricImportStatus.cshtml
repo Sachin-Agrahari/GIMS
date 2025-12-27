@@ -1,0 +1,594 @@
+﻿@*@model DataAccess.Proforma_Invoice_Fab*@
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>FabricImportStatus</title>
+
+    @Styles.Render("~/bundles/bootstrap5.3")
+    @Scripts.Render("~/bundles/JSbootstrap5.3")
+
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/bundles/select2")
+
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+    @Scripts.Render("~/bundles/select2js")
+    @Styles.Render("~/bundles/DataTable")
+    @Scripts.Render("~/bundles/JSDataTable")
+
+
+    <style>
+        .select2-results {
+            color: #141313 !important;
+        }
+
+        .select2 {
+            height: 38px;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 38px;
+        }
+
+        .modal-dialog {
+            max-width: 850px;
+            margin: 2rem auto;
+        }
+
+        table.dataTable thead th, table.dataTable thead td {
+            padding: 1px 5px;
+            /*padding: 8px 10px;*/
+        }
+
+        body {
+            font-size: 12px;
+        }
+
+        table.dataTable tfoot th, table.dataTable tfoot td {
+            padding: 1px 1px 1px 1px;
+            /*padding: 10px 18px 6px 18px;*/
+        }
+
+        @@media screen and (max-width: 700px) {
+            body {
+                font-size: 12px;
+            }
+
+            table.dataTable thead th, table.dataTable thead td {
+                padding: 1px 1px;
+                /*padding: 8px 10px;*/
+            }
+
+            table.dataTable tfoot th, table.dataTable tfoot td {
+                padding: 1px 1px 1px 1px;
+                /*padding: 10px 18px 6px 18px;*/
+            }
+        }
+    </style>
+</head>
+<body>
+    <script src="~/Content/notifire/notij.js"></script>
+    <link href="~/Content/notifire/noti.css" rel="stylesheet" />
+
+    <script type="text/javascript">
+
+
+        $(document).ready(function (e) {
+
+            jQuery.ajaxSetup({
+                async: false
+            });
+
+            var frm = $('#frmFabricImportStatus');
+
+            frm.on('submit', (function (e) {
+                e.preventDefault();
+
+                var proforma_Invoice_Fabs = new Array();
+                $("#tblFabricStatus tbody tr").each(function () {
+                    var row = $(this);
+                    var customer = {};
+                    customer.id = row.find("TD").eq(0).find("input").val();
+                    customer.Buyer_Style = row.find("TD").eq(4).find("input").val();
+                    customer.Buyer_Description = row.find("TD").eq(5).find("input").val();
+                    customer.PI_FM = row.find("TD").eq(12).find("input").val();
+                    customer.IMP_Qty = row.find("TD").eq(13).find("input").val();
+                    customer.ETD = row.find("TD").eq(14).find("input").val();
+
+                    customer.EntryNo = $("#EntryNo").val();
+                    customer.License_Status = $("#LicenseStatus").find("option:selected").val();
+                    customer.License_No = $("#LicenseNo").val();
+                    customer.CHA_Name = $("#CHAName").find("option:selected").val();
+                    customer.For_Name = $("#ForwarderNamer").find("option:selected").val();
+                    customer.Docs_Status = $("#DocsStatus").find("option:selected").val();
+                    customer.Final_Status = $("#FinalStatus").val();
+                    customer.Goods_In_House_Diary = $("#GoodsInHouseDiary").val();
+                    customer.Brown_File_No = $("#BrownFileNo").val();
+                    customer.Entry_Remarks = $("#Remarks").val();
+                    customer.Rolls = $("#Rolls").val();
+
+                    proforma_Invoice_Fabs.push(customer);
+                });
+
+                $.ajax({
+                    url: frm.attr('action'),
+                    type: frm.attr('method'),
+                    data: JSON.stringify(proforma_Invoice_Fabs),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (r) {
+                        if (r.responseText == "Save Successfully")
+                            $.sticky('<br/> Save Successfully ', { stickyClass: 'success' });
+                        else
+                            $.sticky(' <b>Error: <br/><b> ' + r.responseText + ' ', { stickyClass: 'error' });
+                    },
+                    error: function (r) {
+                        $.sticky(' <b>Error: <br/><b> ', { stickyClass: 'error' });
+                    }
+                });
+
+
+
+            }
+            ));
+        });
+    </script>
+
+    @using (Html.BeginForm("FabricImportStatus", "PerformaInvoice", null, FormMethod.Post, new { @id = "frmFabricImportStatus", @name = "frmFabricImportStatus" }))
+    {
+
+        @Html.AntiForgeryToken()
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12 col-xs-12">
+                    <div class="form-group row">
+                        <div class="col-md-6">
+                            <h3> Fabric Import Status</h3>
+
+                        </div>
+                        <div class="col-md-6">
+                            <div class="btn-group float-end" role="group" aria-label="Basic outlined example">
+
+                                @Html.ActionLink("New", "FabricImportStatus", "PerformaInvoice", new { @class = "btn btn-outline-primary" })
+
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#Open">
+                                    Open
+                                </button>
+
+                                <button type="submit" class="btn btn-outline-primary">Save</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-xs-12">
+                    <div class="form-group row">
+                        <div class="col-md-6">
+                            <label class="control-label" for="inputSuccess"> Vendor</label>
+                            @Html.DropDownList("Vendor", ViewBag.vendor as SelectList, new { @class = "form-control " })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="control-label" for="inputSuccess"> PI No.</label>
+                            @Html.DropDownList("PINo", new List<SelectListItem>(), new { @class = "form-control select2", @multiple = "multiple" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-xs-12">
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="control-label" for="inputSuccess"> Entry No.</label>
+                            @Html.TextBox("EntryNo", ViewBag.EntryNo as string, new { @class = "form-control", @disabled = true })
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label" for="inputSuccess"> License Status</label>
+                            @Html.DropDownList("LicenseStatus", ViewBag.LicenseStatusList as SelectList, " ", new { @class = "form-control" })
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label" for="inputSuccess"> License No.</label>
+                            @Html.TextBox("LicenseNo", null, new { @class = "form-control", @disabled = true })
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label" for="inputSuccess"> CHA Name</label>
+                            @Html.DropDownList("CHAName", ViewBag.Forwarders as SelectList, " ", new { @class = "form-control " })
+
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label" for="inputSuccess"> Forwarder Namer</label>
+                            @Html.DropDownList("ForwarderNamer", ViewBag.Forwarders as SelectList, " ", new { @class = "form-control " })
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label" for="inputSuccess"> Docs Status</label>
+                            @Html.DropDownList("DocsStatus", ViewBag.DocsStatus as SelectList, " ", new { @class = "form-control" })
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label" for="inputSuccess"> Final Status</label>
+                            @Html.TextBox("FinalStatus", null, new { @class = "form-control " })
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label" for="inputSuccess"> Goods In House Diary</label>
+                            @Html.TextBox("GoodsInHouseDiary", null, new { @class = "form-control " })
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label" for="inputSuccess"> Brown File No.</label>
+                            @Html.TextBox("BrownFileNo", null, new { @class = "form-control " })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="control-label" for="inputSuccess"> Remarks</label>
+                            @Html.TextBox("Remarks", null, new { @class = "form-control " })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="control-label" for="inputSuccess"> Rolls</label>
+                            @Html.TextBox("Rolls", null, new { @class = "form-control " })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-xs-12" style="height:150px;">
+                    <table id="tblFabricStatus" class="table  table-bordered nowrap cell-border ">
+                        <thead>
+                            <tr>
+                                <th style='text-align: right; vertical-align: top;'>
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    PI No#
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    PO No#
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Buyer<br /> <br /> Style
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Merchant<br /> <br />PD Merchant
+                                </th>
+
+
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Buyer Style
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Import Desc
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Fabric Desc
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Fabric
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Print
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Colour
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Quality
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    PI Quantity
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    PI FM
+                                </th>
+                                <th style='text-align: right; vertical-align: top;'>
+                                    Qty
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    ETD
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Mode
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    EX-Mill
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Delvterms
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Payterms
+                                </th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    }
+
+    <div class="modal fade" id="Open" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="width:1250px;">
+            <div class="modal-content">
+                @*<div class="modal-header">
+                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Search</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>*@
+                <div class="modal-body">
+                    <table id="tblFabricStatusSearch" class="table table-bordered nowrap cell-border ">
+                        <thead>
+                            <tr>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Entry No.
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Entry Date
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Vendor
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    PI No#
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    PO No#
+                                </th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script language="JavaScript">
+
+        $(function () {
+
+
+
+            $('.select2').select2({
+                dropdownAutoWidth: true
+            })
+            $("#Vendor").change(function () {
+                FillPiNo('');
+            })
+            $("#PINo").change(function () {
+                var PINo = $("#PINo").val().join(",");
+               PINo = PINo.replace(/#/g, "**")
+                $('#tblFabricStatus').DataTable().ajax.url("/PerformaInvoice/FabricImportStatusData?PINO=" + PINo).load();
+                $('.ETD').datepicker({
+                    dateFormat: 'dd-M-yy',
+                }).datepicker("setDate", "0");
+            })
+            $("#LicenseStatus").change(function () {
+                if ($(this).val() == "Received") {
+                    $("#LicenseNo").removeAttr("disabled");
+                }
+                else {
+                    $("#LicenseNo").attr("disabled", "disabled");
+                }
+            });
+            FillPiNo('');
+            GetData();
+            GetOpenData();
+            $('#tblFabricStatusSearch').DataTable().ajax.url("/PerformaInvoice/FabricImportStatusData?PINO=&Edit=1").load();
+
+            $('#tblFabricStatusSearch tbody').on('dblclick', 'tr', function () {
+                var data = $("#tblFabricStatusSearch").DataTable().row(this).data();
+
+
+                $('#Open').modal('toggle');
+
+
+                $('#tblFabricStatus').DataTable().ajax.url("/PerformaInvoice/FabricImportStatusData?PINO=&EntryNo=" + data.EntryNo).load();
+
+            });
+
+        });
+
+        function handlekeyup(id, className) {
+
+            $("." + className).val($("#" + id).val());
+        }
+
+        function FillPiNo(PINo) {
+            var Vendor = $('#Vendor').val();
+            $.ajax({
+                url: '/PerformaInvoice/FillPINo',
+                type: "GET",
+                dataType: "JSON",
+                data: { vendor: Vendor, PINo: PINo },
+                success: function (cities) {
+                    $("#PINo").html(""); // clear before appending new list
+                    $.each(cities, function (i, PINo) {
+                        $("#PINo").append(
+                            $('<option></option>').val(PINo.PINo).html(PINo.PINo));
+                    });
+                    // $('.select2').val(PINo).trigger('change');
+                }
+            });
+        }
+
+        function GetData(EntryNo) {
+            var PINo = $("#PINo").val().join(",");
+            var Url = "/PerformaInvoice/FabricImportStatusData?PINO=" + PINo;
+            if (EntryNo != "")
+                Url += "&EntryNo=" + EntryNo
+
+            var oTableRoleUser = "";
+            oTableRoleUser = $("#tblFabricStatus").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": Url,
+                "bPaginate": false,
+                "bFilter": false,
+                "scrollCollapse": true,
+                columnDefs: [
+                    { targets: [0], className: "hidden-xs text-right" },
+                    { targets: [8], className: "text-right" },
+                ],
+                columns: [
+
+
+                    { title: "", data: "PerformaID", visible: false },
+                    {
+                        title: "PINo", data: "PINo", render: function (data, type, row, meta) {
+                            if (row.EntryNo != null) {
+                                $("#EntryNo").val(row.EntryNo)
+                                $("#PINo").attr("disabled", "disabled")
+                                $("#Vendor").val(row.VendorID).find("option:selected");
+                            }
+                            $("#LicenseStatus").val(row.License_Status).find("option:selected");
+                            $("#LicenseNo").val(row.License_No)
+                            $("#CHAName").val(row.CHA_Name).find("option:selected");
+                            $("#ForwarderNamer").val(row.For_Name).find("option:selected");
+                            $("#DocsStatus").val(row.Docs_Status).find("option:selected");
+
+                            $("#FinalStatus").val(row.Final_Status)
+                            $("#GoodsInHouseDiary").val(row.Goods_In_House_Diary)
+                            $("#BrownFileNo").val(row.Brown_File_No)
+                            $("#Remarks").val(row.Entry_Remarks)
+                            $("#Rolls").val(row.Rolls)
+
+                            data = '<input id="txtPerformaID-' + meta.row + '" type="hidden" value="' + row.PerformaID + '"  >' + data;
+                            return data;
+                        }
+                    },
+                    { title: "PO_NO", data: "PO_NO" },
+
+                    {
+                        title: "Buyer<br/><br/> Style", render: function (data, type, row, meta) {
+
+                            data = row.Buyer + '<br/><br/>' + row.Style;
+                            return data;
+                        }
+                    },
+                    {
+                        title: "Merchant<br/><br/> PD Merchant",   render: function (data, type, row, meta) {
+                            var Link = 'handlekeyup(\'txtBuyer_Style-' + meta.row + '\',\'Style' + row.StyleID + '\')';
+                            data = row.Merchant + '<br/><br/>' + row.ProdMerchant;
+                            return data;
+                        }
+                    },
+
+                    {
+                        title: "Buyer Style", data: "Buyer_Style", render: function (data, type, row, meta) {
+                            var Link = 'handlekeyup(\'txtBuyer_Style-' + meta.row + '\',\'Style' + row.StyleID + '\')';
+                            data = '<input id="txtBuyer_Style-' + meta.row + '" onkeyup="' + Link + '" class="Style' + row.StyleID + '" style="width:100px;" value="' + data + '"  >';
+                            return data;
+                        }
+                    },
+                    {
+                        title: "Buyer Desc", data: "Buyer_Description", render: function (data, type, row, meta) {
+                            var Link = 'handlekeyup(\'txtBuyer_Description-' + meta.row + '\',\'Desc' + row.StyleID + '\')';
+                            data = '<input id="txtBuyer_Description-' + meta.row + '"  onkeyup="' + Link + '"  class="Desc' + row.StyleID + '" style="width:100px;" value="' + data + '"  >';
+                            return data;
+                        }
+                    },
+                    {
+                        title: "Fabric Desc",   render: function (data, type, row, meta) {
+                            data = row.Item_Desc + '<br/>' + row.Process + '<br/>' + row.Width + '<br/>' + row.Fin_Width + '<br/>' + row.GSM + '<br/>' + row.GSM_TO;
+                            return data;
+                        }
+                    },
+                    { title: "Fabric", data: "Fabric" },
+                    { title: "Print", data: "Print" },
+                    { title: "Colour", data: "Colour" },
+                    { title: "Quality", data: "Quality" },
+                    { title: "PI Qty", data: "PIQty" },
+                    {
+                        title: "PI FM", data: "PI_FM",  render: function (data, type, row, meta) {
+                            data = '<input id="txtPI_FM-' + meta.row + '"  style="width:100px;" value="' + data + '"  >';
+                            return data;
+                        }
+                    },
+                    {
+                        title: "IMP_Qty", data: "IMP_Qty", render: function (data, type, row, meta) {
+                            data = '<input id="txtQty-' + meta.row + '" style="width:60px;" value="' + data + '"  >';
+                            return data;
+                        }
+                    },
+                    {
+                        title: "ETD", data: "ETD", render: function (data, type, row, meta) {
+                            data = '<input id="txtETD-' + meta.row + '" style="width:100px;" class="ETD" value="' + data + '" >';
+                            return data;
+                        }
+                    },
+                    { title: "Mode", data: "mode" },
+                    {
+                        title: " EX-Mill",    render: function (data, type, row, meta) {
+                            data = row.pdel_Date + '<br/>' + row.pnudel_Date;
+                            return data;
+                        }
+                    },
+                    { title: "Delvterms", data: "delvterms" },
+                    { title: "Payterms", data: "Payterms" }
+
+                ],
+                scrollY: '40vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });
+
+
+        };
+
+        function GetOpenData() {
+
+
+            var oTableEntryData = "";
+            oTableEntryData = $("#tblFabricStatusSearch").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": "/PerformaInvoice/FabricImportStatusData?PINO=&Edit=1",
+                "bPaginate": false,
+                "bFilter": true,
+                "scrollCollapse": true,
+                columns: [
+                    { title: "Entry No", data: "EntryNo" },
+                    { title: "Entry date", data: 'EntryDt' },
+                    //, {
+                    //    data: 'Entry date',
+                    //    title: 'EntryDt',
+                    //    type: 'datetime',
+                    //    def: function () { return new Date(); },
+                    //    displayFormat: 'M/D/YYYY',
+                    //    wireFormat: 'YYYY-MM-DD',
+                    //    fieldInfo: 'US style m/d/y format',
+                    //    keyInput: false
+                    //},
+                    { title: "Vendor", data: "Vendor" },
+                    { title: "PINo", data: "PINo" },
+                    { title: "PO_NO", data: "PO_NO" }
+                ],
+                scrollY: '40vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });
+            $("#tblFabricStatusSearch").DataTable().columns.adjust().draw();
+
+        };
+
+    </script>
+</body>
+</html>

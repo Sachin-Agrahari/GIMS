@@ -1,0 +1,127 @@
+﻿
+@{
+    ViewBag.Title = "DefectList";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+
+<link rel="stylesheet"
+      href="~/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css" />
+<style type="text/css">
+
+    body {
+        position: relative;
+        background-color: #2c2c2cbb;
+    }
+
+    h1 {
+        text-align: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #ffffff;
+    }
+
+    .defectListContainer {
+        color: black;
+        height: 100%;
+        background-color: white;
+        width: auto;
+        display: flex;
+        align-items: center;
+        border: 2px solid #0284c7;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+        margin: 0.4rem !important;
+        border-radius: 7px;
+        padding: 0.7rem 0.5rem;
+        transition: background-color 0.3s ease;
+    }
+
+        .defectListContainer:hover {
+            background-color: #bae6fd;
+        }
+
+    .defectListItemContainer {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .backgroundOverlay {
+        position: absolute;
+        height: 100dvh;
+        width: 100dvw;
+        background-color: #ffffff00 !important;
+        backdrop-filter: blur(6px) !important;
+        z-index: 200;
+    }
+
+        .backgroundOverlay img {
+            height: 70dvh !important;
+        }
+
+    .previewImageOverlay {
+        position: absolute;
+        background-color: rgba(20, 20, 20, 0.733);
+        height: 100%;
+        width: 90%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.1rem;
+        color: white;
+        font-weight: 600;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        opacity: 0;
+        transition: opacity 0.1s ease;
+        cursor: zoom-in;
+    }
+
+    .imageContainer:hover .previewImageOverlay {
+        opacity: 1;
+    }
+
+    #defectListMainContainer {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        height: 100dvh !important;
+        width: 100dvw !important;
+        background-color: #ffffff00 !important;
+        backdrop-filter: blur(6px) !important;
+        z-index: 100;
+        margin: auto auto;
+    }
+
+    @@media (min-width: 420px) and (max-width: 768px) {
+        .defectListItemContainer {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .alterImage {
+            height: 10rem !important;
+        }
+
+        .backgroundOverlay img {
+            height: 10rem !important;
+        }
+    }
+
+    @@media screen and (max-width: 420px) {
+        .defectListItemContainer {
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        .alterImage {
+            height: 8rem !important;
+        }
+
+        .backgroundOverlay img {
+            height: 8rem !important;
+        }
+    }
+</style>
+<div id="defectListMainContainer"></div>
+ 
+<script type="module">
+    
+    import DefectList from "/Bundle_JS/Pages/DHU/DHU_Defect_List/DefectList.js";
+        DefectList('@ViewBag.CompCode', '@ViewBag.Line', '@ViewBag.FromDate', '@ViewBag.ToDate', '@ViewBag.TimeSlot', '@ViewBag.StyleID');
+</script>
+

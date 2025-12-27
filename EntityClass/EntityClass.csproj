@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{F0309E76-DB1E-4297-B6C8-56428D1A0A82}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EntityClass</RootNamespace>
+    <AssemblyName>EntityClass</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DataAccess, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DataAccess\bin\Release\DataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityClass, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DataAccess\bin\Release\EntityClass.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AllocatePagePremises.cs" />
+    <Compile Include="Budgeting.cs" />
+    <Compile Include="CutPlanRatio.cs" />
+    <Compile Include="En_BOM.cs" />
+    <Compile Include="En_Accessory.cs" />
+    <Compile Include="En_BuyerOrder.cs" />
+    <Compile Include="En_CuttingReport.cs" />
+    <Compile Include="En_Dashboard.cs" />
+    <Compile Include="En_IE.cs" />
+    <Compile Include="En_Issue.cs" />
+    <Compile Include="Ol_Colour.cs" />
+    <Compile Include="Ol_CutParts.cs" />
+    <Compile Include="Ol_Fabric.cs" />
+    <Compile Include="Ol_FabricWidth.cs" />
+    <Compile Include="ol_MachineDetails.cs" />
+    <Compile Include="Ol_Print.cs" />
+    <Compile Include="Ol_Quality.cs" />
+    <Compile Include="Ol_Size.cs" />
+    <Compile Include="ol_Stitch_Detail.cs" />
+    <Compile Include="ol_Style_links.cs" />
+    <Compile Include="Ol_Type.cs" />
+    <Compile Include="Ol_Unit.cs" />
+    <Compile Include="Production.cs" />
+    <Compile Include="tblFabric_4_point.cs" />
+    <Compile Include="tblGeneral.cs" />
+    <Compile Include="Procedure\Sp_PatternSummary_En.cs" />
+    <Compile Include="ProductionDashboard.cs" />
+    <Compile Include="ol_tblmainmenu.cs" />
+    <Compile Include="PendingActivity.cs" />
+    <Compile Include="PPCEntity.cs" />
+    <Compile Include="LoginEntity.cs" />
+    <Compile Include="merchandiseEntity.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PurchaseEntity.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="SessionManager.cs" />
+    <Compile Include="ol_tblStyleDocument.cs" />
+    <Compile Include="tblReq.cs" />
+    <Compile Include="tblStitchSetup.cs" />
+    <Compile Include="tblType.cs" />
+    <Compile Include="tblSize_MA.cs" />
+    <Compile Include="tbl_Style_Measurement.cs" />
+    <Compile Include="TandAentity.cs" />
+    <Compile Include="tblCadMarkerDetail.cs" />
+    <Compile Include="tblCadMarkerDocument.cs" />
+    <Compile Include="tblCadMarkerMaster.cs" />
+    <Compile Include="tblStitchEntry.cs" />
+    <Compile Include="tblSize.cs" />
+    <Compile Include="tblColour.cs" />
+    <Compile Include="tblCommanEntity.cs" />
+    <Compile Include="tblConsumptionSheet.cs" />
+    <Compile Include="tblConsumptionSheetData.cs" />
+    <Compile Include="tblExport_Order_Detail.cs" />
+    <Compile Include="tblFabric.cs" />
+    <Compile Include="tbllineNo.cs" />
+    <Compile Include="tblPlaning_FR.cs" />
+    <Compile Include="tblPremises.cs" />
+    <Compile Include="tblPrint.cs" />
+    <Compile Include="tblProductionTracker.cs" />
+    <Compile Include="tblPTY_MT.cs" />
+    <Compile Include="tblQuality.cs" />
+    <Compile Include="tblShpTrackDetail.cs" />
+    <Compile Include="tblStyleSpecsheet.cs" />
+    <Compile Include="tblStyle.cs" />
+    <Compile Include="tblStyle_fabric.cs" />
+    <Compile Include="ViewModel\Vw_OrderWise.cs" />
+    <Compile Include="ViewModel\Vw_BuyerOrder.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

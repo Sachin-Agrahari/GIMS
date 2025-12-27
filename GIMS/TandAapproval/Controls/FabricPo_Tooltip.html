@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <table border="1" cellspacing="0" cellpadding="3" bordercolor="#7e7e7e" style="font: normal 11px Arial, Helvetica, sans-serif; border-collapse: collapse;">
+        <tr>
+            <td style="background-color: #c0c0c0;">
+                <span style='text-align: left; font-weight: bold;'>Bo Qty</span>
+            </td>
+            <td style="background-color: #c0c0c0;"><span style='text-align: left; font-weight: bold;'>Avg.</span></td>
+            <td style="background-color: #c0c0c0;"><span style='text-align: left; font-weight: bold;'>Required</span></td>
+            <td style="background-color: #c0c0c0;"><span style='text-align: left; font-weight: bold;'>Extra</span></td>
+            <td style="background-color: #c0c0c0;"><span style='text-align: left; font-weight: bold;'>Extra Qty</span></td>
+            <td style="background-color: #c0c0c0;">
+                <span style='text-align: left; font-weight: bold;'>Total Req.</span>
+            </td>
+        </tr>
+        <tr>
+            <td align="right" valign="top" style="padding-right: 3px"><%# Eval("BO_Qty") %></td>
+            <td align="right" valign="top" style="padding-right: 3px"><%# Eval("Cutting_avg") %></td>
+            <td align="right" valign="top" style="padding-right: 3px"><%# Math.Round(Convert.ToDouble(Eval("BO_Qty"))  *  Convert.ToDouble(Eval("Cutting_avg")),0) %></td>
+            <td align="right" valign="top" style="padding-right: 3px"><%# Eval("Extra") %> </td>
+            <td align="right" valign="top" style="padding-right: 3px"><%# Math.Round(((Convert.ToDouble(Eval("BO_Qty"))  *  Convert.ToDouble(Eval("Cutting_avg"))) * Convert.ToDouble(Eval("Extra")))/100,0) %></td>
+            <td align="right" valign="top" style="padding-right: 3px"><%# (Math.Round(Convert.ToDouble(Eval("BO_Qty"))  *  Convert.ToDouble(Eval("Cutting_avg")),0)) +  Math.Round(((Convert.ToDouble(Eval("BO_Qty"))  *  Convert.ToDouble(Eval("Cutting_avg"))) * Convert.ToDouble(Eval("Extra")))/100,0) %></td>
+        </tr>
+    </table>
+</body>
+</html>

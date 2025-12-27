@@ -1,0 +1,727 @@
+﻿
+@{
+    Layout = null;
+}
+
+
+
+
+<div class="box box-warning">
+    <div class="card-header">
+        @*@using (Html.BeginForm("DailyProductionExportToExcel", "Production", FormMethod.Post))
+            {*@
+        <h3 class="card-heading p-1 pl-3" style="font-size: 1.5rem; padding-left: 15px; padding-right: 15px;">
+            <div style="float: right;">
+                <input id="lblToDate" name="lblToDate" type="text" style="width: 120px; border: none; text-decoration: underline; float: right;" value="28-May-2022" />
+                <label style="float: right;">To</label>
+                <input id="lblAttenDate" name="lblAttenDate" type="text" style="width: 120px; border: none; text-decoration: underline; float: right;" value="28-May-2022" />
+            </div>
+
+            <select id="ddlProcessType" style="width: 120px; float: left;">
+                <option value="All">All</option>
+                <option value="Pattern">Pattern</option>
+                <option value="Grading">Grading</option>
+                <option value="Cutting">Cutting</option>
+                <option value="Stitching">Stitching</option>
+                <option value="Embroidery">Embroidery</option>
+
+
+                @*<option value="S">Sample</option>
+            <option value="391">Cutting</option>
+            <option value="394">Stitching</option>
+            <option value="392">Embroidery</option>
+            <option value="1165">Grading</option>
+            <option value="1163">BUYER COMMENTS</option>*@
+
+            </select>
+
+            <select id="ddlReportType" style="width: 120px; float: left;padding-left:10px;">
+                <option value="Premises">Premises</option>
+                <option value="Merchant">Merchant</option>
+                <option value="Responsible">Responsible</option>
+                <option value="All">All</option>
+            </select>
+
+
+            <select id="ddlReportValue" style="width: 200px; float: left;padding-left:10px;" class="select2">
+                <option value=""></option>
+                <option value="GG225">GI225</option>
+                <option value="GG239">RC239</option>
+                <option value="GG193">RC193</option>
+                <option value="RC461/462">RC461/462</option>
+                <option value="GG236">GI236</option>
+            </select>
+
+
+        </h3>
+
+    </div>
+
+    <div class="box-body">
+        @Styles.Render("~/bundles/theme")
+        @Scripts.Render("~/bundles/bootstrap")
+        @Scripts.Render("~/bundles/jquery")
+
+        @Styles.Render("~/bundles/select2")
+
+        @Scripts.Render("~/bundles/select2js")
+
+        @Styles.Render("~/bundles/DataTable")
+        @Scripts.Render("~/bundles/JSDataTable")
+
+
+        <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+        <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+        <style>
+            .select2-results {
+                color: #141313 !important;
+            }
+
+            .select2-container .select2-selection--single {
+                box-sizing: border-box;
+                cursor: pointer;
+                display: block;
+                height: 34px;
+            }
+        </style>
+        <style>
+            #contextMenu {
+                position: absolute;
+                display: none;
+            }
+
+            .wrap {
+                width: 90%;
+                display: block;
+                margin: 0 auto;
+            }
+
+            table {
+                border: 1px solid rgba(221, 221, 221, 1);
+            }
+
+            tr:nth-child(even) {
+                background: #F5F5F5
+            }
+
+            tr {
+                position: relative;
+            }
+
+                tr:hover {
+                    background: #c9e8f7;
+                    position: relative;
+                }
+        </style>
+
+        <div class="form-group  has-success">
+
+            <table id="tblProductionReport" class="table  table-bordered nowrap cell-border ">
+                <thead>
+
+                    <tr>
+                        <th style='text-align: Left; vertical-align: top;'>
+                            Premises
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;'>
+                            Process
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;'>
+                            Pattern Master
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            On Roll
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Present
+                        </th>
+
+                        <th style='text-align: right; vertical-align: top;'>
+                            Previous Pending
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Pattern Requested
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Pattern Made
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Accepted Pending
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Not Accepted
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Hold
+                        </th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+
+                </tfoot>
+            </table>
+        </div><!-- /.box-body -->
+
+    </div><!-- /.box -->
+    <div class="header" style="padding-top: 15px;">
+
+    </div>
+
+    <input type="hidden" id="hdSelectedrow" />
+    <input type="hidden" id="hdSelectedrowType" />
+
+    <div id="contextMenu" class="dropdown clearfix">
+        <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu" style="display:block;position:static;margin-bottom:5px;">
+            <li>
+                <a tabindex="-1" href="javascript:void(0);" onclick="OpenMenu_evt(0)">View Detail Report</a>
+            </li>
+            <li class="divider"></li>
+            @if (ViewBag.UpdateResponsible)
+            {
+                <li>
+                    <a tabindex="-1" href="javascript:void(0);" onclick="OpenMenu_evt(2)">Change Responsible</a>
+                </li>
+                <li class="divider"></li>
+            }
+
+            @if (ViewBag.Delete)
+            {
+                <li>
+                    <a tabindex="-1" href="javascript:void(0);" onclick="OpenMenu_evt(1)">Delete Sample</a>
+                </li>
+            }
+
+
+        </ul>
+    </div>
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+            var $contextMenu = $("#contextMenu");
+
+
+        $("body").on("contextmenu", "#tblProductionReport tr .rightClick", function (e) {
+                //alert(e.target._DT_CellIndex.row);
+                $contextMenu.css({
+                    display: "block",
+                    left: e.pageX,
+                    top: e.pageY
+                });
+            $("#hdSelectedrowType").val(4);
+                $("#hdSelectedrow").val(e.target._DT_CellIndex.row);
+
+                debugger;
+                return false;
+        });
+        $("body").on("contextmenu", "#tblProductionReport tr .rightClickHold", function (e) {
+            //alert(e.target._DT_CellIndex.row);
+            $contextMenu.css({
+                display: "block",
+                left: e.pageX-100,
+                top: e.pageY
+            });
+            $("#hdSelectedrowType").val(5);
+            $("#hdSelectedrow").val(e.target._DT_CellIndex.row);
+
+            debugger;
+            return false;
+        });
+        $("body").on("contextmenu", "#tblProductionReport tr .rightClickAccepted", function (e) {
+            //alert(e.target._DT_CellIndex.row);
+            $contextMenu.css({
+                display: "block",
+                left: e.pageX,
+                top: e.pageY
+            });
+            $("#hdSelectedrowType").val(6);
+            $("#hdSelectedrow").val(e.target._DT_CellIndex.row);
+
+            debugger;
+            return false;
+        });
+
+        //$('.rightClick').click(function () {
+        //    $contextMenu.show();
+        //});
+            $('html').click(function () {
+                $contextMenu.hide();
+            });
+
+            $("#contextMenu li a").click(function (e) {
+                var f = $(this);
+
+              //  var celltext = e.target.text();
+               // var colvindex = e.target.parent().children().index(e.target);
+               // var colindex = $('table thead tr th:eq(' + colvindex + ')').data('column-index');
+
+               // alert(colindex);
+                debugger;
+            });
+
+            $('#ddlReportValue').select2({
+                dropdownAutoWidth: true
+            });
+
+            $('#ddlReportType').change(function () {
+                BindProcessType();
+                refreshReport();
+            });
+            $('#ddlProcessType').change(function () {
+
+                refreshReport();
+            });
+
+            $('#ddlReportValue').change(function () {
+
+                refreshReport();
+            });
+
+            $('#lblAttenDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            if ('@ViewBag.Date' != "")
+                $('#lblAttenDate').val('@ViewBag.Date');
+
+            $('#lblToDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            if ('@ViewBag.Date' != "")
+                $('#lblToDate').val('@ViewBag.Date');
+
+            @*$("#Process").val('@ViewBag.Process');
+
+            $("#btnExport").click(function () {
+                $("#tblProductionReport").DataTable().buttons(0, 0).trigger();
+            })*@
+
+            $('#lblAttenDate').change(function () {
+
+                refreshReport()
+
+        });
+
+        $('#lblToDate').change(function () {
+
+            refreshReport()
+
+        });
+            BindProcessType();
+            GetData();
+    });
+
+    function OpenWindow(Type, CompCode, ACt_Name, Mode, PatternMaster) {
+        var Date = $("#lblAttenDate").val();
+        var ToDate = $("#lblToDate").val();
+
+        var ProcessType = $('#ddlProcessType').find("option:selected").val();
+        var ReportType = $('#ddlReportType').find("option:selected").val();
+        var ReportValue = $('#ddlReportValue').find("option:selected").val();
+        var N_CompCode = "";
+
+        if (ProcessType != "All") {
+            ACt_Name = ProcessType;
+            N_CompCode = CompCode;
+        }
+
+
+        if (Mode > 0) {
+            window.open("/PatternRequest/PatternSummaryReportDetail?Type=" + Type + "&CompCode=" + N_CompCode + "&Date=" + Date + "&ToDate=" + ToDate + "&ReportType=" + ReportType + "&Act_Name=" + ACt_Name + "&ReportValue=" + ReportValue + "&Mode=" + Mode + "&PatternMaster=" + PatternMaster, "popUp", "height=" + screen.height + ",width=" + screen.width + ",left=10,top=10,,scrollbars=yes,menubar=no");
+        }
+        else if (ACt_Name.toUpperCase() == "PATTERN" && (Type == 4 || Type ==6) )
+            window.open("/PatternRequest/PatternSummaryPivotReport?Type=" + Type + "&CompCode=" + N_CompCode + "&Date=" + Date + "&ToDate=" + ToDate + "&Act_Name=" + ACt_Name + "&ReportType=" + ReportType + "&ReportValue=" + ReportValue + "&PatternMaster=" + PatternMaster, "popUp", "height=" + screen.height + ",width=" + screen.width +",left=10,top=10,,scrollbars=yes,menubar=no");//height=500,width=1200
+        else
+            window.open("/PatternRequest/PatternSummaryReportDetail?Type=" + Type + "&CompCode=" + N_CompCode + "&Date=" + Date + "&ToDate=" + ToDate + "&ReportType=" + ReportType + "&Act_Name=" + ACt_Name + "&ReportValue=" + ReportValue + "&PatternMaster=" + PatternMaster, "popUp", "height=" + screen.height + ",width=" + screen.width+",left=10,top=10,,scrollbars=yes,menubar=no");
+    }
+
+    function BindProcessType() {
+            var ReportType = $('#ddlReportType').find("option:selected").val();
+
+            $("#ddlReportValue").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetReportType", "PatternRequest")',
+                dataType: 'json',
+                data: {
+                    ReportType: ReportType
+                },
+                async: false,
+                success: function (mems) {
+
+                    $("#ddlReportValue").append('<option value="">All</option>');
+
+                    $.each(mems, function (i, member) {
+
+                        $("#ddlReportValue").append('<option     value="' + member.DataValue +  '">' + member.DataValue + '</option>');
+                    });
+
+                    //$('#ddlReportValue').val('0').trigger('change');
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+
+    function refreshReport() {
+        var tbl = $("#tblProductionReport");
+        tbl.DataTable().rows().remove().draw();
+        var AttenDate = $("#lblAttenDate").val();
+        var ToDate = $("#lblToDate").val();
+
+        var ProcessType = $('#ddlProcessType').find("option:selected").val();
+        var ReportType = $('#ddlReportType').find("option:selected").val();
+        var ReportValue = $('#ddlReportValue').find("option:selected").val();
+
+
+        tbl.DataTable().ajax.url("/PatternRequest/PatternSummaryReportData?Date=" + AttenDate + "&ToDate=" + ToDate + "&ActName=" + ProcessType + "&ReportType=" + ReportType + "&ReportValue=" + ReportValue).load();
+
+        //if (ProcessType == "All") {
+        //    tbl.DataTable().column(0).visible(false);
+        //    tbl.DataTable().column(1).visible(true);
+        //    tbl.DataTable().column(2).visible(true);
+        //    tbl.DataTable().column(3).visible(true);
+
+        //    tbl.DataTable().column(8).visible(true);
+        //}
+        //else if (ProcessType == "Pattern") {
+        //        tbl.DataTable().column(1).visible(false);
+        //        tbl.DataTable().column(0).visible(true);
+        //    tbl.DataTable().column(2).visible(true);
+        //    tbl.DataTable().column(3).visible(true);
+        //    tbl.DataTable().column(8).visible(true);
+        //}
+        //else {
+        //        tbl.DataTable().column(1).visible(false);
+        //        tbl.DataTable().column(0).visible(true);
+        //    tbl.DataTable().column(2).visible(false);
+        //    tbl.DataTable().column(3).visible(false);
+        //    tbl.DataTable().column(8).visible(false);
+        //}
+
+        if (ProcessType == "All") {
+            tbl.DataTable().column(0).visible(false);
+            tbl.DataTable().column(1).visible(true);
+            tbl.DataTable().column(2).visible(false);
+            tbl.DataTable().column(3).visible(true);
+            tbl.DataTable().column(4).visible(true);
+            tbl.DataTable().column(9).visible(true);
+        }
+        else if (ProcessType == "Pattern" && ReportType == "Premises" && ReportValue != "") {
+            tbl.DataTable().column(0).visible(false);
+            tbl.DataTable().column(1).visible(false);
+            tbl.DataTable().column(2).visible(true);
+            tbl.DataTable().column(3).visible(false);
+            tbl.DataTable().column(4).visible(false);
+            tbl.DataTable().column(9).visible(true);
+        }
+        else if (ProcessType == "Pattern") {
+            tbl.DataTable().column(0).visible(true);
+            tbl.DataTable().column(1).visible(false);
+            tbl.DataTable().column(2).visible(false);
+            tbl.DataTable().column(3).visible(true);
+            tbl.DataTable().column(4).visible(true);
+            tbl.DataTable().column(9).visible(true);
+        }
+        else {
+            tbl.DataTable().column(1).visible(false);
+            tbl.DataTable().column(2).visible(false);
+            tbl.DataTable().column(0).visible(true);
+            tbl.DataTable().column(3).visible(false);
+            tbl.DataTable().column(4).visible(false);
+            tbl.DataTable().column(9).visible(false);
+        }
+
+    }
+
+    function OpenMenu_evt(Type) {
+        var Selectedrow = $("#hdSelectedrow").val();
+        var SelectedrowType = $("#hdSelectedrowType").val();
+
+        var N_CompCode = $("#hd_N_CompCode-" + Selectedrow).val();
+        var ACt_Name = $("#hd_ACt_Name-" + Selectedrow).val();
+        var PatternMaster = $("#hd_PatternMaster-" + Selectedrow).val();
+        OpenWindow(SelectedrowType, N_CompCode, ACt_Name, Type, PatternMaster)
+    }
+
+    function GetData() {
+        var AttenDate = $("#lblAttenDate").val();
+        var ToDate = $("#lblToDate").val();
+        var ProcessType = $('#ddlProcessType').find("option:selected").val();
+        var ReportType = $("#ddlReportType").find("option:selected").val();// $('#ddlReportType').val();//.find("option:selected").val();
+        var ReportValue = $('#ddlReportValue').find("option:selected").val();//.find("option:selected").val();
+
+
+            var oTableRoleUser = "";
+            oTableRoleUser = $("#tblProductionReport").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": "/PatternRequest/PatternSummaryReportData?Date=" + AttenDate + "&ToDate=" + ToDate + "&ActName=" + ProcessType + "&ReportType=" + ReportType + "&ReportValue=" + ReportValue,
+                "bPaginate": false,
+                "dom": 'lBfrtip',
+                "bFilter": false,
+                "scrollCollapse": true,
+                buttons: [
+                    {
+                        extend: 'excel'
+                    },
+                    {
+                        extend: 'csv'
+                    },
+                ],
+                "buttons": [
+                    'excelHtml5'
+                ],
+                columnDefs: [
+                    { targets: [ 3, 4, 5, 6,7], className: "text-right" },
+                    { targets: [8], className: "text-right rightClickAccepted" },
+                    { targets: [9], className: "text-right rightClick" },
+                    { targets: [10], className: "text-right rightClickHold" }
+                ],
+                columns: [
+                    { title: "Premises", data: "N_CompCode" },
+                    { title: "Process", data: "ACt_Name" },
+                    { title: "Pattern Master", data: "PatternMaster" },
+                    { title: "On Roll", data: "NoOfEmp" },
+                    { title: "Present", data: "Present" },
+                    //{
+                    //    title: "Present / on Roll ", data: null
+                    //    , render: function (data, type, row, meta) {
+                    //        if (type === "display") {
+                    //            // data = '<a href="/stitch/GetStitchReport?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                    //            // data = '<a href="/PatternRequest/PatternSummaryReportDetail?Type=1&CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+
+                    //            data = row.Present + " / " + row.NoOfEmp ;
+
+                    //        }
+                    //        return data;
+                    //    }
+                    //},
+                    {
+                        title: "Previous Pending", data: "PrevPending"
+                        , render: function (data, type, row, meta) {
+                            var crtl = "";
+                             if (type === "display") {
+                                // data = '<a href="/stitch/GetStitchReport?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                // data = '<a href="/PatternRequest/PatternSummaryReportDetail?Type=1&CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                 crtl = " <input type='hidden' id='hd_N_CompCode-" + (meta.row) + "' value='" + row.N_CompCode + "' /> ";
+                                 crtl += " <input type='hidden' id='hd_ACt_Name-" + (meta.row) + "' value='" + row.ACt_Name + "' /> ";
+                                 crtl += " <input type='hidden' id='hd_PatternMaster-" + (meta.row) + "' value='" + row.PatternMaster + "' /> ";
+
+                                 crtl += "<a href='javascript:void(0);' onclick=\"OpenWindow(1,'" + row.N_CompCode + "','" + row.ACt_Name + "',0,'" + row.PatternMaster + "')\"   >" + data + "</a>";
+
+                             }
+                            return crtl;
+                         }
+                    }
+                    ,
+                    {
+                        title: "Requested", data: "TodayQty"
+                        , render: function (data, type, row, meta) {
+                            if (type === "display") {
+                                //data = '<a href="/PatternRequest/PatternSummaryReportDetail?Type=2&CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                data = "<a href='javascript:void(0);' onclick=\"OpenWindow(2,'" + row.N_CompCode + "','" + row.ACt_Name + "',0,'" + row.PatternMaster + "')\"   >" + data + "</a>";
+                            }
+                            return data;
+                        }
+                    }
+
+                    ,
+                    {
+                        title: "Made", data: "CompleteQty"
+                        , render: function (data, type, row, meta) {
+                            if (type === "display") {
+                               // data = '<a href="/PatternRequest/PatternSummaryReportDetail?Type=3&CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                data = "<a href='javascript:void(0);' onclick=\"OpenWindow(3,'" + row.N_CompCode + "','" + row.ACt_Name + "',0,'" + row.PatternMaster + "')\"   >" + data + "</a>";
+                            }
+                            return data;
+                        }
+                    },
+                    {
+                        title: "Accepted Pending", data: "Accepted"
+                        , render: function (data, type, row, meta) {
+                            if (type === "display") {
+                                //data = '<a href="/PatternRequest/PatternSummaryReportDetail?Type=4&CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                //data = '<a href="javascript:void(0);" onclick="OpenWindow(4, ' + row.CompCode + ',' + $("#lblAttenDate").val() + ')" >' + data + '</a>';
+                                data = "<a href='javascript:void(0);' onclick=\"OpenWindow(6,'" + row.N_CompCode + "','" + row.ACt_Name + "',0,'" + row.PatternMaster + "')\"   >" + data + "</a>";
+                            }
+                            return data;
+                        }
+                    },
+                    {
+                        title: "Not Accepted ", data: "PendingQty"
+                        , render: function (data, type, row, meta) {
+                            if (type === "display") {
+                                //data = '<a href="/PatternRequest/PatternSummaryReportDetail?Type=4&CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                //data = '<a href="javascript:void(0);" onclick="OpenWindow(4, ' + row.CompCode + ',' + $("#lblAttenDate").val() + ')" >' + data + '</a>';
+                                data = "<a href='javascript:void(0);' onclick=\"OpenWindow(4,'" + row.N_CompCode + "','" + row.ACt_Name + "',0,'" + row.PatternMaster + "')\"   >" + data + "</a>";
+                            }
+                            return data;
+                        }
+                    }
+                    ,
+                    {
+                        title: "Hold", data: "HoldQty"
+                        , render: function (data, type, row, meta) {
+                            if (type === "display") {
+                                //data = '<a href="/PatternRequest/PatternSummaryReportDetail?Type=5&CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                data = "<a href='javascript:void(0);' onclick=\"OpenWindow(5,'" + row.N_CompCode + "','" + row.ACt_Name + "',0,'" + row.PatternMaster + "')\"   >" + data + "</a>";
+                            }
+                            return data;
+                        }
+                    }
+
+
+                ],
+                //'rowCallback': function(row, data, index){
+                //    if (data.Achieve < 100) {
+                //        $(row).find('td:eq(3)').css('color', 'red');
+                //    }
+                //    if (data.Achieve >= 100) {
+                //        $(row).find('td:eq(3)').css('color', 'Green');
+                //    }
+                //},
+                //"aoColumns": [
+                //          {}, {}, {}, {}, { "visible": false }
+                //],
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api(), data;
+
+                    // converting to interger to find total
+                    var intVal = function (i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+                    var fri1 = api
+                           .column(3)
+                           .data()
+                           .reduce(function (a, b) {
+                               return intVal(a) + intVal(b);
+                           }, 0);
+
+                    var fri2 = api
+                        .column(4)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var friTotalPlan = api
+                        .column(5)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var friTargetPlan = api
+                        .column(6)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var friTotalProd = api
+                         .column(7)
+                         .data()
+                         .reduce(function (a, b) {
+                             return intVal(a) + intVal(b);
+                         }, 0);
+
+                    var friTotal6 = api
+                        .column(8)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+                    var friTotal7 = api
+                        .column(9)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Update footer by showing the total with the reference of the column index
+                    $(api.column(0).footer()).html('Total');
+                    $(api.column(3).footer()).html(fri1);
+                    $(api.column(4).footer()).html(fri2);
+                    $(api.column(5).footer()).html(friTotalPlan);
+                    $(api.column(6).footer()).html(friTargetPlan);
+                    $(api.column(7).footer()).html(friTotalProd);
+                  //  $(api.column(6).footer()).html(friTotal6);
+                    $(api.column(8).footer()).html("<a href='javascript:void(0);' onclick=\"OpenWindow(1,'')\"   >" + friTotal6 + "</a>");
+
+                    $(api.column(9).footer()).html(friTotal7);
+                },
+                scrollY: '50vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });
+
+                if (ProcessType == "All") {
+                    oTableRoleUser.DataTable().column(0).visible(false);
+                    oTableRoleUser.DataTable().column(1).visible(true);
+                    oTableRoleUser.DataTable().column(2).visible(false);
+                    oTableRoleUser.DataTable().column(3).visible(true);
+                    oTableRoleUser.DataTable().column(4).visible(true);
+                    oTableRoleUser.DataTable().column(9).visible(true);
+                }
+                else if (ProcessType == "Pattern" && ReportType == "Premises" && ReportValue != "") {
+                    oTableRoleUser.DataTable().column(0).visible(false);
+                    oTableRoleUser.DataTable().column(1).visible(false);
+                    oTableRoleUser.DataTable().column(2).visible(true);
+                    oTableRoleUser.DataTable().column(3).visible(false);
+                    oTableRoleUser.DataTable().column(4).visible(true);
+                    oTableRoleUser.DataTable().column(9).visible(true);
+                }
+                else if (ProcessType == "Pattern") {
+                    oTableRoleUser.DataTable().column(0).visible(true);
+                    oTableRoleUser.DataTable().column(1).visible(false);
+                    oTableRoleUser.DataTable().column(2).visible(false);
+                    oTableRoleUser.DataTable().column(3).visible(true);
+                    oTableRoleUser.DataTable().column(4).visible(true);
+                    oTableRoleUser.DataTable().column(9).visible(true);
+                }
+                else {
+                    oTableRoleUser.DataTable().column(1).visible(false);
+                    oTableRoleUser.DataTable().column(2).visible(false);
+                    oTableRoleUser.DataTable().column(0).visible(true);
+                    oTableRoleUser.DataTable().column(3).visible(false);
+                    oTableRoleUser.DataTable().column(4).visible(false);
+                    oTableRoleUser.DataTable().column(9).visible(false);
+                }
+
+        };
+
+
+</script>

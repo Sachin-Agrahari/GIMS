@@ -1,0 +1,311 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+
+@Styles.Render("~/bundles/bootstrap5.3")
+@Scripts.Render("~/bundles/JSbootstrap5.3")
+@Scripts.Render("~/bundles/jquery")
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-2">
+            <div class="mb-3">
+                <label style="font-weight:700">Mode</label>
+                <select onchange="handleMode()" class="form-control" id="ddlMode">
+                    <option value="Transfer">Transfer</option>
+                    <option value="Modify">Modify</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="mb-3">
+                <label style="font-weight:700">From Line</label>
+                <select onchange="handleFromLine()" class="form-control" id="ddlFromLine"></select>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="mb-3 toLineContainer">
+                <label style="font-weight:700">To Line</label>
+                <select class="form-control" id="ddlToLine"></select>
+            </div>
+        </div>
+        <div class="col-4"><button type="button" class="bg-info mt-3" id="submit-btn">Save</button></div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <table class="table " id="tbl_ProdData">
+                <thead>
+                    <tr>
+                        <th>
+
+                        </th>
+                        <th>
+                            Style
+                        </th>
+                        <th>
+                            Colour
+                        </th>
+                        <th>
+                            Print
+                        </th>
+                        <th>
+                            Descr
+                        </th>
+                        <th>
+                            Qty
+                        </th>
+                        <th>
+                            <label id="lblNewQty"></label>
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+<script type="text/javascript"
+        src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+<script src="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
+
+<script type="text/javascript">
+	let tbl_ProdData = document.querySelector("#tbl_ProdData tbody ")
+	let submitBtn = document.getElementById("submit-btn")
+	let selectedMode = {}
+    function handleMode() {
+        $('#ddlFromLine').val(0)
+		 selectedMode = $("#ddlMode").find("option:selected").val();
+        tbl_ProdData.innerHTML = ""
+        if (selectedMode == "Modify") {
+            $("#lblNewQty").text("New Qty")
+			$(".toLineContainer").addClass("d-none")
+		} else {
+            $("#lblNewQty").text("")
+			$(".toLineContainer").removeClass("d-none")
+
+		}
+
+		//selectedMode == "Modify" ? submitBtn.innerText = "Modify" : submitBtn.innerText = "Transfer"
+	}
+
+    function handleFromLine() {
+        tbl_ProdData.innerHTML = ""
+
+        fetch("/IE/GetProd_Style?compcode=@ViewBag.CompCode&Date=@ViewBag.Date&LineNo=" + $("#ddlFromLine").find("option:selected").text())
+        .then(res => res.json())
+            .then(data => {
+				let { aaData } = data
+				let newData = aaData.map(el => {
+					return {...el, inputBox: ""};
+				})
+				let selectedDataAccMode = selectedMode == "Modify" ? newData : aaData
+
+				selectedDataAccMode.forEach(fetchedData => {
+                    let tr = document.createElement("tr")
+                    let inputCheckBox = document.createElement("input")
+					inputCheckBox.setAttribute("name", "styleCheckBox")
+				    inputCheckBox.setAttribute("type", "checkbox")
+                    tr.appendChild(inputCheckBox)
+                    var Qty = 0;
+					Object.keys(fetchedData).forEach((el, i) => {
+						console.log(i, el)
+						if (i <= 4) {
+							let td = document.createElement("td")
+							td.innerText = fetchedData[el]
+							tr.appendChild(td)
+                        }
+                        if (i <= 4) {
+                            Qty = fetchedData[el];
+                        }
+						if (i >= 4 && i < Object.keys(fetchedData).length - 1) {
+                            let hiddenInputField = document.createElement("input")
+                            hiddenInputField.setAttribute("type", "hidden")
+                            hiddenInputField.setAttribute("id", `${el}`)
+                            hiddenInputField.value = `${fetchedData[el]}`
+                            tr.appendChild(hiddenInputField)
+
+						}
+						if (selectedMode =="Modify" && i == Object.keys(fetchedData).length - 1) {
+							let td = document.createElement("td")
+							let tdInputBox = document.createElement("input")
+                            tdInputBox.setAttribute("type", "text")
+                            tdInputBox.setAttribute("id", "Qty")
+                            tdInputBox.setAttribute("style", "width: 60px; text-align: right;")
+                            tdInputBox.value = `${Qty}`
+
+							tdInputBox.addEventListener("change", function (e) {
+								this.value  = e.target.value
+								let selectedTr = this.parentElement.parentElement
+								let selectedCheckbox = selectedTr.querySelector(`input[type='checkbox']`)
+                                selectedCheckbox.checked = true
+
+                                if (this.value < Qty) {
+                                    alert("Qty Can't less than Production Qty");
+                                    this.value = Qty
+                                }
+
+							})
+							td.appendChild(tdInputBox)
+							tr.appendChild(td)
+
+						}
+
+                    })
+
+                    tbl_ProdData.appendChild(tr)
+                })
+
+            })
+
+        fromLineId = $("#ddlFromLine").find("option:selected").val()
+
+    }
+
+
+	@*function handleModify() {
+		let checkedRow = document.querySelectorAll(`tr input[type='checkbox']:checked`)
+		let fromLineId = $("#ddlFromLine").find("option:selected").val()
+		let multipleSelectedArr = []
+		checkedRow.forEach(selectedRows => {
+		let selectedValues = {}
+			let selectedTr = selectedRows.parentElement
+			let hiddenValueFields = selectedTr.querySelectorAll(`input[type='hidden']`)
+			let modifiedInputField = selectedTr.querySelector(`td input[type='text']`)
+
+			console.log(modifiedInputField)
+			selectedValues.modifiedQty = modifiedInputField.value
+			hiddenValueFields.forEach(el => {
+				selectedValues[el.id] = el.value
+			})
+			multipleSelectedArr.push(selectedValues)
+		})
+
+
+		if (fromLineId == "") {
+			alert("Select From Line")
+			return
+		}
+
+		var CompCode = '@ViewBag.CompCode'
+		var Date = '@ViewBag.Date'
+
+		fetch("/IE/Prod_TransferData",
+			{
+				method: "POST",
+				headers: {
+					'Accept': 'application/json',
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify({ objStitch: multipleSelectedArr, FromLineId: fromLineId, CompCode: CompCode, Date: Date })
+			}).then(function (res) { console.log(res.json()), handleFromLine() })
+
+	}*@
+
+
+	function handleTransfer() {
+
+        let toLineNo = $("#ddlToLine").find("option:selected").text()
+        let toLine = $("#ddlToLine").find("option:selected").val()
+        let fromLineId = $("#ddlFromLine").find("option:selected").val()
+        let checkedRow = document.querySelectorAll("tr input[type='checkbox']:checked")
+
+        let multipleSelectedArr = []
+
+
+        submitBtn.style.display = 'none';
+
+
+        if (checkedRow.length  === 0) {
+            alert("Select Style For Transfer Data")
+        }
+
+        if (fromLineId == "" ) {
+            alert("Select From Line")
+            return
+        }
+
+        if (toLine == "" && selectedMode !== "Modify") {
+            alert("Select TO Line")
+            return
+        }
+
+        if (fromLineId == toLine) {
+            alert("From Line and To Line Can't be Same")
+            return
+        }
+
+        checkedRow.forEach(selectedRows => {
+            let selectedValues = {}
+            let selectedTr = selectedRows.parentElement
+            let descCell = selectedRows.parentElement.querySelectorAll("td")
+            selectedValues.Descr = descCell[3].innerText
+            let hiddenValueFields = selectedTr.querySelectorAll(`input[type='hidden']`)
+            if (selectedMode == "Modify") {
+                let modifiedInputField = selectedTr.querySelector(`td input[type='text']`)
+                selectedValues.Qty = modifiedInputField.value
+                hiddenValueFields.forEach(el => {
+                    selectedValues[el.id] = el.value
+                })
+            } else {
+                selectedValues.Line = toLine
+                selectedValues.Line_no = toLineNo
+                hiddenValueFields.forEach(el => selectedValues[el.id] = el.value)
+            }
+            multipleSelectedArr.push(selectedValues)
+        })
+
+        console.log(multipleSelectedArr)
+
+        var CompCode = '@ViewBag.CompCode'
+        var Date =  '@ViewBag.Date'
+        fetch("/IE/Prod_TransferData",
+            {
+                method: "POST",
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ objStitch: multipleSelectedArr, FromLineId: fromLineId, CompCode: CompCode, Date: Date, Mode: selectedMode })
+            }).then(function (res) {
+                res.json().then(parsedValue => {                   
+                    alert(parsedValue.responseText);
+                    submitBtn.style.display = 'block';
+                })
+                , handleFromLine()
+            })
+
+    }
+
+
+	submitBtn.addEventListener("click", function () {
+			handleTransfer()
+	})
+
+</script>
+<script type="module">
+    import { GetStitchLine }  from "/Bundle_JS/GlobalApi/DHU_API/ALLDHUAPI.js"
+    import { GetPremiseLines} from "/Bundle_JS/GlobalApi/PREMISE_LINE_API/Get_Premise_Lines.js"
+
+    GetStitchLine('@ViewBag.CompCode', '@ViewBag.Date' ).then(res => {
+        $("#ddlFromLine").empty()
+        $("#ddlFromLine").append("<option value='' ></option>")
+        res.forEach((el) => {
+            $("#ddlFromLine").append("<option value=" + el.Line + " >" + el.Line_no + "</option>")
+        })
+    });
+
+    GetPremiseLines('@ViewBag.CompCode').then(res => {
+        $("#ddlToLine").empty()
+        $("#ddlToLine").append("<option value='' ></option>")
+        res.forEach((el) => {
+            $("#ddlToLine").append("<option value=" + el.id + " >" + el.lineNo + "</option>")
+        })
+    });
+
+
+
+
+</script>

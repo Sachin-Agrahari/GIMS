@@ -1,0 +1,12 @@
+﻿@{
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    // Layout = "~/LoginNew.aspx";
+
+    if (Request.RawUrl.ToString().Length < 2){
+        Response.Redirect("~/LoginNew.aspx");
+    }
+    else { 
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+
+}

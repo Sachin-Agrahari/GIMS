@@ -1,0 +1,45 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <input type="button" class="btn btn-primary float-end"  id="btnSave" value="Send Mail" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            @Html.Raw(ViewBag.StockHtml)
+        </div>
+    </div>
+</div>
+<script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".chkselect").change(function () {
+            var checkedVals = $('.chkselect:checkbox:checked').map(function () {
+                return this.value;
+            }).get();
+
+            if (checkedVals.length == 0) {
+                $("#btnSave").val("No Mail");
+            }
+            else {
+                $("#btnSave").val("Send Mail");
+            }
+
+           // alert(checkedVals.join(","));
+        });
+
+        $("#btnSave").click(function () {
+
+        });
+
+    })
+
+
+</script>

@@ -1,0 +1,450 @@
+﻿body {
+}
+
+.Stylemultiselect {
+    width: 183px;
+    height: 200px;
+    /*overflow: auto;*/
+    border-radius: 0px;
+    border: 1px solid #6bbad7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 0px #6bbad7;
+    background-color: white;
+    position: absolute;
+    margin-top: -3px;
+    /*z-index:1;*/
+}
+/*TextBoxWithSelect Tag*/
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: solid grey 1px;
+    width: 120px;
+    height: 18px;
+    height: 28px;
+}
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: none;
+        width: 120px;
+        margin: 0;
+        height: 26px;
+    }
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100px;
+        padding: 1px;
+        font-size: 12px;
+        border: none;
+        height: 23px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+/*Menu Bar*/
+
+h2, p {
+    text-align: left;
+    color: #444;
+    text-shadow: 0 1px 0 #fff;
+}
+
+a {
+    color: #2A679F;
+}
+
+/* You don't need the above styles, they are demo-specific ----------- */
+
+#menu, #menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#menu {
+    width: 100%;
+    /*border: 1px solid #222;*/
+    background-color: #7AAFDA;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+}
+
+    #menu:before,
+    #menu:after {
+        content: "";
+        display: table;
+    }
+
+    #menu:after {
+        clear: both;
+    }
+
+#menu {
+    zoom: 1;
+}
+
+    #menu li {
+        float: left;
+        position: relative;
+        height: 25px;
+    }
+
+    #menu a {
+        float: left;
+        padding: 6px 24px;
+        color: white;
+        text-transform: uppercase;
+        font: bold 11px Arial,Helvetica;
+        text-decoration: none;
+        text-shadow: 0px 1px 0px #000;
+    }
+
+}
+
+#menu li:hover > a {
+    /*color: #fafafa;*/
+}
+
+#menu li a:hover { /* IE6 only */
+    color: #fafafa;
+}
+
+#menu ul {
+    margin: 20px 0 0 0;
+    _margin: 0; /*IE6 only*/
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 28px;
+    left: 0;
+    z-index: 1;
+    background: #7AAFDA;
+    background: -moz-linear-gradient(#7AAFDA, #7AAFDA);
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#7AAFDA), to(#7AAFDA));
+    background: -webkit-linear-gradient(#7AAFDA, #7AAFDA);
+    background: -o-linear-gradient(#7AAFDA, #7AAFDA);
+    background: -ms-linear-gradient(#7AAFDA, #7AAFDA);
+    background: linear-gradient(#7AAFDA, #7AAFDA);
+    -moz-box-shadow: 0 -1px rgba(255,255,255,.3);
+    -webkit-box-shadow: 0 -1px 0 rgba(255,255,255,.3);
+    box-shadow: 0 -1px 0 rgba(255,255,255,.3);
+    -moz-border-radius: 3px;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-transition: all .2s ease-in-out;
+    -moz-transition: all .2s ease-in-out;
+    -ms-transition: all .2s ease-in-out;
+    -o-transition: all .2s ease-in-out;
+    transition: all .2s ease-in-out;
+}
+
+#menu li:hover > ul {
+    opacity: 1;
+    visibility: visible;
+    margin: 0;
+}
+
+#menu ul ul {
+    top: 0;
+    left: 183px;
+    margin: 0 0 0 20px;
+    _margin: 0; /*IE6 only*/
+    -moz-box-shadow: -1px 0 0 rgba(255,255,255,.3);
+    -webkit-box-shadow: -1px 0 0 rgba(255,255,255,.3);
+    box-shadow: -1px 0 0 rgba(255,255,255,.3);
+}
+
+#menu ul li {
+    float: none;
+    display: block;
+    border: 0;
+    _line-height: 0; /*IE6 only*/
+    -moz-box-shadow: 0 1px 0 #7AAFDA, 0 2px 0 #7AAFDA;
+    -webkit-box-shadow: 0 1px 0 #7AAFDA, 0 2px 0 #7AAFDA;
+    box-shadow: 0 1px 0 #7AAFDA, 0 2px 0 #7AAFDA;
+    width: 180px;
+}
+
+    #menu ul li:last-child {
+        -moz-box-shadow: none;
+        -webkit-box-shadow: none;
+        box-shadow: none;
+    }
+
+#menu ul a {
+    padding: 6px;
+    width: 178px;
+    display: block;
+    white-space: nowrap;
+    float: none;
+    text-transform: none;
+    text-align:left;
+}
+
+    #menu ul a:hover {
+        background-color: #0186ba;
+        background-image: -moz-linear-gradient(#04acec, #0186ba);
+        background-image: -webkit-gradient(linear, left top, left bottom, from(#04acec), to(#0186ba));
+        background-image: -webkit-linear-gradient(#04acec, #0186ba);
+        background-image: -o-linear-gradient(#04acec, #0186ba);
+        background-image: -ms-linear-gradient(#04acec, #0186ba);
+        background-image: linear-gradient(#04acec, #0186ba);
+    }
+
+#menu ul li:first-child > a {
+    -moz-border-radius: 3px 3px 0 0;
+    -webkit-border-radius: 3px 3px 0 0;
+    border-radius: 3px 3px 0 0;
+}
+
+    #menu ul li:first-child > a:after {
+        content: '';
+        position: absolute;
+        left: 40px;
+        top: -6px;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 6px solid #444;
+    }
+
+#menu ul ul li:first-child a:after {
+    left: -6px;
+    top: 50%;
+    margin-top: -6px;
+    border-left: 0;
+    border-bottom: 6px solid transparent;
+    border-top: 6px solid transparent;
+    border-right: 6px solid #3b3b3b;
+}
+
+#menu ul li:first-child a:hover:after {
+    border-bottom-color: #04acec;
+}
+
+#menu ul ul li:first-child a:hover:after {
+    border-right-color: #0299d3;
+    border-bottom-color: transparent;
+}
+
+#menu ul li:last-child > a {
+    -moz-border-radius: 0 0 3px 3px;
+    -webkit-border-radius: 0 0 3px 3px;
+    border-radius: 0 0 3px 3px;
+}
+
+/* Mobile */
+#menu-trigger {
+    display: none;
+}
+
+@media screen and (max-width: 600px) {
+
+    /* nav-wrap */
+    #menu-wrap {
+        position: relative;
+    }
+
+        #menu-wrap * {
+            -moz-box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+    /* menu icon */
+    #menu-trigger {
+        display: block; /* show menu icon */
+        height: 40px;
+        line-height: 40px;
+        cursor: pointer;
+        padding: 0 0 0 35px;
+        border: 1px solid #222;
+        color: #fafafa;
+        font-weight: bold;
+        background-color: #111;
+        -moz-border-radius: 6px;
+        -webkit-border-radius: 6px;
+        border-radius: 6px;
+        -moz-box-shadow: 0 1px 1px #777, 0 1px 0 #666 inset;
+        -webkit-box-shadow: 0 1px 1px #777, 0 1px 0 #666 inset;
+        box-shadow: 0 1px 1px #777, 0 1px 0 #666 inset;
+    }
+
+    /* main nav */
+    #menu {
+        margin: 0;
+        padding: 10px;
+        position: absolute;
+        top: 40px;
+        width: 100%;
+        z-index: 1;
+        background-color: #444;
+        display: none;
+        -moz-box-shadow: none;
+        -webkit-box-shadow: none;
+        box-shadow: none;
+    }
+
+        #menu:after {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: -8px;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid #444;
+        }
+
+        #menu ul {
+            position: static;
+            visibility: visible;
+            opacity: 1;
+            margin: 0;
+            background: none;
+            -moz-box-shadow: none;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+
+            #menu ul ul {
+                margin: 0 0 0 0px !important;
+                -moz-box-shadow: none;
+                -webkit-box-shadow: none;
+                box-shadow: none;
+                left: 183px;
+            }
+
+        #menu li {
+            position: static;
+            display: block;
+            float: none;
+            border: 0;
+            margin: 5px;
+            -moz-box-shadow: none;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+
+        #menu ul li {
+            margin-left: 20px;
+            -moz-box-shadow: none;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+
+        #menu a {
+            display: block;
+            float: none;
+            padding: 0;
+            color: #999;
+        }
+
+            #menu a:hover {
+                color: #fafafa;
+            }
+
+        #menu ul a {
+            padding: 0;
+            width: auto;
+        }
+
+            #menu ul a:hover {
+                background: none;
+            }
+
+        #menu ul li:first-child a:after,
+        #menu ul ul li:first-child a:after {
+            border: 0;
+        }
+}
+
+@media screen and (min-width: 600px) {
+    #menu {
+        display: block !important;
+    }
+}
+
+/* iPad */
+.no-transition {
+    -webkit-transition: none;
+    -moz-transition: none;
+    -ms-transition: none;
+    -o-transition: none;
+    transition: none;
+    opacity: 1;
+    visibility: visible;
+    display: none;
+}
+
+#menu li:hover > .no-transition {
+    display: block;
+}
+
+li {
+    float: left;
+}
+
+    li a {
+        display: inline-block;
+        color: white;
+        text-align: left;
+        padding: 14px 16px;
+        text-decoration: none;
+    }
+
+        li a:hover {
+            background-color: #111;
+        }
+
+.CssPremises {
+    padding-left: 6PX;
+    vertical-align: top;
+}
+
+.CssBuyer {
+    padding-left: 0PX;
+    vertical-align: top;
+}
+
+.pollSlider {
+    position: fixed;
+    height: 25%;
+    /*background:#DFEFFC;*/
+    background-color: whitesmoke;
+    width: 290px;
+    right: -13px;
+    margin-right: -276px;
+    margin-top: -39px;
+    border: 1px solid #765942;
+    border-radius: 5px;
+}
+
+#pollSlider-button {
+    border: 1px solid #765942;
+    border-radius: 4px;
+    position: fixed;
+    width: 40px;
+    height: 50px;
+    right: 0px;
+    color: white;
+    background: #7AAFDA;
+    top: 210px;
+    height: 30px;
+    font-size:10px;
+    padding-top:6px;
+}
+
+.txtarea {
+    border: 2px solid #765942;
+    border-radius: 10px;
+}

@@ -1,0 +1,648 @@
+﻿
+@{
+    ViewBag.Title = "MarkerDetails";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    .header {
+        box-shadow: 0 1px 1px 1px rgba(0, 0, 0, 0.4) !important;
+    }
+</style>
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <div class="row align-items-center">
+                <div class="col-md-5 col-12 mb-2 mb-md-0">
+                    <h4 class="m-0">Marker Details</h4>
+                </div>
+                <div class="col-md-7 col-12 d-flex justify-content-end">
+                    <input id="btnView" type="button" onclick="SetMarkerDetails()" style="margin-right:2px;" class="btn btn-danger" value="View" />
+                    <input id="btnprint" type="button" style="margin-right:2px;"  class="btn btn-primary" value="Print" />
+                    <input class="btn-sm btn bg-success text-white" style="width:80px;" value="Export" onclick="exportToExcel()" />
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="col-sm-12 row ">
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Buyer</b></label>
+                    <select class="form-control" onchange="GetBuyerStyle()" id="ddlBuyer"><option value="0">--Select Bayer--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Style</b></label>
+                    <select onchange="GetKeyID()" class="form-control" id="ddlStyle"><option value="0">--Select Style--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Key</b></label>
+                    <input id="hdnLayerNo" type="hidden" />
+                    <input id="hdnCurrentLayerNo" type="hidden" />
+                    <select class="form-control" id="ddlkey">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                @*<div class="col-sm-2">
+                        <label class="form-label" style="font-size: 15px; float:left; margin-right: 20px;"><b>Docket No.</b></label><label class="form-label" style="font-weight:bold;float:left; font-size: 12px; " id="lblPremises"></label>
+                        <select onchange="" class="form-control" id="ddldocektNo">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>*@
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Mat Type</b></label>
+                    <select class="form-control" onchange="MatTypeChange()" id="ddlMattype">
+                        <option value="0">--Select MatType--</option>
+                        <option value="A">Accessory</option>
+                        <option value="F">Fabric</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;" id="lblonChangefabricLabel">Fabric</label>
+                    <select class="form-control" onchange="BindColor()" id="ddlFabric"><option value="0">--Select Fabric--</option></select>
+                </div>
+
+            </div>
+            <div class="col-sm-12 row mt-2">
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;" id="lblonChangeColorLabel">Color</label>
+                    <select class="form-control" onchange="BindPrint()" id="ddlColor"><option value="0">--Select Color--</option></select>
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;" id="lblonChangePrintLabel">Print</label>
+                    <select onchange="BindQuality()" class="form-control" id="ddlPrint">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px; font-weight: bold;" id="lblonChangeQualityLabel">Quality</label>
+                    <select class="form-control" id="ddlQuality">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-responsive mt-2">
+                <div style="max-height: 500px; overflow-y: auto;" id="dvReport">
+                    <table id="Tbl_MarkerDetails" class="table table-bordered table-striped table-hover mt-2" style="border-collapse: collapse; table-layout: auto;width:100% "
+                           border="1" cellspacing="0" cellpadding="3">
+                        <thead style="position: sticky; top: 0; background: white;  z-index: 1; vertical-align:top;">
+                            <tr>
+                                <th rowspan="2" class="header" style="width: 100px;">Style </th>
+                                <th rowspan="2" class="header">Type </th>
+                                <th rowspan="2" class="header">Fabric </th>
+                                <th rowspan="2" class="header">Print/Colour </th>
+                                <th rowspan="2" class="header">Quality </th>
+                                <th rowspan="2" class="header">Cut Plan</th>
+
+                                <th colspan="3" style="text-align:center;" class="header"> Plan </th>
+                                <th colspan="5" style="text-align:center;" class="header"> Actual </th>
+                                <th rowspan="2" class="header classbtn"> </th>
+                            </tr>
+                            <tr>
+
+                                <th style="text-align:right;" class="header">No Of Plies</th>
+                                <th style="text-align:right;" class="header">Marker Length</th>
+                                <th style="text-align:right;border-right: 2px solid gray;" class="header">Plan PCS</th>
+
+
+                                <th style="text-align:right;" class="header">No Of Plies</th>
+                                <th style="text-align:right;" class="header">Cut PCS</th>
+                                <th style="text-align:right;" class="header">Fabric Used</th>
+                                <th style="text-align:right;" class="header">End Bit</th>
+
+                                <th class="header ">Avg</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Tbody_Tbl_MarkerDetails"></tbody>
+                        <tfoot style="position: sticky; bottom: 0; background: white; z-index: 1;" id="Tfoot_Tbl_MarkerDetails">
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var KeyNo = new URLSearchParams(window.location.search).get('KeyNo');
+
+    $(document).ready(function () {
+        $('#ddlBuyer').select2();
+        $('#ddlStyle').select2();
+        $('#ddldocektNo').select2();
+        $('#ddlkey').select2();
+        $('#ddlFabric').select2();
+        $('#ddlColor').select2();
+        $('#ddlPrint').select2();
+
+        $('#ddlMattype').select2();
+        $('#ddlQuality').select2();
+        GetBuyer();
+        //$("#btnprint").click(function () {
+        //    var panel = document.getElementById("dvReport");
+        //    var body = panel.innerHTML;
+        //    var printWindow = window.open('', '', 'height=650,width=1200,scrollbars=1');
+        //    printWindow.document.write('<html xmlns="http://www.w3.org/1999/xhtml" moznomarginboxes="" mozdisallowselectionprint=""><head>');
+        //    printWindow.document.write('<style>.table { font: normal 11px Arial, Helvetica, sans-serif;border-collapse: collapse;font-size: 12px;font-family: Calibri;}.table ');
+        //    printWindow.document.write('td {padding-left: 3px;padding-right: 3px;}');
+        //    printWindow.document.write('.btnNew {');
+        //    printWindow.document.write('font: bold 11px Arial, Helvetica, sans-serif;');
+        //    printWindow.document.write('color: #FFFFFF;');
+        //    printWindow.document.write('text-align: center;');
+        //    printWindow.document.write('width: 75px;');
+        //    printWindow.document.write('height: 25px; cursor: pointer;');
+        //    printWindow.document.write(' background: url(/images/btn1.png);');
+        //    printWindow.document.write('}');
+        //    printWindow.document.write(' .classbtn { display:none;}');
+        //    printWindow.document.write(' .header { box-shadow: 0 1px 1px 1px rgba(0, 0, 0, 0.4)!important;}');
+        //    printWindow.document.write('</style><title> Report</title>');
+        //    printWindow.document.write('</head><body>');
+        //    printWindow.document.write('<br/><br/>' + body);
+        //    printWindow.document.write('</body></html>');
+        //    printWindow.document.close();
+
+        //    // setTimeout(function () {
+        //    printWindow.print();
+        //    //   }, 1000);
+        //    setTimeout(function () {
+        //        printWindow.close();
+        //    }, 200);
+
+        //});
+
+        $("#btnprint").click(function () {
+            var panel = document.getElementById("dvReport");
+            var clonePanel = panel.cloneNode(true);
+            var table = clonePanel.querySelector("table");
+            var tfoot = table.querySelector("tfoot");
+            var tfootHTML = "";
+
+            if (tfoot) {
+                tfootHTML = tfoot.innerHTML;
+                tfoot.remove();
+            }
+            var body = clonePanel.innerHTML
+                .replace(/position:\s*sticky;?/gi, '')
+                .replace(/top:\s*0;?/gi, '')
+                .replace(/bottom:\s*0;?/gi, '')
+                .replace(/z-index:\s*1;?/gi, '');
+            if (tfootHTML) {
+                var tbody = clonePanel.querySelector("tbody");
+                var tempRow = document.createElement("tr");
+                tempRow.innerHTML = tfootHTML;
+                tbody.appendChild(tempRow);
+                body = clonePanel.innerHTML
+                    .replace(/position:\s*sticky;?/gi, '')
+                    .replace(/top:\s*0;?/gi, '')
+                    .replace(/bottom:\s*0;?/gi, '')
+                    .replace(/z-index:\s*1;?/gi, '');
+            }
+
+            var printWindow = window.open('', '', 'height=650,width=1200,scrollbars=1');
+            printWindow.document.write('<html><head>');
+            printWindow.document.write('<style>');
+            printWindow.document.write('.table { font: normal 11px Arial, Helvetica, sans-serif;border-collapse: collapse;font-size: 12px;font-family: Calibri;}');
+            printWindow.document.write('.table td {padding-left: 2px;padding-right: 2px;}');
+            printWindow.document.write('.btnNew {font: bold 11px Arial, Helvetica, sans-serif;color: #FFFFFF;text-align: center;width: 75px;height: 25px; cursor: pointer; background: url(/images/btn1.png);}');
+            printWindow.document.write('.classbtn { display:none;} .header { box-shadow: 0 1px 1px 1px rgba(0, 0, 0, 0.4)!important;}');
+            printWindow.document.write('</style><title>Report</title></head><body>');
+            printWindow.document.write('<br/><br/>' + body);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+
+            printWindow.print();
+
+            setTimeout(function () {
+                printWindow.close();
+            }, 200);
+        });
+
+
+    })
+
+
+
+    function SetMarkerDetails() {
+
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        var QualityID = $('#ddlQuality option:selected').val();
+        var KeyNo = $('#ddlkey option:selected').val();
+
+        $.ajax({
+            url: "/CutPlan/GetMarkerDetails",
+            data: { KeyNo: KeyNo, Fabric: Fabric, Color: Color, Print: Print,  StyleID: StyleID, BuyerID: BuyerID, MatType: MatType, Quality: QualityID },
+            type: "GET",
+            dataType: "JSON",
+            success: function (data) { 
+                $('#Tbody_Tbl_MarkerDetails').empty();
+                $('#Tfoot_Tbl_MarkerDetails').empty();
+                var Data = JSON.parse(data);
+                if (Data.length < 0) {
+                    $('#Tbody_Tbl_MarkerDetails').append(`<tr><td colspan="15" >Data Not Available !!</td></tr>`);
+                }
+                else {
+                    var tbodyrows = "";
+                    var tfootrows = "";
+                    $.each(Data, function (i, v) {
+                        tbodyrows += `<tr id="RowID_${i}">
+                        <td><label id="lbl_${i}">${v.STYLENO}</label></td>
+                        <td><label id="lbl_${i}">${v.FType}</label></td>
+                        <td><label id="lbl_${i}">${v.Fabric}</label></td>
+                        <td><label id="lbl_${i}">${v.ColourPrintName}</label></td>
+                        <td><label id="lbl_${i}">${v.QUALITY}</label></td>
+                        <td><label id="lbl_${i}">${v.StyleHeadLayerNo}</label></td>
+                        <td style='text-align:right;border-left: 2px solid gray;'><label id="lbl_${i}">${v.PlanLayers || ''}</label></td>
+                        <td style='text-align:right;'><label id="lbl_${i}">${v.MarkerLength || ''}</label></td>
+                        <td style='text-align:right;border-right: 2px solid gray;'><label id="lbl_${i}">${v.PlanPCS || ''}</label></td>
+
+                        <td style='text-align:right;'><label id="lbl_${i}">${v.NoOfPlies || ''}</label></td>
+                        <td style='text-align:right;'><label id="lbl_${i}">${v.TotalQuantity || ''}</label></td>
+
+                        <td style='text-align:right;'><label id="lbl_${i}">${Number(v.FabricUsed) == 0 ? '' : Number(v.FabricUsed).toFixed(2)}</label></td>
+                        <td style='text-align:right;'><label id="lbl_${i}">${Number(v.FabricUsed_EndBit) == 0 ? '' : Number(v.FabricUsed_EndBit).toFixed(2)}</label></td>
+
+                        <td style='text-align:right;border-right: 2px solid gray;'><label id="lbl_${i}">${Number(v.AvgQuantity) == 0 ? '' : Number(v.AvgQuantity).toFixed(2)}</label></td>
+                        <td class='classbtn removetdExport'><a href="#" class="btn btn-sm btn-danger" onclick="PrintReportLayerWise('${v.Ch_Ord_No}','${v.MarkerNo}','${v.LayerNo}')">View</a> || <a href="#" class="btn btn-sm btn-success" onclick="PrintCPLReportLayerWise('${v.Ch_Ord_No}','${v.MarkerNo}','${v.LayerNo}')">CPL</a></td>
+                    </tr>`
+                                        if (tfootrows == "") {
+                                            tfootrows = `<tr>
+                                                    <td colspan="6" style="text-align:right; font-weight:bold"> Total :- </td>
+                                                    <td style="text-align:right; font-weight:bold">${v.Total_PlanLayers || ''}</td>
+                                                    <td style="text-align:right; font-weight:bold">${v.Total_MarkerLength || ''}</td>
+                                                    <td style="text-align:right; font-weight:bold">${v.Total_PlanPCS || ''}</td>
+                                                    <td style="text-align:right; font-weight:bold">${v.Total_NoOfPlies || ''}</td>
+                                                    <td style="text-align:right; font-weight:bold">${v.Total_TotalQuantity || ''}</td>
+                                                    <td style="text-align:right; font-weight:bold">${v.Total_FabricUsed || ''}</td>
+                                                    <td style="text-align:right; font-weight:bold">${v.Total_FabricUsed_EndBit || ''}</td>
+                                                    <td style="text-align:right; font-weight:bold">${v.Total_AvgQuantity || ''}</td>
+                                                    <td style="text-align:right; font-weight:bold"></td>
+                                                 </tr>`;
+                                        }
+                    })
+
+                    $('#Tbody_Tbl_MarkerDetails').append(tbodyrows);
+                    $('#Tfoot_Tbl_MarkerDetails').append(tfootrows);
+                }
+            }
+        })
+    }
+
+
+
+    function MatTypeChange() {
+        var matType = $('#ddlMattype').val();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+        if (matType == "A") {
+            $('#lblonChangefabricLabel').text('Accessory');
+            $('#lblonChangePrintLabel').text('Acc Type');
+            $('#lblonChangeQualityLabel').text('Size');
+        }
+        else {
+            $('#lblonChangefabricLabel').text('Fabric');
+            $('#lblonChangePrintLabel').text('Print');
+            $('#lblonChangeQualityLabel').text('Quality');
+        }
+        BindFabric();
+    }
+
+
+    function GetBuyer() {
+        $('#ddlStyle').empty();
+        $('#ddldocektNo').empty();
+        $('#ddlkey').empty();
+
+
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+
+
+
+        $.ajax({
+            url: "/CutPlan/GetEligibleBuyersForCutPlan",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerId: @ViewBag.BuyerID },
+            success: function (res) {
+            $('#ddlBuyer').empty();
+            var Data = JSON.parse(res);
+            var Options = '<option value="0">--Select Buyer--</option>';
+            $.each(Data, function (i, v) {
+            Options += '<option value=' + v.BuyerID + '>' + v.Buyer + '</option>';
+            })
+            $('#ddlBuyer').append(Options);
+            $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+            function GetBuyerStyle() {
+                var BuyerID = $('#ddlBuyer option:selected').val();
+                $('#ddldocektNo').empty();
+                $('#ddlkey').empty();
+
+                $('#ddlFabric').empty();
+                $('#ddlColor').empty();
+                $('#ddlPrint').empty();
+                $('#Tbody_Tbl_MarkerDetails').empty();
+
+                $.ajax({
+                    url: "/CutPlan/GetEligibleStyleForCutPlan",
+                    dataType: "json",
+                    type: "GET",
+                    data: { BuyerID: BuyerID, StyleId: @ViewBag.StyleID },
+                    success: function (data) {
+                        var Data = JSON.parse(data);
+                        $('#ddlStyle').empty();
+                        var Options = '<option value="0">--Please Select--</option>'
+                    if (!Data || Data.length === 0) {
+                        $('#ddlStyle').append('<option value="">No data available</option>');
+                        return;
+                    }
+                    $.each(Data, function (index, item) {
+                        Options += '<option value=' + item.StyleId + '>' + item.STYLENO + '</option>';
+                    });
+                    $('#ddlStyle').append(Options);
+                    $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+                    //$('#ddlStyle').val(Data[0].StyleId).trigger('change');
+                },
+                    error: function (xhr, status, error) {
+                        console.error("Error fetching key data:", error);
+                    }
+                });
+            }
+
+    function GetKeyID() {
+            var BuyerID = $('#ddlBuyer option:selected').val();
+            var StyleID = $('#ddlStyle option:selected').val();
+            $('#ddldocektNo').empty();
+
+            $('#ddlMattype').val('0').trigger('change');
+
+            $('#ddlFabric').empty();
+            $('#ddlColor').empty();
+            $('#ddlPrint').empty();
+            $('#ddlQuality').empty();
+            $('#Tbody_Tbl_MarkerDetails').empty();
+
+            $.ajax({
+            url: "/CutPlan/GetKeyNumberStyleWise",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: '@ViewBag.Key_number' },
+            success: function (data) {
+            var Data = JSON.parse(data);
+            $('#ddlkey').empty();
+            var Options = '<option value="0">--Please Select--</option>'
+            if (!Data || Data.length === 0) {
+            $('#ddlkey').append('<option value="">No data available</option>');
+            return;
+            }
+            $.each(Data, function (index, item) {
+            Options += '<option value=' + item.KEY_NUMBER + '>' + item.KEY_NUMBER + '</option>';
+            });
+            $('#ddlkey').append(Options);
+            if('@ViewBag.Key_number' != '')
+            $('#ddlkey').val('@ViewBag.Key_number').trigger('change');
+            else
+            $('#ddlkey').val(Data[0].KEY_NUMBER).trigger('change');
+            $('#ddlkey').val(Data[0].KEY_NUMBER).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+
+    function BindFabric() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+        $.ajax({
+            url: "/CutPlan/GetFabric",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, MatType: MatType },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $.each(Data, function (index, value) {
+                    if (index == "Table") {
+                        $('#ddlFabric').empty();
+                        var Options = '<option value="0">--Please Select--</option>'
+                        if (!Data || Data.length === 0) {
+                            $('#ddlFabric').append('<option value="">No data available</option>');
+                            return;
+                        }
+                        $.each(value, function (i, item) {
+                            Options += '<option value=' + item.DataValue + '>' + item.DataText + '</option>';
+                        });
+                        $('#ddlFabric').append(Options);
+                        $('#ddlFabric').val(value[0].DataValue).trigger('change');
+                    }
+                    else if (index == "Table1") {
+                        $.each(value, function (i, item) {
+                            $('#hdnLayerNo').val(item.LayerNo);
+                            $('#hdnCurrentLayerNo').val(item.LayerNo);
+                        });
+                    }
+                })
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }    
+
+
+    function BindColor() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var ChallanNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+        $('#ddlPrint').empty();
+
+
+
+
+        $.ajax({
+            url: "/CutPlan/GetColor",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, ChallanNo: ChallanNo, Fabric: Fabric, MatType: MatType },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlColor').empty();
+                var Options = '<option value="0">--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlColor').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.DataValue + '>' + item.DataText + '</option>';
+                });
+                $('#ddlColor').append(Options);
+                $('#ddlColor').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }      
+
+    function BindPrint() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var ChallanNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+
+        $.ajax({
+            url: "/CutPlan/GetPrint",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, ChallanNo: ChallanNo, Fabric: Fabric, Color: Color, MatType: MatType },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlPrint').empty();
+                var Options = '<option value="0">--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlPrint').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.DataValue == null ? 0 : item.DataValue) + '>' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlPrint').append(Options);
+                $('#ddlPrint').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+           
+    function BindQuality() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var ChallanNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+
+
+        $.ajax({
+            url: "/CutPlan/GetQuality",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, ChallanNo: ChallanNo, Fabric: Fabric, Color: Color, MatType: MatType, Print: Print },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlQuality').empty();
+                var Options = '<option value="0">--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlQuality').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.DataValue == null ? 0 : item.DataValue) + '>' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlQuality').append(Options);
+                $('#ddlQuality').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }   
+
+    function BindType() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var ChallanNo = $('#ddldocektNo option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+
+
+        $.ajax({
+            url: "/CutPlan/GetType",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, ChallanNo: ChallanNo, Fabric: Fabric, Color: Color, Print: Print, Quality: Quality, MatType: MatType },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlType').empty();
+                var Options = '<option value="0">--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlType').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + (item.DataValue == null ? 0 : item.DataValue) + '">' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlType').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }       
+
+    async function PrintReportLayerWise(ChallanNo, HeadID, LayerNo) {
+        var strReport = ""
+        strReport = await PrintCuttingReport(ChallanNo, HeadID, LayerNo);
+        $("#divCuttingReport").append(strReport);
+        await printSection("divCuttingReport");
+        $('#divCuttingReport').empty();
+    }
+
+    async function PrintCPLReportLayerWise(ChallanNo, HeadID, LayerNo) {
+        var strReport = ""
+        strReport = await PrintCPLCuttingReport(ChallanNo, HeadID, LayerNo);
+        $("#divCuttingCPLReport").append(strReport);
+        await printSection("divCuttingCPLReport");
+        $('#divCuttingCPLReport').empty();
+    }
+
+    function exportToExcel() {
+        var originalTable = document.getElementById("Tbl_MarkerDetails");
+        var clonedTable = originalTable.cloneNode(true);
+        clonedTable.querySelectorAll("td.removetdExport").forEach(td => td.remove());
+
+        clonedTable.querySelectorAll("a").forEach(a => a.remove());
+
+        var ws = XLSX.utils.table_to_sheet(clonedTable);
+        var wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "MarkerDetails");
+        XLSX.writeFile(wb, "MarkerDetails.xlsx");
+    }
+
+</script>
+@Html.Partial("CuttingReport")
+@Html.Partial("CuttingCPLReport")

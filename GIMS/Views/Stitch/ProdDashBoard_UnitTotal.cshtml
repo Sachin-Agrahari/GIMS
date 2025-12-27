@@ -1,0 +1,178 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="stylesheet"
+          href="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css" />
+    <link href="~/Bundle_JS/Pages/DHU/DHU_Dashboard/DHU_Output_Board.css" rel="stylesheet" />
+</head>
+<body>
+    <main class="container-fluid main-section">
+
+        
+            <div class="row">
+                <!-- Group -->
+                <div class="col-6" id="groupColumn">
+                    <div class="row group-title mt-1 mb-1">
+                        <div class="col-lg-12 text-center ">
+                            <span>
+                                GROUP
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3 col-lg-3 col-md-3 col-xl-3 ">
+                            <div class="row   shadow rounded block-tiles">
+                                <span class="block-title">
+                                    EFFICIENCY
+                                </span>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="block-rate mt-1  block-rate-num" id="groupEff">
+                                    </span>
+                                    <span class="block-measure group-out-percent-badge">
+
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-6 col-md-6 col-xl-6 ">
+                            <div class="row  shadow rounded block-tiles">
+                                <span class="block-title">
+                                    OUTPUT / PLANNED
+                                </span>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="block-rate mt-1 block-rate-num" id="groupOut">
+                                    </span>
+                                    <span class="block-measure  group-eff-percent-badge">
+                                    </span>
+                                  
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-3 col-lg-3 col-md-3 col-xl-3 ">
+                            <div class="row   shadow rounded block-tiles">
+                                <span class="block-title">
+                                    DHU
+                                </span>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="block-rate mt-1 block-rate-num" id="groupDhu">
+                                    </span>
+                                    <span class="block-measure">
+                                        <i></i> <span></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-12 p-1">
+                            <div class=" chart-container ">
+                                <canvas id="groupChart"  height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Unit -->
+                <div class="col-6  px-3" id="unitColumn">
+                    <div class="row group-title mt-1 mb-1">
+                        <div class="col-lg-12 text-center  ">
+                            <span id="unit-title">
+                                UNIT
+                            </span>
+                            <span>
+                                <select id="unit-select-dropdown" size="1"></select>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3 col-lg-3 col-md-3 col-xl-3">
+                            <div class="row   shadow rounded block-tiles">
+                                <span class="block-title">
+                                    EFFICIENCY
+                                </span>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="block-rate mt-1  block-rate-num" id="unitEff">
+                                    </span>
+                                    <span class="block-measure unit-out-percent-badge">
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-6 col-md-6 col-xl-6">
+                            <div class="row  shadow rounded block-tiles">
+                                <span class="block-title">
+                                    OUTPUT / PLANNED
+                                </span>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="block-rate mt-1 block-rate-num" id="unitOut">
+                                    </span>
+                                    <span class="block-measure  unit-eff-percent-badge">
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-3 col-lg-3 col-md-3 col-xl-3 ">
+                            <div class="row  shadow rounded block-tiles">
+                                <span class="block-title">
+                                    DHU
+                                </span>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="block-rate mt-1 block-rate-num" id="unitDhu">
+                                    </span>
+                                    <span class="block-measure">
+                                        <i></i> <span></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-12 p-1">
+                            <div class=" chart-container">
+                                <canvas id="unitChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+     
+    </main>
+
+    <script src="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript"
+            src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+    <script src="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
+    <script src="/Bundle_JS/utils/chart.js"></script>
+
+    <script type="module">
+        // const urlData  = new URLSearchParams()
+        import { renderData } from "/Bundle_JS/Pages/DHU/DHU_Dashboard/DHU_Output_Board.js"
+        let date = "@ViewBag.Date"
+        let compCode = "@ViewBag.CompCode"
+        let IsAdmin = '@ViewBag.IsAdmin' == 'False' ? false :true
+
+         renderData(compCode, date, IsAdmin, true)
+
+    </script>
+
+</body>
+</html>

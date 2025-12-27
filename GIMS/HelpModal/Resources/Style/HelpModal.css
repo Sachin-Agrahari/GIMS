@@ -1,0 +1,146 @@
+.modal-header, h4, .close {
+    background-color: #00e6e6;
+    text-align: center;
+    font-size: 10px;
+  }
+
+ .modal-footer {
+    background-color: #00e6e6;
+  }
+
+
+#second-column{
+	background-image: linear-gradient(#add8e6, white);
+	padding:10px;
+}
+
+
+#scrImg{
+    max-width: 90%;
+    height: auto;
+    width: auto\9; 
+	border-radius: 10px;
+	border:3px #00008b solid;
+	margin: 5px;
+	cursor: pointer;
+}
+
+#displayScr{
+    max-width: 90%;
+    height: auto;
+    width: auto\9; 
+	border-radius: 10px;
+	border:3px #00008b solid;
+	margin: 5px;
+	cursor: pointer;
+}
+
+#scrollImg{
+    max-width: 95%;
+    height: auto;
+    width: auto\9; 
+	border-radius: 10px;
+	border:3px #00008b solid;
+	margin: 5px;
+	cursor: pointer;
+}
+
+#searchresult {
+	padding: 2px !important;
+	list-style-type: none;
+}
+
+#searchresult li{
+	background-color: #cdebf9;
+	border-radius:10px;
+	margin:2px;
+	padding: 2px;
+	list-style-type: none;
+}
+
+#data {
+	padding: 2px !important;
+	list-style-type: none;
+}
+
+#data li{
+	background-color: #cdebf9;
+	border-radius:10px;
+	margin:2px;
+	padding: 2px;
+	list-style-type: none;
+}
+
+#first-column{
+	font-weight: bold;
+	background-image: linear-gradient(to bottom, #ffffff, #f5f6fc, #e8eef9, #d8e7f5, #c6e0f0, #c6e0f0, #c6e0f0, #c6e0f0, #d8e7f5, #e8eef9, #f5f6fc, #ffffff);
+}
+
+.left-header{
+	width: 100% !important;
+	text-align: center;
+	color: white;
+	border-radius: 5px;
+	margin-top: 5px; 
+}
+
+#furtherHelp8, #furtherHelp2, #furtherHelp3, #furtherHelp4, #furtherHelp5, #furtherHelp6, #furtherHelp7, #furtherHelp8, #furtherHelp9, #furtherHelp10{
+	display:none;
+	text-decoration: underline;
+}
+
+
+#searchfield {
+	border: 2px #00008b solid;
+	border-radius: 10px;
+	width: 85%;
+	vertical-align: center;
+}
+
+#image-close{
+	font-size: 16px !important;
+	border-radius: 3px;
+	background-color: red;
+	color: white;
+	padding: 5px;
+	margin: 5px;
+}
+
+img[id^="img"]{
+	height: 25vh;
+	width: 15vw;
+	border-radius: 10px;
+	border:3px #00008b solid;
+	margin:5px;
+}
+
+#img_detail img{
+	margin:5px;
+}
+
+img[src=""] {
+    display: none;
+}
+
+#checkbox {
+  display: none;
+}
+
+#triangle {
+
+  width: 22px;
+  height: 22px;
+  transform: rotate(270deg);
+  margin-top:5px;
+  transition: all 0.1s;
+}
+
+#checkbox:checked + #triangle {
+  transform: rotate(90deg);
+}
+
+#surround {
+	width:97%;
+	margin: 0 auto;
+
+}

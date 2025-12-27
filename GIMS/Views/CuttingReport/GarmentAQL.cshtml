@@ -1,0 +1,440 @@
+﻿
+@{
+    ViewBag.Title = "GarmentAQL";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+} 
+<style>
+    .table-container {
+        height: 620px;
+        overflow-y: auto;
+        overflow-x: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+    } 
+    .table {
+        table-layout: auto !important;
+        width: auto !important;
+        min-width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        font-family: Arial, sans-serif;
+    }
+
+    .table th {
+        border: 1px solid #adb5bd !important;
+        font-weight: 600;
+        padding: 6px 4px;
+        background-color: #f8f9fa;
+        position: relative;
+    }
+
+    .table td {
+        border: 1px solid #dee2e6 !important;
+        padding: 4px 6px;
+        background-color: white;
+        height: 25px;
+    }
+     
+    .table-bordered {
+        border: 2px solid #adb5bd !important;
+    }
+     
+    .table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #e9ecef !important;
+        border-bottom: 2px solid #adb5bd !important;
+        box-shadow: 0 2px 2px -1px rgba(0,0,0,0.1);
+    }
+     
+    .editable-input {
+        border: 1px solid transparent !important;
+        background: transparent !important;
+        width: 100%;
+        min-width: 60px;
+        padding: 2px 4px;
+        font-size: 12px;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        height: 22px;
+    }
+
+    .editable-input:focus {
+        border: 1px solid #007bff !important;
+        background-color: #fff3cd !important;
+        outline: none;
+        box-shadow: inset 0 0 0 1px #007bff;
+    }
+     
+    .size-mapping-select {
+        min-width: 100px;
+        font-size: 11px;
+        padding: 1px 2px;
+        height: 26px;
+        border: 1px solid #ced4da;
+    }
+     
+    .table-container {
+        max-height: 620px;
+        overflow: auto;
+        border: 2px solid #adb5bd;
+        background: white;
+    }
+     
+    .col-lot-size {
+        width: 100px;
+    }
+
+    .col-inspection-level {
+        width: 80px;
+    }
+
+    .col-special-level {
+        width: 80px;
+    }
+     
+    .table tbody tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+
+    .table tbody tr:nth-child(odd) {
+        background-color: #ffffff;
+    }
+     
+    .th-general-inspection {
+        background-color: #e9ecef !important;
+    }
+
+    .th-special-inspection {
+        background-color: #e9ecef !important;
+    }
+
+    .th-lot-size {
+        background-color: #d1ecf1 !important;
+    }
+     
+    .invalid-input {
+        background-color: #ffe6e6 !important;
+        border: 1px solid #ff6b6b !important;
+    }
+</style>
+
+<div class="container mt-4">
+    <!-- Header Section -->
+    <div class="card shadow-sm mb-2">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0" id="packageing">
+                      GarmentAQL
+                </h4> 
+                <div class="d-flex gap-4">
+                    <button id="btnAdd" type="button" class="btn btn-success btn-sm">
+                        <i class="fas fa-plus me-1"></i> <span id="Add">Add</span>
+                    </button>
+
+                    <button id="btnSaveInitial" style="color:white!important" type="button" class="btn btn-warning btn-sm">
+                        <i class="fa-solid fa-pen-to-square"></i><span id="Edit">Edit</span>
+                    </button>
+
+                    <button id="btnDelete" type="button" class="btn btn-danger btn-sm text-light">
+                        <i class="fa-solid fa-trash me-1 text-light"></i><span class="text-light" id="Delete">Delete</span>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="initialDataSection" class="m-2">
+            <div class="card-body p-0">
+                <div id="initialTableContainer" class="table-container" style="height:680px">
+                    <div id="initialEmptyState" class="d-flex flex-column align-items-center d-none justify-content-center h-100 text-muted">
+                        <i class="fas fa-table display-1 mb-3 opacity-25"></i>
+                        <h5>No Data Available</h5>
+                        <p>Click "Add" to import data</p>
+                    </div>
+                    <table id="initialTable" class="table table-bordered table-sm mb-0">
+                        <thead id="initialTableHead"></thead>
+                        <tbody id="initialTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paste Data Section -->
+    <div id="pasteDataSection" class="mt-4" style="display:none;">
+        <div class="card border-info">
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="pasteArea" class="form-label">Paste Excel Data:</label>
+                    <textarea id="pasteArea" class="form-control font-monospace" rows="8"
+                              placeholder="Copy data from Excel and paste here (Ctrl+V)"></textarea>
+                </div>
+                <div class="alert alert-info mt-3 mb-0">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <small><strong>Tip:</strong> Please Don't Copy Empty Columns From Your Excel Sheet</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Editable Table Section with Size Mapping Row -->
+    <div id="editableTableSection" class="mt-4" style="display:none;">
+        <div class="card shadow">
+            <div class="card-header bg-success bg-opacity-10">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div id="recordCount" class="badge bg-info fs-6"></div>
+                    <div class="btn-group">
+                        <button id="btnSave" type="button" class="btn btn-success btn-sm">
+                            <i class="fas fa-save me-1"></i>Save
+                        </button>
+                        <button id="btnCancel" type="button" class="btn btn-danger btn-sm ms-2">
+                            <i class="fas fa-times me-1"></i>Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-container">
+                    <table class="table table-bordered table-sm mb-0">
+                        <thead id="excelTableHead"></thead>
+                        <tbody id="excelTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script> 
+
+    $('#btnAdd').on('click', function () {
+        $('#btnSaveInitial').hide();
+        $('#btnDelete').hide();
+        $('#initialDataSection').hide();
+        $('#pasteDataSection').show();
+        $('#pasteArea').focus();
+    });
+
+    $('#pasteArea').on('paste', function (e) {
+        setTimeout(function () {
+            var pastedData = $('#pasteArea').val().trim();
+            if (pastedData) {
+                if (pastedData.length > 0) {
+                    $('#btnAdd').hide()
+                }
+                parseExcelData(pastedData);
+            }
+        }, 100);
+    });
+    
+    function parseExcelData(pastedData) {
+        let rows = pastedData.split('\n').map(r => r.trim()).filter(r => r.length > 0);
+        if (rows.length < 1) return;
+         
+        let parsedRows = rows.map(row => {
+            let cells = row.split('\t');
+            return cells.map(cell => cell.trim());
+        });
+         
+        let maxColumns = Math.max(...parsedRows.map(row => row.length));
+         
+        let normalizedRows = parsedRows.map(row => {
+            let normalizedRow = [...row];
+            while (normalizedRow.length < maxColumns) {
+                normalizedRow.push('');
+            }
+            return normalizedRow;
+        });
+         
+        displayEditableExcelTable(normalizedRows);
+    }
+
+    function displayEditableExcelTable(allRows) {
+        
+        let headers = [];
+        let bodyData = [];
+
+        if (allRows.length >= 2) {
+            headers = [allRows[0], allRows[1]];  
+            bodyData = allRows.slice(2); 
+        } else if (allRows.length === 1) {
+            headers = [allRows[0]];
+            bodyData = [];
+        } else {
+            bodyData = allRows;
+        }
+
+        $('#recordCount').html('<i class="fas fa-list me-2"></i>Total Records: ' + bodyData.length);
+
+        const firstRow = headers[0] || [];
+        const secondRow = headers[1] || [];
+
+        window.currentHeaders = headers;
+        window.secondRowHeaders = secondRow;
+         
+        let theadHtml = '';
+         
+        if (firstRow && firstRow.length > 0) {
+            theadHtml += '<tr>';
+             
+            theadHtml += `<th rowspan="2" style="background-color:#d1ecf1;text-align:center;vertical-align:middle;font-weight:bold;border:1px solid #adb5bd;width:100px;">Lot Size</th>`;
+
+            let currentIndex = 1;  
+
+            while (currentIndex < firstRow.length) {
+                const cellValue = firstRow[currentIndex] || "";
+
+                if (cellValue.trim() !== "") {
+                    let colspan = 1;
+                    let nextIndex = currentIndex + 1;
+                     
+                    while (nextIndex < firstRow.length &&
+                        (!firstRow[nextIndex] || firstRow[nextIndex].trim() === "")) {
+                        colspan++;
+                        nextIndex++;
+                    }
+                     
+                    if (cellValue.toLowerCase() !== 'lot size') {
+                        let bgColor = '';
+
+                        if (cellValue.toLowerCase().includes('general inspection')) {
+                            bgColor = 'background-color:#e9ecef;';
+                        } else if (cellValue.toLowerCase().includes('special inspection')) {
+                            bgColor = 'background-color:#e9ecef;';
+                        }
+
+                        theadHtml += `<th colspan="${colspan}" style="${bgColor}text-align:center;vertical-align:middle;font-weight:bold;border:1px solid #adb5bd;">${cellValue}</th>`;
+                    }
+
+                    currentIndex += colspan;
+                } else { 
+                    theadHtml += `<th style="border:1px solid #adb5bd;"></th>`;
+                    currentIndex++;
+                }
+            }
+            theadHtml += '</tr>';
+        }
+         
+        if (secondRow && secondRow.length > 0) {
+            theadHtml += '<tr>';
+             
+            let startIndex = 0;
+            if (secondRow[0] && secondRow[0].toLowerCase().includes('lot size')) {
+                startIndex = 1;
+            }
+
+            for (let i = startIndex; i < secondRow.length; i++) {
+                const subHeader = secondRow[i] || "";
+                 
+                let mainHeaderIndex = i;
+                let bgColor = '';
+                 
+                while (mainHeaderIndex >= 0 && firstRow[mainHeaderIndex] && firstRow[mainHeaderIndex].trim() === "") {
+                    mainHeaderIndex--;
+                }
+
+                if (mainHeaderIndex >= 0 && firstRow[mainHeaderIndex]) {
+                    const mainHeader = firstRow[mainHeaderIndex].toLowerCase();
+                    if (mainHeader.includes('general inspection')) {
+                        bgColor = 'background-color:#e9ecef;';
+                    } else if (mainHeader.includes('special inspection')) {
+                        bgColor = 'background-color:#e9ecef;';
+                    }
+                }
+                 
+                let isSizeColumn = false;
+                if (mainHeaderIndex >= 0 && firstRow[mainHeaderIndex]) {
+                    const mainHeader = firstRow[mainHeaderIndex].toLowerCase();
+                    isSizeColumn = mainHeader.includes('size');
+                }
+
+                if (isSizeColumn && subHeader.trim() !== "") { 
+
+                    theadHtml += `<th style="${bgColor}text-align:center;vertical-align:middle;border:1px solid #adb5bd;">
+                     
+                    <div style="font-size:10px; margin-top:2px;">${subHeader}</div>
+                </th>`;
+                } else {
+                    theadHtml += `<th style="${bgColor}text-align:center;vertical-align:middle;border:1px solid #adb5bd;">${subHeader}</th>`;
+                }
+            }
+            theadHtml += '</tr>';
+        }
+
+        $('#excelTableHead').html(theadHtml);
+         
+        let bodyHtml = '';
+        bodyData.forEach((row, rowIndex) => {
+            bodyHtml += '<tr>';
+             
+            if (row.length > 0) {
+                const lotSizeValue = row[0] || "";
+                bodyHtml += `<td style="background-color:#f0f9ff;text-align:center;vertical-align:middle;border:1px solid #dee2e6;">
+                <input type="text" class="editable-input form-control-sm"
+                       value="${lotSizeValue}"
+                       data-row="${rowIndex}"
+                       data-field="0"
+                       data-column-index="0"
+                       style="border:none;background:transparent;width:100%;text-align:center;">
+            </td>`;
+            }
+             
+            for (let i = 1; i < row.length; i++) {
+                const value = row[i] || "";
+                 
+                let mainHeaderIndex = i;
+                let bgColor = '';
+
+                while (mainHeaderIndex >= 0 && firstRow[mainHeaderIndex] && firstRow[mainHeaderIndex].trim() === "") {
+                    mainHeaderIndex--;
+                }
+
+                if (mainHeaderIndex >= 0 && firstRow[mainHeaderIndex]) {
+                    const mainHeader = firstRow[mainHeaderIndex].toLowerCase();
+                    if (mainHeader.includes('general inspection')) {
+                        bgColor = 'background-color:#f8f9fa;';
+                    } else if (mainHeader.includes('special inspection')) {
+                        bgColor = 'background-color:#f8f9fa;';
+                    }
+                }
+                 
+                if (rowIndex % 2 === 0) {
+                    bgColor = bgColor || 'background-color:#ffffff;';
+                } else {
+                    bgColor = bgColor || 'background-color:#f8f9fa;';
+                }
+
+                bodyHtml += `<td style="${bgColor}text-align:center;vertical-align:middle;border:1px solid #dee2e6;">
+                <input type="text" class="editable-input form-control-sm"
+                       value="${value}"
+                       data-row="${rowIndex}"
+                       data-field="${i}"
+                       data-column-index="${i}"
+                       style="border:none;background:transparent;width:100%;text-align:center;">
+            </td>`;
+            }
+            bodyHtml += '</tr>';
+        });
+
+        $('#excelTableBody').html(bodyHtml);
+        $('#pasteDataSection').hide();
+        $('#editableTableSection').show(); 
+    }
+
+    $('#btnCancel').on('click', function () {
+        $('#editableTableSection').hide();
+        $('#pasteDataSection').hide();
+        $('#initialDataSection').show();
+        $('#btnSaveInitial').show();
+        $('#btnDelete').show();
+        $('#btnAdd').show();
+        $('#btnSave').hide();
+        $('#btnCancel').hide();
+        $('#pasteArea').val('');  
+        loadPackingListData();
+    });
+
+</script>

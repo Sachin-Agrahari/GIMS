@@ -1,0 +1,857 @@
+﻿@{
+    ViewBag.Title = "LabEntry";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<link href="/JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />
+<script src="/JS/CommnUserControl/jquery.jqGrid.src.js" type="text/javascript"></script>
+
+<style>
+    /*.ui-jqgrid .ui-jqgrid-bdiv {
+        overflow: unset !important;
+    }*/
+    .ui-jqgrid .loading {
+        padding: 1px !important;
+        margin: 2px !important;
+    }
+
+    .ui-th-column {
+        background-color: lightgray !important;
+        color: black !important;
+        height: 30px !important;
+    }
+</style>
+
+<div class="container mt-4 ">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <div class="row align-items-center">
+                <div class="col-md-6 col-sm-12">
+                    <h4 class="m-0">Lab Entry</h4>
+                </div>
+                <div class="col-md-6 col-sm-12 text-md-end text-sm-start mt-2 mt-md-0" style="font-size:15px;">
+                    <a href="#" class="btn btn-sm btn-danger me-2" onclick="GetLabEntryData()">View</a>
+                    <a href="#" class="btn btn-sm btn-success" onclick="ManageLabEntryData()">Save</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class=" col-sm-12 row">
+                <div class="col-sm-12 row pb-3">
+                    <div class="col-sm-2">
+                        <label for="ddlBuyer">Buyer</label>
+                        <select class="form-control" onchange="GetBuyerStyle()" id="ddlBuyer"><option value="0">--Select Buyer--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlStyle">Style</label>
+                        <select class="form-control" onchange="GetKeyNumberStyleWise()" id="ddlStyle"><option value="0">--Select Style--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlKeyno">Key No</label>
+                        <select class="form-control" id="ddlKeyno"><option value="">--Select keyNo--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>Mat Type</label>
+                        <select class="form-control" onchange="MatTypeChange()" id="ddlMattype">
+                            <option value="">Select MatType</option>
+                            <option value="F">Fabric</option>
+                            <option value="A">Accessory</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2" id="DvFabric">
+                        <label id="lblFabric">Fabric</label>
+                        <select class="form-control" onchange="GetColor()" id="ddlFabric"><option value="0">--Select Fabric--</option></select>
+                    </div>
+                    <div class="col-sm-2" id="DvAccessory">
+                        <label id="lblAccessory">Accessory</label>
+                        <select class="form-control" onchange="GetColor()" id="ddlAccessory"><option value="0">--Select Accessory--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label id="lblonChangeColorLabel">Color</label>
+                        <select class="form-control" id="ddlColor"><option value="0">--Select Color--</option></select>
+                    </div>
+
+                </div>
+                <div class="col-sm-12 row pb-3">
+                    <div class="col-sm-2" id="DvPrint">
+                        <label id="lblPrint">Print</label>
+                        <select onchange="GetQuality()" class="form-control" id="ddlPrint">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2" id="DvAcctype">
+                        <label id="lblAcctype">Acc Type</label>
+                        <select onchange="GetSize()" class="form-control" id="ddlAcctype">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2" id="DvQuality">
+                        <label id="lblQuality">Quality</label>
+                        <select class="form-control" onchange="GetBaleNo()" id="ddlQuality">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2" id="DvSize">
+                        <label id="lblSize">Size</label>
+                        <select class="form-control" onchange="GetBaleNo()" id="ddlSize">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label id="lblSize">BaleNo / LotNo</label>
+                        <select class="form-control" onchange="GetLabEntryData()" id="ddlBaleNo">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label id="lblSize">Shrinkage Length</label>
+                        <input type="text" style="height: 30px; font-size: 14px;" class="form-control" id="txtShrinkageLength" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label id="lblSize">Shrinkage Width</label>
+                        <input type="text" style="height: 30px; font-size: 14px;" class="form-control" id="txtShrinkageWidth" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label id="lblSize">GSM AW REQ.</label>
+                        <input type="text" style="height: 30px; font-size: 14px;" class="form-control" id="txtGsmAw_Required" />
+                    </div>
+                </div>
+                <hr />
+                <div class="col-sm-8">
+                    <table id="grid"></table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    var KeyNo = new URLSearchParams(window.location.search).get('KeyNo');
+    var MatType = new URLSearchParams(window.location.search).get('MatType');
+    var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+    var CsvData = [];
+
+    $(document).ready(function () {
+
+        $('#ddlBuyer').select2();
+        $('#ddlStyle').select2();
+        $('#ddlFabric').select2();
+        $('#ddlColor').select2();
+        $('#ddlPrint').select2();
+        $('#ddlQuality').select2();
+        $('#ddlKeyno').select2();
+        $('#ddlMattype').select2();
+        $('#ddlAccessory').select2();
+        $('#ddlAcctype').select2();
+        $('#ddlSize').select2();
+        $('#ddlBaleNo').select2();
+        $('#DvAccessory').hide();
+        $('#DvAcctype').hide();
+        $('#DvSize').hide();
+
+        GetBuyer();
+        GetCSV();
+        //GetLabEntryData();
+        $("#ddlColor").change(function () {
+            var Mattype = $('#Mattype option:selected').val() || "0";
+
+            if (Mattype == "A") {
+                GetType();
+            }
+            else
+                GetPrint();
+        })
+
+    })
+
+
+
+    function GetBuyer() {
+
+        $.ajax({
+            url: '/FabricInspection/GetBuyer',
+            datatype: "JSON",
+            type: "GET",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlBuyer').empty();
+                var Options = '<option value="0">--Select Buyer--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.id + ' >' + (v.Alias || "") + '</option>';
+                })
+                $('#ddlBuyer').append(Options);
+                $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+    function GetBuyerStyle() {
+        $('#grid').hide();
+        var BuyerID = $('#ddlBuyer option:selected').val();
+
+        $.ajax({
+            url: '/FabricInspection/GetBuyerStyleSearch',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlStyle').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlStyle').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.id + ' >' + item.STYLENO + '</option>';
+                });
+                $('#ddlStyle').append(Options);
+                $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetKeyNumberStyleWise() {
+
+        $('#grid').hide();
+        $('#ddlGRN').empty();
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlKeyno').empty();
+        $('#ddlBaleNo').empty();
+        var StyleId = $('#ddlStyle option:selected').val();
+        $.ajax({
+            url: `${BaseURL}ExportOrderDetail/BindKeyNumber?styleid=${StyleId}`,
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlKeyno').empty();
+                var Options = '<option value="" >--Please Select--</option>'
+                if (!data || data.length === 0) {
+                    $('#ddlKeyno').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(data, function (index, item) {
+                    Options += '<option value=' + item.DataID + ' >' + item.DataValue + '</option>';
+                });
+                $('#ddlKeyno').append(Options);
+                $('#ddlKeyno').val(data[0].DataID).trigger('change');
+                MatTypeChange();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetFabric() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $('#ddlGRN').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlFabric').empty();
+        $('#ddlBaleNo').empty();
+        $('#grid').hide();
+        $.ajax({
+            url: '/FabricInspection/GetFabricData',
+            dataType: "json",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo },
+            type: "GET",
+            success: function (data) {
+
+                var Data = JSON.parse(data);
+                var Options = '';// '<option value="0" >--Please Select--</option>'
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlFabric').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlFabric').append(Options);
+
+                if (Data && Data.length > 0) {
+                    $('#ddlFabric').val(Data[0].DataValue).trigger('change');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetColor() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#ddlGRN').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlColor').empty();
+        $('#ddlBaleNo').empty();
+        $('#grid').hide();
+        $.ajax({
+            url: '/FabricInspection/GetColorData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Accessory: Accessory, MatType: MatType},
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlColor').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlColor').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + value.DataValue + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlColor').append(Options);
+                $('#ddlColor').val(data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetPrint() {
+
+
+        var BuyerID = $('#ddlBuyer option:selected').val() || "''";
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var KeyNo = $('#ddlKeyno option:selected').val() || "";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        $('#ddlGRN').empty();
+        $('#ddlQuality').empty();
+        $('#ddlPrint').empty();
+        $('#ddlBaleNo').empty();
+        $('#grid').hide();
+        $.ajax({
+            url: '/FabricInspection/GetPrintData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Color: Color },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlPrint').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlPrint').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + (value.DataValue || "0" ) + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlPrint').append(Options);
+                $('#ddlPrint').val(data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetQuality() {
+        var BuyerID = $('#ddlBuyer option:selected').val() || "''";
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var KeyNo = $('#ddlKeyno option:selected').val() || "''";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var Print = $('#ddlPrint option:selected').val() || "0";
+        $('#ddlGRN').empty();
+        $('#ddlQuality').empty();
+        $('#ddlBaleNo').empty();
+        $.ajax({
+            url: '/FabricInspection/GetQualityData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Color: Color, Print: Print },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlQuality').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlQuality').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + value.DataValue + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlQuality').append(Options);
+                $('#ddlQuality').val(data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function MatTypeChange() {
+        var matType = $('#ddlMattype').val();
+        if (matType == "A") {
+            $('#DvAccessory').show();
+            $('#DvAcctype').show();
+            $('#DvSize').show();
+            $('#DvFabric').css('display', 'none');
+            $('#DvPrint').css('display', 'none');
+            $('#DvQuality').css('display', 'none');
+            GetAccessory();
+        }
+        else if (matType == "F") {
+            $('#DvAccessory').css('display', 'none');
+            $('#DvAcctype').css('display', 'none');
+            $('#DvSize').css('display', 'none');
+            $('#DvFabric').show();
+            $('#DvPrint').show();
+            $('#DvQuality').show();
+            GetFabric();
+        }
+
+
+    }
+
+    function GetAccessory() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $('#ddlGRN').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlFabric').empty();
+        $('#grid').hide();
+        $.ajax({
+            url: '/FabricInspection/GetAccessoryData',
+            dataType: "json",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo },
+            type: "GET",
+            success: function (data) {
+                $('#ddlAccessory').empty();
+                var Data = JSON.parse(data);
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlAccessory').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + value.DataValue + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlAccessory').append(Options);
+                $('#ddlAccessory').val(Data[0].DataValue).trigger('change');
+                GetType();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetType() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+
+        $.ajax({
+            url: '/FabricInspection/GetType',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, Accessory: Accessory, Color: Color, KeyNo: KeyNo },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlAcctype').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlAcctype').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.DataValue == null ? 0 : item.DataValue) + ' >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlAcctype').append(Options);
+                $('#ddlAcctype').val(Data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetSize() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $.ajax({
+            url: '/FabricInspection/GetSize',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, Accessory: Accessory, KeyNo: KeyNo, Color: Color, Type: Type },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlSize').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlSize').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.DataValue == null ? 0 : item.DataValue) + ' >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlSize').append(Options);
+                $('#ddlSize').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetBaleNo() {
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var Print = $('#ddlPrint option:selected').val() || "0";
+        var Quality = $('#ddlQuality option:selected').val() || "0";
+
+        $.ajax({
+            url: '/FabricInspection/GetBaleNo',
+            dataType: "json",
+            type: "GET",
+            data: {
+                StyleID: StyleID,
+                Fabric: Fabric,
+                Color: Color,
+                Print: Print,
+                Quality: Quality
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlBaleNo').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlBaleNo').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.bale_id == null ? 0 : item.bale_id) + ' >' + (item.BaleNo == null ? '' : item.BaleNo) + '</option>';
+                });
+                $('#ddlBaleNo').append(Options);
+                $('#ddlBaleNo').val(Data[0].bale_id).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetCSV() {
+        $.ajax({
+            url: '/FabricInspection/GetCSV',
+            dataType: "json",
+            type: "GET",
+            data: {},
+            success: function (data) {
+                CsvData = JSON.parse(data);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    var isGridInitialized = false; // global or closure-level flag
+
+    function GetLabEntryData() {
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var Print = $('#ddlPrint option:selected').val() || "0";
+        var Quality = $('#ddlQuality option:selected').val() || "0";
+        var BaleId = $('#ddlBaleNo option:selected').val() || "0";
+
+        $.ajax({
+            url: '/FabricInspection/GetLabDetails',
+            dataType: "json",
+            type: "GET",
+            data: {
+                StyleID: StyleID,
+                Fabric: Fabric,
+                Color: Color,
+                Print: Print,
+                Quality: Quality,
+                BaleId: BaleId
+            },
+            success: function (data) {
+                $('#grid').show();
+                var records = Array.isArray(data) ? data : JSON.parse(data);
+
+                $('#txtShrinkageLength').val(records[0].ShrinkageLength);
+                $('#txtShrinkageWidth').val(records[0].ShrinkageWidth);
+                $('#txtGsmAw_Required').val(records[0].GsmAw_Required);
+
+                if (!isGridInitialized) {
+
+                    $("#grid").jqGrid({
+                        datatype: "local",
+                        data: records,
+                        colNames: ['', 'BALE NO', 'LOT NO', 'CSV BW', 'CSV AW', 'LSV BW', 'LSV AW', 'BOWING', 'PRINT BOWING', 'GSM / BW', 'GSM / AW', 'CF DRY',
+                            'CF WET', 'PH', 'TOURQING AC', 'TOURQING BD'],
+                        //colNames: ['', 'BALE NO', 'LOT NO', 'SHRINKAGE', 'GSM AW REQUIRED', 'CSV', 'BOWING', 'PRINT BOWING', 'CF DRY',
+                        //    'CF WET', 'TOURQING AC', 'LSV', 'PH', 'GSM / BW', 'GSM / AW', 'TOURQING BD'],
+                        colModel: [
+                            { name: "bale_id", index: "bale_id", width: 70, hidden: true, editable: false, formatter: bale_id },
+                            { name: "bale_no", index: "bale_no", width: 70, editable: false, formatter: bale_no },
+                            { name: "Lot_No", index: "Lot_No", width: 70, editable: false, formatter: Lot_No },
+                            //{ name: "Shrinkage", index: "Shrinkage", align: 'center', width: 70, formatter: Shrinkage },
+                            //{ name: "GsmAw_Required", index: "GsmAw_Required", align: 'center', width: 70, formatter: GsmAw_Required },
+                            { name: "CSVStart", index: "CSVStart", align: 'center', width: 70, formatter: ddlCSVStart },
+                            { name: "CSVEnd", index: "CSVEnd", align: 'center', width: 70, formatter: ddlCSVEnd },
+                            { name: "LSVStart", index: "LSVStart", width: 70, align: 'center', formatter: LSVStart },
+                            { name: "LSVEnd", index: "LSVEnd", width: 70, align: 'center', formatter: LSVEnd },
+                            { name: "Bowing", index: "Bowing", width: 70, align: 'center', formatter: Bowing },
+                            { name: "Bowing_Print", index: "Bowing_Print", align: 'center', width: 70, formatter: Bowing_Print },
+                            { name: "ActGSM", index: "ActGSM", width: 70, align: 'center', formatter: ActGSM },
+                            { name: "GSM_Aw", index: "GSM_Aw", width: 70, align: 'center', formatter: GSM_Aw },
+                            { name: "Cf_Dry", index: "Cf_Dry", width: 70, align: 'center', formatter: Cf_Dry },
+                            { name: "Cf_Wet", index: "Cf_Wet", width: 70, align: 'center', formatter: Cf_Wet },
+                            { name: "Ph", index: "Ph", width: 70, align: 'center', formatter: Ph },
+                            { name: "Tourqing_Ac", index: "Tourqing_Ac", align: 'center', width: 70, formatter: Tourqing_Ac },
+                            { name: "Tourqing_Bd", index: "Tourqing_Bd", width: 85, align: 'center', formatter: Tourqing_Bd }
+                        ],
+                        height: 500,
+                        width: 1250,
+                        rowNum: 2000,
+                        rowList: [2000, 4000, 6000],
+                        viewrecords: true,
+                        cellEdit: true,
+                        cellsubmit: "clientArray",
+                        loadtext: "Loading data..."
+                    });
+
+
+                    //$(".ui-jqgrid-htable").css("background-color", "black");
+                    //$(".ui-jqgrid-htable th").css("color", "white");
+
+                    $("#grid").jqGrid('filterToolbar', {
+                        autosearch: true,
+                        reloadAfterSubmit: false,
+                        stringResult: true,
+                        searchOnEnter: false,
+                        defaultSearch: "cn"
+                    });
+
+                    isGridInitialized = true;
+                } else {
+
+                    $("#grid").jqGrid("clearGridData");
+                    $("#grid").jqGrid("setGridParam", { data: records });
+                    $("#grid").trigger("reloadGrid");
+                }
+            }
+        });
+    }
+
+
+    function bale_id(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="bale_id' + options.rowId + '" value="' + (rowObject.bale_id || "") + '">';
+        return strRet;
+    }
+    function bale_no(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text"  style="text-align:right;  width: 70px"  disabled id="bale_no' + options.rowId + '" value="' + (rowObject.bale_no || "") + '">';
+        return strRet;
+    }
+
+    function Lot_No(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:center;  width: 70px" disabled  id="Lot_No' + options.rowId + '" value="' + (rowObject.Lot_No || "") + '">';
+        return strRet;
+    }
+
+    function Shrinkage(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="Shrinkage' + options.rowId + '" value="' + (rowObject.Shrinkage || "" ) + '">';
+        return strRet;
+    }
+    function GsmAw_Required(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="GsmAw_Required' + options.rowId + '" value="' + (rowObject.GsmAw_Required || "" ) + '">';
+        return strRet;
+    }
+
+
+    function ddlCSVStart(cellvalue, options, rowObject) {
+        var strRet = '<select id="ddlCSVStart' + options.rowId + '" style="text-align:left;  width: 70px;  height: 25px;">';
+        strRet += '<option value="">--Select--</option>';
+        $.each(CsvData, function (i, v) {
+            var selected = (parseInt(v.ID) === parseInt(rowObject.CSVStart)) ? ' selected' : '';
+            strRet += `<option value="${v.ID}"${selected}>${v.CSV}</option>`;
+        });
+        strRet += '</select>';
+        return strRet;
+    }
+
+    function ddlCSVEnd(cellvalue, options, rowObject) {
+        var strRet = '<select id="ddlCSVEnd' + options.rowId + '" style="text-align:left;  width: 70px;  height: 25px;">';
+        strRet += '<option value="">--Select--</option>';
+        $.each(CsvData, function (i, v) {
+            var selected = (parseInt(v.ID) === parseInt(rowObject.CSVEnd)) ? ' selected' : '';
+            strRet += `<option value="${v.ID}"${selected}>${v.CSV}</option>`;
+        });
+        strRet += '</select>';
+        return strRet;
+    }
+
+    function Bowing(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="Bowing' + options.rowId + '" value="' + (rowObject.Bowing || "" ) + '">';
+        return strRet;
+    }
+    function Bowing_Print(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="Bowing_Print' + options.rowId + '" value="' + (rowObject.Bowing_Print || "" ) + '">';
+        return strRet;
+    }
+    function Cf_Dry(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="Cf_Dry' + options.rowId + '" value="' + (rowObject.Cf_Dry || "" ) + '">';
+        return strRet;
+    }
+    function Cf_Wet(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text"  style="text-align:right;  width: 70px" id="Cf_Wet' + options.rowId + '" value="' + (rowObject.Cf_Wet || "" ) + '">';
+        return strRet;
+    }
+    function Tourqing_Ac(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="Tourqing_Ac' + options.rowId + '" value="' + (rowObject.Tourqing_Ac || "" ) + '">';
+        return strRet;
+    }
+    function LSVStart(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="LSVStart' + options.rowId + '" value="' + (rowObject.LSVStart || "" ) + '">';
+        return strRet;
+    }
+    function LSVEnd(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="LSVEnd' + options.rowId + '" value="' + (rowObject.LSVStart || "") + '">';
+        return strRet;
+    }
+    function Ph(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="Ph' + options.rowId + '" value="' + (rowObject.Ph || "" ) + '">';
+        return strRet;
+    }
+
+    function ActGSM(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="Gsm_Bw' + options.rowId + '" value="' + (rowObject.ActGSM || "" ) + '">';
+        return strRet;
+    }
+    function GSM_Aw(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="GSM_Aw' + options.rowId + '" value="' + (rowObject.GSM_Aw || "" ) + '">';
+        return strRet;
+    }
+    function Tourqing_Bd(cellvalue, options, rowObject) {
+        var strRet = '';
+        strRet = '<input type="text" style="text-align:right;  width: 70px" id="Tourqing_Bd' + options.rowId + '" value="' + (rowObject.Tourqing_Bd || "" ) + '">';
+        return strRet;
+    }
+    function ManageLabEntryData() {
+
+        var LabDetail = GetLabEntryDetail();
+        if (LabDetail.length === 0) {
+            alert("No data to insert.");
+            return;
+        }
+
+        $.ajax({
+            url: '/FabricInspection/ManageLabEntryData',
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify({ labEntries: LabDetail }),
+            success: function (response) {
+                alert(response.message);
+                GetLabEntryData();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error inserting lab entry data:", error);
+                alert("Error inserting lab entry data.");
+            }
+        });
+    }
+
+    function GetLabEntryDetail() {
+
+        var idDetails = jQuery("#grid").getDataIDs();
+        var GridJdata = [];
+        var ShrinkageLength = $('#txtShrinkageLength').val();
+        var ShrinkageWidth = $('#txtShrinkageWidth').val();
+        //var Shrinkage = $('#txtShrinkage').val();
+        var GsmAw_Required = $('#txtGsmAw_Required').val();
+        for (var j = 0; j < idDetails.length; j++) {
+            var CurrRow = idDetails[j];
+
+            GridJdata.push({
+                "bale_id": $('#bale_id' + CurrRow).val(),
+                "Lot_No": $('#Lot_No' + CurrRow).val(),
+                "Bale_No": $('#Bale_No' + CurrRow).val(),
+                //"Shrinkage": $('#Shrinkage' + CurrRow).val(),
+                //"GsmAw_Required": $('#GsmAw_Required' + CurrRow).val(),
+                //"Shrinkage": Shrinkage,
+                "GsmAw_Required": GsmAw_Required,
+                "CSVStart": $('#ddlCSVStart' + CurrRow).val(),
+                "CSVEnd": $('#ddlCSVEnd' + CurrRow).val(),
+                "Bowing": $('#Bowing' + CurrRow).val(),
+                "Bowing_Print": $('#Bowing_Print' + CurrRow).val(),
+                "Cf_Dry": $('#Cf_Dry' + CurrRow).val(),
+                "Cf_Wet": $('#Cf_Wet' + CurrRow).val(),
+                "Tourqing_Ac": $('#Tourqing_Ac' + CurrRow).val(),
+                "LSVStart": $('#LSVStart' + CurrRow).val(),
+                "LSVEnd": $('#LSVEnd' + CurrRow).val(),
+                "Ph": $('#Ph' + CurrRow).val(),
+                "Gsm_Bw": $('#Gsm_Bw' + CurrRow).val(),
+                "GSM_Aw": $('#GSM_Aw' + CurrRow).val(),
+                "Tourqing_Bd": $('#Tourqing_Bd' + CurrRow).val(),
+                "ShrinkageLength": ShrinkageLength,
+                "ShrinkageWidth": ShrinkageWidth
+            });
+        }
+        return GridJdata;
+    }
+
+
+</script>

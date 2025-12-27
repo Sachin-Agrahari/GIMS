@@ -1,0 +1,110 @@
+﻿body {
+}
+
+.MainHeading {
+    font-family: Calibri;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.Heading {
+    font-family: Calibri;
+    font-size: 12px;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.BDropDown {
+    width: 120px;
+    height: 23px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.BDropDropDown {
+    width: 120px;
+    /*height: 25px;*/
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    /*padding-bottom: 4px;*/
+}
+
+
+.Normaltext {
+    width: 114px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 2px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.Datetext {
+    width: 108px;
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 10px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.Numerictext {
+    width: 54px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-left: 2px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.Button {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 27px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+    border: 1px solid grey;
+}
+
+.HighlightButton {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 27px;
+    cursor: pointer;
+    border: 1px solid grey;
+    background-color: red;
+}
+
+
+.tablehead {
+    position: -webkit-sticky;
+    position: -moz-sticky;
+    position: -ms-sticky;
+    position: -o-sticky;
+    position: sticky;
+    top: 0;
+}

@@ -1,0 +1,184 @@
+﻿body {
+}
+
+th.ui-th-column div {
+    white-space: normal !important;
+    height: auto !important;
+}
+
+.lblcss {
+    font-weight: 200;
+    font-size: 12px;
+    font-family: Verdana;
+    vertical-align: top;
+}
+
+.lblcsschhln {
+    font-weight: 200;
+    font-size: 12px;
+    font-family: Verdana;
+    padding-left: 2px;
+    vertical-align: top;
+}
+
+.MainHeader {
+    height: 25px;
+    font-weight: 200;
+    font-size: 18px;
+    font-family: Verdana;
+    vertical-align: top;
+    font-weight: bold;
+    color: #2E6E9E;
+    padding-left: 9px;
+}
+
+.NormalTitle {
+    height: 25px;
+    font-size: 13px;
+    font-family: Verdana;
+    vertical-align: top;
+    color: #757575;
+    font-weight: 700;
+}
+
+.SecondTitle {
+    height: 25px;
+    font-size: 13px;
+    font-family: Verdana;
+    vertical-align: top;
+    padding-left: 25px;
+    color: #757575;
+    font-weight: 700;
+}
+
+.NormalDDL {
+    width: 180px;
+    height: 25px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-weight: 200;
+    font-size: 12px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+}
+
+
+.TxtDate {
+    width: 97px;
+    height: 21px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-weight: 200;
+    font-size: 12px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+}
+
+.TxtRemarks {
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-weight: 200;
+    font-size: 12px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+    resize: none;
+    width: 176px;
+    height: 40px;
+}
+
+.btnCssPage {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 63px;
+    height: 27px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+    border: 1px solid grey;
+}
+
+.tblsizegrid {
+    float: right;
+    padding-left: 476px;
+}
+
+.lblsize {
+    text-align: center;
+    font-size: 11px;
+    font-family: Verdana;
+    font-weight: bold;
+    color: #2E6E9E;
+    width: 32px;
+}
+
+.GridHeaderTextBox {
+    border: 0px solid #C5DBEC;
+    background: url("images/ui-bg_glass_85_dfeffc_1x400.png") repeat-x scroll 50% 50% #DFEFFC;
+    font-weight: bold;
+    /*color: #CC99FF;*/
+    color: #00BFFF;
+    padding-left: 5px;
+    font-size: 10px;
+}
+
+    .GridHeaderTextBox :hover {
+        border: 0px solid #C5DBEC !important;
+        background: url("images/ui-bg_glass_85_dfeffc_1x400.png") repeat-x scroll 50% 50% #DFEFFC !important;
+        font-weight: bold !important;
+        color: #2E6E9E !important;
+        padding-left: 9px;
+    }
+
+
+.GridHeaderQtyTextBox {
+    border: 0px solid #C5DBEC;
+    background: url("images/ui-bg_glass_85_dfeffc_1x400.png") repeat-x scroll 50% 50% #DFEFFC;
+    font-weight: bold;
+    color: #ff0000;
+    font-size: 10px;
+    text-align: left;
+}
+
+    .GridHeaderQtyTextBox :hover {
+        border: 0px solid #C5DBEC !important;
+        background: url("images/ui-bg_glass_85_dfeffc_1x400.png") repeat-x scroll 50% 50% #DFEFFC !important;
+        font-weight: bold !important;
+        color: #ff0000 !important;
+        padding-left: 9px;
+    }
+
+.GridHeaderTxtTotQty {
+    border: 0px solid #C5DBEC;
+    background: url("images/ui-bg_glass_85_dfeffc_1x400.png") repeat-x scroll 50% 50% #DFEFFC;
+    font-weight: bold;
+    color: #ff0000;
+    padding-left: 12px;
+    font-size: 10px;
+}
+
+    .GridHeaderTxtTotQty :hover {
+        border: 0px solid #C5DBEC !important;
+        background: url("images/ui-bg_glass_85_dfeffc_1x400.png") repeat-x scroll 50% 50% #DFEFFC !important;
+        font-weight: bold !important;
+        color: #ff0000 !important;
+        padding-left: 9px;
+    }
+
+.ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus {
+    font-weight: bold !important;
+    color: #1D5987 !important;
+    background-color: #DFEFFC !important;
+}
+
+.txtgrid {
+    border: 1px solid #6bbad7;
+    border-radius: 3px;
+    height: 15px;
+    box-shadow: 1px 1px 5px #6bbad7;
+    text-align: center;
+}
+
+.lbltotalQty {
+    color: red;
+    text-align: center;
+}

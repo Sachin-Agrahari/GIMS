@@ -1,0 +1,476 @@
+﻿
+.btnCss {
+    font-family: Arial;
+    font-weight: bold;
+    color: #FFFFFF;
+    text-align: center;
+    width: 120px;
+    height: 30px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+}
+
+.btn {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 75px;
+    height: 25px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png);
+}
+
+.btnNew {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 75px;
+    height: 25px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png);
+   
+}
+
+.labelstyle {
+    font-size: 15px;
+    font-weight: bold;
+    font-family: Calibri;
+    padding-left: 5px;
+}
+
+.selectB {
+    width: 200px;
+    height: 22px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+.selectY {
+    width: 100px;
+    height: 22px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+.qty {
+    text-align: right;
+    padding-right: 15px;
+}
+
+.header {
+    font-weight: bold;
+}
+
+.TblGrid {
+    margin-top: -0px;
+}
+
+#dataGrid {
+}
+
+#pagingGrid {
+}
+
+.select-editable {
+    position: relative;
+    border-radius: 3px;
+    background-color: white;
+    border: solid grey 1px;
+    width: 120px;
+    height: 22px;
+    font-weight: 200;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: 1px solid #CCC;
+        width: 120px;
+        margin: 0;
+    }
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100px;
+        padding: 1px;
+        font-size: 12px;
+        border: none;
+        visibility: visible;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+.selectS {
+    position: relative;
+    border-radius: 3px;
+    background-color: white;
+    border: solid grey 1px;
+    width: 120px;
+    height: 22px;
+    font-weight: 200;
+    box-shadow: 1px 1px 5px #CCC;
+}
+
+    .selectS select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: 1px solid #CCC;
+        width: 120px;
+        margin: 0;
+    }
+
+    .selectS input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100px;
+        padding: 1px;
+        font-size: 12px;
+        border: none;
+    }
+
+    .selectS select:focus, .select-editable input:focus {
+        outline: none;
+    }
+
+#mask {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 9000;
+    background-color: #000;
+    display: none;
+}
+
+#boxes .window {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 440px;
+    height: 200px;
+    display: none;
+    z-index: 9999;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#boxes #dialog {
+    width: 300px;
+    height: 100px;
+    padding: 10px;
+    background-color: #ffffff;
+    /*font-family: 'Segoe UI Light', sans-serif;*/
+    /*font-size: 15pt;*/
+}
+
+#popupfoot {
+    font-size: 16pt;
+    position: absolute;
+    bottom: 20px;
+    width: 250px;
+    left: 40px;
+}
+
+.popup-close {
+    background: none repeat scroll 0 0 #fff;
+    cursor: pointer;
+    display: block;
+    font-size: 150%;
+    line-height: 1.33333em;
+    width: 1.3333em;
+    height: 1.3333em;
+    line-height: 130%;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 0;
+    z-index: 2;
+    color: #222222;
+}
+
+.Select {
+    width: 160px;
+    height: 22px;
+    border-radius: 2px;
+    border: 1px solid #6BBAD7;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 3px #6BBAD7;
+}
+
+.btnCssPage {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 25px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+}
+
+.auto-style1 {
+    margin-top: -0px;
+    height: 25px;
+}
+
+.image-cropper {
+    width: 55px;
+    height: 55px;
+    position: relative;
+    overflow: hidden;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    border-radius: 50%;
+    border: 1px solid #9B3A36;
+}
+
+img {
+    display: inline;
+    margin: 0 auto;
+    height: 100%;
+    width: auto;
+}
+
+.image-cropper1 {
+    width: 180px;
+    height: 140px;
+    position: relative;
+    overflow: hidden;
+    /*-webkit-border-radius: 50%;
+            -moz-border-radius: 50%;
+            -ms-border-radius: 50%;
+            -o-border-radius: 50%;
+            border-radius: 50%;*/
+    border: 1px solid #ccc;
+}
+
+    .image-cropper1:hover {
+    }
+
+.rounded1 {
+    display: inline;
+    margin: 0 auto;
+    height: 100%;
+    width: 100%;
+}
+
+    .rounded1:hover {
+        border: 1px solid #777;
+    }
+
+
+
+#menu {
+    width: 100%;
+    /*border: 1px solid #222;*/
+    /*background-color: #7AAFDA;*/
+    /*background: url(../../../../images/btn1.png);*/
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+}
+
+    #menu, #menu ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+#menu {
+    width: 100%;
+    /*border: 1px solid #222;*/
+    /*background-color: #7AAFDA;*/
+    background: url(../../../images/btn1.png);
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+}
+
+    #menu:before,
+    #menu:after {
+        content: "";
+        display: table;
+    }
+
+    #menu:after {
+        clear: both;
+    }
+
+#menu {
+    zoom: 1;
+}
+
+    #menu li {
+        float: left;
+        position: relative;
+        height: 25px;
+    }
+
+    #menu a {
+        float: left;
+        padding: 6px 10px;
+        color: white;
+        text-transform: uppercase;
+        font: bold 11px Arial,Helvetica;
+        text-decoration: none;
+        text-shadow: 0px 1px 0px #000;
+    }
+
+}
+
+#menu li:hover > a {
+    /*color: #fafafa;*/
+}
+
+#menu li a:hover { /* IE6 only */
+    color: #fafafa;
+}
+
+#menu ul {
+    margin: 20px 0 0 0;
+    _margin: 0; /*IE6 only*/
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 28px;
+    left: 0;
+    z-index: 1;
+    background: #7AAFDA;
+    background: -moz-linear-gradient(#7AAFDA, #7AAFDA);
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#7AAFDA), to(#7AAFDA));
+    background: -webkit-linear-gradient(#7AAFDA, #7AAFDA);
+    background: -o-linear-gradient(#7AAFDA, #7AAFDA);
+    background: -ms-linear-gradient(#7AAFDA, #7AAFDA);
+    background: linear-gradient(#7AAFDA, #7AAFDA);
+    -moz-box-shadow: 0 -1px rgba(255,255,255,.3);
+    -webkit-box-shadow: 0 -1px 0 rgba(255,255,255,.3);
+    box-shadow: 0 -1px 0 rgba(255,255,255,.3);
+    -moz-border-radius: 3px;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-transition: all .2s ease-in-out;
+    -moz-transition: all .2s ease-in-out;
+    -ms-transition: all .2s ease-in-out;
+    -o-transition: all .2s ease-in-out;
+    transition: all .2s ease-in-out;
+}
+
+#menu li:hover > ul {
+    opacity: 1;
+    visibility: visible;
+    margin: 0;
+}
+
+#menu ul ul {
+    top: 0;
+    left: 183px;
+    margin: 0 0 0 20px;
+    _margin: 0; /*IE6 only*/
+    -moz-box-shadow: -1px 0 0 rgba(255,255,255,.3);
+    -webkit-box-shadow: -1px 0 0 rgba(255,255,255,.3);
+    box-shadow: -1px 0 0 rgba(255,255,255,.3);
+}
+
+#menu ul li {
+    float: none;
+    display: block;
+    border: 0;
+    _line-height: 0; /*IE6 only*/
+    -moz-box-shadow: 0 1px 0 #7AAFDA, 0 2px 0 #7AAFDA;
+    -webkit-box-shadow: 0 1px 0 #7AAFDA, 0 2px 0 #7AAFDA;
+    box-shadow: 0 1px 0 #7AAFDA, 0 2px 0 #7AAFDA;
+    width: 180px;
+}
+
+    #menu ul li:last-child {
+        -moz-box-shadow: none;
+        -webkit-box-shadow: none;
+        box-shadow: none;
+    }
+
+#menu ul a {
+    padding: 6px;
+    width: 178px;
+    display: block;
+    white-space: nowrap;
+    float: none;
+    text-transform: none;
+    text-align: left;
+}
+
+    #menu ul a:hover {
+        background-color: #0186ba;
+        background-image: -moz-linear-gradient(#04acec, #0186ba);
+        background-image: -webkit-gradient(linear, left top, left bottom, from(#04acec), to(#0186ba));
+        background-image: -webkit-linear-gradient(#04acec, #0186ba);
+        background-image: -o-linear-gradient(#04acec, #0186ba);
+        background-image: -ms-linear-gradient(#04acec, #0186ba);
+        background-image: linear-gradient(#04acec, #0186ba);
+    }
+
+#menu ul li:first-child > a {
+    -moz-border-radius: 3px 3px 0 0;
+    -webkit-border-radius: 3px 3px 0 0;
+    border-radius: 3px 3px 0 0;
+}
+
+    #menu ul li:first-child > a:after {
+        content: '';
+        position: absolute;
+        left: 40px;
+        top: -6px;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 6px solid #444;
+    }
+
+#menu ul ul li:first-child a:after {
+    left: -6px;
+    top: 50%;
+    margin-top: -6px;
+    border-left: 0;
+    border-bottom: 6px solid transparent;
+    border-top: 6px solid transparent;
+    border-right: 6px solid #3b3b3b;
+}
+
+#menu ul li:first-child a:hover:after {
+    border-bottom-color: #04acec;
+}
+
+#menu ul ul li:first-child a:hover:after {
+    border-right-color: #0299d3;
+    border-bottom-color: transparent;
+}
+
+#menu ul li:last-child > a {
+    -moz-border-radius: 0 0 3px 3px;
+    -webkit-border-radius: 0 0 3px 3px;
+    border-radius: 0 0 3px 3px;
+}
+
+/* Mobile */
+#menu-trigger {
+    display: none;
+}

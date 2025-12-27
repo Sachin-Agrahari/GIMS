@@ -1,0 +1,79 @@
+﻿.styleCL {text-align: Left; font-family: Raavi; font-size: small;
+padding-left: 10px;
+    }
+
+    .styleCLR {
+        font: normal 11px Arial, Helvetica, sans-serif;
+        border-collapse: collapse;
+        border: 1px solid #000000;
+        padding: 1px;
+        color: Black;
+        text-align: left;
+    }
+
+    .loading {
+        background-color: #eeeefd;
+        height: 100%;
+        width: 100%;
+        text-align: Left;
+    }
+
+        .loading img {
+            margin-top: 120px;
+            height: 33px;
+        }
+
+    .Display {
+        display: none;
+    }
+
+    .modalBackground {
+        background-color: Gray;
+        filter: alpha(opacity=50);
+        opacity: 0.7;
+    }
+</style>
+<style type="text/css">
+    .style1 {
+        border: 1px solid #000000;
+        padding: 1px;
+    }
+
+    .style2 {
+        border: 1px solid #000000;
+        padding: 1px;
+        color: #000000;
+        background-color: #F9F9F9;
+    }
+
+    .style3 {
+        border: 1px solid #000000;
+        padding: 1px;
+        color: #000000;
+        background-color: #F9F9F9;
+    }
+
+    .style14 {
+        color: #363636;
+        line-height: 18px;
+        font-style: normal;
+        font-variant: normal;
+        font-weight: normal;
+        font-size: 12px;
+        font-family: Arial, Helvetica, sans-serif;
+        height: 26px;
+    }
+
+    .style5 {
+        border: 1px solid #000000;
+        padding: 1px;
+        color: #000000;
+        background-color: #F9F9F9;
+        width: 160px;
+        height: 24px;
+    }
+
+    .style15 {
+        text-align: left;
+        width: 83px;
+    }

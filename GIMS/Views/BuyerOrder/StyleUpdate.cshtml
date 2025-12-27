@@ -1,0 +1,158 @@
+﻿
+@{
+    ViewBag.Title = "StyleUpdate";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<div class="container-sm mt-5">
+    <div class="d-flex justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-sm border-light">
+                <div class="card-header text-start  text-black">
+                    <h4>Style Update</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="ddlBuyer" class="form-label">Select Buyer</label>
+                        <select class="form-select" id="ddlBuyer" onchange="GetBuyerStyle()">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ddlStyle" class="form-label">Style</label>
+                        <select class="form-select" id="ddlStyle" onchange="GetKeyID()">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ddlKeyNumber" class="form-label">Key Number</label>
+                        <select class="form-select" id="ddlKeyNumber">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ddlNewStyle" class="form-label">New Style</label>
+                        <select class="form-select" id="ddlNewStyle">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <input id="btnsubmit" type="button" value="Save" onclick="ManageStyleUpdate()" style="background-color: #12A1D1;" class="btn text-white mx-2" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var ApiURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+        GetBuyer();
+        $('#ddlBuyer').select2();
+        $('#ddlStyle').select2();
+        $('#ddlKeyNumber').select2();
+        $('#ddlNewStyle').select2();
+    })
+
+    function GetBuyer() {
+        $.ajax({
+            url: "https://testapi.richagroup.com/Api/Buyer/GetPTY_MT?id=7",
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlBuyer').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!data || data.length === 0) {
+                    $('#ddlBuyer').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(data, function (index, item) {
+                    Options += '<option value=' + item.Id + ' >' + item.NAME + '</option>';
+                });
+                $('#ddlBuyer').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetBuyerStyle() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        $.ajax({
+            url: `https://testapi.richagroup.com/Api/Style/GetBuyerStyleSearch?BuyerID=${BuyerID}&search=190&styleids=`,
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlStyle').empty();
+                $('#ddlNewStyle').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!data || data.length === 0) {
+                    $('#ddlStyle').append('<option value="">No data available</option>');
+                    $('#ddlNewStyle').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(data, function (index, item) {
+                    Options += '<option value=' + item.id + ' >' + item.STYLENO + '</option>';
+                });
+                $('#ddlStyle').append(Options);
+                $('#ddlNewStyle').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetKeyID() {
+        var Style = $('#ddlStyle').val();
+        $.ajax({
+            url: ApiURL + 'ExportOrderDetail/BindKeyNumber?styleid=' + Style,
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlKeyNumber').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!data || data.length === 0) {
+                    $('#ddlKeyNumber').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(data, function (index, item) {
+                    Options += '<option value=' + item.DataID + ' >' + item.DataValue + '</option>';
+                });
+                $('#ddlKeyNumber').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function ManageStyleUpdate() {
+        var obj = {
+            BuyerID: $('#ddlBuyer option:selected').val(),
+            MainStyleId: $('#ddlStyle option:selected').val(),
+            Key_number: $('#ddlKeyNumber option:selected').val(),
+            StyleID: $('#ddlNewStyle option:selected').val(),
+        }
+        $.ajax({
+            url: "/BuyerOrder/UpdateNewStyle",
+            datatype: "json",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                if (res != null && res == "Update Data SuccessFuly !!") {
+                    SavedAlertSwalWitFunction(res, '/BuyerOrder/StyleUpdate');
+                }
+                else {
+                    AlertSwal('Something Went Wrong !!');
+                }
+            },
+            error: function () {
+                alert("Error in saving data.");
+            }
+        });
+    }
+</script>

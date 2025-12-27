@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Catalogue</title>
+    <link rel="stylesheet" href="../../Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid-bootstrap.css">
+
+    <style>
+        .catalogue-container {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+        }
+
+        .catalogue-item {
+            border: 2px solid rgb(233, 233, 233);
+            height: 21rem;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px 2px rgba(231, 231, 231, 0.795);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: .7rem 0;
+            transition: transform .2s ease-in;
+            cursor: pointer;
+        }
+
+            .catalogue-item:hover {
+                transform: scale(1.02);
+                border: 2px solid var(--primar-bg);
+            }
+
+        .catalogue-item_info > div {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 5px;
+            font-size: .85rem;
+            margin-top: .1rem;
+        }
+
+        .catalogue-item_desc-tag {
+            background-color: var(--primar-bg);
+            padding: 2px 10px;
+            border-radius: 15px;
+            color: var(--secondary-bg);
+        }
+
+        .catalogue_item-styleNo {
+            font-weight: 700;
+            font-size: .78rem;
+            color: var(--primar-bg);
+            letter-spacing: 1px;
+        }
+
+        .catalogue-item_sub-info2 {
+            font-size: .65rem !important;
+            font-weight: 600;
+        }
+
+
+        .catalogue_item-img-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: .5rem 0;
+            height: 60%;
+            width: 100%;
+            padding: 0px 10px;
+        }
+
+            .catalogue_item-img-container > img {
+                object-fit: fill;
+                height: 100%;
+                width: 100%;
+                border-radius: 5px;
+                cursor: pointer;
+                box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+            }
+    </style>
+</head>
+<body>
+    <div class="catalogue-container">
+
+    </div>
+
+    <script type="module">
+        import { GetFabricReport } from "../../GlobalApi/Style_Catalogue_Api/CATALOGUE_SRC/Get_Fabric_Report.js"
+        import {IMG_URL} from "../../Helper/helper.js"
+
+        let catalogue_container  = document.querySelector(".catalogue-container")
+        let urlParams = new URLSearchParams(window.location.search)
+        let UserName = urlParams.get("UserName")
+        let FabricID = urlParams.get("FabricID")
+        let PrintID = urlParams.get("PrintID")
+        let ColourID = urlParams.get("ColourID")
+        let QualityID = urlParams.get("QualityID")
+        GetFabricReport(7,"","","", UserName, FabricID, PrintID,ColourID,QualityID)
+        .then(data =>{
+            catalogue_container.innerHTML = data.map(item =>{
+                console.log(item)
+                return `<div class="catalogue-item" data-buyer="${item?.BuyerAlias}" data-style="${item?.Style} ">
+                    <div class="d-flex justify-content-between px-1">
+                    ${item?.Premises ? `<span class="catalogue_item-styleNo">${item?.Premises}</span>` : ""}
+                    <span class="catalogue_item-styleNo">${item?.StyleNo || item?.Process}</span>
+                    <input  class="style-catalogue-item-checkbox" name="style-item-checkbox"  type="checkbox" data-key="${item?.Key_Number}" data-style="${item?.Style}">
+                </div>
+                    <div class="catalogue_item-img-container" data-buyer="${item?.BuyerAlias}" data-style="${item?.Style}"  data-key="${item?.Key_Number} ">
+                    <img
+                    class="catalogue_item-img"
+                        loading="lazy"
+                        src="${IMG_URL}Test/ImageHander.ashx?ImgID=${item ?.ImgID}"
+                    />
+                    </div>
+                    <div class="catalogue-item_info">
+                     <div class="catalogue-item_sub-info1">
+                           ${item?.DESCRIPTION ? `<span class="catalogue-item_desc-tag"> ${item?.DESCRIPTION} </span>` : ""}
+                            <span>${item.N_CompCode}</span >
+                        </div>
+                        <div class="catalogue-item_sub-info2">
+                            <span>${item.StyleDesc}</span>
+                            <span>${item.BuyerAlias}</span >
+                        </div>
+                     </div>
+              </div>`
+            })
+        })
+            // catalogue_container.innerHTML = Data.data.map(item =>{
+            //     return `<div class="catalogue-items">
+            //             <div>
+            //                 <spa>
+            //                     ${item?.premises}
+            //                 </span>
+            //             </div>
+            //         </div>`
+            // }).join("")
+
+    </script>
+</body>
+</html>

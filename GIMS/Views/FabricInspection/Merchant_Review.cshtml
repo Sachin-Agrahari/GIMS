@@ -1,0 +1,608 @@
+﻿@{
+    ViewBag.Title = "Merchant_Review";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+    .spPrintViewRemark {
+        display: none;
+    }
+   
+    .select2-container .select2-selection--single {
+        width: 190px !important;
+    }
+
+    .loader {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .loader-spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    #report {
+        display: none;
+    }
+
+    .table-responsive {
+        margin-top: 10px;
+    }
+
+    #report table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 2px solid black;
+    }
+
+    #report table th {
+        border: 1px solid black;
+        padding: 10px;
+        text-align: center;
+        background-color: #f8f9fa;
+        font-weight: bold;
+    }
+
+    #report table td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: center;
+    }
+
+    .modal-header-actions {
+        gap: 8px;
+    }
+
+    .modal-header-actions .btn {
+        min-width: 80px;
+    }
+</style>
+
+<div class="container-lg mt-4">
+    <div class="card shadow-lg">
+        <div style="background-color: #f8f9fa; color: black; padding: 0.75rem 1.25rem;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; width: 100%; gap: 1rem;">
+                <div>
+                    <h4 style="margin: 0;">Merchant Review and Approval</h4>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <label for="ddlStatus" style="margin-bottom: 0;">Status:</label>
+                    <select onchange="ShowPendingApprovals()" id="ddlStatus" style="width: 160px; font-size: 0.875rem; padding: 0.25rem 0.5rem;">
+                        <option value="0">--Please Select--</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approve">Complete</option>
+                    </select>
+                </div>
+
+                <div id="dateRangeSection" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span id="dateFilters" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="txtFromDate" style="margin-bottom: 0;">From:</label>
+                        <input type="date" onchange="ShowPendingApprovals()" id="txtFromDate" style="font-size: 0.875rem; padding: 0.25rem 0.5rem;" />
+
+                        <label for="txtToDate" style="margin-bottom: 0;">To:</label>
+                        <input type="date" onchange="ShowPendingApprovals()" id="txtToDate" style="font-size: 0.875rem; padding: 0.25rem 0.5rem;" />
+                    </span>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <div class="card-body">
+            <div class="row mb-3">
+                <div id="col-md-2 col-sm-12 divreport">
+                    <div id="report" class="table-responsive">
+                        <table class="" style="width:100%; border-collapse: collapse; border:2px solid black;">
+                            <thead class="thead" id="thead" style=" height:10px; padding-bottom:20px;">
+                                <tr>
+                                    <th style="width:100px">Fabric</th>
+                                    <th style="width:100px">Print</th>
+                                    <th style="width:100px">Colour</th>
+                                    <th style="width:100px">Quality</th>
+                                    <th style="width:100px">Size</th>
+                                    <th style="width:100px">Type</th>
+                                    <th style="width:100px">Style</th>
+                                    <th style="width:100px">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="tbody" id="tbody"></tbody>
+                        </table>
+                    </div>
+                    <div id="footerid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="ApprovalModal" tabindex="-1" aria-labelledby="Dialog" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content shadow-md rounded" style="max-width: 60vw;">
+                    <div class="modal-header d-flex justify-content-between align-items-center" style="padding-bottom:10px">
+                        <h5 class="modal-title" id="exampleModalLabel">Merchant Review Details</h5>
+                        <div class="modal-header-actions d-flex">
+                            <button type="button" onclick="ManageRemovalDetailsData()" class="btn btn-sm btn-success">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                            <button type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal" aria-label="Close">
+                                <i class="fas fa-times"></i> Close
+                            </button>
+                        </div>
+                    </div>
+                    <div class="modal-body p-3 d-flex justify-content-center align-content-center" style="padding-top:10px !important">
+                        <table class="" style="width:100%; border-collapse: collapse; border:2px solid black;">
+                            <thead class="thead" id="thead" style=" height:10px; padding-bottom:20px;">
+                                <tr>
+                                    <th style="width:100px;border: 1px solid black;text-align:center">Penalty Point Slab</th>
+                                    <th style="width:100px;border: 1px solid black;text-align:center">Total Qty</th>
+                                    <th style="width:150px;border: 1px solid black;text-align:center">Required %</th>
+                                    <th style="width:100px;border: 1px solid black;text-align:center">Required Qty</th>
+                                    <th style="width:200px;border: 1px solid black;text-align:center">Remarks</th>
+                                    <th style="width:200px;border: 1px solid black;text-align:center">Action</th>
+                                    <th style="width:200px;border: 1px solid black;text-align:center">Merchant Review</th>
+                                </tr>
+                            </thead>
+                            <tbody class="tbody" id="ApprovalModaltbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    var CmpCode = '@Session["CookieConnection"]';
+    var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+  
+    const approvalOptions = [
+        { value: "Select Approval", text: "Select Approval", isDefault: true },
+        { value: "Approve", text: "Approve", isDefault: false },
+        { value: "FOC", text: "FOC", isDefault: false },
+        { value: "Debit", text: "Debit", isDefault: false }
+    ];
+
+    $(document).ready(function () {
+        $('#dateFilters').css('display', 'none');
+        ShowPendingApprovals();
+    })
+
+
+    function ShowPendingApprovals() {
+        $('.tbody').empty();
+        var Status = $('#ddlStatus option:selected').val() || "0";
+        var Fromdate = $('#txtFromDate').val();
+        var Todate = $('#txtToDate').val();
+        if (Status != "Approve") {
+            $('#dateFilters').css('display', 'none');
+            Fromdate = "";
+            Todate = "";
+            $('#txtFromDate').val('');
+            $('#txtToDate').val('');
+        }
+        else {
+            $('#dateFilters').css('display', '');
+
+            if (Fromdate == "" && Todate == "") {
+                alert('Please select From date and To date!');
+                return;
+            } else if (Fromdate == "") {
+                alert('Please select From date!');
+                return;
+            } else if (Todate == "") {
+                alert('Please select To date!');
+                return;
+            }
+        }
+
+        $.ajax({
+            url: "/FabricInspection/GetPendingApprovals",
+            dataType: "Json",
+            type: "GET",
+            data: { Status: Status, Fromdate: Fromdate, Todate: Todate},
+            beforeSend: function () {
+                $('.tbody').html(`
+                    <tr class="loader">
+                        <td colspan="8" style="border: 1px solid black; padding: 20px; text-align: center;">
+                            <div class="loader-spinner"></div>
+                            <div style="margin-top: 10px;">Loading data...</div>
+                        </td>
+                    </tr>
+                `);
+                $('#report').show();
+            },
+            success: function (response) {
+                console.log(response);
+                if (response.success && response.data) {
+                    var tableRows = '';
+                    $.each(response.data, function (index, item) {
+                       tableRows += `
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: left; font-weight: 500;">
+                                ${item.Fabric || ''}<label id="lblFabricID_${index}" style="display:none;" >${item.FabricID}</label>
+                            </td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: left; font-weight: 500;">
+                                ${item.Print || ''}<label id="lblPrintID_${index}" style="display:none;" >${item.PrintID}</label>
+                            </td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: left; font-weight: 500;">
+                                ${item.Colour || ''}<label id="lblColourID_${index}" style="display:none;" >${item.ColourID}</label>
+                            </td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: left; font-weight: 500;">
+                                ${item.Quality || ''}<label id="lblQualityID_${index}" style="display:none;" >${item.QualityID}</label>
+                            </td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: left; font-weight: 500;">
+                                ${item.Size || ''}<label id="lblSizeID_${index}" style="display:none;" >${item.SizeID}</label>
+                            </td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: left; font-weight: 500;">
+                                ${item.Type || ''}<label id="lblTypeID_${index}" style="display:none;" >${item.TypeID}</label>
+                            </td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: left; font-weight: 500;">
+                                ${item.Style || ''}<label id="lblStyleID_${index}" style="display:none;" >${item.StyleID}</label>
+                                                   <label id="lblAccessoryID_${index}" style="display:none;" >${item.AccessoryID}</label>
+                            </td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center;">
+                                <button class='btn btn-danger text-light' type='button' onclick="OpenModal('${item.FabricID}', '${item.PrintID}', '${item.ColourID}', '${item.QualityID}', '${item.SizeID}', '${item.TypeID}', '${item.StyleID}', '${item.AccessoryID}')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+
+
+                    });
+                    $('#tbody').html(tableRows);
+                }
+                else {
+                    $('#tbody').html(`
+                        <tr>
+                            <td colspan="8" style="border: 1px solid black; padding: 15px; text-align: center; color: #666;">
+                                <i class="fas fa-info-circle"></i> No data found for Approval
+                            </td>
+                        </tr>
+                    `);
+                }
+                $('#report').show();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching data:", error);
+                console.error("XHR Response:", xhr.responseText);
+                $('#tbody').html(`
+                    <tr>
+                        <td colspan="8" style="border: 1px solid black; padding: 15px; text-align: center; color: red;">
+                            <i class="fas fa-exclamation-triangle"></i> Error loading data: ${error}
+                            <br><small>Please check your connection and try again.</small>
+                        </td>
+                    </tr>
+                `);
+                $('#report').show();
+            }
+        });
+    }
+
+    function generateApprovalDropdown(index, selectedValue) {
+        let dropdownHtml = `<select class="form-control approval-select"
+                                id="App_${index}"
+                                style="width: 100%; border: 1px solid #ddd; padding: 5px; border-radius: 4px; font-size: 14px;">`;
+
+        approvalOptions.forEach(function (option) {
+            let isSelected = '';
+
+            if (selectedValue && selectedValue !== null && selectedValue !== undefined && selectedValue.toString().trim() !== '') {
+                isSelected = (option.value === selectedValue) ? 'selected' : '';
+            } else {
+                isSelected = (option.value === 'Select Approval') ? 'selected' : '';
+            }
+
+            dropdownHtml += `<option value="${option.value}" ${isSelected}>${option.text}</option>`;
+        });
+
+        dropdownHtml += '</select>';
+        return dropdownHtml;
+    }
+
+    $(document).on('change', 'input[type="checkbox"][id^="point_"]', function () {
+        var col = this.id.split('_')[1];
+        var DefectPoint = parseFloat($('#txtDecfectPoint_1_' + col).val()) || "";
+        if ($(this).is(':checked')) {
+            $('#tbody > tr').each(function (i, v) {
+                $('#txtDecfectPoint_' + (i + 1) + '_' + col).val(DefectPoint);
+            });
+        }
+        else{
+            $('#tbody > tr').each(function (i, v) {
+                $('#txtDecfectPoint_' + (i + 1) + '_' + col).val('');
+            });
+            $('#txtDecfectPoint_1_' + col).val(DefectPoint);
+        }
+    });
+
+    function ManageRemovalDetailsData() {
+        if ($('#ApprovalModaltbody tr').length === 0 || $('#ApprovalModaltbody tr').hasClass('loader')) {
+            Swal.fire({
+                text: "Please load the report first by clicking the View button",
+                icon: "warning"
+            });
+            return;
+        }
+
+        let dataToSave = [];
+        let hasValidData = false;
+
+        $('#ApprovalModaltbody > tr').each(function (index, row) {
+            if ($(row).hasClass('loader') || $(row).find('td').first().text().trim() === 'TOTAL') {
+                return true; 
+            }
+
+            let approval = $('#App_' + index).val() || '';
+            let ID = $('#Id_' + index).val() || '0';
+            let MerchantRemark = $('#MerRmk_' + index).val() || '';
+
+            if (ID !== '' || MerchantRemark !== '' || approval !== '') {
+                hasValidData = true;
+                dataToSave.push({
+                    ID: ID,
+                    Approval: approval,
+                    MerchantRemark: MerchantRemark
+                });
+            }
+        });
+
+        if (!hasValidData) {
+            Swal.fire({
+                text: "No data found to save. Please enter required percentages, remarks, and/or approval status.",
+                icon: "warning"
+            });
+            return;
+        }
+
+        // Show loading state
+        Swal.fire({
+            title: 'Saving...',
+            text: 'Please wait while we save your data.',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                Swal.showLoading()
+            }
+        });
+
+        let savePromises = [];
+
+        dataToSave.forEach(function (item) {
+            let promise = $.ajax({
+                url: "/FabricInspection/SaveMerchantReview",
+                type: "POST",
+                data: {
+                    ID: item.ID,
+                    Approval: item.Approval,
+                    MerchantRemark: item.MerchantRemark
+                }
+            });
+            savePromises.push(promise);
+        });
+
+        Promise.all(savePromises)
+            .then(function (responses) {
+                let successCount = 0;
+                let failedCount = 0;
+                let errorMessages = [];
+
+                responses.forEach(function (response, index) {
+                    if (response.success) {
+                        successCount++;
+                    } else {
+                        failedCount++;
+                        if (response.message) {
+                            errorMessages.push("Row " + (index + 1) + ": " + response.message);
+                        }
+                    }
+                });
+
+                if (failedCount === 0) {
+                    Swal.fire({
+                        text: `All data saved successfully! Total rows saved: ${successCount}`,
+                        icon: "success"
+                    }).then(() => {
+                        $('#ApprovalModal').modal('hide');
+                        ShowPendingApprovals();
+                    });
+                } else {
+                    let message = "Save completed with issues.\n";
+                    message += "Successful: " + successCount + ", Failed: " + failedCount;
+                    if (errorMessages.length > 0) {
+                        message += "\n\nError details:\n" + errorMessages.join("\n");
+                    }
+                    Swal.fire({
+                        text: message,
+                        icon: "error"
+                    });
+                }
+            })
+            .catch(function (error) {
+                console.error("Error saving data:", error);
+
+                let errorMessage = "Error occurred while saving data.";
+                if (error.responseText) {
+                    try {
+                        let errorResponse = JSON.parse(error.responseText);
+                        if (errorResponse.message) {
+                            errorMessage = errorResponse.message;
+                        }
+                    } catch (e) {
+                        errorMessage += " Please check console for details.";
+                    }
+                }
+                
+                Swal.fire({
+                    text: errorMessage,
+                    icon: "error"
+                });
+            });
+    }
+
+    function GetPointsRemovalDetails(FabricID, PrintID, ColourID, QualityID, SizeID, TypeID, StyleID, AccessoryID) {
+        $.ajax({
+            url: "/FabricInspection/Merchant_Reviews",
+            dataType: "Json",
+            type: "GET",
+            data: { FabricID: FabricID, PrintID: PrintID, ColourID: ColourID, QualityID: QualityID, SizeID: SizeID, TypeID: TypeID, StyleID: StyleID, AccessoryID: AccessoryID},
+            beforeSend: function () {
+                $('#ApprovalModaltbody').html(`
+                    <tr class="loader">
+                        <td colspan="7" style="border: 1px solid black; padding: 20px; text-align: center;">
+                            <div class="loader-spinner"></div>
+                            <div style="margin-top: 10px;">Loading data...</div>
+                        </td>
+                    </tr>
+                `);
+            },
+            success: function (response) {
+                if (response.success && response.data) {
+                    var tableRows = '';
+                    var totalQty = 0;
+                    var totalRequiredQty = 0;
+                    let grandTotal = 0;
+                    $.each(response.data, function (index, item) {
+                        totalQty += parseFloat(item.TotalQuantity) || 0;
+                        let rangeText = (item.FromPoint == 0 && item.ToPoint == 0)
+                            ? "Fail"
+                            : `${item.FromPoint}-${item.ToPoint}`;
+
+                        let RqruiredQuantity = (item.TotalQuantity * item.RequiredPer) / 100;
+                        RqruiredQuantity = Math.round(RqruiredQuantity * 100) / 100;
+
+                        let approvalDropdown = generateApprovalDropdown(index, item.IsApproved);
+
+                        tableRows += `
+                            <tr>
+                                <td style="border: 1px solid black; padding: 8px; text-align: center; font-weight: 500;">
+                                   <input type="hidden" id="Id_${index}" value="${item.ID}">
+                                   ${rangeText}
+                                </td>
+                                <td style="border: 1px solid black; padding: 8px; text-align: right;">
+                                    ${item.TotalQuantity}
+                                </td>
+                                <td style="border: 1px solid black; padding: 8px; text-align: right; font-weight: 500;">
+                                    <input type="number"
+                                           class="form-control req-input"
+                                           id="Req_${index}"
+                                           data-index="${index}"
+                                           value="${item.RequiredPer || ''}"
+                                           data-total="${item.TotalQuantity}"
+                                           placeholder="Enter %..."
+                                           min="0" max="100"
+                                           style="width: 100%; border: 1px solid #ddd; padding: 5px; border-radius: 4px; font-size: 14px; text-align: right;" />
+                                </td>
+                                <td style="border: 1px solid black; padding: 8px; text-align: right;" id="ReqQ_${index}">${RqruiredQuantity || ''}
+                                </td>
+                                <td style="border: 1px solid black; padding: 8px; text-align: left;">
+                                    <input type="text" 
+                                           class="form-control remarks-input" 
+                                           id="Rmk_${index}"
+                                           value="${item.Remarks || ''}" 
+                                           placeholder="Enter Remarks..."
+                                           style="width: 100%; border: 1px solid #ddd; padding: 5px; border-radius: 4px; font-size: 14px;" />
+                                </td>
+                                <td style="border: 1px solid black; padding: 8px; text-align: center;">
+                                    ${approvalDropdown}
+                                </td>
+                                <td style="border: 1px solid black; padding: 8px; text-align: center;">
+                                     <input type="text"
+                                               class="form-control remarks-input"
+                                               id="MerRmk_${index}"
+                                               value="${item.M_Remarks || ''}"
+                                               placeholder="Enter Remarks..."
+                                               style="width: 100%; border: 1px solid #ddd; padding: 5px; border-radius: 4px; font-size: 14px;text-align: left;" />
+                                </td>
+                            </tr>
+                        `;
+                        grandTotal += parseFloat(RqruiredQuantity || 0)
+                    });
+
+                    tableRows += `
+                        <tr style="background-color: #f5f5f5; font-weight: bold;">
+                            <td style="border: 1px solid black; padding: 8px; text-align: center;">TOTAL</td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: right;">${totalQty}</td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center;">-</td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: right;" id="TotalReqQty">${totalRequiredQty}</td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center;">-</td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center;">-</td>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center;">-</td>
+                        </tr>
+                    `;
+
+                    $('#ApprovalModaltbody').html(tableRows);
+                    $('#TotalReqQty').text(grandTotal.toFixed(2));
+                    $('.req-input').on('input', function () {
+                        let index = $(this).data('index');
+                        let enteredPercent = parseFloat($(this).val()) || 0;
+                        let totalQty = parseFloat($(this).data('total')) || 0;
+
+                        if (enteredPercent > 100) {
+                            $(this).val(100);
+                            enteredPercent = 100;
+                        }
+                        if (enteredPercent < 0) {
+                            $(this).val(0);
+                            enteredPercent = 0;
+                        }
+
+                        let requiredQty = (totalQty * enteredPercent) / 100;
+                        requiredQty = Math.round(requiredQty * 100) / 100;
+                        $('#ReqQ_' + index).text(requiredQty.toLocaleString());
+                    });
+                }
+                else {  
+                    $('#ApprovalModaltbody').html(`
+                        <tr>
+                            <td colspan="7" style="border: 1px solid black; padding: 15px; text-align: center; color: #666;">
+                                <i class="fas fa-info-circle"></i> No data found for selected criteria
+                            </td>
+                        </tr>
+                    `);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching data:", error);
+                console.error("XHR Response:", xhr.responseText);
+                $('#ApprovalModaltbody').html(`
+                    <tr>
+                        <td colspan="7" style="border: 1px solid black; padding: 15px; text-align: center; color: red;">
+                            <i class="fas fa-exclamation-triangle"></i> Error loading data: ${error}
+                            <br><small>Please check your connection and try again.</small>
+                        </td>
+                    </tr>
+                `);
+            }
+        });
+    }
+
+    function OpenModal(FabricID, PrintID, ColourID, QualityID, SizeID, TypeID, StyleID, AccessoryID) {
+        GetPointsRemovalDetails(FabricID, PrintID, ColourID, QualityID, SizeID, TypeID, StyleID, AccessoryID);
+        $('#ApprovalModal').modal('show');
+    }
+
+    
+</script>

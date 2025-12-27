@@ -1,0 +1,213 @@
+﻿@{
+    Layout = null;
+}
+@*@Scripts.Render("~/bundles/jquery")*@
+<style>
+    .imagecontainer {
+        position: relative;
+        width: 100%;
+    }
+
+    .image {
+        opacity: 1;
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: .5s ease;
+        backface-visibility: hidden;
+    }
+
+    .middle {
+        transition: .5s ease;
+        opacity: 0;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .imagecontainer:hover .image {
+        opacity: 0.3;
+    }
+
+    .imagecontainer:hover .middle {
+        opacity: 1;
+    }
+
+    .text {
+        background-color: #04AA6D;
+        color: white;
+        font-size: 16px;
+        padding: 16px 32px;
+        width: 120px
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    #sketch {
+        width: 100%;
+        /*max-width: 500px;*/
+        max-height: 300px;
+    }
+</style>
+
+
+<div class="modal-body" style="height:100%;min-height:300px;">
+    <div id="sketch">
+        <canvas id="Can_@ViewBag.Ctrl" class="embed-responsive embed-responsive-16by9" style="position: relative"></canvas>
+        <input type="file" id="@ViewBag.Ctrl" name="@ViewBag.Ctrl" style="display: none">
+    </div>
+</div>
+<div class="modal-footer">
+    <label class="text" for="@ViewBag.Ctrl">Upload</label>
+    <label class="text" id="BtnClear_@ViewBag.Ctrl" onclick="" style="display:none;">Clear</label>
+    <button type="button" class="text" data-bs-dismiss="modal">Close</button>
+
+</div>
+
+
+
+<script>
+
+
+
+    //function dataURItoBlob(dataURI) {
+    //    const [metaData, data] = dataURI.split(',');
+    //    const [prefix, mimeSection] = metaData.split(':');
+    //    const [mimeString, separator] = mimeSection.split(';')
+
+    //    const byteString = atob(data);
+    //    const arrayBuffer = new ArrayBuffer(byteString.length);
+    //    const ia = new Uint8Array(arrayBuffer);
+    //    for (let i = 0; i < byteString.length; i++) {
+    //        ia[i] = byteString.charCodeAt(i);
+    //    }
+
+    //    return new Blob([arrayBuffer], { type: mimeString });
+    //}
+
+
+
+
+    (function () {
+        @*var canvas = document.querySelector('#Can_@ViewBag.Ctrl');
+        var ctx = document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d');*@
+
+        var sketch = document.querySelector('#sketch');
+        var sketch_style = getComputedStyle(sketch);
+        document.querySelector('#Can_@ViewBag.Ctrl').width = 400;//parseInt(sketch_style.getPropertyValue('width'));
+        document.querySelector('#Can_@ViewBag.Ctrl').height = 300;// parseInt(sketch_style.getPropertyValue('height'));
+
+        var mouse = { x: 0, y: 0 };
+        var last_mouse = { x: 0, y: 0 };
+
+     
+
+       
+
+        /* Drawing on Paint App */
+        document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').lineWidth = 5;
+        document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').lineJoin = 'round';
+        document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').lineCap = 'round';
+        document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').strokeStyle = 'blue';
+
+         /* Mouse Capturing Work */
+        document.querySelector('#Can_@ViewBag.Ctrl').addEventListener('mousemove', function (e) {
+            last_mouse.x = mouse.x;
+            last_mouse.y = mouse.y;
+
+            //mouse.x = e.pageX - this.offsetLeft;
+            //mouse.y = e.pageY - this.offsetTop;
+            var offset = $(this).offset();
+            mouse.x = e.pageX - offset.left;
+            mouse.y = e.pageY - offset.top;
+
+
+        }, false);
+        
+        document.querySelector('#Can_@ViewBag.Ctrl').addEventListener('mousedown', function (e) {
+            document.querySelector('#Can_@ViewBag.Ctrl').addEventListener('mousemove', onPaint, false);
+        }, false);
+
+        document.querySelector('#Can_@ViewBag.Ctrl').addEventListener('mouseup', function () {
+            document.querySelector('#Can_@ViewBag.Ctrl').removeEventListener('mousemove', onPaint, false);
+        }, false);
+
+        document.querySelector('#Can_@ViewBag.Ctrl').addEventListener('touchmove', function (e) {
+            last_mouse.x = mouse.x;
+            last_mouse.y = mouse.y;
+
+            //mouse.x = e.pageX - this.offsetLeft;
+            //mouse.y = e.pageY - this.offsetTop;
+            var offset = $(this).offset();
+            mouse.x = e.pageX - offset.left;
+            mouse.y = e.pageY - offset.top;
+
+
+        }, false);
+        
+        document.querySelector('#Can_@ViewBag.Ctrl').addEventListener('touchstart', function (e) {
+            document.querySelector('#Can_@ViewBag.Ctrl').addEventListener('touchmove', onPaint, false);
+        }, false);
+
+        document.querySelector('#Can_@ViewBag.Ctrl').addEventListener('touchend', function () {
+            document.querySelector('#Can_@ViewBag.Ctrl').removeEventListener('touchmove', onPaint, false);
+        }, false);
+
+
+
+        var onPaint = function (e) {
+
+            e.preventDefault();
+
+            document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').beginPath();
+            document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').moveTo(last_mouse.x, last_mouse.y);
+            document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').lineTo(mouse.x, mouse.y);
+            document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').closePath();
+            document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').stroke();
+        };
+
+        var imageLoader = document.getElementById('@ViewBag.Ctrl');
+        imageLoader.addEventListener('change', handleImage, false);
+
+        function handleImage(e) {
+
+              document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').clearRect(0, 0
+                , document.querySelector('#Can_@ViewBag.Ctrl').width
+                  , document.querySelector('#Can_@ViewBag.Ctrl').height);
+
+            var reader = new FileReader();
+            reader.onload = function (event) {
+                var img = new Image();
+                img.onload = function () {
+                    @*document.querySelector('#Can_@ViewBag.Ctrl').width = img.width;
+                    document.querySelector('#Can_@ViewBag.Ctrl').height = img.height;*@
+                    // document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').drawImage(img, 0, 0);
+                    var hRatio = document.querySelector('#Can_@ViewBag.Ctrl').width / img.width;
+                    var vRatio = document.querySelector('#Can_@ViewBag.Ctrl').height / img.height;
+                    var ratio = Math.min(hRatio, vRatio);
+
+                    document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').drawImage(img, 0, 0, img.width, img.height, 0, 0, img.width * ratio, img.height * ratio);
+                }
+                img.src = event.target.result;
+                 
+
+            }
+            reader.readAsDataURL(e.target.files[0]);
+        }
+
+        document.getElementById('BtnClear_@ViewBag.Ctrl').addEventListener('click', function () {
+            document.querySelector('#Can_@ViewBag.Ctrl').getContext('2d').clearRect(0, 0
+                , document.querySelector('#Can_@ViewBag.Ctrl').width
+                , document.querySelector('#Can_@ViewBag.Ctrl').height);
+        }, false)
+
+
+
+    }());
+
+</script>

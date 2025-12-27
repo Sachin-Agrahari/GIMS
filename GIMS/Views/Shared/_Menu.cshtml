@@ -1,0 +1,197 @@
+﻿@model IEnumerable<EntityClass.ol_tblmainmenu>
+
+<div class="navbar-header">
+    @Html.ActionLink("GIMS", "Index", "Home", null, new { @class = "MenuHeaderText" })
+</div>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        @*@Html.ActionLink("GIMS", "Index", "Home", null, new { @class = "MenuHeaderText" })*@
+        @*@Html.Partial("_LoginPartial")*@
+        @*</div>*@
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                @foreach (var item in Model)
+                {
+                    <li class="nav-item dropdown">
+
+                        @if (@item.URL == "")
+                        {
+                            <a href="@item.URL" class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"> @item.Menu_Name <b class="caret"></b> </a>
+                            @DisplayTree(item.ID)
+
+                            @helper DisplayTree(int ParentID)
+                            {
+                                ((GIMS.Controllers.MenuController)this.ViewContext.Controller).get_Subtosubmenu(ParentID);
+                                <ul class="dropdown-menu me-auto">
+                                    @foreach (EntityClass.ol_tblmainmenu subitem in Session["submenu"] as List<EntityClass.ol_tblmainmenu>)
+                                    {
+                                        if (subitem.URL != "")
+                                        {
+                                    <li>
+                                        @if (subitem.Targetframe != "")
+                                        { 
+                                            <a class="dropdown-item" href="@subitem.URL" target="@subitem.Targetframe"> @subitem.Menu_Name </a>
+                                        }
+                                        else
+                                        {
+                                            <a class="dropdown-item" href="@subitem.URL"> @subitem.Menu_Name </a>
+                                        }
+                                    </li>
+                                        }
+                                        else
+                                        {
+                                            //pull-left
+                                            <li class="dropdown-submenu">
+                                                <a href="#" class="dropdown-item dropdown">@subitem.Menu_Name</a>
+
+                                                @DisplayTree(subitem.ID)
+                                            </li>
+                                        }
+                                    }
+
+                                </ul>
+                            }
+
+                        }
+                        else
+                        {
+                            <a class="nav-link dropdown" href="@item.URL" role="button"> @item.Menu_Name </a>
+                        }
+
+                    </li>
+                }
+                @*<li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Menu 1 <b class="caret"></b></a>
+                        <ul class="dropdown-menu multi-level">
+                            <li><a href="#">Action</a></li>
+                            <li><a href="#">Another action</a></li>
+                            <li><a href="#">Something else here</a></li>
+                            <li class="divider"></li>
+                            <li><a href="#">Separated link</a></li>
+                            <li class="divider"></li>
+                            <li><a href="#">One more separated link</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#">Action</a></li>
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown</a>
+                                        <ul class="dropdown-menu">
+                                            <li class="dropdown-submenu">
+                                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown</a>
+                                                <ul class="dropdown-menu">
+                                                    <li><a href="#">Action</a></li>
+                                                    <li><a href="#">Another action</a></li>
+                                                    <li><a href="#">Something else here</a></li>
+                                                    <li class="divider"></li>
+                                                    <li><a href="#">Separated link</a></li>
+                                                    <li class="divider"></li>
+                                                    <li><a href="#">One more separated link</a></li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>*@
+            </ul>
+
+        </div>
+    </div>
+
+</nav>
+
+
+
+
+
+<div class="container" style="max-width:100%;display:none;">
+    @*<div class="row headerMenu">
+
+
+            <ul class="nav navbar-nav MenuHeaderText">
+                <li> GIMS</li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="https://github.com/fontenele/bootstrap-navbar-dropdowns" target="_blank">GitHub Project</a></li>
+            </ul>
+
+
+        </div>
+
+        <div class="row">*@
+
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="#">GIMS</a>
+    </div>
+
+    <div class="collapse navbar-collapse">
+
+        <ul class="nav navbar-nav">
+
+            @foreach (var item in Model)
+            {
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button">
+                        @item.Menu_Name
+                    </a>
+                </li>
+                @*<li>
+                        <a href='#'>@item.Menu_Name</a>
+                    </li>*@
+            }
+
+            <li>
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Menu 1 <b class="caret"></b></a>
+                <ul class="dropdown-menu multi-level">
+                    <li><a href="#">Action</a></li>
+                    <li><a href="#">Another action</a></li>
+                    <li><a href="#">Something else here</a></li>
+                    <li class="divider"></li>
+                    <li><a href="#">Separated link</a></li>
+                    <li class="divider"></li>
+                    <li><a href="#">One more separated link</a></li>
+                    <li class="dropdown-submenu">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Action</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown</a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="#">Action</a></li>
+                                            <li><a href="#">Another action</a></li>
+                                            <li><a href="#">Something else here</a></li>
+                                            <li class="divider"></li>
+                                            <li><a href="#">Separated link</a></li>
+                                            <li class="divider"></li>
+                                            <li><a href="#">One more separated link</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+        </ul>
+    </div><!--/.nav-collapse -->
+</div>
+@*</div>*@
+
+

@@ -1,0 +1,122 @@
+﻿@{
+    Layout = null;
+}
+
+<style>
+    .container {
+        position: relative;
+        width: 100%;
+    }
+
+    .image {
+        opacity: 1;
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: .5s ease;
+        backface-visibility: hidden;
+    }
+
+    .middle {
+        transition: .5s ease;
+        opacity: 0;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .container:hover .image {
+        opacity: 0.3;
+    }
+
+    .container:hover .middle {
+        opacity: 1;
+    }
+
+    .text {
+        background-color: #04AA6D;
+        color: white;
+        font-size: 16px;
+        padding: 16px 32px;
+        width: 120px
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+
+ 
+
+<div class="container" style="text-align:center;">
+    <label for="@(ViewBag.upload == 1 ? @ViewBag.Ctrl : "asd")">
+        <img id="@ViewBag.imgCtrl" class="d-block w-100" src="@ViewBag.src" @ViewBag.OnClick style="width:100%; max-width: 200px;max-height:300px;" />
+    </label>
+    <input type="file" id="@ViewBag.Ctrl" onchange="SetImage('@ViewBag.Ctrl')" name="@ViewBag.Ctrl" style="display: none">
+
+    <div class="@(ViewBag.upload == 1 ? "middle" : "hidden")">
+        <label class="text" for="@ViewBag.Ctrl">Upload</label>
+        <br />
+        <label class="text" id="btnSaveCtrlImage"  onclick="SaveCtrlImage('@ViewBag.StyleId','@ViewBag.Ctrl')" style="margin-top:10px;display:none;">Save</label>
+    </div>
+
+
+</div>
+@*browse*@
+<script>
+    function SetImage(Ctrl) {
+
+        const [file] = $("#"+Ctrl)[0].files
+      
+        if (file) {
+            $("#img" + Ctrl).attr('src',URL.createObjectURL(file));
+            @*(@ViewBag.imgCtrl).src = URL.createObjectURL(file);*@
+             if("@ViewBag.Save" == "1")
+                $("#btnSaveCtrlImage").show();
+        }
+    }
+
+    function OpenImage(StyleId,KeyNumber) {
+        var src = "/StyleDetail/GarmentImageLarge?StyleId="+StyleId+"&KeyNumber="+KeyNumber;
+        window.open(src, 'popup_window', 'width=600,height=500,left=100,top=100,resizable=no,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no');
+        return;
+    }
+
+    function SaveCtrlImage(StyleId,CtrlName) {
+
+        var formData = new FormData();
+        formData.append('StyleId', StyleId);
+        formData.append('StyleGarmentImage', $('#' + CtrlName)[0].files[0]);
+
+        $.ajax({
+            type: "POST",
+            url: "/StyleDetail/SaveStyleImage",
+            data: formData,
+            contentType: false,
+            cache: false,
+            processData: false,
+            //data: JSON.stringify(formData),
+            //dataType: 'json',
+            //contentType: 'application/json; charset=utf-8',
+            //data: formData,
+            //contentType: false,
+            //cache: false,
+            //processData: false,
+            success: function (r, msg) {
+                //alert(r);
+                //alert("test2");
+            }
+        });
+
+    }
+
+   @*$("#@ViewBag.Ctrl").onchange = evt => {
+        const [file] = browse.files
+        if (file) {
+            imgg2.src = URL.createObjectURL(file)
+        }
+    }*@
+</script>

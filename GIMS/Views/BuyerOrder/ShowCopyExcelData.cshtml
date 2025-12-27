@@ -1,0 +1,755 @@
+﻿@{
+    ViewBag.Title = "ShowCopyExcelData";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<script src="~/Assets/DataTable1/JS/DataTable.js"></script>
+<link href="~/Assets/DataTable1/css/DataTable.css" rel="stylesheet" />
+
+<style>
+    th {
+        position: sticky;
+        top: 0;
+        background-color: #f9f9f9;
+        z-index: 1;
+    }
+
+    table.dataTable > tbody > tr > th, table.dataTable > tbody > tr > td {
+        padding: 0px 0px !important;
+    }
+</style>
+
+
+<div class="overflow-hidden">
+    <div class="mt-3 ps-0">
+        <div class="card" style="max-height:800px;">
+            <div class="card-header bg-light text-black">
+                <div class="col-sm-12 row">
+                    <div class="col-sm-2">
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <h4 class="m-0 flex-grow-1">Copy Excel Data</h4>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="container-fluid ">
+                    <nav>
+                        <div class="nav nav-tabs mt-3" id="nav-tab" role="tablist">
+                            <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Style / Colors</button>
+                            <button class="nav-link" id="nav-Filter-tab" data-bs-toggle="tab" data-bs-target="#nav-Filter" type="button" role="tab" aria-controls="nav-Filter" aria-selected="true">Filter Data</button>
+                            <button class="nav-link" id="nav-profile-tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Size Scales</button>
+                            <button class="nav-link" id="nav-contact-tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Edit Data</button>
+                            <button class="nav-link" id="nav-FinalData-tab" data-bs-target="#nav-FinalData" type="button" role="tab" aria-controls="nav-FinalData" aria-selected="false">Final Data</button>
+                        </div>
+                    </nav>
+
+                    <div class="tab-content" id="nav-tabContent">
+                        <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                            <div id="paste-here-icon" class="text-center" style="margin-top: 200px; height:800px;">
+                                <div id="divPastePng" style="margin-top: 30px;">
+                                    <h3 style="font-size: 24px; font-weight: 600; color: #333; margin-bottom: 20px;">Paste Your Excel Content Here</h3>
+                                    <img src="~/Content/paste-icon.png" style="height: 15%; width: 15%; max-width: 150px; max-height: 150px;" />
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="Tbl_StyleColors" class="display nowrap table-bordered datatable dataTable" style="width:100%; ">
+                                    <thead>
+                                    </thead>
+                                    <tbody id="Tbody_Tbl_StyleColors"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="modal-footer mt-2">
+                                <div class="d-flex justify-content-end ">
+                                    <input type="button" id="btnStyleColors" class="btn btn-secondary " onclick="GoFilterData()" value="Next" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade show active" id="nav-Filter" role="tabpanel" aria-labelledby="nav-Filter-tab">
+                            <div id="paste-here-icon" class="text-center" style="margin-top: 200px; height:800px;">
+                                @*<div id="divPastePng" style="margin-top: 30px;">
+                                        <h3 style="font-size: 24px; font-weight: 600; color: #333; margin-bottom: 20px;">Paste Your Excel Content Here</h3>
+                                        <img src="~/Content/paste-icon.png" style="height: 15%; width: 15%; max-width: 150px; max-height: 150px;" />
+                                    </div>*@
+                            </div>
+                            <div class="table-responsive">
+                                <table id="Tbl_StyleColorsFilter" class="display nowrap table-bordered datatable dataTable" style="width:100%; ">
+                                    <thead>
+                                    </thead>
+                                    <tbody id="Tbody_Tbl_StyleColorsFilter"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="modal-footer mt-2">
+                                <div class="d-flex justify-content-end ">
+                                    <input type="button" id="btnStyleColors" class="btn btn-secondary " onclick="GoSizeScalesTab()" value="Next" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+
+                            <div id="divPasteIconSizeScales" class="text-center" style="margin-top: 200px; height:800px;">
+                                <div id="divPastePng" style="margin-top: 30px;">
+                                    <h3 style="font-size: 24px; font-weight: 600; color: #333; margin-bottom: 20px;">Paste Your Size Scales Ratio</h3>
+                                    <img src="~/Content/paste-icon.png" style="height: 15%; width: 15%; max-width: 150px; max-height: 150px;" />
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="Tbl_SizeScales" class="display nowrap table-bordered datatable dataTable" style="width:100%; ">
+                                    <thead id="Thead_Tbl_SizeScales">
+                                    </thead>
+                                    <tbody id="Tbody_Tbl_SizeScales"></tbody>
+                                </table>
+                            </div>
+                            <div class="modal-footer mt-2">
+                                <div class="d-flex justify-content-end ">
+                                    <input type="button" id="btnSizeScales" class="btn btn-secondary " onclick="GoEditSize()" value="Next" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">
+                            <div class="col-sm-12 row">
+                                <div class="col-sm-6">
+                                    <div class="table-responsive" style="max-height:500px;">
+                                        <table id="Tbl_EditStyleColorsData"
+                                               class="display nowrap table-bordered datatable dataTable"
+                                               style="width: 837px; table-layout: fixed;">
+
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 20px;">Style</th>
+                                                    <th style="width: 20px;">Color</th>
+                                                    <th style="width: 20px;">Category</th>
+                                                    <th style="width: 20px;">Type</th>
+                                                    <th style="width: 20px;">TypesUnit</th>
+                                                    <th style="width: 20px;">PPK</th>
+                                                    <th style="width: 20px;">A</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody id="Tbody_Tbl_EditStyleColorsData"></tbody>
+                                        </table>
+
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="table-responsive">
+                                        <table id="Tbl_EditSizeScalesData" class="display nowrap table-bordered datatable dataTable"
+                                               style="width: 837px; table-layout: fixed;">
+                                            <thead>
+                                            </thead>
+                                            <tbody id="Tbody_Tbl_EditSizeScalesData"></tbody>
+                                        </table>
+                                    </div>
+                                    <div class="modal-footer mt-2">
+                                        <div class="d-flex justify-content-end ">
+                                            <input type="button" id="btnFinalData" class="btn btn-secondary " onclick="DataWithCalculation()" value="FinalData" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav-FinalData" role="tabpanel" aria-labelledby="nav-contact-tab">
+                            <table id="Tbl_FinalData" class="display nowrap table-bordered datatable dataTable" style="width:50%; margin-top:10px;">
+                                <thead id="Thead_Tbl_FinalData">
+                                    @*<tr>
+                                            <th style="text-align:center">Size</th>
+                                            <th style="text-align:center">Color</th>
+                                            <th style="text-align:center">TotalQuantity</th>
+                                        </tr>*@
+                                </thead>
+                                <tbody id="Tbody_Tbl_FinalData"></tbody>
+                            </table>
+                            <div class="modal-footer mt-2">
+                                <div class="d-flex justify-content-end ">
+                                    <input type="button" class="btn btn-secondary " onclick="ManageFinalExcelData()" value="FinalSave" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<script>
+
+    var Table = $('#Tbody_Tbl_StyleColors tr').length;
+
+    if (Table <= 0) {
+        $('#btnStyleColors').css('display', 'none');
+    }
+
+    var Styles = "";
+
+    $('#Tbl_EditSizeScalesData').DataTable({
+        searching: false,
+        scrollY: "550px",
+        scrollCollapse: true,
+        "bPaginate": false,
+        "bLengthChange": false,
+        "bFilter": true,
+        "bInfo": false,
+        "bAutoWidth": false
+    });
+
+    document.addEventListener('paste', function (e) {
+
+        var activeTab = document.querySelector('.nav-link.active').getAttribute('id');
+
+        var tableId = '';
+        if (activeTab === 'nav-home-tab') {
+            tableId = 'Tbl_StyleColors';
+        } else if (activeTab === 'nav-profile-tab') {
+            tableId = 'Tbl_SizeScales';
+        }
+
+
+        $('#' + tableId).DataTable({
+            searching: false,
+            scrollY: "550px",
+            scrollCollapse: true,
+            "bPaginate": false,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": false,
+            "bAutoWidth": false
+        });
+
+        var table = document.getElementById(tableId);
+        var thead = table.querySelector('thead');
+        var tbody = table.querySelector('tbody');
+        thead.innerHTML = '';
+        tbody.innerHTML = '';
+
+        var clipboardData = e.clipboardData || window.clipboardData;
+        var pastedData = clipboardData.getData('Text');
+        var rows = pastedData.split('\n');
+
+        var headerRowData = rows[0].split('\t');
+        var TbodyRowData = rows[1].split('\t');
+        var theadRow = document.createElement('tr');
+        var tbodyRow = document.createElement('tr');
+
+        headerRowData.forEach(function (cell) {
+            var th = document.createElement('th');
+            th.textContent = cell || '';
+            th.style.textAlign = 'Center';
+            theadRow.appendChild(th);
+        });
+        if (tableId != "Tbl_SizeScales") {
+            TbodyRowData.forEach(function (cell) {
+                var td = document.createElement('td');
+                td.textContent = cell || '';
+                td.style.fontWeight = 'bold';
+                td.style.textAlign = 'Center';
+                tbodyRow.appendChild(td);
+            });
+        }
+
+
+        thead.appendChild(theadRow);
+        tbody.appendChild(tbodyRow);
+
+        let slicecount = 0;
+        if (tableId == "Tbl_SizeScales") {
+            slicecount = 1;
+        }
+        rows.slice(slicecount).forEach(function (row, i) {
+            var rowData = row.split('\t');
+            var tr = document.createElement('tr');
+            tr.id = 'Row_' + (i + 1);
+            rowData.forEach(function (cell, col) {
+                var td = document.createElement('td');
+                td.textContent = cell;
+                td.id = 'Val_' + i + '_' + (col + 1);
+                td.style.textAlign = 'Center';
+                tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+        });
+        $('#Row_1').hide();
+        $('#Row_2').hide();
+        $('#btnStyleColors').show();
+        $('#btnSizeScales').show();
+        $('#paste-here-icon').hide();
+        $('#divPasteIconSizeScales').hide();
+    });
+
+    function GoSizeScalesTab() {
+        $('#divPasteIconSizeScales').show();
+        var SizeScales = $('#Tbody_Tbl_SizeScales tr').length;
+        if (SizeScales <= 0) {
+            $('#btnSizeScales').css('display', 'none');
+        }
+        ManageExcelCopyData();
+        const SizeScalesTab = document.querySelector('#nav-profile-tab');
+        SizeScalesTab.setAttribute('data-bs-toggle', 'tab');
+        SizeScalesTab.click();
+    }
+
+    function GoFilterData() {
+        var SetStyle = "";
+        var SetColor = "";
+        const FilterTab = document.querySelector('#nav-Filter-tab');
+        FilterTab.setAttribute('data-bs-toggle', 'tab');
+        FilterTab.click();
+        let FilterData = [];
+        let rowCount = $("#Tbody_Tbl_StyleColors tr").length;
+        for (let row = 2; row < rowCount; row++) {
+            let Style = $('#Val_' + row + '_1').text();
+            let Color = $('#Val_' + row + '_2').text();
+
+            if (SetStyle === "" && Style !== "") {
+                SetStyle = Style;
+            }
+            if (Style === "") {
+                Style = SetStyle;
+            }
+            if (Color === "") {
+                Color = SetColor;
+            } else {
+                SetColor = Color;
+            }
+
+
+
+            let columnCount = $("#Tbl_StyleColors tr").eq(row).find("td").length;
+            for (let col = 0; col < columnCount; col++) {
+                let cellText = $(`#Val_0_${col}`).text();
+                if (cellText === "HAF" || cellText === "MDC" || cellText === "MDS") {
+                    let cellDate = `#cell-${1}-${col}`;
+                    if (Date != "") {
+                        if (qty != "" && qty != "0") {
+                            FilterData.push({
+                                Description: Description,
+                                Style: Style,
+                                Color: Color,
+                                FC: FC,
+                                Store: cellText,
+                                Date: Date,
+                                Qty: qty
+                            })
+                        }
+                    }
+                }
+            }
+        }
+        if (FilterData.length > 0) {
+            const SizeScalesTab = document.querySelector('#nav-profile-tab');
+            SizeScalesTab.setAttribute('data-bs-toggle', 'tab');
+            SizeScalesTab.click();
+            $("#Tbody_Tbl_StyleColors").empty();
+            FinalData.forEach((item, index) => {
+                let newRow = `
+                    <tr style="text-align:center;" >
+                            <td>${index + 1}</td>
+                            <td>${item.Description}</td>
+                            <td>${item.Style}</td>
+                            <td>${item.Color}</td>
+                            <td>${item.FC}</td>
+                            <td>${item.Store}</td>
+                            <td>${item.Date}</td>
+                            <td>${item.Qty}</td>
+                        </tr>
+                    `;
+                $("#Tbody_Tbl_StyleColors").append(newRow);
+            });
+        }
+    }
+
+
+
+
+
+
+    function GoEditSize() {
+        ManageSizeExcelData();
+        GetExcelFilterData();
+        const EditTab = document.querySelector('#nav-contact-tab');
+        EditTab.setAttribute('data-bs-toggle', 'tab');
+        EditTab.click();
+    }
+
+    function ManageExcelCopyData() {
+        let CopyData = [];
+
+        $('tbody tr').each(function (i, v) {
+            let tbodytrLength = $('#Row_' + (i == 0 ? 1 : i)).find('td').length;
+            let rowData = {};
+            let counter = 1;
+            var Style = "";
+            var Color = "";
+            rowData["ID"] = i + 1;
+
+            for (var o = 1; o <= tbodytrLength; o++) {
+
+                if (Styles == "") {
+                    Styles = $('#Val_2_1').text();
+                }
+                var qty = $('#Val_' + i + '_' + o).text();
+                var columnName;
+                if (Style == "" && i > 1) {
+                    Style = $('#Val_' + i + '_' + 1).text();
+                }
+                if (Color == "" && i > 1) {
+                    Color = $('#Val_' + i + '_' + 2).text();
+                }
+                if (counter <= 26) {
+                    columnName = String.fromCharCode(64 + counter);
+                } else {
+                    var firstChar = String.fromCharCode(64 + Math.floor((counter - 1) / 26));
+                    var secondChar = String.fromCharCode(65 + (counter - 1) % 26);
+                    columnName = firstChar + secondChar;
+                }
+                rowData[(columnName == "AS" ? "A_S" : columnName)] = qty;
+                counter++;
+            }
+            CopyData.push(rowData);
+        });
+
+        $.ajax({
+            url: '/BuyerOrder/ManageCopyExcelData',
+            type: 'POST',
+            dataType: 'JSON',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({ ExcelCopyData: CopyData }),
+            success: function (response) {
+                alert(response);
+            },
+            error: function (xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+
+    }
+
+    function GetExcelFilterData() {
+        $.ajax({
+            url: '/BuyerOrder/GetExcelFilterData',
+            data: { Styles: Styles },
+            success: function (response) {
+                var Data = JSON.parse(response);
+                $('#Tbody_Tbl_EditStyleColorsData').empty();
+                $('#Tbody_Tbl_EditSizeScalesData').empty();
+                $.each(Data, function (index, value) {
+                    if (index == "Table") {
+                        $.each(value, function (i, v) {
+                            var tbody = '<tr id="RowID_' + i + '" >' +
+                                '<td style="width:20px;"><input type="text"  style="text-align:right; width: 118px; " value="' + v.Style + '" id="txtStyle_' + i + '" /></td>' +
+                                '<td style="width:20px;"><input type="text"  style="text-align:right; width: 118px; " value="' + v.Color + '" id="txtColor_' + i + '" /></td>' +
+                                '<td style="width:20px;"><input type="text"  style="text-align:right; width: 118px; " value="' + v.Col1 + '" id="txtCol1_' + i + '" /></td>' +
+                                '<td style="width:20px;"><input type="text"  style="text-align:right; width: 118px; " value="' + v.Units + '" id="txtUnits_' + i + '" /></td>' +
+                                '<td style="width:20px;"><input type="text"  style="text-align:right; width: 118px; " value="' + v.TypesUnit + '" id="txtTypesUnit_' + i + '" /></td>' +
+                                '<td style="width:20px;"><input type="text"  style="text-align:right; width: 118px; " value="' + v.PPK + '" id="txtPPK_' + i + '" /></td>' +
+                                '<td style="width:20px;"><input type="text"  style="text-align:right; width: 118px; " value="' + v.A + '" id="txtA_' + i + '" /></td>' +
+                                '</tr>';
+                            $('#Tbody_Tbl_EditStyleColorsData').append(tbody);
+                        });
+
+                    }
+                    else if (index == "Table1") {
+                        $.each(value, function (i, v) {
+                            var tbody = '<tr id="RowID_' + i + '" >' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.Size == null ? '' : v.Size) + '"  /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.AQ == null ? '' : v.AQ) + '"  /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.BB == null ? '' : v.BB) + '"/></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.BC == null ? '' : v.BC) + '"  /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.BF == null ? '' : v.BF) + '" /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.BH == null ? '' : v.BH) + '"/></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.UA == null ? '' : v.UA) + '"/></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.UB == null ? '' : v.UB) + '" /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.UC == null ? '' : v.UC) + '" /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.UD == null ? '' : v.UD) + '" /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.UE == null ? '' : v.UE) + '" /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.UF == null ? '' : v.UF) + '" /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.UG == null ? '' : v.UG) + '" /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.BA == null ? '' : v.BA) + '" /></td>' +
+                                '<td><input type="text" style="width:55px;" value="' + (v.ED == null ? '' : v.ED) + '" /></td>' +
+                                '</tr>';
+                            $('#Tbody_Tbl_EditSizeScalesData').append(tbody);
+                        });
+                    }
+                })
+
+
+
+
+            },
+            error: function (xhr, status, error) {
+                console.error('Error:', error);
+            }
+
+        });
+    }
+
+    function ManageSizeExcelData() {
+
+        var TbodyLength = $('#Tbody_Tbl_SizeScales tr').length;
+        var tdLength = $('#Tbody_Tbl_SizeScales tr').eq(1).find('td').length;
+
+        var headers = [];
+        $('#Thead_Tbl_SizeScales th').each(function () {
+            let cellValue = $(this).text().trim();
+            headers.push(cellValue);
+        });
+
+        var rowDataArray = [];
+
+        for (var i = 1; i < TbodyLength - 1; i++) {
+            let row = $('#Tbody_Tbl_SizeScales tr').eq(i);
+            let rowObj = {};
+
+            for (var col = 0; col < tdLength; col++) {
+                let cellValue = row.find('td').eq(col).text().trim();
+                let key = headers[col] || `Column${col}`;
+                let value = isNaN(cellValue) || cellValue === '' ? cellValue : parseInt(cellValue);
+                rowObj[key] = value;
+            }
+
+            rowDataArray.push(rowObj);
+        }
+
+
+        $.ajax({
+            url: '/BuyerOrder/ManageSizeScaleExalData',
+            type: 'POST',
+            dataType: 'JSON',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({ SizeScaleData: rowDataArray }),
+            success: function (response) {
+                alert(response);
+            },
+            error: function (xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    }
+
+    function DataWithCalculation() {
+        var AllColorQty = [];
+        var StyleColorLength = $('#Tbody_Tbl_EditStyleColorsData tr').length;
+        var prevColor = null;
+        var rowTotals = [];
+
+        function calculateAndPrintTotals(currentColor, Style) {
+            rowTotals = [];
+            $('#Tbody_Tbl_EditSizeScalesData tr').each(function () {
+                var row = $(this);
+                var total = 0;
+                var Size = row.find('td:first input').val();
+                row.find('label.hiddenVal').each(function () {
+                    var val = parseFloat($(this).text());
+                    if (!isNaN(val)) total += val;
+                });
+
+                if (total !== 0) {
+                    rowTotals.push({
+                        Size: Size,
+                        Color: currentColor,
+                        TotalQty: total,
+                        Style: Style
+                    });
+                }
+            });
+
+            if (rowTotals.length > 0) {
+                AllColorQty.push(rowTotals);
+
+            }
+        }
+
+        for (var index = 0; index < StyleColorLength; index++) {
+            var TypesUnit = $('#txtTypesUnit_' + index).val();
+            var Color = $('#txtColor_' + index).val();
+            var Style = $('#txtStyle_' + index).val();
+            var PPKValue = parseFloat($('#txtPPK_' + index).val());
+
+            if (prevColor !== null && Color !== prevColor) {
+                calculateAndPrintTotals(prevColor, Style);
+                $('#Tbody_Tbl_EditSizeScalesData').find('label.hiddenVal').remove();
+            }
+
+            prevColor = Color;
+
+            if (isNaN(PPKValue)) continue;
+
+
+            $('#Tbody_Tbl_EditSizeScalesData tr').each(function () {
+                var row = $(this);
+                row.find('td').each(function (i) {
+                    var headerInput = $('#Tbl_EditSizeScalesData tbody tr td').eq(i).find('input');
+                    var headerText = headerInput.length ? headerInput.val().trim() : '';
+
+                    if (headerText === TypesUnit) {
+                        var cell = $(this);
+                        var existingVal = cell.find('input').length ? parseFloat(cell.find('input').val()) : parseFloat(cell.text());
+
+                        if (!isNaN(existingVal)) {
+                            var updatedVal = existingVal * PPKValue;
+                            cell.append('<label class="hiddenVal" style="display:none;">' + Math.round(updatedVal) + '</label>');
+                        }
+                    }
+                });
+            });
+        }
+
+        if (prevColor !== null) {
+            calculateAndPrintTotals(prevColor, Style);
+        }
+        if (AllColorQty.length > 0) {
+            const Finaldata = document.querySelector('#nav-FinalData-tab');
+            Finaldata.setAttribute('data-bs-toggle', 'tab');
+            Finaldata.click();
+            SetFinalDataColorWiseQty(AllColorQty);
+        }
+    }
+
+    function SetFinalDataColorWiseQty(AllColorQty) {
+        $('#Tbody_Tbl_FinalData').empty();
+        $('#Thead_Tbl_FinalData').empty();
+
+        var groupedData = {};
+        var allSizes = [];
+        var Style = '';
+        $.each(AllColorQty, function (i, item) {
+            $.each(item, function (i, v) {
+                if (Style == '') {
+                    Style = v.Style;
+                }
+                if (!groupedData[v.Color]) {
+                    groupedData[v.Color] = {};
+                }
+                groupedData[v.Color][v.Size] = v.TotalQty;
+
+                if ($.inArray(v.Size, allSizes) === -1) {
+                    allSizes.push(v.Size);
+                }
+            });
+
+        });
+        allSizes.sort();
+        var Sizes = '';
+        $.each(allSizes, function (i, size) {
+            Sizes += '<th style="text-align:center;height: 30px;">' + size + '</th>';
+        });
+        var headerRow = '<tr><th rowspan="2" style="text-align:center; height: 30px;" >Style</th><th rowspan="2" style="text-align:center; height: 30px;" >Color</th><th style="text-align:center; height: 30px;" colspan="' + (allSizes.length) + '"  >Size</th></tr><tr>' + Sizes + '</tr>';
+        $('#Thead_Tbl_FinalData').append(headerRow);
+
+        var counter = 0;
+        $.each(groupedData, function (color, sizeData) {
+            counter++;
+            var row = '<tr><td id="tdStyle_' + counter + '" style="text-align:center; height: 30px;">' + Style + '</td><td style="text-align:center; height: 30px;" id="tdColor_' + counter + '" >' + color + '</td>';
+
+            $.each(allSizes, function (i, size) {
+                var qty = sizeData[size] || '';
+                row += '<label style="display:none" id="Size' + (i + 1) + '_' + counter + '" >' + size + '</label>';
+                row += '<td style="text-align:center; height: 30px;"  ><label   id="S' + (i + 1) + 'Qty_' + counter + '" >' + qty + '</label><label style="display:none"  id="Size' + (i + 1) + '_' + counter + '" >' + size + '</label></td>';
+            });
+
+            row += '</tr>';
+            $('#Tbody_Tbl_FinalData').append(row);
+        });
+
+
+    }
+
+    function ManageFinalExcelData() {
+        var ExcelCopyData = [];
+        $('#Tbody_Tbl_FinalData tr').each(function (i, v) {
+            var Color = $('#tdColor_' + (i + 1)).text();
+            var Style = $('#tdStyle_' + (i + 1)).text();
+            var S1 = parseFloat($('#S1Qty_' + (i + 1)).text() || 0);
+            var S2 = parseFloat($('#S2Qty_' + (i + 1)).text() || 0);
+            var S3 = parseFloat($('#S3Qty_' + (i + 1)).text() || 0);
+            var S4 = parseFloat($('#S4Qty_' + (i + 1)).text() || 0);
+            var S5 = parseFloat($('#S5Qty_' + (i + 1)).text() || 0);
+            var S6 = parseFloat($('#S6Qty_' + (i + 1)).text() || 0);
+            var S7 = parseFloat($('#S7Qty_' + (i + 1)).text() || 0);
+            var S8 = parseFloat($('#S8Qty_' + (i + 1)).text() || 0);
+            var S9 = parseFloat($('#S9Qty_' + (i + 1)).text() || 0);
+            var S10 = parseFloat($('#S10Qty_' + (i + 1)).text() || 0);
+            var S11 = parseFloat($('#S11Qty_' + (i + 1)).text() || 0);
+            var S12 = parseFloat($('#S12Qty_' + (i + 1)).text() || 0);
+            var S13 = parseFloat($('#S13Qty_' + (i + 1)).text() || 0);
+            var S14 = parseFloat($('#S14Qty_' + (i + 1)).text() || 0);
+            var S15 = parseFloat($('#S15Qty_' + (i + 1)).text() || 0);
+            var S1_Name = $('#Size1_' + (i + 1)).text();
+            var S2_Name = $('#Size2_' + (i + 1)).text();
+            var S3_Name = $('#Size3_' + (i + 1)).text();
+            var S4_Name = $('#Size4_' + (i + 1)).text();
+            var S5_Name = $('#Size5_' + (i + 1)).text();
+            var S6_Name = $('#Size6_' + (i + 1)).text();
+            var S7_Name = $('#Size7_' + (i + 1)).text();
+            var S8_Name = $('#Size8_' + (i + 1)).text();
+            var S9_Name = $('#Size9_' + (i + 1)).text();
+            var S10_Name = $('#Size10_' + (i + 1)).text();
+            var S11_Name = $('#Size11_' + (i + 1)).text();
+            var S12_Name = $('#Size12_' + (i + 1)).text();
+            var S13_Name = $('#Size13_' + (i + 1)).text();
+            var S14_Name = $('#Size14_' + (i + 1)).text();
+            var S15_Name = $('#Size15_' + (i + 1)).text();
+
+            ExcelCopyData.push({
+                Colour: Color,
+                StyleNO: Style,
+                S1: S1,
+                S2: S2,
+                S3: S3,
+                S4: S4,
+                S5: S5,
+                S6: S6,
+                S7: S7,
+                S8: S8,
+                S9: S9,
+                S10: S10,
+                S11: S11,
+                S12: S12,
+                S13: S13,
+                S14: S14,
+                S15: S15,
+                S1_Name: S1_Name,
+                S2_Name: S2_Name,
+                S3_Name: S3_Name,
+                S4_Name: S4_Name,
+                S5_Name: S5_Name,
+                S6_Name: S6_Name,
+                S7_Name: S7_Name,
+                S8_Name: S8_Name,
+                S9_Name: S9_Name,
+                S10_Name: S10_Name,
+                S11_Name: S11_Name,
+                S12_Name: S12_Name,
+                S13_Name: S13_Name,
+                S14_Name: S14_Name,
+                S15_Name: S15_Name
+            })
+        })
+        $.ajax({
+            url: '/BuyerOrder/ManageFinalExcelData',
+            type: 'POST',
+            dataType: 'JSON',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({ ExcelCopydata: ExcelCopyData }),
+            success: function (response) {
+                alert(response);
+            },
+            error: function (xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    }
+
+</script>
+
+

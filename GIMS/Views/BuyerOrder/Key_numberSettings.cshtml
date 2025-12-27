@@ -1,0 +1,127 @@
+﻿@model EntityClass.En_BuyerOrder
+@{
+    Layout = null;
+}
+
+@Styles.Render("~/bundles/bootstrap5.3")
+@Scripts.Render("~/bundles/jquery")
+
+
+<link href="~/Content/notifire/noti.css" rel="stylesheet" />
+
+@using (Html.BeginForm("Key_numberSettingsUpdate", "BuyerOrder", null, FormMethod.Post, new { @id = "frmKey_numberSettings", @name = "frmKey_numberSettings" }))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(model => model.Key_number)
+
+    <div class="container-lg">
+        <div class="row">
+            <div class="col-12">
+                <div class="box box-info">
+                    <div class="box-header">
+                        <h3 class="box-title">Buyer Order (Setting)</h3>
+
+                    </div>
+                    <div class="box-body my-3">
+                        <!-- Color Picker -->
+                        <div class="form-group my-3">
+                            <div class="row">
+                                <div class="col-2">
+                                    <label>Buyer:</label>
+                                </div>
+                                <div class="col-4">
+                                    @Model.Buyer
+                                </div>
+                                <div class="col-2">
+                                    <label>Style:</label>
+                                </div>
+                                <div class="col-4">
+                                    @Model.StyleNO
+                                </div>
+                            </div>
+                            <hr />
+                        </div><!-- /.form group -->
+
+                        <div class="form-group ">
+                            <div class="row">
+                                <div class="col-sm-9 col-lg-4">
+                                    @Html.LabelFor(model => model.Stop_MerbudMail, new { @class = "col-form-label" })
+                                </div>
+                                <div class="col-sm-3 col-lg-8">
+                                    <div class=" form-switch">
+                                        @Html.CheckBoxFor(model => model.Stop_MerbudMail, new { @class = "form-check-input" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div><!-- /.form group -->
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-12 col-lg-4">
+                                    @Html.LabelFor(model => model.Stop_MerbudMail_Remarks, new { @class = "col-form-label" })
+                                </div>
+                                <div class="col-sm-12 col-lg-8">
+                                    @Html.TextAreaFor(model => model.Stop_MerbudMail_Remarks, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group my-3">
+                            <div class="row">
+                                <div class="col-12 text-center">
+                                    <input type="submit" value="Submit" class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- /.box-body -->
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+}
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap") 
+
+<script type="text/javascript">
+
+
+
+    var frm = $('#frmKey_numberSettings');
+    frm.on('submit', (function (e) {
+
+
+        e.preventDefault();
+        $.ajax({
+            url: frm.attr('action'),
+            type: frm.attr('method'),
+            data: new FormData(this),//{ KeyNo: JSON.stringify(KeyNo), MainKeyNo: JSON.stringify(MainKeyNo) },
+            contentType: false,
+            cache: false,
+            processData: false,
+            success: function (data) {
+                if (data.indexOf("Error") >= 0) {
+                    $.sticky('<br/> ! Something is went wrong. <br/> ' + data + '', { stickyClass: 'error' });
+                    //    $('#starkloader').hide();
+                }
+                else {
+                    $.sticky('<br/> Save Successfully ', { stickyClass: 'success' });
+                    $(".ui-dialog-titlebar-close").click();
+                }
+            },
+            error: function (data) {
+                $.sticky('<br/> ! Something is went wrong. <br/> <b>Error:<b>' + data + '', { stickyClass: 'error' });
+                $('#starkloader').hide();
+            }
+        });
+    }));
+
+
+
+
+</script>
+
+

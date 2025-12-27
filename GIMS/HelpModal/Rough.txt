@@ -1,0 +1,10 @@
+>Clicking on the report window in the main buyer order window will open a graphical report in a new window. Initially a graph is shown with the order quantities for the given quarter of the year, along with the code of all the different premises where the final products will be manufactured. The toal quantity of orders received for the selected quarter will be displayed horizontally at the bottom of the graph.
+>Clicking on the premises code will take the user to a new graph that will contain the names of all the buyers and the order quantities placed by all the displayed buyers.
+>Clicking on the quantity given alongside the name of the buyers will open a graph with order quantities shown along with all the style numbers.
+>Clicking on the quanity in the previous graph will open a new window with the order Summary sheet. The order summary sheet has a print button in the top right corner.
+
+>In the initial graph window, the user can make use of various filters, that have preloaded values according to which the user can choose to display the graph with the relevant scales and properties. The filter fields, back button, report button, execute, export and print butons are provided at the top.
+>After selecting the desired values in all the filters, the user will click on the execute button to generate the graph.
+>Clicking on the report button will display the summary report with order quantities breakup for the 3 months in the selected quarter.
+>Clicking on the export button will take the graphical data and store it in a powerpoint file locally.
+>The print button will let the user print the summary report.

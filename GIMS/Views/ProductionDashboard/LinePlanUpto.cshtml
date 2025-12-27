@@ -1,0 +1,185 @@
+﻿
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="assets/css/bootstrap.css" />
+<link rel="stylesheet" href="assets/vendors/chartjs/Chart.min.css" />
+<link rel="stylesheet" href="assets/vendors/perfect-scrollbar/perfect-scrollbar.css" />
+<link rel="shortcut icon" href="assets/images/favicon.svg" type="image/x-icon" />
+<link href="assets/js/jquery.contextMenu.min.css" rel="stylesheet" />
+<style>
+    canvas {
+        width: 100% !important;
+        max-width: 800px;
+        height: auto !important;
+    }
+
+    .contextMenu {
+        position: absolute;
+        border: 1px solid #a99e9e;
+        background: white;
+        list-style: none;
+        padding: 3px;
+        z-index: 999;
+    }
+
+        .contextMenu li {
+            padding: 5px;
+        }
+
+    .menu-item:hover {
+        background: #dddddd;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    #dv_LossGraph canvas {
+        z-index: 9999;
+    }
+</style>
+
+<div class="card">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-6 col-12">
+                <h3 class='card-heading p-1 pl-3' style="font-size: 1.2rem;">
+                    Line planning Upto –
+                    <input id='lblLinePlanDate' type='text' style='width: 120px; border: none; text-decoration: underline;' />
+                </h3>
+            </div>
+            <div class="col-md-6 col-12">
+                <div id="legend" style="text-align: center; margin-top: 10px;">
+                    <div style="background-color: green; width: 70px; height: 20px; float: left; margin-left: 80px; color: yellow;" onclick='AvailableMinuteClick(1)'>Planned </div>
+                    <div style="background-color: rgb(255, 99, 132); width: 70px; height: 20px; float: left; color: yellow; margin-left: 10px;" onclick='AvailableMinuteClick(2)'>Available </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-12 col-12">
+
+                <canvas id="barAvailableMinute"></canvas>
+                <ul id="Tooltip_AvailableMinute" class="contextMenu" style="display: none;"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="assets/vendors/chartjs/Chart.min.js"></script>
+<script src="assets/js/gauge.js"></script>
+<script src="assets/vendors/apexcharts/apexcharts.min.js"></script>
+
+<script src="/JS/CommnUserControl/jquery-1.12.4.js"></script>
+<link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+<script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js"></script>
+<script src="assets/js/jquery.contextMenu.min.js"></script>
+
+<script>
+    var chartColors = {
+        red: 'rgb(255, 99, 132)',
+        orange: 'rgb(255, 159, 64)',
+        yellow: 'rgb(255, 205, 86)',
+        green: 'rgb(75, 192, 192)',
+        info: '#41B1F9',
+        blue: '#3245D1',
+        purple: 'rgb(153, 102, 255)',
+        grey: '#EBEFF6'
+    };
+
+    var barAvailableMinute = document.getElementById("barAvailableMinute").getContext("2d");
+    if ($(window).width() < 700) {
+        barAvailableMinute.canvas.height = 300;
+    }
+    else {
+        barAvailableMinute.canvas.height = 300;
+    }
+
+    var ChartbarAvailableMinute = new Chart(barAvailableMinute, {
+        type: 'bar',
+        data: {
+            labels: [],
+            datasets: [
+                {
+                    label: 'Bowser',
+                    data: [],
+                    backgroundColor: "Green",
+                    hoverBackgroundColor: "rgba(55, 160, 225, 0.7)",
+                    hoverBorderWidth: 2,
+                    hoverBorderColor: 'lightgrey'
+                },
+                {
+                    label: 'Mario',
+                    data: [],
+                    backgroundColor: "rgba(225, 58, 55, 0.7)",
+                    hoverBackgroundColor: "rgba(225, 58, 55, 0.7)",
+                    hoverBorderWidth: 2,
+                    hoverBorderColor: 'lightgrey'
+                },
+            ]
+        },
+        chart: {
+            type: 'horizontalBar',
+        },
+        options: {
+            responsive: true,
+            barRoundness: 1,
+            title: {
+                display: false,
+                text: "Chart.js - Bar Chart with Rounded Tops (drawRoundedTopRectangle Method)"
+            },
+            legend: {
+                display: false,
+            },
+            scales: {
+                yAxes: [{
+                    stacked: true,
+                    ticks: {
+                        beginAtZero: true,
+                        suggestedMax: 20,
+                        padding: 10,
+                    },
+                    gridLines: {
+                        drawBorder: false,
+                    }
+                }],
+                xAxes: [{
+                    stacked: true,
+                    gridLines: {
+                        display: false,
+                        drawBorder: false
+                    }
+                }]
+            },
+            onClick: function (e) {
+                debugger;
+                var activePointLabel = this.getElementsAtEvent(e)[0]._model.label;
+                //alert(activePointLabel);
+                handleContextMenu(e, activePointLabel, "LinePlanning", this.getElementsAtEvent(e)[0]._index);
+                // window.open("/Production/Report/LinePlan_Available/Default.aspx?ChangeMasterPage=true&FromDate=" + AvailableMinute[this.getElementsAtEvent(e)[0]._index][1] + "&ToDate=" + AvailableMinute[this.getElementsAtEvent(e)[0]._index][2] + "&Compcode=" + AvailableMinute[this.getElementsAtEvent(e)[0]._index][0] + "", "_self");
+            }
+        }
+    });
+
+    var CtrlURL = "ProdDashboard.aspx";
+    $('#lblLinePlanDate').datepicker({
+        changeMonth: true,
+        changeYear: true,
+        dateFormat: 'dd-M-yy',
+    }).datepicker("setDate", "7");
+
+    $('#lblLinePlanDate').change(function () {
+        BindAvailableMinute(ChartbarAvailableMinute, CtrlURL);
+    });
+
+    BindAvailableMinute(ChartbarAvailableMinute, CtrlURL);
+
+    function AvailableMinuteClick(Report) {
+        if (Report == 1)
+            window.open("/Production/Report/LinePlan/Default.aspx?ChangeMasterPage=true&FromDate=" + AvailableMinute[0][1] + "&ToDate=" + AvailableMinute[0][2] + "", "_self");
+        else
+            window.open("/Production/Report/LinePlan_Available/Default.aspx?ChangeMasterPage=true&FromDate=" + AvailableMinute[0][1] + "&ToDate=" + AvailableMinute[0][2] + "", "_self");
+    }
+</script>

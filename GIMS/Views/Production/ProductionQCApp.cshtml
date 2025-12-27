@@ -1,0 +1,240 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>ProductionTracker</title>
+    @Styles.Render("~/bundles/theme")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/bundles/select2")
+    @Scripts.Render("~/bundles/select2js")
+    <link href="~/Content/theme/dist/css/AdminLTE.css" rel="stylesheet" />
+
+
+    <link href="~/Content/theme/dist/css/_all-skins.min.css" rel="stylesheet" type="text/css" />
+
+
+    <style>
+        .select2-results {
+            color: #141313 !important;
+        }
+
+        .form-box {
+            width: 360px;
+            margin: 0px auto 0 auto;
+        }
+
+        .header {
+            -webkit-border-top-left-radius: 4px;
+            -webkit-border-top-right-radius: 4px;
+            -webkit-border-bottom-right-radius: 0;
+            -webkit-border-bottom-left-radius: 0;
+            -moz-border-radius-topleft: 4px;
+            -moz-border-radius-topright: 4px;
+            -moz-border-radius-bottomright: 0;
+            -moz-border-radius-bottomleft: 0;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+            background: #3d9970;
+            box-shadow: inset 0px -3px 0px rgba(0, 0, 0, 0.2);
+            padding: 20px 10px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 300;
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="bg-black">
+
+
+    @using (Html.BeginForm())
+    {
+
+        <div class="container-fluid" id="login-box">
+            <div class="header">
+
+                <h6 class="pull-right top-right" style="position:absolute"> <a class="btn btn-primary" href="/Production/GetProductionEntryTracker?CompCode=@ViewBag.compcode">@ViewBag.LastEntry</a>  </h6>
+                <h4> Production Entry </h4>
+            </div>
+
+            <div class="box box-warning">
+                <div class="box-body" style="height: 500px;">
+
+                    <div class="form-group  has-success">
+                        <div class="form-group  has-success col-md-6">
+                            <label class="control-label" for="inputSuccess"> Department</label>
+                            <select id="Process" name="Process" class="form-control">
+                                <option value="4">SEWING</option>
+                                <option value="12">FINISHING</option>
+                            </select>
+                        </div>
+                        <div class="form-group  has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Line</label>
+
+                            @Html.DropDownList("Line", ViewBag.LineNo as SelectList, new { @class = "form-control" })
+                        </div>
+                        <div class="form-group  has-success  col-md-12">
+                            <label class="control-label" for="inputSuccess"> Shift</label>
+                            @Html.DropDownList("Shift", new List<SelectListItem>() { new SelectListItem { Text = "Day", Value = "Day" }, new SelectListItem { Text = "Night", Value = "Night" } }, new { @class = "form-control" })
+                        </div>
+                        <!-- input states -->
+                        <div class="form-group has-success  col-md-12">
+                            <label class="control-label" for="inputSuccess"> Style</label>
+                            @*<input type="text" class="form-control" id="inputSuccess" placeholder="Enter ..." />*@
+                            @Html.DropDownList("Style", ViewBag.LineNo as SelectList, new { @class = "form-control select2" })
+                        </div>
+                        <div class="form-group  has-success col-md-6">                            
+                            <button class="btn btn-block btn-success">Pass Qty (1)</button>
+                        </div>
+                        <div class="form-group  has-success col-md-6">
+                            <button class="btn btn-block btn-danger ">Reject Qty (1)</button>
+                        </div>
+                        <div class="form-group has-success  col-md-6">
+                            <label class="control-label" for="inputSuccess"> Reason</label> 
+                            @Html.DropDownList("Reason", ViewBag.Reason as SelectList, new { @class = "form-control select2" })
+                        </div>
+                    </div><!-- /.box-body -->
+
+                </div><!-- /.box -->
+                <div class="header" style="padding-top: 15px;">
+                    <input type=button class="btn btn-primary" id="btnUpload" value="Submit">
+                </div>
+            </div>
+        </div>
+    }
+    <script language="JavaScript">
+
+        $(function () {
+            $('.select2').select2({
+                dropdownAutoWidth: true
+            })
+            BindLine();
+
+
+            $("#Process").change(function () {
+                BindLine();
+                //  BindStyle();
+            });
+
+            $("#Line").change(function () {
+                BindStyle();
+            });
+
+            $("#btnUpload").click(function () {
+                $.ajax({
+                    type: "POST",
+                    url: "/Production/SaveProduction",
+                    data: "{Process: '" + $("#Process").find("option:selected").text()
+                        + "',Style: '" + $("#Style").val() + "',Key_Number: '" + $("#Style").find("option:selected").attr("title")
+                        + "',ProducePCS: '" + $("#ProducePCS").val() + "',CompCode:'@ViewBag.compcode', Line_No:'" + $("#Line").find("option:selected").attr("title") + "', Line:'" + $("#Line").val() + "', Shift:'" + $("#Shift").val() + "'}",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (r) {
+
+                        if (r == true) {
+                            alert("Record save successfully")
+                            location.reload();
+                        }
+                    }
+                });
+            });
+
+        });
+
+        function BindLine() {
+
+            $("#Line").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("LineWithPlanQty", "Production")',
+                dataType: 'json',
+                data: { CompCode: '@ViewBag.compcode', Process: $("#Process").find("option:selected").text(), LineNo: $("#Line").find("option:selected").attr("title") },
+                success: function (mems) {
+
+                    $.each(mems, function (i, member) {
+                        $("#Line").append('<option title="' + member.Line + '" value="'
+                       + member.id + '">'
+                       + member.Line + ' (' + member.PlanQty + ') </option>');
+
+                        //$("#Line").append('<option value="'
+                        //    + member.Value + '">'
+                        //    + member.Text + '</option>');
+                    });
+
+                    BindStyle();
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+        function BindStyle() {
+
+            $("#Style").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("CurrentBalanceStyle", "Production")',
+                dataType: 'json',
+                data: { compcode: '@ViewBag.compcode', LineNo: $("#Line").find("option:selected").attr("title"), process: $("#Process").find("option:selected").val() },
+                success: function (mems) {
+                    var selected = 0;
+                    $.each(mems, function (i, member) {
+                        if (member.Select == 1)
+                            selected = member.id;
+
+                        $("#Style").append('<option title="' + member.KeyNumber + '"  value="' + member.id + '">' + member.Style + '</option>');
+                    });
+                    $('.select2').val(selected).trigger('change');
+                    BindLastEntryTracker();
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+         
+
+        function BindLastEntryTracker() {
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetLastEntryTracker", "Production")',
+                dataType: 'json',
+                data: { CompCode: '@ViewBag.compcode', Process: $("#Process").find("option:selected").text(), LineNo: $("#Line").find("option:selected").attr("title") },
+                success: function (mems) {
+                    var selected = 0;
+                    $.each(mems, function (i, member) {
+
+                        if (member.Style != 0) {
+                            $('.select2').val(member.Style).trigger('change');
+
+                            $('#Shift').val(member.Shift).find("option:selected");
+                            $('#OldProducePCS').val(member.Qty)
+                        }
+                    });
+
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        }
+
+    </script>
+
+</body>
+</html>

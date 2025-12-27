@@ -1,0 +1,3 @@
+﻿<asp:DropDownList  runat="server" CssClass="B_DropDown" SkinID = "D_Apply"></asp:DropDownList>
+<asp:TextBox  runat="server"   CssClass="text" SkinID = "T_Apply"></asp:TextBox>
+<asp:TextBox  runat="server"   CssClass="text_val" SkinID = "T_In_Apply"></asp:TextBox>

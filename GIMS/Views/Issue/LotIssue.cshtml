@@ -1,0 +1,327 @@
+﻿
+@{
+    ViewBag.Title = "LotIssue";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+
+<style>
+    @@media (min-width: 992px) {
+        .modal-lg, .modal-xl {
+            --bs-modal-width: 1095px !important;
+        }
+    }
+</style>
+
+<div class="card shadow-lg">
+    <div class="card-header bg-light text-black">
+        <div class="row align-items-center">
+            <div class="col-md-5 col-12 mb-2 mb-md-0">
+                <h4 class="m-0">Lot Issue</h4>
+            </div>
+            <div class="col-md-7 col-12 d-flex justify-content-end align-items-center">
+                <label style="font-weight:bold; font-size:17px;">Total Quantity : </label> <label style="font-weight:bold; font-size:17px;" id="lblTotalQty"></label>
+            </div>
+            @*<div class="col-md-3 col-12 d-flex justify-content-end align-items-center">
+                    <input class="btn-sm btn bg-success text-white" style="width:80px;" value="Export" onclick="exportToExcel()" />
+                </div>*@
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <div style="max-height: 530px; overflow-y: auto;">
+                <table id="Tbl_LotIssue" class="table table-bordered table-striped table-hover" style="border-collapse: collapse; table-layout: auto; width: 100%; border: 2px solid #d1cbcba8;">
+                    <thead id="Thead_Tbl_LotIssue" style="position: sticky; top: 0; background: white; z-index: 1; border: 2px solid #d1cbcba8;">
+                    </thead>
+                    <tbody id="Tbody_Tbl_LotIssue"></tbody>
+                    <tfoot style="position: sticky; bottom: 0; background: white; z-index: 1;">
+                        <tr>
+                            <td colspan="5" style="text-align:right; font-weight:bold; font-size:15px;">Total :-</td>
+                            <td style="text-align:right;"><label style="font-weight:bold" id="lblTotalActualLength"></label></td>
+                            <td colspan="2" style="text-align:right;"></td>
+                            <td style="text-align:right;"><label style="font-weight:bold" id="lblTotalLeftOverFab"></label></td>
+                            <td style="text-align:right;"><label style="font-weight:bold" id="lblTotalQuantity"></label></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+        </div>
+    </div>
+    <div class="card-footer text-end" >
+        <input class="btn btn-sm bg-danger text-white" style="width: 62px;" value="Save" onclick="SaveLotIssueRecords();" />
+    </div>
+</div>
+
+
+<script>
+
+    var KeyNo = new URLSearchParams(window.location.href).get('KeyNo');
+    var Fabric = new URLSearchParams(window.location.href).get('FabricId');
+    var Print = new URLSearchParams(window.location.href).get('PrintId');
+    var Accessory = new URLSearchParams(window.location.href).get('AccessoryId');
+    var Type = new URLSearchParams(window.location.href).get('TypeId');
+    var Size = new URLSearchParams(window.location.href).get('SizeId');
+    var Color = new URLSearchParams(window.location.href).get('ColorId');
+    var Quality = new URLSearchParams(window.location.href).get('QualityId');
+    var Qty = new URLSearchParams(window.location.href).get('Qty');
+    var Styleid = new URLSearchParams(window.location.href).get('StyleId');
+    var ChallanNo = new URLSearchParams(window.location.href).get('ChallanNo');
+    var FormType = new URLSearchParams(window.location.href).get('FormType');
+    var MatType = new URLSearchParams(window.location.href).get('MatType'); 
+
+    $(document).ready(function () {
+        SetLotIssue();
+    });
+
+    function searchTableColumn(inputId, columnLabelIdPrefix) {
+        $(document).on('input', inputId, function () {
+            var searchText = $(this).val().toLowerCase();
+            $('#Tbody_Tbl_LotIssue tr').each(function () {
+                var columnText = $(this).find(`label[id^="${columnLabelIdPrefix}"]`).text().toLowerCase();
+                if (columnText.includes(searchText)) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        });
+    }
+
+    function SetLotIssue() {
+        var Accessory = 0;
+        var Size = 0;
+        var TypeId = 0;
+
+        $.ajax({
+            url: "/Issue/GetLotEntry",
+            data: {
+                keyNo: KeyNo,
+                StyleId: Styleid,
+                Fabric: Fabric,
+                Color: Color,
+                Print: Print,
+                Quality: Quality,
+                Accessory: Accessory,
+                Size: Size,
+                TypeId: TypeId,
+                MatType: MatType,
+                FormType: FormType
+            },
+            type: "GET",
+            dataType: "json",
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#Tbody_Tbl_LotIssue').empty();
+                $('#Thead_Tbl_LotIssue').empty();
+                let theadrows = "";
+                let tbodyrows = "";
+                let totalActualLength = 0;
+                let totalLeftOver = 0;
+                let totalQuantity = 0;
+
+                theadrows += `
+                    <tr  style="border: 2px solid #d1cbcba8;" >
+                            <th >Fabric</th>
+                            <th >Print / Color</th>
+                            <th >Grn No</th>
+                            <th  style="text-align:right;">Roll No</th>
+                            <th  style="text-align:right;">Lot No</th>
+                            <th  style="text-align:right;">Length</th>
+                            <th >Status</th>
+                            <th  style="text-align:right;">Used Fabric</th> 
+                            <th  style="text-align:right;">Left Over Fabric</th>
+                            <th  style="text-align:right;width: 0px;">Quantity</th>
+                        </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td  ><input type="text" id="txtSearchRollNo" placeholder="" class="form-control" style="height:30px;width:60px"></td>
+                        <td  ><input type="text" id="txtSearchLotNo" placeholder="" class="form-control" style="height:30px;width:60px"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>`;
+
+                $.each(Data, function (i, v) {
+                    let actualLength = parseFloat(v.quantity) || 0;
+                    totalActualLength += actualLength;
+
+                    // Parse and sum LeftOver
+                    let leftOver = v.LeftOver > 0 ? parseFloat(v.LeftOver.toFixed(2)) : 0;
+                    totalLeftOver += leftOver;
+
+                    // Parse and sum Quantity (LotQty)
+                    let qty = parseFloat(v.LotQty) || 0;
+                    totalQuantity += qty;
+
+                    tbodyrows += `<tr id="RowID_${i}">
+                    <td><label id="lbl_Fabric_${i}">${v.Fabric}</label></td>
+                    <td><label id="lbl_PrintColor_${i}">${v.PrintColor}</label></td>
+                    <td><label id="lbl_grn_no_${i}">${v.grn_no}</label></td>
+                    <td style="text-align:right;"><label id="lbl_RollNo_${i}">${v.bale_no || ''}</label></td>
+                    <td style="text-align:right;"><label id="lbl_LotNo_${i}">${v.Lot_No || ''}</label></td>
+                    <td style="text-align:right;"><label id="lbl_ActualLength_${i}">${v.quantity || ''}</label></td>
+                    <td style="text-align:center;"><label id="lbl_Status_${i}">${v.Passfail || ''}</label></td>
+                    <td style="text-align:right;"><label id="lbl_UsedFabric_${i}">${(v.UsedQuantity ?.toFixed(2)) || ''}</label></td>
+                    <td style="text-align:right;"><label id="lbl_LeftOverFabric_${i}">${(v.LeftOver > 0 ? v.LeftOver ?.toFixed(2) : '')}</label></td>
+                    <td style="text-align:right;">
+                        <input class="form-control" style="width:60px; height: 30px;" type="text" onkeyup="checkQuantity(${i})" id="txtQty_${i}" value="${v.LotQty || ''}" >
+                    </td>
+                    <input type="hidden" id="hdnAccessoryId_${i}" value="${v.AccessoryId}" >
+                    <input type="hidden" id="hdnSizeId_${i}" value="${v.SizeId}" >
+                    <input type="hidden" id="hdnTypeId_${i}" value="${v.TypeId}" >
+                    <input type="hidden" id="hdnFabricId_${i}" value="${v.FabricId}" >
+                    <input type="hidden" id="hdnColorId_${i}" value="${v.ColorId}" >
+                    <input type="hidden" id="hdnPrintId_${i}" value="${v.PrintId}" >
+                    <input type="hidden" id="hdnQualityId_${i}" value="${v.QualityId}" >
+                    <input type="hidden" id="hdnbale_id_${i}" value="${v.bale_id}" >
+                    <input type="hidden" id="hdngrn_no_${i}" value="${v.grn_no}" >
+                </tr>`;
+                });
+                $('#lblTotalActualLength').text(totalActualLength.toFixed(2));
+                $('#lblTotalLeftOverFab').text(totalLeftOver.toFixed(2));
+                $('#lblTotalQuantity').text(totalQuantity.toFixed(2));
+                $('#Tbody_Tbl_LotIssue').append(tbodyrows);
+                $('#Thead_Tbl_LotIssue').append(theadrows);
+                $('#lblTotalQty').text(parseFloat(Qty).toFixed(2));
+
+
+                searchTableColumn('#txtSearchFabric', 'lbl_Fabric');
+                searchTableColumn('#txtSearchPrintColor', 'lbl_PrintColor');
+                searchTableColumn('#txtSearchRollNo', 'lbl_RollNo');
+                searchTableColumn('#txtSearchLotNo', 'lbl_LotNo');
+                searchTableColumn('#txtSearchActualLength', 'lbl_ActualLength');
+                searchTableColumn('#txtSearchStatus', 'lbl_Status');
+                searchTableColumn('#txtSearchUsedFabric', 'lbl_UsedFabric');
+                searchTableColumn('#txtSearchLeftOverFabric', 'lbl_LeftOverFabric');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error Fetch Data:", status, error);
+            }
+        });
+    }
+    function checkQuantity(i) {
+        let totalEnteredQty = 0;
+        let totalAllowedQty = parseFloat($('#lblTotalQty').text()) || 0;
+        let inputs = $('[id^="txtQty_"]');
+        let LeftOver = parseFloat($('#lbl_LeftOverFabric_' + i).text()) || 0;
+        let Qty = parseFloat($('#txtQty_' + i).val()) || 0;
+
+        if (LeftOver >= Qty) {
+            inputs.each(function () {
+                let val = parseFloat($(this).val()) || 0;
+                if ((totalEnteredQty + val) <= totalAllowedQty) {
+                    totalEnteredQty += val;
+                } else {
+                   
+                    $(this).val('');
+                    alert('Entered quantity exceeds the allowed limit!');
+                }
+            });
+            $('#lblTotalQuantity').text(totalEnteredQty.toFixed(2));
+        } else {
+            
+            $('#txtQty_' + i).val('');
+            alert('Qty Is Greater Than LeftOver !!');
+            inputs.each(function () {
+                totalEnteredQty += parseFloat($(this).val()) || 0;
+            });
+            $('#lblTotalQuantity').text(totalEnteredQty.toFixed(2));
+        }
+    }
+
+
+
+    //function checkQuantity(i) {
+    //    let totalEnteredQty = 0;
+    //    let totalAllowedQty = parseFloat($('#lblTotalQty').text()) || 0;
+    //    let inputs = $('[id^="txtQty_"]');
+    //    var LeftOver = parseFloat($('#lbl_LeftOverFabric_' + i).text()) || 0;
+    //    var Qty = parseFloat($('#txtQty_' + i).val()) || 0;
+    //    if (LeftOver >= Qty) {
+    //        inputs.each(function () {
+    //            let val = parseFloat($(this).val()) || 0;
+    //            if ((totalEnteredQty + val) <= totalAllowedQty) {
+    //                totalEnteredQty += val;
+    //                $('#lblTotalQuantity').text(totalEnteredQty.toFixed(2));
+    //            } else {
+    //                $(this).val('');
+    //                $('#lblTotalQuantity').text(totalAllowedQty - totalEnteredQty.toFixed(2));
+    //                alert('Entered quantity exceeds the allowed limit!');
+    //            }
+    //        });
+    //    }
+    //    else {
+    //        $('#txtQty_' + i).val('');
+    //        alert('Qty Is Greater Then LeftOver !!')
+    //    }
+        
+    //}
+
+    function SaveLotIssueRecords() {
+
+        var LotIssueData = [];
+        $('#Tbody_Tbl_LotIssue tr').each(function (i) {
+            var row = $(this);
+            var qty = row.find(`#txtQty_${i}`).val();
+
+            if (qty !== '' && parseFloat(qty) > 0) {
+                var lot = {
+                    Fabric: row.find(`#hdnFabricId_${i}`).val(),
+                    Print: row.find(`#hdnPrintId_${i}`).val(),
+                    Quality: row.find(`#hdnQualityId_${i}`).val(),
+                    AccessoryId: row.find(`#hdnAccessoryId_${i}`).val(),
+                    SizeId: row.find(`#hdnSizeId_${i}`).val(),
+                    TypeId: row.find(`#hdnTypeId_${i}`).val(),
+                    Color: row.find(`#hdnColorId_${i}`).val(),
+                    LotNo: row.find(`#lbl_LotNo_${i}`).text(),
+                    BaleNo: row.find(`#lbl_RollNo_${i}`).text(),
+                    BaleID: row.find(`#hdnbale_id_${i}`).val(),
+                    GrnNO: row.find(`#hdngrn_no_${i}`).val(),
+                    LotQty: qty
+                };
+                LotIssueData.push(lot);
+            }
+        });
+
+        var dataToSend = {
+            lotIssues: LotIssueData,
+            ChallanNo: ChallanNo,
+            MFabID: Fabric,
+            MPrintID: Print,
+            MAccessoryID: Accessory,
+            MTypeID: Type,
+            MSizeID: Size,
+            MColorID: Color,
+            MQualityID: Quality,
+            KeyNo: KeyNo,
+            Styleid: Styleid,
+            FormType: FormType,
+            MatType: MatType,
+        };
+
+        $.ajax({
+            url: '/Issue/SaveLotRecord',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(dataToSend),
+            success: function (response) {
+                if (response.success) {
+                    alert('Data Saved Successfully!');
+                    window.parent.$("#DVLotDetail").dialog("close");
+                } else {
+                    alert('Insert failed.');
+                }
+            },
+            error: function (xhr) {
+                alert('Error occurred: ' + xhr.responseText);
+            }
+        });
+    }
+    
+</script>

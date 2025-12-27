@@ -1,0 +1,593 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Catalogue</title>
+    <link rel="stylesheet" href="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.css?v=@DateTime.Now">
+    <link href="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css?v=@DateTime.Now" rel="stylesheet" />
+    <link rel="stylesheet" href="/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css?v=@DateTime.Now">
+    <link rel="stylesheet" href="/Bundle_JS/utils//DropDownCombo/dropDownCombo.css?v=@DateTime.Now">
+    <link href="/Bundle_JS/Bootstrap/DataTables/datatables.min.css?v=@DateTime.Now" rel="stylesheet" />
+    <link rel="stylesheet" href="/Bundle_JS/Pages/Style_Catalogue/Catalogue-0.3.css?v=@DateTime.Now">
+    <link href="~/Assets/DataTable1/css/DataTable.css" rel="stylesheet" />
+
+    <script src="~/Bundle_JS/Bootstrap/SweetAlert/SweetAlert.js"></script>
+    <script src="~/Assets/DataTable1/JS/DataTable.js"></script>
+
+    <link href="~/JS/CommnUserControl/igCombo/infragistics.theme.css?v=@DateTime.Now" rel="stylesheet" />
+    <link href="~/JS/CommnUserControl/igCombo/infragistics.css?v=@DateTime.Now" rel="stylesheet" />
+
+    <style>
+
+
+
+        .active-category {
+            background-color: #0A6081 !important;
+            color: white !important;
+        }
+
+        .ui-datepicker {
+            z-index: 9999 !important;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 999;
+        }
+
+            .modal-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        /* Modal */
+        .right-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active .right-modal {
+            right: 0;
+        }
+
+        .close-btn {
+            background: #ff5f57;
+            border: none;
+            padding: 8px 12px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            float: right;
+        }
+
+        .fabric-status-active {
+            background-color: #4589bd !important;
+            color: white !important;
+            border-radius: 30px;
+        }
+
+        .style-status-active {
+            background-color: #4589bd !important;
+            color: white !important;
+            border-radius: 30px;
+        }
+
+
+        #mdlAppliedFilterd {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+
+        .selected-style-info {
+            background: #e3f2fd !important;
+            padding: 10px 15px !important;
+            border-radius: 8px !important;
+            margin: 10px 0 !important;
+            border-left: 4px solid #0A6081 !important;
+            font-size: 14px !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+        }
+
+            .selected-style-info strong {
+                color: #0A6081 !important;
+            }
+
+        #clearStyleFilter {
+            margin-left: 15px !important;
+            padding: 4px 12px !important;
+            background: #ff6b6b !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 4px !important;
+            cursor: pointer !important;
+            font-size: 12px !important;
+        }
+
+            #clearStyleFilter:hover {
+                background: #ff5252 !important;
+            }
+             
+        .highlighted-row {
+            background-color: #fff3cd !important;
+            border-left: 3px solid #ffc107 !important;
+        }
+        .fabric-status-bar {
+            width: 50% !important;
+        }
+         
+        @@media (min-width: 1300px) and (max-width: 1600px) {
+            .fabric-status-bar {
+                width: 60% !important;
+            }
+        }
+         
+        @@media (min-width: 1200px) and (max-width: 1300px) {
+            .fabric-status-bar {
+                width: 70% !important;
+            }
+        }
+         
+        @@media(max-width:1400px)
+        {
+            .fabric-status-bar {
+                width: 65% !important;
+            }
+        }
+        @@media(min-width:1300px)
+        {
+            .fabric-status-bar {
+                width: 70% !important;
+            }
+        }
+
+        @@media (min-width: 900px) and (max-width: 1200px) {
+            .fabric-status-bar {
+                width: 90% !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <main class="catalogue-main_container container-fluid">
+        <div class="row postion-relative">
+            @* new changes *@
+            <input type="hidden" id="hdnKyNumber" />
+            <input type="hidden" id="hdnStyleid" />
+
+            <input type="hidden" id="hdIsAdmin" value="@ViewBag.LoginProfile" />
+            <input type="hidden" id="hdnEnabletransfer" value="@ViewBag.ENABLETRANSFER" />
+
+            <aside class="catalogue-side_bar opened col-lg-2" id="side-bar_nav">
+                <button type="button" class="action-btn close-btn" id="mobile-menu-close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="catalogue-side_bar-opened-nav" id="opened-nav-menu">
+                    <div class="side_bar-items">
+
+                        <div class="w-100" id="catalogue-style-search"></div>
+                    </div>
+                    <div class="catalogue-filter_list">
+
+                        <div class="catalogue-style-filter">
+                            <div class="d-flex justify-content-between">
+                                <h6 id="catalogue-filter-title">Style Filters</h2>
+                            </div>
+
+                            <div class=" d-flex justify-content-between catalogue-avail-category align-items-md-center">
+                                <label for="catalogue-filter-type">Relevant Only</label>
+                                <label class="switch">
+
+                                    <input type="checkbox" id="catalogue-available-status" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <div class="date-range">
+                                <label for="from-date-filter">From Date : </label>
+                                <input type="text" class="filter-date" style="background-color: rgb(216, 242, 255);  width:100%" id="from-date-filter">
+
+                            </div>
+                            <div class="date-range">
+                                <label for="to-date-filter">To Date : </label>
+                                <input type="text" class="filter-date" style="background-color: rgb(216, 242, 255);  width:100%" id="to-date-filter">
+                            </div>
+                            <div>
+                                <label for="unit-filter">Premises : </label>
+                                <input type="text" id="unit-filter">
+                            </div>
+                            <div>
+                                <label for="buyer-filter">Buyer :  </label>
+                                <input type="text" id="buyer-filter">
+                            </div>
+                            <div class="style-filter">
+                                <label for="desc-filter">Description : </label>
+                                <input type="text" id="desc-filter">
+                            </div>
+
+                            <div>
+                                <label for="fabric_name-filter">Fabric Name :</label>
+                                <input type="text" id="fabric_name-filter">
+                            </div>
+                            <div>
+                                <label for="color_name-filter">Color Name :</label>
+                                <input type="text" id="color_name-filter">
+                            </div>
+                            <div>
+                                <label for="print_name-filter">Print Name :</label>
+                                <input type="text" id="print_name-filter">
+                            </div>
+                            <div>
+                                <label for="quality_name-filter">Quality Name :</label>
+                                <input type="text" id="quality_name-filter">
+                            </div>
+                            <div>
+                                <label for="process-filter">Process :</label>
+                                <input type="text" id="process-filter">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="catalogue-side_bar-closed-nav d-none" id="closed-nav-menu">
+                    <div class="catalogue-side_bar-closed-nav-items-container">
+                        <span class="catalogue-side_bar-closed-nav-items"><img src="~/images/assets/layer.png" alt=""></span>
+                        <span class="catalogue-side_bar-closed-nav-items">
+                            <img src="~/images/assets/calendar.png"
+                                 alt="">
+                        </span>
+                        <span class="catalogue-side_bar-closed-nav-items"><img src="~/images/assets/filter.png" alt=""></span>
+                        <span class="catalogue-side_bar-closed-nav-items"><img src="~/images/assets/laundry.png" alt=""></span>
+                        <span class="catalogue-side_bar-closed-nav-items"><img src="~/images/assets/boxes.png" alt=""></span>
+                    </div>
+                </div>
+
+            </aside>
+            <!--siderbar for web-->
+            <section class="catalogue-items_container col-lg-10" id="catalogue-items_section">
+                <div class="catalogue-action-box gap-1" id="catalogue-action-container">
+
+                    <button class="action-btn menu-btn" type="button" id="mobile-menu-open-btn">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="catalogue-page-bar" id="catalogue-page-category">
+                        @if (ViewBag.Prod == 1 && ViewBag.DELVDATE == 1 && ViewBag.NOTIFY == 1 && ViewBag.SHIPDATE == 1 && ViewBag.Sample == 1 && ViewBag.Assorted == 1)
+                        {
+                            <div class="catalogue-page-bar-items nav-wo-chk active-category " style="font-size:16px;" data-category="Style">Style</div>
+                            <div class="catalogue-page-bar-items nav-wo-chk  " style="font-size:16px;" data-category="Fabric">Fabric</div>
+                        }
+                        else
+                        {
+                            if (ViewBag.Prod == 1 || ViewBag.DELVDATE == 1 || ViewBag.NOTIFY == 1 || ViewBag.SHIPDATE == 1)
+                            {
+                                <div class="catalogue-page-bar-items nav-wo-chk active-category " style="font-size:16px;" data-category="Style">Style</div>
+                            }
+                            if (ViewBag.Sample == 1 || ViewBag.Assorted == 1)
+                            {
+                                <div class="catalogue-page-bar-items nav-wo-chk active-category " style="font-size:16px;" data-category="Fabric">Fabric</div>
+                            }
+                        }
+                    </div>
+
+                    @if (ViewBag.Prod == 1 || ViewBag.DELVDATE == 1 || ViewBag.NOTIFY == 1 || ViewBag.SHIPDATE == 1)
+                    {
+                        <div class="style-status-bar style-filter" style="margin-top: 4px;" id="stlye-status-filter">
+                            @if (ViewBag.Prod == 1)
+                            {
+                                <div data-value="0" data-label="Production" style="padding: 15px;" class="style-status-bar-items style-status-active">Production</div>
+                            }
+                            @if (ViewBag.DELVDATE == 1)
+                            {
+                                <div data-value="1" data-label="DelvDt" style="padding: 15px;" class="style-status-bar-items">Delv.Date</div>
+                            }
+                            @if (ViewBag.NOTIFY == 1)
+                            {
+                                <div data-value="2" data-label="NotificationDt" style="padding: 15px;" class="style-status-bar-items">Notify</div>
+                            }
+                            @if (ViewBag.SHIPDATE == 1)
+                            {
+                                if (ViewBag.Prod == 1)
+                                {
+                                    <div data-value="3" data-label="ShipDate" style="padding: 15px;" class="style-status-bar-items">Ship Date</div>
+                                }
+                                else
+                                {
+                                    <div data-value="3" data-label="ShipDate" style="padding: 15px;" class="style-status-bar-items style-status-active">Ship Date</div>
+                                }
+                            }
+
+                        </div>
+                    }
+
+                    <div class="fabric-status-bar fabric-filter" style="margin-top: 4px; margin-left:55px" id="fabric-status-filter">
+                        @if (ViewBag.Sample == 1)
+                        {
+                            if (ViewBag.Prod == 1 || ViewBag.DELVDATE == 1 || ViewBag.NOTIFY == 1 || ViewBag.SHIPDATE == 1)
+                            {
+                                <div class="catalogue-page-bar-items nav-wo-chk fabric-status-active" style="padding: 15px;" data-category="Sample" data-value="5">
+                                    Sample
+                                    <input data-category="Sample" style="margin-left: 5px;" data-value="5" class="nav-w-chk" type="checkbox" />
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="catalogue-page-bar-items nav-wo-chk  fabric-status-active" style="padding: 15px;" data-category="Sample" data-value="5">
+                                    Sample
+                                    <input data-category="Sample" style="margin-left: 5px;" data-value="5" class="nav-w-chk" type="checkbox" />
+                                </div>
+                            }
+                        }
+
+                        @if (ViewBag.Assorted == 1)
+                        {
+                            <div class="catalogue-page-bar-items nav-wo-chk" data-category="Assorted" style="padding: 15px;" data-value="1">
+                                Assorted
+                                <input data-category="Assorted" style="margin-left: 5px;" data-value="1" class="nav-w-chk" type="checkbox" />
+                            </div>
+                        }
+
+                        @if (ViewBag.Sample == 1 || ViewBag.Assorted == 1)
+                        {
+                            <div class="catalogue-page-bar-items nav-wo-chk" style="padding: 11px;" data-category="ForSale" data-value="8">
+                                For Sale
+                                <input data-category="ForSale" style="margin-left: 4px;" data-value="8" class="nav-w-chk" type="checkbox" />
+                            </div>
+
+                            <div class="catalogue-page-bar-items nav-wo-chk" style="padding: 15px;" data-category="Liability" data-value="3">
+                                Liability
+                                <input data-category="Liability" style="margin-left: 5px;" data-value="3" class="nav-w-chk" type="checkbox" />
+                            </div>
+
+
+                            <div class="catalogue-page-bar-items nav-wo-chk" style="padding: 15px;" data-category="Reusable" data-value="10">
+                                Reusable (403)
+                                <input data-category="Reusable" style="margin-left: 5px;" data-value="10" class="nav-w-chk" type="checkbox" />
+                            </div>
+
+                        }
+
+
+                        @if (ViewBag.ShippedStyle == 1)
+                        {
+                            <div class="catalogue-page-bar-items nav-wo-chk nav-w-chk" style="padding: 15px;" data-category="ShippedStyle" data-value="18" id="btnShipped">
+                                Reusable (In Units)
+                            </div>
+
+                        }
+
+                        @if (ViewBag.UnShippedStyle == 1)
+                        {
+                            <div class="catalogue-page-bar-items nav-wo-chk nav-w-chk" style="padding: 15px;" data-category="UnShippedStyle" data-value="19" id="btnUnShipped">
+                                Production Stock
+                            </div>
+                        }
+
+                    </div>
+                    <!--End Fabric Data-->
+
+
+                    <div class="d-flex gap-1">
+                        <div>
+                            <button type="button" class="action-btn" style="font-size: 15px;" onclick="OpenApliedFilterdContainer()" id="extra-filter-btn">Filter</button>
+                        </div>
+
+
+                        <button class="action-btn" type="button" id="addInNotfBtn"> Add notification</button>
+                        <button class="action-btn" style="display:none" type="button" onclick="openModal()" id="viewCartdata">View Cart Data</button>
+                        <a class="action-btn" href="" id="exportExcelBtn"> Export Excel</a>
+                        <button class="action-btn" type="button" id="btnSave"> Save</button>
+                        <button class="action-btn" type="button" id="previewSelectedItem"> Preview selected item</button>
+                        <button class="action-btn" type="button" id="PrintSwatchSelectedItem" style="display:none"> Print Swatch</button>
+                        <button class="action-btn" style="display:none;" type="button" id="btnPrint"> Print</button>
+                        <div class="select-all-fabric">
+                            <label for="select-all-fabric-chk" class="action-btn">
+                                Select All
+                                <input type="checkbox" id="select-all-fabric-chk" />
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12" id="Filter_dvGridListRadio" style="display: flex; justify-content: flex-end; gap: 0px; display:none; margin-top: 2px;">
+
+
+                    <!-- Quantity Section -->
+                    <div class="d-flex align-items-center col-sm-12" id="filterTab" style="justify-content: end;">
+
+                        <label class="fabric-sub-filter-label" style="font-weight: bold; font-size: 16px; margin-right: 0px;">Quantity:</label>
+                        <select class="fabric-conditional-select" id="sub-qty-select-filter" style="margin-left: 3px; padding: 3px;">
+                            <option value=""></option>
+                            <option selected value=">=">>=</option>
+                            <option value="<="><=</option>
+                        </select>
+                        <input class="fab_sub-filter-search" type="text" placeholder="Enter Qty" id="sub-qty-input-filter" style="margin-left: 3px; padding: 3px;">
+
+                        <label style="padding: 3px; font-weight: bold; font-size: 14px; padding-right: 5px;">From Date</label>
+                        <input class="fab_sub-filter-search" type="text" placeholder="Enter Date" id="Rec-date-From-filter" style="margin-right: 5px; padding: 3px;">
+                        <label style="padding: 0px; font-weight: bold; font-size: 14px; padding-right: 5px;">To Date</label>
+                        <input class="fab_sub-filter-search" type="text" placeholder="Enter Date" id="Rec-date-To-filter" style="padding: 3px;">
+
+                        <!-- Shipped Date Filter Section -->
+                        <div class="d-flex align-items-center" style="gap: 5px; ">
+                            <label style=" padding: 0px; font-weight: bold; font-size: 14px;">Shipped From</label>
+                            <input class="fab_sub-filter-search" type="text" placeholder="Enter Date" id="shipped-date-From-filter" style="padding: 3px;">
+                            <label style="padding: 0px; font-weight: bold; font-size: 14px;">To Date</label>
+                            <input class="fab_sub-filter-search" type="text" placeholder="Enter Date" id="shipped-date-To-filter" style="padding: 3px;">
+                        </div>
+
+                        <!-- Buttons -->
+                        <div style="text-align: right; padding-left: 4px;">
+                            <button type="button" onclick="ExecuteAppliedFilter()" style="padding: 4px 8px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-right: 0px;">
+                                Execute
+                            </button>
+                            <button type="button" onclick="ClearFilter()" style="padding: 4px 8px; background-color: #3b5478; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="text-end" id="dvGridListRadio" style="margin-top: 20px;">
+                    <hr />
+                    <div class="row col-sm-12" style="justify-content: flex-end;">
+                        <!-- Quantity Section -->
+                        <div class="d-flex align-items-center col-sm-12" style="justify-content: end;">
+                            <div class="form-check form-check-inline">
+                                <label class="form-check-label" style="font-weight: bold;">Total Quantity: <span id="lblTotalQty"></span></label>
+                            </div>
+                            <div class="form-check form-check-inline" id="grid">
+                                <input class="form-check-input" type="radio" name="inlineRadioOptions" id="rdGrid" value="Grid">
+                                <label class="form-check-label" for="Grid">Grid</label>
+                            </div>
+                            <div class="form-check form-check-inline" id="list">
+                                <input class="form-check-input" type="radio" name="inlineRadioOptions" id="rdList" value="List">
+                                <label class="form-check-label" for="List">List</label>
+                            </div>
+                            <!--chanes-->
+                            <div class="form-check form-check-inline" id="Group">
+                                <input class="form-check-input" type="checkbox" name="chkGroup" id="chkGroup" value="" checked>
+                                <label class="form-check-label" for="List">Group</label>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <hr />
+
+                <div id="catalogue-items-box" style="margin-top: 20px;">
+
+                </div>
+            </section>
+
+            <div class="zoomed-image-container d-none" id="zoomed-img-container">
+                <img src="" alt="" id="zoomed-img">
+                <img src="~/images/assets/multiply.png" alt="" id="close-zoomed-image">
+                <div class="zoomed-style-detail" id="zoomed-style-detail-container"></div>
+            </div>
+        </div>
+    </main>
+    <div class="selectedStyleSwatchContainer" id="selectedSwatchContainer">
+        <iframe src="/ProductionDashboard/PrintableSwatch" name="printable-pageSwatch" id="printable-iframeSwatch"></iframe>
+        <span class="selectedSwatchCloseBtn" id="selectedSwatchCloseBtn"><img src="~/images/assets/multiply.png"></span>
+    </div>
+
+
+    <div class="selectedStylePreviewContainer" id="selectedPreviewContainer">
+        <iframe src="/ProductionDashboard/PrintableCatalogue" name="printable-page" id="printable-iframe"></iframe>
+        <span class="selectedPreviewCloseBtn" id="selectedPrevCloseBtn"><img src="~/images/assets/multiply.png"></span>
+        <iframe id="setUploadImage" name="setUploadImage"></iframe>
+        <iframe src="" name="selectedStylePreview" id="selectedStylePreview"></iframe>
+
+    </div>
+
+
+    <div id="style-table-loader" class="d-none">
+        Loading
+        <span>.</span>
+        <span>.</span>
+        <span>.</span>
+    </div>
+    <div style="position: absolute">
+        <section id="dialog-form1"></section>
+    </div>
+
+    <div id="material_breakup_container">
+        <div id="material_breakup_close-btn"><i class="fa-solid fa-circle-xmark"></i></div>
+        <div class="material_breakup_title"></div>
+        <table class="table ">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Buyer</th>
+                    <th>Style#</th>
+                    <th>Key#</th>
+                    <th>Premises</th>
+                    <th>Rack/Bin#</th>
+                    <th>Width</th>
+                    <th>GSM</th>
+                    <th>Qty</th>
+                    <th>Share</th>
+                </tr>
+            </thead>
+            <tbody id="material_breakup_tbody"></tbody>
+        </table>
+    </div>
+     
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="right-modal" style="width:600px; background:#fff; padding:20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label style="font-weight:bold;font-size:20px;">Cart Part Data</label>
+                <div>
+                    <button class="action-btn" type="button" onclick="SaveCartRequestData()" style="border:none; padding:5px 10px; cursor:pointer; border-radius:4px;">Cart Request</button>
+                    <button class="action-btn" type="button" onclick="closeModal()" style="border:none; padding:5px 10px; cursor:pointer; border-radius:4px;">X</button>
+                </div>
+            </div>
+
+            <div class="col-sm-12 row" style="margin-top: 40px;">
+                <table id="Tbl_CartData" class="table table-striped" style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px;">
+                    <thead id="Thead_Tbl_CartData">
+                        <tr style="background-color: #f2f2f2;">
+                            <th style="border: 1px solid black; background-color:lightgray; padding: 10px; text-align: center;">Sr No</th>
+                            <th style="border: 1px solid black; background-color:lightgray; padding: 10px; text-align: center;">Item</th>
+                            <th style="border: 1px solid black; background-color:lightgray; padding: 10px; text-align: center;">Qty</th>
+                            <th style="border: 1px solid black; background-color:lightgray; padding: 10px; text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="Tbody_Tbl_CartData"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+      
+    <script src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js?v=@DateTime.Now"></script>
+    <script src="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.js?v=@DateTime.Now"></script>
+    <script src="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.js?v=@DateTime.Now"></script>
+    <script src="/Bundle_JS/Bootstrap/DataTables/datatables.min.js?v=@DateTime.Now"></script>
+    <script src="~/JS/CommnUserControl/igCombo/modernizr-2.8.3.js?v=@DateTime.Now" type="text/javascript"></script>
+    <script src="~/JS/CommnUserControl/igCombo/infragistics.core.js?v=@DateTime.Now" type="text/javascript"></script>
+    <script src="~/JS/CommnUserControl/igCombo/infragistics.lob.js?v=@DateTime.Now" type="text/javascript"></script>
+    <script src="/Bundle_JS/Pages/Style_Catalogue/Catalogue-0.3.js?v=@DateTime.Now" type="module"></script>
+    <script>
+        function CheckedAllItems(Ctrl, CtrlDDL) {
+            var combo = $("#" + CtrlDDL).igCombo("instance");
+            console.log(combo);
+            var filteredItems = combo.dataSource.dataView();
+            console.log("filteredItems", filteredItems);
+        }
+    </script>
+
+</body>
+</html>

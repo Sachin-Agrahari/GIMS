@@ -1,0 +1,1773 @@
+﻿* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Operation Break Down Page Styles */
+.operation-breakdown-page {
+    padding: 8px;
+    background: #f5f7fa;
+    position: relative;
+    right: 0;
+}
+
+.container-fluid {
+    padding: 0 0 0 0;
+    margin: 0;
+    width: 110%;
+    max-width: none;
+    margin-top: 100px;
+    float: right;
+    margin-left: 60px;
+    transform: translateX(50px);
+}
+
+/* Page Header */
+.page-header {
+    background: #DFEFFC;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.page-title {
+    color: #5080C6;
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+/* Header Action Buttons */
+.header-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-header {
+    padding: 6px 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.btn-add {
+    background: #3498db;
+    color: white;
+}
+
+    .btn-add:hover {
+        background: #00897b;
+    }
+
+.btn-copy-top {
+    background: #42a5f5;
+    color: white;
+}
+
+    .btn-copy-top:hover {
+        background: #1e88e5;
+    }
+
+.btn-modify {
+    background: #3498db;
+    color: white;
+}
+
+    .btn-modify:hover {
+        background: #43a047;
+    }
+
+    .btn-modify.active {
+        background: #ef5350;
+        animation: pulse-modify 2s infinite;
+    }
+
+.btn-excel {
+    background: #3498db;
+    color: white;
+}
+
+    .btn-excel:hover {
+        background: #43a047;
+    }
+
+.btn-print {
+    background: #3498db;
+    color: white;
+}
+
+    .btn-print:hover {
+        background: #8e24aa;
+    }
+
+.btn-refresh {
+    background: #3498db;
+    color: white;
+}
+
+    .btn-refresh:hover {
+        background: #1e88e5;
+    }
+
+.btn-publish {
+    background: #3498db;
+    color: white;
+}
+
+    .btn-publish:hover {
+        background: #d81b60;
+    }
+
+@keyframes pulse-modify {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 83, 80, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(239, 83, 80, 0.1);
+    }
+}
+
+/* Filter Section - COMPACT 4-ROW GRID LAYOUT */
+.filter-section .card {
+    border: 1px solid #e0e0e0;
+    box-shadow: none;
+    border-radius: 4px;
+    background: white;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.filter-section .card-body {
+    padding: 10px 12px;
+    position: relative;
+}
+
+.filter-grid-container {
+    position: relative;
+    min-height: 160px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, auto);
+    gap: 8px;
+    margin-right: 170px; /* Space for the print box */
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.filter-section .form-label {
+    font-size: 11px !important;
+    margin-bottom: 1px;
+    color: #424242;
+    font-weight: 600;
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#MasterContentPlaceHolder {
+    overflow: hidden !important;
+}
+
+.form-control {
+    height: 28px !important;
+    font-size: 12px !important;
+}
+
+    input[type="number"] {
+        text-align: right;
+        direction: ltr;
+        padding-left: 8px;
+    }
+
+    .filter-section .form-select {
+        background-color: white;
+        width:100% !important;
+    }
+
+        .filter-section .form-select:focus,
+        .filter-section .form-control:focus {
+            border-color: #42a5f5;
+            box-shadow: 0 0 0 2px rgba(66, 165, 245, 0.1);
+            outline: none;
+        }
+
+    .filter-section input.form-control[type="number"] {
+        text-align: right;
+        padding-right: 6px;
+    }
+    /* Print Colour Box - POSITIONED ABSOLUTELY */
+    .print-colour-box {
+        background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%);
+        border-radius: 4px;
+        padding: 8px;
+        color: white;
+        width: 160px;
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 10px;
+        z-index: 10;
+    }
+
+    .print-colour-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .print-colour-content {
+        margin-bottom: 4px;
+    }
+
+    .print-colour-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+    }
+
+        .print-colour-item .badge {
+            font-size: 11px;
+            padding: 2px 5px;
+        }
+
+    .print-colour-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 3px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        font-size: 10px;
+        font-weight: 700;
+    }
+/* Form Check Adjustments */
+/* Form Check Adjustments */
+.filter-section .form-check,
+.row .form-check {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 0;
+}
+
+.filter-section .form-check-input,
+.row .form-check-input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    float:right;
+    margin-right:98px;
+    margin-top:31px;
+    flex-shrink: 0;
+}
+
+.filter-section .form-check-label,
+.row .form-check-label {
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+    margin-top:29px;
+    white-space: nowrap;
+}
+    /* Action Buttons - COMPACT */
+
+
+    /* Main Table Section */
+    .card {
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        box-shadow: none;
+    }
+
+    .card-body {
+        padding: 0;
+    }
+
+
+    #Tbl_operationsTable {
+        width: 100% !important;
+        margin: 0 !important;
+        font-size: 10px;
+        border-collapse: collapse;
+    }
+
+        #Tbl_operationsTable thead th {
+            background: #DFEFFC !important;
+            color: black;
+            font-weight: bold;
+            font-size: 10px;
+            padding: 0px 3px !important;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #C5DBEC;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        #Tbl_operationsTable tfoot td {
+            border: 1px solid #C5DBEC;
+        }
+
+        #Tbl_operationsTable tbody td {
+            padding: 3px 2px !important;
+            font-size: 10px;
+            border: 1px solid #e0e0e0;
+            vertical-align: middle;
+        }
+
+        #Tbl_operationsTable tbody tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        #Tbl_operationsTable tbody tr:hover {
+            background-color: #e3f2fd;
+        }
+        /* Table Column Widths */
+        #Tbl_operationsTable th:nth-child(1),
+        #Tbl_operationsTable td:nth-child(1) {
+            width: 35px !important;
+            min-width: 35px;
+            text-align: center;
+        }
+
+        #Tbl_operationsTable th:nth-child(2),
+        #Tbl_operationsTable td:nth-child(2) {
+            width: 90px !important;
+            min-width: 90px;
+        }
+
+        #Tbl_operationsTable th:nth-child(3),
+        #Tbl_operationsTable td:nth-child(3) {
+            width: 140px !important;
+            min-width: 140px;
+        }
+
+        #Tbl_operationsTable th:nth-child(4),
+        #Tbl_operationsTable td:nth-child(4) {
+            width: 100px !important;
+            min-width: 75px;
+        }
+
+        #Tbl_operationsTable th:nth-child(5),
+        #Tbl_operationsTable td:nth-child(5),
+        #Tbl_operationsTable th:nth-child(6),
+        #Tbl_operationsTable td:nth-child(6),
+        #Tbl_operationsTable th:nth-child(7),
+        #Tbl_operationsTable td:nth-child(7),
+        #Tbl_operationsTable th:nth-child(9),
+        #Tbl_operationsTable td:nth-child(9),
+        #Tbl_operationsTable th:nth-child(10),
+        #Tbl_operationsTable td:nth-child(10),
+        #Tbl_operationsTable th:nth-child(11),
+        #Tbl_operationsTable td:nth-child(11),
+        #Tbl_operationsTable th:nth-child(13),
+        #Tbl_operationsTable td:nth-child(13) {
+            width: 50px !important;
+            min-width: 50px;
+        }
+
+        #Tbl_operationsTable th:nth-child(8),
+        #Tbl_operationsTable td:nth-child(8) {
+            width: 65px !important;
+            min-width: 65px;
+        }
+
+        #Tbl_operationsTable th:nth-child(12),
+        #Tbl_operationsTable td:nth-child(12) {
+            width: 85px !important;
+            min-width: 85px;
+        }
+
+        #Tbl_operationsTable th:nth-child(14),
+        #Tbl_operationsTable td:nth-child(14) {
+            width: 75px !important;
+            min-width: 65px;
+        }
+
+        #Tbl_operationsTable th:nth-child(15),
+        #Tbl_operationsTable td:nth-child(15) {
+            width: 100px !important;
+            min-width: 100px;
+        }
+
+        #Tbl_operationsTable th:nth-child(16),
+        #Tbl_operationsTable td:nth-child(16) {
+            width: 90px !important;
+            min-width: 90px;
+            text-align: center;
+        }
+        /* Table Form Controls */
+        #Tbl_operationsTable .form-control-sm,
+        #Tbl_operationsTable .form-select-sm {
+            font-size: 10px;
+            height: 22px;
+            padding: 1px 3px;
+            border: 1px solid #bdbdbd;
+            border-radius: 2px;
+          
+        }
+
+        #Tbl_operationsTable .form-select-sm {
+            background-color: white;
+          
+        }
+
+        #Tbl_operationsTable input[type="number"].text-end {
+            text-align: right;
+            font-weight: 500;
+            font-size: 10px;
+        }
+        /* Action Buttons in Table */
+        #Tbl_operationsTable .btn-group-sm {
+            display: flex;
+            gap: 1px;
+            justify-content: center;
+            flex-wrap: nowrap;
+        }
+
+            #Tbl_operationsTable .btn-group-sm .btn {
+                padding: 0px 4px;
+                font-size: 10px;
+                border-radius: 14px;
+                border: none;
+                min-width: 20px;
+                height: 20px;
+                margin-right: 5px;
+            }
+
+            #Tbl_operationsTable .btn-group-sm .bi {
+                font-size: 10px;
+            }
+
+        #Tbl_operationsTable .btn-add-row {
+            background: #26a69a !important;
+            color: white;
+        }
+
+        #Tbl_operationsTable .btn-update {
+            background: #42a5f5 !important;
+            color: white;
+        }
+
+        #Tbl_operationsTable .btn-delete {
+            background: #ef5350 !important;
+            color: white;
+        }
+
+        #Tbl_operationsTable .btn-copy {
+            background: #ab47bc !important;
+            color: white;
+        }
+
+        #Tbl_operationsTable .btn-up {
+            background: #ec407a !important;
+            color: white;
+            font-weight: 700;
+        }
+
+        #Tbl_operationsTable .btn-down {
+            background: #17a2b8 !important;
+            color: white;
+            font-weight: 700;
+        }
+
+        #Tbl_operationsTable .btn-group-sm .btn:hover {
+            opacity: 0.85;
+            transform: scale(1.05);
+        }
+    /* DataTables Customization */
+    .dataTables_wrapper {
+        padding: 8px;
+        width: 100%;
+    }
+
+        .dataTables_wrapper .dt-buttons {
+            display: none;
+        }
+
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_filter {
+            padding: 5px 0;
+            font-size: 11px;
+        }
+
+            .dataTables_wrapper .dataTables_length select {
+                width: 60px;
+                margin: 0 3px;
+                border: 1px solid #bdbdbd;
+                font-size: 11px;
+                height: 24px;
+                padding: 2px;
+            }
+
+        .dataTables_wrapper .dataTables_info {
+            padding: 5px 0;
+            font-size: 10px;
+        }
+
+        .dataTables_wrapper .dataTables_paginate {
+            padding: 5px 0;
+        }
+
+            .dataTables_wrapper .dataTables_paginate .paginate_button {
+                margin: 0 1px;
+                font-size: 10px;
+            }
+
+                .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+                    color: white !important;
+                }
+    /* Responsive adjustments for filter section */
+    @media (max-width: 1400px) {
+       
+
+        #Tbl_operationsTable {
+            min-width: 1300px !important;
+        }
+
+        .filter-grid {
+            gap: 6px;
+        }
+
+        .filter-section .form-select,
+        .filter-section .form-control {
+            width: 70%;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .filter-section .form-select,
+        .filter-section .form-control {
+            width: 80%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .operation-breakdown-page {
+            padding: 5px;
+            width: 100%;
+            float: none;
+            margin: 20px 0 0 0;
+        }
+
+        .page-header .d-flex {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .header-actions {
+            justify-content: center;
+        }
+
+        .filter-section .card-body {
+            padding: 6px;
+        }
+
+        .filter-grid {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(8, auto);
+            margin-right: 0;
+            gap: 6px;
+        }
+
+        .filter-section .form-select,
+        .filter-section .form-control {
+            width: 100%;
+        }
+
+        .print-colour-box {
+            position: relative;
+            top: auto;
+            right: auto;
+            width: 100%;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .filter-grid-container {
+            min-height: auto;
+        }
+    }
+    /* Notifications */
+    .custom-notification {
+        animation: slideInRight 0.3s ease-out;
+        border-radius: 4px;
+        font-weight: 500;
+        font-size: 12px;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    /* Prevent negative inputs */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+        opacity: 1;
+    }
+    /* Remove body overflow */
+    body {
+        overflow-x: hidden;
+    }
+    /* Remove dropdown arrows ONLY from table body select elements */
+    #Tbl_operationsTable tbody .form-select-sm {
+        border: 1px solid #bdbdbd;
+        border-radius: 4px;
+        padding-right: 20px;
+        position: relative;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='gray'><polygon points='0,0 16,0 8,8'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 3px center;
+        background-size: 8px;
+        padding-right: 14px;
+    }
+    /* Fix Select2 styling in table */
+    #Tbl_operationsTable .select2-container {
+        width: 100% !important;
+    }
+    /* For Firefox specifically - table body only */
+    @-moz-document url-prefix() {
+        #Tbl_operationsTable tbody .form-select-sm {
+            text-indent: 0.01px;
+            text-overflow: '';
+        }
+    }
+
+    #Tbl_operationsTable .select2-container--default .select2-selection--single {
+        height: 28px !important;
+        min-height: 28px !important;
+        border: 1px solid #bdbdbd !important;
+        border-radius: 3px !important;
+        padding: 0 !important;
+        background-color: white !important;
+    }
+
+        #Tbl_operationsTable .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 26px !important;
+            padding-left: 6px !important;
+            padding-right: 20px !important;
+            font-size: 11px !important;
+            color: black !important;
+        }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        font-size: 12px;
+    }
+    /* Remove arrows in IE - table body only */
+    #Tbl_operationsTable tbody .form-select-sm::-ms-expand {
+        display: none;
+    }
+    /* Target the pagination container and buttons */
+    div.dataTables_wrapper div.dataTables_paginate ul.pagination {
+        margin: 2px 0;
+        white-space: nowrap;
+    }
+
+        div.dataTables_wrapper div.dataTables_paginate ul.pagination li {
+            margin: 0 5px;
+        }
+
+            div.dataTables_wrapper div.dataTables_paginate ul.pagination li a {
+                padding: 2px 20px !important;
+                font-size: 10px !important;
+                line-height: 1.5 !important;
+                min-height: 2px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+    /* Specifically target the page number buttons */
+    div.dataTables_wrapper div.dataTables_paginate .paginate_button {
+        min-height: 20px !important;
+        height: 24px !important;
+    }
+
+        div.dataTables_wrapper div.dataTables_paginate .paginate_button.previous,
+        div.dataTables_wrapper div.dataTables_paginate .paginate_button.next {
+            min-height: 24px !important;
+            height: 24px !important;
+            padding: 0px 8px !important;
+            color: #5080C6;
+        }
+    /* Active Button States */
+    .btn-header.active {
+        position: relative;
+        font-weight: 700;
+        box-shadow: 0 0 10px rgba(239, 83, 80, 0.5);
+    }
+    /* Add Button Active State */
+    .btn-add.active {
+        background: #ef5350 !important;
+        color: white;
+        animation: pulse-red 2s infinite;
+    }
+
+        .btn-add.active:hover {
+            background: #e53935 !important;
+        }
+    /* Modify Button Active State (already exists but adding for consistency) */
+    .btn-modify.active {
+        background: #ef5350 !important;
+        animation: pulse-modify 2s infinite;
+    }
+    /* Red pulse animation */
+    @keyframes pulse-red {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgba(239, 83, 80, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 0 0 6px rgba(239, 83, 80, 0.1);
+        }
+    }
+
+    #Tbl_operationsTable .select2-container--default .select2-selection--single .select2-selection__arrow b {
+        border-color: #888 transparent transparent transparent;
+        border-width: 4px 4px 0 4px;
+    }
+    /* Dropdown results styling */
+    .select2-container--default .select2-results__option {
+        font-size: 11px !important;
+        padding: 4px 8px !important;
+        color: #495057 !important;
+    }
+
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background-color: #42a5f5 !important;
+        color: white !important;
+    }
+    /* Search field in dropdown */
+    .select2-container--default .select2-search--dropdown .select2-search__field {
+        height: 26px !important;
+        font-size: 11px !important;
+        padding: 4px 8px !important;
+        border: 1px solid #bdbdbd !important;
+        border-radius: 3px !important;
+    }
+    /* Placeholder styling */
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: #999 !important;
+        font-size: 11px !important;
+    }
+    /* Focus state */
+    .select2-container--default.select2-container--focus .select2-selection--single,
+    .select2-container--default.select2-container--open .select2-selection--single {
+        border-color: #42a5f5 !important;
+        box-shadow: 0 0 0 2px rgba(66, 165, 245, 0.1) !important;
+    }
+    /* Dropdown container */
+    .select2-dropdown {
+        border: 1px solid #bdbdbd !important;
+        border-radius: 3px !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    }
+    /* Make S.No column clearly clickable */
+    .td-sno {
+        cursor: pointer !important;
+        font-weight: 600;
+    }
+
+        .td-sno:hover {
+            background-color: #f8f9fa !important;
+        }
+    /* Active row styling */
+    .active-row {
+        background-color: #fff59d !important;
+        border-left: 3px solid #2196f3 !important;
+    }
+
+        .active-row td {
+            background-color: inherit !important;
+            font-weight: 500;
+        }
+    /* Make all non-interactive areas clearly clickable */
+    .operation-row {
+        cursor: pointer;
+    }
+
+        .operation-row:hover {
+            background-color: #f8f9fa !important;
+        }
+
+    .placeholder-text {
+        color: #6c757d !important;
+        font-style: italic;
+    }
+
+.search-container {
+    position: relative;
+    width: 100%;
+}
+
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 9999;
+    display: none;
+}
+
+.search-suggestion {
+    padding: 5px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+}
+
+    .search-suggestion:hover,
+    .search-suggestion.active {
+        background-color: #f5f5f5;
+    }
+
+    .search-suggestion:last-child {
+        border-bottom: none;
+    }
+
+    /* Make POT column non-editable and remove border */
+    #Tbl_operationsTable .td-pot input,
+    #Tbl_operationsTable .td-reqman input,
+    #Tbl_operationsTable .td-reqmc input {
+        background-color: #f8f9fa !important;
+        border: none !important;
+        pointer-events: none;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    /* Style for infinity symbol */
+    .infinity-symbol {
+        font-size: 16px;
+        font-weight: bold;
+        color: #e74c3c;
+    }
+    /* Style for calculated fields in filter section */
+    .calculated-field {
+        background-color: #f8f9fa !important;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    /* Additional filter item classes */
+    .filter-item-full {
+        grid-column: 1 / -1;
+    }
+
+
+.table-responsive {
+     overflow-x: hidden; 
+    -webkit-overflow-scrolling: touch;
+}
+
+#Tbl_PrintColorQty tr.print-colour-item td {
+    background-color: transparent !important;
+    border: none;
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+    margin: -6px;
+}
+
+
+#Tbl_operationsTable_wrapper .dataTables_scroll {
+    position: relative;
+}
+
+#Tbl_operationsTable_wrapper .dataTables_scrollHead {
+    background: #DFEFFC !important;
+}
+
+/* Or if you want to set height for the entire table container */
+#Tbl_operationsTable_wrapper {
+    max-height: 600px !important;
+   
+}
+
+table.dataTable > tfoot > tr > th,
+table.dataTable > tfoot > tr > td {
+    border-top: 1px solid rgba(0, 0, 0, 0.3) !important;
+    padding: 0px 5px 6px 10px !important;
+}
+table.dataTable thead th, table.dataTable tfoot th {
+    font-weight: normal !important;
+    background: #DFEFFC;
+}
+table.dataTable > thead > tr > th, table.dataTable > thead > tr > td {
+    padding: 4px !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.dt-scroll-footInner {
+    width: 1262px !important;
+}
+
+/*=====process flow css here======*/
+
+/* ==================================================
+   PROCESS FLOW MODAL STYLES
+
+
+/* ==================================================
+   PROCESS FLOW MODAL STYLES - FIXED VERSION
+================================================== */
+/* ==================================================
+   PROCESS FLOW MODAL STYLES - FIXED VERSION
+================================================== */
+
+/* Modal Overlay */
+.process-flow-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.7) !important;
+    z-index: 99999 !important;
+    display: none;
+}
+
+/* Process Flow Card */
+.process-flow-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 490px;
+    height: 450px;
+    overflow: hidden;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 999999 !important;
+    display: flex;
+    flex-direction: column;
+}
+
+    .process-flow-card.modal-show {
+        opacity: 1;
+        animation: modalZoomIn 0.3s ease-out;
+    }
+
+@keyframes modalZoomIn {
+    from {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Header */
+.process-flow-header {
+    background: #87CEEB;
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: grab;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+    .process-flow-header h5 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 400;
+    }
+
+/* Close Button */
+.btn-close-modal {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+    .btn-close-modal:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.1);
+    }
+
+    .btn-close-modal::before {
+        content: "✕";
+        font-weight: bold;
+    }
+
+/* Process Flow Body */
+.process-flow-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Buyer and Style Info */
+.process-flow-info {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+    .info-row:last-child {
+        margin-bottom: 0;
+    }
+
+.info-label {
+    font-weight: 600;
+    min-width: 70px;
+    color: #2c3e50;
+}
+
+.info-value {
+    color: #3498db;
+    padding-left: 10px;
+}
+
+/* Controls Section */
+.pf-controls-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dee2e6;
+    flex-shrink: 0;
+}
+
+.process-flow-form-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+    .process-flow-form-check input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+    }
+
+    .process-flow-form-check span {
+        font-size: 13px;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+/* Add New Row Button */
+#pfAddNewRowBtn {
+    background: #3498DB;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+    #pfAddNewRowBtn:hover {
+        background: #219653;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+    }
+
+/* Save Button */
+.process-flow-save-btn {
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.process-flow-btn-success {
+    background: #3498db !important;
+    color: white !important;
+    border: none !important;
+    padding: 6px 15px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    gap: 5px;
+    width: 100px;
+}
+
+    .process-flow-btn-success:hover {
+        background: #2980b9 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+    }
+
+/* Warning Note */
+.process-flow-note {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    line-height: 1.3;
+    flex-shrink: 0;
+}
+
+    .process-flow-note strong {
+        color: #856404;
+    }
+
+    .process-flow-note .text-danger {
+        color: #dc3545 !important;
+        font-weight: 500;
+    }
+
+/* Table Container */
+.process-flow-table-container {
+    flex: 1;
+    overflow: hidden;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    position: relative;
+}
+
+/* Table - FIXED THEAD WIDTH */
+.process-flow-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed; /* Add this to fix column widths */
+}
+
+    .process-flow-table thead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #DFEFFC;
+        display: table; /* Add this */
+        width: 100%; /* Add this */
+    }
+
+        .process-flow-table thead tr {
+            display: table-row; /* Add this */
+            width: 100%; /* Add this */
+        }
+
+        .process-flow-table thead th {
+            padding: 6px 8px !important;
+            font-size: 11px;
+            font-weight: 600;
+            color: #506E9E;
+            text-align: left;
+            border-bottom: 2px solid #C5DBEC;
+            position: sticky;
+            top: 0;
+            background: #DFEFFC;
+            height: 30px; /* Fixed height */
+            box-sizing: border-box; /* Include padding in width */
+        }
+
+    .process-flow-table tbody {
+        display: block;
+        max-height: 150px; /* Adjust this based on your needs */
+        overflow-y: auto;
+        overflow-x: hidden;
+        width: 100%; /* Add this */
+    }
+
+        .process-flow-table tbody tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed; /* Ensure same layout as thead */
+        }
+
+        .process-flow-table tbody td {
+            padding: 4px 8px !important;
+            font-size: 12px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e0e0e0;
+            height: 32px; /* Fixed height */
+            box-sizing: border-box; /* Include padding in height */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .process-flow-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+    /* Column widths - UPDATED with proper total */
+    .process-flow-table th:nth-child(1),
+    .process-flow-table td:nth-child(1) {
+        width: 50px; /* Reduced from 60px */
+        min-width: 50px;
+        max-width: 50px;
+        text-align: center;
+    }
+
+    .process-flow-table th:nth-child(2),
+    .process-flow-table td:nth-child(2) {
+        width: 180px; /* Reduced from 200px */
+        min-width: 180px;
+        max-width: 180px;
+    }
+
+    .process-flow-table th:nth-child(3),
+    .process-flow-table td:nth-child(3) {
+        width: 130px; /* Reduced from 150px */
+        min-width: 130px;
+        max-width: 130px;
+    }
+
+    /* Total width should be: 50 + 180 + 130 = 360px */
+    /* The container is 490px, so there's padding available */
+
+    /* Form controls in table - FIXED HEIGHT */
+    .process-flow-table .form-select-sm {
+        font-size: 11px !important; /* Reduced from 12px */
+        height: 24px !important; /* Reduced from 28px */
+        padding: 2px 6px !important; /* Reduced padding */
+        border: 1px solid #bdbdbd;
+        border-radius: 3px;
+        width: 100%;
+        line-height: 1.2;
+        box-sizing: border-box;
+    }
+
+    .process-flow-table .form-control-sm {
+        font-size: 11px !important; /* Reduced from 12px */
+        height: 24px !important; /* Reduced from 28px */
+        padding: 2px 6px !important; /* Reduced padding */
+        border: 1px solid #bdbdbd;
+        border-radius: 3px;
+        width: 100%;
+        line-height: 1.2;
+        box-sizing: border-box;
+    }
+
+    .process-flow-table .process-cost {
+        text-align: right;
+        direction: ltr;
+    }
+
+    /* Scrollbar styling */
+    .process-flow-table tbody::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .process-flow-table tbody::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+
+    .process-flow-table tbody::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 3px;
+    }
+
+        .process-flow-table tbody::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+/* Drag functionality */
+.process-flow-header * {
+    user-select: none;
+}
+
+/* Additional fix for tbody scroll alignment */
+.process-flow-table-container::after {
+    content: '';
+    display: block;
+    height: 1px;
+    visibility: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .process-flow-card {
+        width: 95%;
+        height: 90vh;
+        max-height: 90vh;
+    }
+
+    .pf-controls-section {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .process-flow-table-container {
+        max-height: 300px;
+    }
+
+    .process-flow-table tbody {
+        max-height: 250px;
+    }
+
+    /* Adjust column widths for mobile */
+    .process-flow-table th:nth-child(1),
+    .process-flow-table td:nth-child(1) {
+        width: 40px;
+        min-width: 40px;
+        max-width: 40px;
+    }
+
+    .process-flow-table th:nth-child(2),
+    .process-flow-table td:nth-child(2) {
+        width: 150px;
+        min-width: 150px;
+        max-width: 150px;
+    }
+
+    .process-flow-table th:nth-child(3),
+    .process-flow-table td:nth-child(3) {
+        width: 110px;
+        min-width: 110px;
+        max-width: 110px;
+    }
+}
+/*Adding a pulse Animation input process flow command view sketch button*/
+
+/* Active state for Process Flow button */
+.btn-process.active {
+    background: #ef5350 !important;
+    color: white !important;
+    font-weight: 700 !important;
+    animation: pulse-red 2s infinite !important;
+}
+
+/* Active state for View Sketch button */
+.btn-success.active {
+    background: #ef5350 !important;
+    color: white !important;
+    font-weight: 700 !important;
+    animation: pulse-red 2s infinite !important;
+}
+
+/* Active state for Add New Row button */
+.btn-add-row-handler.active {
+    background: #ef5350 !important;
+    color: white !important;
+    font-weight: 700 !important;
+    animation: pulse-red 2s infinite !important;
+}
+
+/*here datalist my card body padding*/
+
+.card {
+    padding: 2px;
+}
+
+/* Red pulse animation - ensure it exists */
+@keyframes pulse-red {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 83, 80, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(239, 83, 80, 0.1);
+    }
+}
+
+
+/* Make Process Flow button match header buttons */
+.btn-process {
+    background: #3498db !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 6px 12px !important;
+    border: none !important;
+    border-radius: 3px;
+    font-size: 11px !important;
+    transition: all 0.3s ease !important;
+    width: 110px !important;
+    height: 32px !important;
+    margin-top: 20px;
+}
+
+    .btn-process:hover {
+        background: #2980b9 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+/* Make Add New Row button match */
+.btn-add-row-handler {
+    background: #3498db !important;
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    padding: 6px 12px !important;
+    border-radius: 3px;
+    width: 110px !important;
+    height: 32px !important;
+    margin-left: 10px;
+    margin-top: 20px;
+    border: none !important;
+    transition: all 0.3s ease !important;
+}
+
+    .btn-add-row-handler:hover {
+        background: #2980b9 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+/* Make View Sketch button match */
+.BtnViewSketch {
+    background: #3498db !important;
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    padding: 6px 12px !important;
+    border-radius: 3px;
+    width: 180px !important;
+    height: 32px !important;
+    margin-right: 12px;
+    margin-bottom: -23px;
+    
+    border: none !important;
+    transition: all 0.3s ease !important;
+}
+
+.BtnViewSketch:hover {
+    background: #2980b9 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==================================================
+   FOOTER FIXES - MAKE TFOOT VISIBLE AND FIXED
+================================================== */
+
+/* Fix DataTables scroll container to show footer */
+
+/* Make sure footer is visible and styled */
+
+    /*#Tbl_operationsTable tfoot tr {
+        display:none !important;
+    }*/
+
+    #Tbl_operationsTable tfoot td {
+        background: #DFEFFC !important;
+       
+    }
+
+/* Style for footer totals */
+.footer-mcsmv,
+.footer-manualsmv,
+.footer-pot {
+   
+
+}
+
+.footer-reqmc,
+.footer-actmc,
+.footer-reqman,
+.footer-actman {
+   
+}
+
+.footer-count {
+    font-weight: 700 !important;
+    color: #3498db !important;
+    font-size: 12px !important;
+}
+
+/* Ensure the table wrapper doesn't hide footer */
+#Tbl_operationsTable_wrapper {
+    min-height: 400px !important;
+    position: relative !important;
+}
+
+    #Tbl_operationsTable_wrapper .dataTables_scroll {
+        min-height: 350px !important;
+    }
+
+
+
+
+
+
+/* ✅ Print Colour Box - Increased width and positioned at top */
+.print-colour-box {
+    background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%);
+    border-radius: 4px;
+    padding: 10px;
+    color: white;
+    width: 220px;
+    float: right;
+    font-size: 11px;
+    margin-bottom: 15px;
+    margin-right: -10px;
+    margin-top: -4px;
+}
+
+.print-colour-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.print-colour-content {
+    margin-bottom: 6px;
+}
+
+/*.print-colour-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 0;
+    font-size: 10px;
+}
+
+    .print-colour-item .badge {
+        font-size: 10px;
+        padding: 3px 6px;
+    }*/
+
+.print-colour-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ✅ Filter section styling */
+.filter-section .card {
+    border: 1px solid #e0e0e0;
+    box-shadow: none;
+    border-radius: 4px;
+    background: white;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.filter-section .card-body {
+    padding: 15px;
+}
+
+.filter-section .form-label {
+    font-size: 11px !important;
+    margin-bottom: 3px;
+    color: #424242;
+    font-weight: 600;
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.filter-select {
+    font-size: 12px;
+    height: 32px;
+    padding: 4px 8px;
+    border: 1px solid #bdbdbd;
+    border-radius: 3px;
+    width: 100%;
+    line-height: 1.1;
+}
+
+.filter-input {
+    font-size: 12px;
+    height: 32px;
+    padding: 4px 8px;
+    border: 1px solid #bdbdbd;
+    border-radius: 3px;
+    width: 100%;
+    line-height: 1.1;
+}
+
+/* ✅ Form Check Adjustments - FIXED */
+.filter-section .form-check,
+.row .form-check {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    margin-top: 28px;
+    padding: 0;
+}
+
+.filter-section .form-check-input,
+.row .form-check-input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.filter-section .form-check-label,
+.row .form-check-label {
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+#smvInput, #dailyTargetInput, #perMinCostInput, #effPercentInput, #targetHrInput {
+    width: 100%;
+}
+
+.filter-box-1 {
+    margin-top: -30px;
+}
+
+.filter-input[type="text"],
+.filter-input[type="number"] {
+    text-align: right;
+}
+
+#entryDateInput {
+    width: 96px !important; /* Increase date input width */
+    min-width: 91px;
+}
+
+.btn-process {
+    background: #3498db !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 6px 12px !important;
+    border: none !important;
+    border-radius: 3px;
+    font-size: 11px !important;
+    transition: all 0.3s ease !important;
+    width: 110px !important;
+    height: 32px !important;
+    margin-top: 20px;
+}
+
+    .btn-process:hover {
+        background: #2980b9 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+/* Fix Add New Row button */
+.btn-add-row-handler {
+    background: #3498db;
+    color: white;
+    font-size: 11px;
+    padding: 6px 12px !important;
+    border-radius: 3px;
+    width: 110px !important;
+    height: 32px !important;
+    margin-left: 10px;
+    margin-top: 20px;
+}
+
+/* Fix View Sketch button */
+.btn-success {
+    background: #3498db !important;
+    color: white;
+    font-size: 11px;
+    padding: 6px 12px !important;
+    border-radius: 3px;
+    width: 180px !important;
+    height: 32px !important;
+    float: right;
+    margin-right: 420px;
+    margin-bottom: -23px;
+    margin-top: -35px;
+}
+
+/* Fix button row alignment */
+.filter-section .row:last-child {
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+body {
+}
+
+/* Prevent page scroll when table scrolls */
+.container {
+    overflow: visible;
+}
+
+.process-flow-form-check {
+    display: block;
+    min-height: -1.5rem;
+    padding-left: 20.5em !important;
+    margin-bottom: 0.125rem;
+    margin-top: -84px !important;
+}

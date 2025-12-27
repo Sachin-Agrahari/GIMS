@@ -1,0 +1,39 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>RequisitionDataResuable</title>
+    <link rel="stylesheet" href="~/Bundle_JS/utils/DropDownCombo/dropDownCombo.css">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/jquery-ui.css">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid.css">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid-bootstrap.css">
+    <link rel="stylesheet" href="~/Bundle_JS/Pages/Fabric_Reuse/Fabric_reuse.css">
+</head>
+<body>
+    <div class="grid-container">
+        <table id="fabric_reuse-main-grid"></table>
+        <div id="fabric_reuse-main-pager"></div>
+        <div class="fabric-reuse-sub-iframe-container">
+            <span id="fabric-reuse-sub-iframe-close-btn">&times;</span>
+            <iframe id="fabric-reuse-sub-iframe" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery.min.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery-ui.min.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/i18n/grid.locale-en.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/jquery.jqGrid.min.js"></script>
+
+    <script src="~/Bundle_JS/Pages/Fabric_Reuse/Fabric_reuse.js" type="module"></script>
+    <script type="module">
+        import { fabricMainGrid } from "/Bundle_JS/Pages/Fabric_Reuse/Fabric_Reuse.js"
+        fabricMainGrid('@HttpContext.Current.Session["LoginName"]',"F")
+    </script>
+</body>
+</html>

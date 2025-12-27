@@ -1,0 +1,214 @@
+﻿@{
+    Layout = "";
+    ViewBag.Title = "Cutting 80% Above";
+}
+
+<title>@ViewBag.Title</title>
+
+
+
+@Styles.Render("~/bundles/theme")
+@Styles.Render("~/bundles/DataTable")
+@Styles.Render("~/bundles/ModelPopup")
+
+<style>
+    .width-150 {
+        width: 150px;
+        white-space: normal;
+    }
+
+    .box-body {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 3px;
+        border-bottom-left-radius: 3px;
+        padding: 0px;
+    }
+
+    table.dataTable thead th, table.dataTable thead td {
+        padding: 5px 5px !important;
+        border-bottom: 1px solid #111;
+    }
+
+    table.dataTable tbody th, table.dataTable tbody td {
+        padding: 5px 5px;
+    }
+</style>
+
+@*<section class="content-header">
+        <h1>
+            RoleUser List
+            <small> RoleUser List</small>
+        </h1>
+    </section>*@
+
+<section class="content">
+    <!-- Small boxes (Stat box) -->
+    <div class="row">
+        <div class="col-xs-12">
+            @*<div class="box box-solid box-primary">
+
+                    <div class="box-body">
+                        <!-- Split button -->
+                        <div class="margin">
+                            <div class="btn-group">
+                                <a class="btn btn-dropbox" data-ajax="true" data-ajax-begin="prepareModalDialog(&#39;18a0e77e-fe4a-4703-8472-9862b059aaad&#39;)" data-ajax-failure="clearModalDialog(&#39;18a0e77e-fe4a-4703-8472-9862b059aaad&#39;);alert(&#39;Ajax call failed&#39;)" data-ajax-method="GET" data-ajax-mode="replace" data-ajax-success="openModalDialog(&#39;18a0e77e-fe4a-4703-8472-9862b059aaad&#39;, &#39;Create &#39;)" data-ajax-update="#18a0e77e-fe4a-4703-8472-9862b059aaad" href="/RoleUser/Create">Create Quick</a>
+                            </div>
+                            <div class="btn-group">
+                                <a href="/RoleUser/Create" class="btn btn-default">Create Full</a>
+                            </div>
+                        </div>
+                        <!-- flat split buttons -->
+                    </div><!-- /.box-body -->
+                </div>*@
+            <div class="box box-solid box-primary">
+                <div class="box-header">
+                    <h3 class="box-title">@ViewBag.Title</h3>
+                </div><!-- /.box-header -->
+                <div class="box-body table-responsive">
+
+                    <div class="margin">
+
+                        <div class="streaming-table">
+                            <span id="found" class="label label-info"></span>
+
+
+                            <table id="tbRoleUser" class="display nowrap">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th> Buyer  </th>
+                                        <th> Style  </th>
+                                        <th> Key#  </th>
+                                        <th> Segment </th>
+                                        <th> Season </th>
+                                        <th class="text-right"> Order<br /> Qty  </th>
+                                        <th class="text-right"> Docket<br /> Qty  </th>
+                                        <th class="text-right"> Extra <br /> Docket %  </th>
+                                        <th class="text-right"> Can<br /> Cut %  </th>
+                                        <th class="text-right"> Cutting<br /> Done  </th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+
+                            <div id="summary">
+                                <div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*<div class="box box-solid box-primary">
+
+                    <div class="box-body">
+                        <!-- Split button -->
+                        <div class="margin">
+                            <div class="btn-group">
+                                <a class="btn btn-dropbox" data-ajax="true" data-ajax-begin="prepareModalDialog(&#39;62979bcc-aef6-4852-bb72-1f40f76d6865&#39;)" data-ajax-failure="clearModalDialog(&#39;62979bcc-aef6-4852-bb72-1f40f76d6865&#39;);alert(&#39;Ajax call failed&#39;)" data-ajax-method="GET" data-ajax-mode="replace" data-ajax-success="openModalDialog(&#39;62979bcc-aef6-4852-bb72-1f40f76d6865&#39;, &#39;Create &#39;)" data-ajax-update="#62979bcc-aef6-4852-bb72-1f40f76d6865" href="/RoleUser/Create">Create Quick</a>
+                            </div>
+                            <div class="btn-group">
+                                <a href="/RoleUser/Create" class="btn btn-default">Create Full</a>
+                            </div>
+                        </div>
+                        <!-- flat split buttons -->
+                    </div><!-- /.box-body -->
+                </div>*@
+        </div>
+    </div>
+</section>
+
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/JSDataTable")
+@Scripts.Render("~/bundles/JSModelPopup")
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var oTableRoleUser = "";
+        var ControlerNameRoleUser = "/ShippedOrders/Report/Fab_Sum_Before_Cut/FabricComplete.aspx?Key_Number";
+        var exportFileName = "tCutting80PerAbove"
+        // debugger;
+        oTableRoleUser = $("#tbRoleUser").dataTable({
+            "bRetrieve": true,
+            "bProcessing": true,
+            "dom": 'lBfrtip',
+            "sAjaxSource": "/PendingActivityDetail/GetCutting80PerAboveGrid",
+            "buttons": [
+                'copyHtml5',
+                'excelHtml5',
+                'csvHtml5',
+                'pdfHtml5'
+            ],
+            "pageLength": 10,
+            columnDefs: [
+                    { targets: [6, 7, 8, 9, 10], className: "text-right" },
+            ],
+            fixedColumns: true,
+            "lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+            "aoColumns": [{
+                "mRender": function (oObj, type, row) {
+                    //var buttons = "<a class=\"btn btn-social-icon btn-bitbucket\" href=" + ControlerNameRoleUser + "=" + row[0] + "><i class=\"fa fa-edit\"></i></a>"
+                    var buttons = "<a class=\"btn btn-social-icon btn-dropbox\" href=" + ControlerNameRoleUser + "=" + row[3] + " data-ajax-update=\"#SkDetails\" data-ajax-success=\"openModalDialog('SkDetails', 'Details','1100')\" data-ajax-mode=\"replace\" data-ajax-method=\"GET\" data-ajax-failure=\"clearModalDialog('SkDetails');alert('Ajax call failed')\" data-ajax-begin=\"prepareModalDialog('SkDetails')\" data-ajax=\"true\"><i class=\"fa fa-info\"></i></a>";
+                    buttons = " <button class=\"btn btn-primary btn-sm\"  onclick=\"printReport(2,'" + row[3] + "'," + row[0] + ",1," + row[9] + ")\"  >F</button> ";
+                    buttons += " <button class=\"btn btn-danger btn-sm\"  onclick=\"printReport(0,'" + row[3] + "'," + row[0] + ",1," + row[9] + ")\"  >A</button> ";
+                    buttons += " <button class=\"btn btn-primary btn-sm\"  onclick=\"printReport(1,'" + row[3] + "'," + row[0] + "," + row[11] + "," + row[9] + ")\"  >CAD</button> ";
+                    buttons += " <button class=\"btn btn-success btn-sm\"  onclick=\"printReport(3,'" + row[3] + "'," + row[0] + "," + row[12] + "," + row[9] + ")\"  >CS</button> ";
+                    //buttons += "<a class=\"btn btn-social-icon btn-google-plus\" href=" + ControlerNameRoleUser + "/Delete/" + row[0] + " data-ajax-update=\"#SkDelete\" data-ajax-success=\"openModalDialog('SkDelete', 'Delete')\" data-ajax-mode=\"replace\" data-ajax-method=\"GET\" data-ajax-failure=\"clearModalDialog('SkDelete');alert('Ajax call failed')\" data-ajax-begin=\"prepareModalDialog('SkDelete')\" data-ajax=\"true\"><i class=\"fa fa-bitbucket\"></i></a>";
+                    return buttons;
+                }
+
+            }, {
+                "mRender": function (data, type, row) {
+                    var buttons = "<div class='text-wrap width-150'>" + data + " </div> "
+                    return buttons;
+                }
+            }
+            , {
+                "mRender": function (data, type, row) {
+                    var buttons = "<div class='text-wrap width-150'>" + data + " </div> "
+                    return buttons;
+                }
+            }, {}, {}, { 'visible': false }, {}, {}, {}, {}
+            ]
+
+        });
+        var table = $('#tbRoleUser').DataTable();
+
+        $('a.toggle-vis').on('click', function (e) {
+            e.preventDefault();
+            var column = table.column($(this).attr('data-column'));
+            column.visible(!column.visible());
+        });
+    });
+
+    function printReport(Type, key_number, StyleID, Cnt, Per) {
+        var page = "";
+
+        if (Cnt == 0) {
+            alert("No Record To Display");
+        }
+        else if (Type == 1) {
+            page = "/ExportOrder/Entry/CAD/CAD_Marker.aspx?Key_Number=" + key_number + "";
+            window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=900,height=600,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+        }
+        else if (Type == 2) {
+            page = "/ShippedOrders/Report/Fab_Sum_Before_Cut/FabricComplete.aspx?Key_Number=" + key_number + "&Compcode=&MatType=F&StyleID=" + StyleID
+            //   + "&fabric_ID=" + FabricID + "&Print_ID=" + PrintID + "&Colour_ID=" + ColourID + "&Quality_ID=" + QualityID + "&Process_ID=" + Process + "";
+            window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=1100,height=600,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+        }
+        else if (Type == 3) {
+            page = "/ConsumptionSheet/ConsumptionSheetView?Key_Number=" + key_number + "&StyleID=" + StyleID;
+            window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=1300,height=600,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+        }
+        else {
+            page = "/Accessory/AccessoryDetails?Key_number=" + key_number + "&StyleID=" + StyleID + "&Per=" + Per;
+            window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=1200,height=800,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+        }
+    }
+
+</script>

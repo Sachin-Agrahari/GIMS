@@ -1,0 +1,1175 @@
+﻿
+
+@{
+    ViewBag.Title = "ExportOrderPackingList";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+    .table-container {
+        height: 620px;
+        overflow-y: auto;
+        overflow-x: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+    }
+
+    .table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #495057;
+        color: white;
+    }
+
+    .size-mapping-row {
+        position: sticky;
+        top: 38px;
+        z-index: 9; 
+    }
+
+    .size-mapping-row td {
+        padding: 8px 4px !important;
+        vertical-align: middle;
+    }
+
+    .size-mapping-select {
+        width: 100%;
+        font-size: 11px;
+        padding: 2px 4px;
+        border-radius: 4px;
+    }
+
+    .size-mapping-select:focus {
+        border-color: #0a58ca;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+
+    .editable-input {
+        border: none !important;
+        background: transparent !important;
+        width: 100%;
+        padding: 4px 8px;
+    }
+
+    .editable-input:focus { 
+        outline: 2px solid #ffc107;
+    }
+
+    .col-md-3 > p {
+        margin-top: 0;
+        margin-bottom: 1rem !important;
+        font-size: 16px !important;
+        font-weight: bold !important;
+    }
+
+    .invalid-input {
+        background-color: #ffe6e6 !important;
+        border: 1px solid #ff6b6b !important;
+    }
+
+    .table {
+        table-layout: fixed !important;
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+
+    .table th,
+    .table td {
+        border: 1px solid #ccc;
+        padding: 6px 4px;
+        vertical-align: middle;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .table thead th {
+        background-color: #dee2e6;
+        color: #212529;
+        font-weight: 600;
+    }
+
+    .table thead .unit-size-header {
+        background-color: #d1ecf1;
+        color: #0c5460;
+        font-weight: 700;
+        text-align: center;
+        border-bottom: 2px solid #6c757d;
+    }
+
+    .editable-input {
+        width: 100%;
+        border: none;
+        background-color: transparent;
+        text-align: center;
+    }
+
+    .editable-input:focus {
+        background-color: #fff3cd;
+        outline: 1px solid #ffc107;
+    }
+
+   @@media screen and (max-width: 1202px) {
+       #PoNumber {
+           display: none;
+       }
+       #packageing {
+           display: none;
+       }
+       #Add {
+           display: none;
+       }
+       #Delete {
+           display: none;
+       }
+       #Edit {
+           display: none;
+       }
+   }
+
+}
+</style>
+
+<div class="container mt-4">
+    <!-- Header Section -->
+    <div class="card shadow-sm mb-2">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0" id="packageing">
+                    <i class="fa-solid fa-boxes-packing me-2"></i>  Packing List 
+                </h4>
+
+                <div class="d-flex gap-4">
+                    <p id="KeyNumber" style="font-size: 16px; font-weight: 700; white-space: nowrap; margin-bottom: 0;"></p>
+                    <p id="styleID" style="font-size: 16px; font-weight: 700; white-space: nowrap; margin-bottom: 0;"></p>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <label class="form-label" style="margin-top: 10px; font-size: 16px; font-weight: bold;">
+                        <span id="PoNumber"></span>PoNumber
+                    </label>
+                    <select id="ddlPoNumber">
+                        <option value="0">-- Select PoNumber -- </option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-4">
+                    <button id="btnAdd" type="button" class="btn btn-success btn-sm">
+                        <i class="fas fa-plus me-1"></i> <span id="Add">Add</span>
+                    </button>
+
+                    <button id="btnSaveInitial" style="color:white!important" type="button" class="btn btn-warning btn-sm">
+                        <i class="fa-solid fa-pen-to-square"></i><span id="Edit">Edit</span>
+                    </button>
+
+                    <button id="btnDelete" type="button" class="btn btn-danger btn-sm text-light">
+                        <i class="fa-solid fa-trash me-1 text-light"></i><span class="text-light" id="Delete">Delete</span>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+         
+        <div id="initialDataSection" class="m-2">
+            <div class="card-body p-0">
+                <div id="initialTableContainer" class="table-container" style="height:680px">
+                    <div id="initialEmptyState" class="d-flex flex-column align-items-center d-none justify-content-center h-100 text-muted">
+                        <i class="fas fa-table display-1 mb-3 opacity-25"></i>
+                        <h5>No Data Available</h5>
+                        <p>Click "Add" to import data</p>
+                    </div>
+                    <table id="initialTable" class="table table-bordered table-sm mb-0">
+                        <thead id="initialTableHead"></thead>
+                        <tbody id="initialTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paste Data Section -->
+    <div id="pasteDataSection" class="mt-4" style="display:none;">
+        <div class="card border-info"> 
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="pasteArea" class="form-label">Paste Excel Data:</label>
+                    <textarea id="pasteArea" class="form-control font-monospace" rows="8"
+                              placeholder="Copy data from Excel and paste here (Ctrl+V)"></textarea>
+                </div>
+                <div class="alert alert-info mt-3 mb-0">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <small><strong>Tip:</strong> Please Don't Copy Empty Columns From Your Excel Sheet</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Editable Table Section with Size Mapping Row -->
+    <div id="editableTableSection" class="mt-4" style="display:none;">
+        <div class="card shadow">
+            <div class="card-header bg-success bg-opacity-10">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div id="recordCount" class="badge bg-info fs-6"></div>
+                    <div class="btn-group">
+                        <button id="btnSave" type="button" class="btn btn-success btn-sm">
+                            <i class="fas fa-save me-1"></i>Save
+                        </button>
+                        <button id="btnCancel" type="button" class="btn btn-danger btn-sm ms-2">
+                            <i class="fas fa-times me-1"></i>Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-container">
+                    <table class="table table-bordered table-sm mb-0">
+                        <thead id="excelTableHead"></thead>
+                        <tbody id="excelTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var initialTechPackData = [];
+    var excelParsedData = [];
+    var isInitialLoad = true;
+    var systemSizes = [];
+    var sizeMapping = {};
+ 
+    $(document).ready(function () {
+        var keyNumber = getQueryStringValue("keynumber");
+        var StyleName = getQueryStringValue("StyleName");
+        var styleId = getQueryStringValue("styleid");
+
+        $('#ddlPoNumber').select2();
+        $('#KeyNumber').text(`Key Number : ${keyNumber}`)
+        $('#styleID').text(`Style Name : ${StyleName}`)
+        BindPoNumber(styleId);
+        loadSystemSizes(styleId);
+        //BindPoNumber(styleId);
+ 
+        $('#ddlPoNumber').on('change', function () {
+            debugger
+            let value = $('#ddlPoNumber option:selected').val()
+
+            if (value == '0') {
+                Swal.fire({
+                    text: "Please Select Po Number !",
+                    icon: "error"
+                });
+                return
+            }
+
+            if ($(this).val()) {
+                loadPackingListData();
+            } else {
+                
+                $('#initialDataSection').show();
+                $('#editableTableSection').hide();
+                $('#pasteDataSection').hide();
+                $('#btnSaveInitial').show();
+                $('#btnAdd').show();
+                $('#btnDelete').hide();
+            }
+        });
+         
+        //if ($('#ddlPoNumber').val()) {
+        //    loadPackingListData();
+        //}
+    });
+
+    function getColumnWidthByIndex(index) {
+        if (index === 0) return "70px";
+        if (index === 5) return "50px";
+        if (index === 6) return "50px"; 
+        if (index === 7) return "350px";
+        if (index >= 2 && index <= 3) return "50px";
+        return "32px";
+    }
+
+    function isNumericColumnByIndex(index) {
+        return index >= 2;
+    }
+
+    function validateNumericInput(value) {
+        var regex = /^[0-9./-]*$/;
+        return regex.test(value);
+    }
+ 
+    function loadSystemSizes(styleId) {
+        $.ajax({
+            url: '/BuyerOrder/GetSystemSizes',
+            type: 'GET',
+            data: { StyleID: styleId },
+            success: function (response) {
+                if (response.success && response.data) {
+                    systemSizes = response.data;
+                    console.log('System sizes loaded:', systemSizes);
+                } else {
+                    console.warn('No system sizes available');
+                    systemSizes = [];
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error loading system sizes:', error);
+            }
+        });
+    }
+
+    $('#btnAdd').on('click', function () {
+        $('#btnSaveInitial').hide();
+        $('#btnDelete').hide();
+        $('#initialDataSection').hide();
+        $('#pasteDataSection').show();
+        $('#pasteArea').focus();
+    });
+
+    $('#pasteArea').on('paste', function (e) {
+        setTimeout(function () {
+            var pastedData = $('#pasteArea').val().trim();
+            if (pastedData) {
+                if (pastedData.length > 0) {
+                    $('#btnAdd').hide()
+                }
+                parseExcelData(pastedData);
+            }
+        }, 100);
+    });
+   
+    function parseExcelData(pastedData) {
+        let rows = pastedData.split('\n').map(r => r.trim()).filter(r => r.length > 0);
+        if (rows.length < 2) return;
+
+        let firstRow = rows[0].split('\t').map(h => h.trim());
+        let secondRow = rows[1].split('\t').map(h => h.trim());
+
+        let bodyData = [];
+        for (let i = 2; i < rows.length; i++) {
+            bodyData.push(rows[i].split('\t').map(c => c.trim()));
+        }
+         
+        var styleId = getQueryStringValue("styleid");
+        var poNumber = $('#ddlPoNumber').val();
+        storeMainHeadersInLocalStorage(firstRow, styleId, poNumber);
+
+        displayEditableExcelTable([firstRow, secondRow], bodyData);
+    }
+ 
+    function getQueryStringValue(key) {
+        return new URLSearchParams(window.location.search).get(key);
+    }
+
+    $('#btnCancel').on('click', function () {
+        $('#editableTableSection').hide();
+        $('#pasteDataSection').hide();
+        $('#initialDataSection').show();
+        $('#btnSaveInitial').show();
+        $('#btnDelete').show();
+        $('#btnAdd').show();
+        $('#btnSave').hide();
+        $('#btnCancel').hide();
+        $('#pasteArea').val('');
+        excelParsedData = [];
+        sizeMapping = {};
+         
+        loadPackingListData();
+    });
+
+    //function BindPoNumber(styleId) {
+    //    $.ajax({
+    //        url: "/BuyerOrder/BindPoNumber",
+    //        type: 'GET',
+    //        dataType: 'json',
+    //        data: { StyleID: styleId },
+    //        success: function (response) {
+    //            const $ddlPoNumber = $('#ddlPoNumber');
+    //            $ddlPoNumber.empty();
+
+    //            const data = response.data || [];
+
+    //            if (response.success && data.length > 0) {
+
+    //                const validData = data.filter(item => item.PoNumber && item.PoNumber.trim() !== "");
+
+    //                if (validData.length > 0) {
+    //                    let options = '<option value="0">Select PoNumber</option>';
+
+    //                    $.each(validData, function (i, item) {
+    //                        options += `<option value="${item.PoNumber}">${item.PoNumber}</option>`;
+    //                    });
+
+    //                    $ddlPoNumber.append(options);
+
+    //                    $ddlPoNumber.find('option:eq(1)').prop('selected', true);
+    //                } else {
+    //                    $ddlPoNumber.append('<option value="">PoNumber Not Found!</option>');
+    //                }
+    //            } else {
+    //                $ddlPoNumber.append('<option value="">PoNumber Not Found!</option>');
+    //            }
+    //        },
+    //        error: function (xhr, status, error) {
+    //            console.error("Error Fetching PoNumber!", error);
+    //            Swal.fire({
+    //                text: "Error Fetching PoNumber!",
+    //                icon: "error"
+    //            });
+    //        }
+    //    });
+    //}
+
+    function BindPoNumber(styleId) {
+        $.ajax({
+            url: "/BuyerOrder/BindPoNumber",
+            type: 'GET',
+            dataType: 'json',
+            data: { StyleID: styleId },
+            success: function (response) {
+                const $ddlPoNumber = $('#ddlPoNumber');
+                $ddlPoNumber.empty();
+
+                const data = response.data || [];
+
+                if (response.success && data.length > 0) {
+
+                    const validData = data.filter(item => item.PoNumber && item.PoNumber.trim() !== "");
+
+                    if (validData.length > 0) {
+                        let options = '<option value="0">Select PoNumber</option>';
+
+                        $.each(validData, function (i, item) {
+                            options += `<option value="${item.PoNumber}">${item.PoNumber}</option>`;
+                        });
+
+                        $ddlPoNumber.append(options);
+
+                        // $ddlPoNumber.find('option:eq(1)').trigger()
+                        $ddlPoNumber.val(data[0].PoNumber).trigger('change');
+                    } else {
+                        $ddlPoNumber.append('<option value="">PoNumber Not Found!</option>');
+                    }
+                } else {
+                    $ddlPoNumber.append('<option value="">PoNumber Not Found!</option>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error Fetching PoNumber!", error);
+                Swal.fire({
+                    text: "Error Fetching PoNumber!",
+                    icon: "error"
+                });
+            }
+        });
+    }
+  
+    $('#btnSave').on('click', function () {
+        saveExcelData();
+    });
+ 
+    function saveExcelData() {
+        try {
+            const firstRowHeaders = window.currentHeaders[0] || [];
+            const secondRowHeaders = window.secondRowHeaders || [];
+
+            const finalData = {
+                headers: {
+                    mainHeaders: firstRowHeaders,
+                    subHeaders: secondRowHeaders,
+                    sizeMapping: sizeMapping
+                },
+                rows: []
+            };
+
+            const rows = $('#excelTableBody tr');
+
+            rows.each(function (rowIndex) {
+                const rowData = {};
+                const inputs = $(this).find('input');
+
+                inputs.each(function (inputIndex) {
+                    const columnIndex = $(this).data('field');
+                    const value = $(this).val().trim();
+
+                    rowData[columnIndex] = value;
+
+                    if (firstRowHeaders[columnIndex]) {
+                        rowData[`col_${columnIndex}_mainHeader`] = firstRowHeaders[columnIndex];
+                    }
+                    if (secondRowHeaders[columnIndex]) {
+                        rowData[`col_${columnIndex}_subHeader`] = secondRowHeaders[columnIndex];
+                    }
+
+                    if (sizeMapping[columnIndex]) {
+                        rowData[`col_${columnIndex}_mappedSize`] = sizeMapping[columnIndex];
+                    }
+                });
+
+                rowData.rowIndex = rowIndex;
+
+                finalData.rows.push(rowData);
+            });
+
+            sendDataToServer(finalData); 
+
+        } catch (error) {
+            console.error('Error saving data:', error);
+            Swal.fire({
+                title: 'Error!',
+                text: 'Failed to save data: ' + error.message,
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+        }
+    }
+     
+    function sendDataToServer(data) {
+        const submissionData = {
+            KeyNumber: getQueryStringValue("keynumber"),
+            StyleID: getQueryStringValue("styleid"),
+            PoNumber: $('#ddlPoNumber').val(),
+            SizeMapping: data.headers.sizeMapping,
+            Rows: data.rows.map(row => {
+                const formattedRow = {
+                    RowIndex: row.rowIndex,
+                    Columns: {}
+                };
+                 
+                Object.keys(row).forEach(key => {
+                    if (!isNaN(key)) {  
+                        formattedRow.Columns[key] = {
+                            Value: row[key] || '',
+                            MainHeader: row[`col_${key}_mainHeader`] || '',
+                            SubHeader: row[`col_${key}_subHeader`] || '',
+                            MappedSize: row[`col_${key}_mappedSize`] || ''
+                        };
+                    }
+                });
+
+                return formattedRow;
+            })
+        };
+ 
+        $.ajax({
+            url: '/BuyerOrder/SavePackingList',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(submissionData),
+            success: function (response) {
+                if (response.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: response.message,
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        
+                        $('#editableTableSection').hide();
+                        $('#initialDataSection').show();
+                        $('#btnSaveInitial').show();
+                         
+                        loadPackingListData();
+                        window.location.reload()
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response.message,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Server error: ' + error,
+                    icon: 'error',
+                    confirmButtonText: 'OK'
+                });
+            }
+        });
+    }
+ 
+    function loadPackingListData() {
+        debugger
+        var styleId = getQueryStringValue("styleid");
+        var KeyNumber = getQueryStringValue("keynumber");
+        var poNumber = $('#ddlPoNumber').val();
+
+        if (poNumber === '0') {
+            var $nextOption = $('#ddlPoNumber').find('option[value!="0"]').first(); 
+            if ($nextOption.length > 0) {
+                poNumber = $nextOption.val();
+                $('#ddlPoNumber').val(poNumber);  
+            } else {
+                poNumber = null;  
+            }
+        }
+
+        if (!styleId) {
+            console.error('StyleID not found');
+            return;
+        }
+
+        $.ajax({
+            url: '/BuyerOrder/GetPackingListByStyle',
+            type: 'GET',
+            data: {
+                styleId: styleId,
+                poNumber: poNumber,
+                KeyNumber: KeyNumber
+            },
+            success: function (response) {
+                if (response.success) {
+                    if (response.data && response.data.length > 0) {
+                        displayExistingPackingListData(response.data);
+                        $('#btnSave').hide()
+                        $('#btnCancel').hide()
+                        $('#btnAdd').hide()
+                        $('#initialTableContainer').show()
+                        $('#btnSaveInitial').prop('disabled', false);
+                    } else {
+                        $("#initialTableContainer").hide();
+                        $("#pasteDataSection").show();
+                        $("#initialTable").hide();
+                        $('#btnSaveInitial').prop('disabled', true);
+                        $('#btnDelete').hide()
+                        $('#btnSaveInitial').hide()
+                        $('#btnAdd').show()
+                    }
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response.message,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Error loading packing list data: ' + error,
+                    icon: 'error',
+                    confirmButtonText: 'OK'
+                });
+            }
+        });
+    }
+     
+    function displayExistingPackingListData(packingListData) {
+        debugger
+        var styleId = getQueryStringValue("styleid");
+        var KeyNumber = getQueryStringValue("keynumber");
+        var poNumber = $('#ddlPoNumber').val();
+         
+        const mainHeaders = getMainHeadersFromLocalStorage(styleId, poNumber, KeyNumber) || DEFAULT_MAIN_HEADERS;
+         
+        const tableData = transformToTableFormat(packingListData, mainHeaders);
+
+        if (!tableData || tableData.rows.length === 0) {
+            $("#initialEmptyState").show();
+            $("#initialTable").hide();
+            return;
+        }
+         
+        displayInitialDataWithHeaders(tableData);
+         
+        $('#initialDataSection').show();
+        $('#editableTableSection').hide();
+        $('#pasteDataSection').hide();
+        $('#btnSaveInitial').show();
+        $('#btnAdd').show();
+        $('#btnDelete').show();
+    } 
+     
+    function displayInitialDataWithHeaders(tableData) {
+        debugger
+        $("#initialEmptyState").hide();
+        $("#initialTable").show();
+         
+        const headerHtml = buildHeaderHTML(tableData.mainHeaders, tableData.subHeaders);
+        $("#initialTableHead").html(headerHtml);
+         
+        let bodyHtml = '';
+        tableData.rows.forEach((row, rowIndex) => {
+            bodyHtml += '<tr>';
+            row.forEach((cellValue, columnIndex) => {
+           
+                let mainHeaderIndex = columnIndex;
+                while (mainHeaderIndex >= 0 &&
+                    (tableData.mainHeaders[mainHeaderIndex] === "" || tableData.mainHeaders[mainHeaderIndex].trim() === "")) {
+                    mainHeaderIndex--;
+                }
+
+                const mainHeader = tableData.mainHeaders[mainHeaderIndex] || "";
+                const isUnitSize = mainHeader.toLowerCase().includes('unit/size');
+                const cellStyle = isUnitSize ? 'background-color:#fff3cd;' : '';
+                const width = getColumnWidthByIndex(columnIndex);
+
+                bodyHtml += `
+                <td style="width:${width};text-align:center;${cellStyle} ; "border: none; background: transparent;">
+                    ${cellValue || ''}
+                   
+                </td>`;
+            });
+            bodyHtml += '</tr>';
+        });
+
+        $("#initialTableBody").html(bodyHtml);
+         
+        window.existingPackingListData = tableData; 
+    } 
+    function switchToEditableMode(tableData) {
+        debugger
+        if (!tableData) return;
+         
+        $('#btnSave').show();
+        $('#btnCancel').show();
+        $('#btnAdd').hide();
+        $('#btnDelete').hide();
+        $('#btnSaveInitial').hide();
+
+        displayEditableExcelTable(
+            [tableData.mainHeaders, tableData.subHeaders],
+            tableData.rows,
+            tableData.sizeMapping
+        );
+
+        $('#initialDataSection').hide();
+        $('#editableTableSection').show();
+    } 
+    function transformToTableFormat(packingListData, mainHeaders) { 
+        if (!packingListData || packingListData.length === 0) {
+            console.log('No data to transform');
+            return null;
+        }
+
+        const result = {
+            mainHeaders: mainHeaders || [],
+            subHeaders: [],
+            rows: [],
+            sizeMapping: {}
+        };
+
+        try {
+            const rowsMap = new Map();
+            const columnsMap = new Map();
+            const sizeMappingMap = new Map();
+             
+            packingListData.forEach(item => {
+                const rowNumber = item.RowNumber || 0;
+                const colIndex = item.ColIndex || 0;
+                const colName = item.ColName || '';
+                const colValue = item.C_Value || '';
+                const mappedSize = item.Mapped_Size || '';
+
+                if (mappedSize) {
+                    result.sizeMapping[colIndex] = mappedSize;
+                    sizeMappingMap.set(colIndex, mappedSize);
+                }
+
+                if (!columnsMap.has(colIndex)) {
+                    columnsMap.set(colIndex, colName);
+                }
+
+                if (!rowsMap.has(rowNumber)) {
+                    rowsMap.set(rowNumber, {});
+                }
+                rowsMap.get(rowNumber)[colIndex] = colValue;
+            }); 
+             
+            for (let i = 0; i < mainHeaders.length; i++) {
+                let subHeader = columnsMap.get(i) || '';
+                 
+                let mainHeaderIndex = i;
+                while (mainHeaderIndex >= 0 &&
+                    (mainHeaders[mainHeaderIndex] === "" || mainHeaders[mainHeaderIndex].trim() === "")) {
+                    mainHeaderIndex--;
+                }
+
+                const mainHeader = mainHeaders[mainHeaderIndex] || "";
+                const isUnitSize = mainHeader.toLowerCase().includes('unit/size');
+
+                if (isUnitSize && sizeMappingMap.has(i)) {
+                    const mappedSize = sizeMappingMap.get(i);
+                    subHeader = mappedSize;
+                }
+
+                result.subHeaders.push(subHeader);
+            }
+             
+            const sortedRows = Array.from(rowsMap.keys()).sort((a, b) => a - b);
+            sortedRows.forEach(rowNumber => {
+                const rowData = rowsMap.get(rowNumber);
+                const formattedRow = [];
+
+                for (let i = 0; i < mainHeaders.length; i++) {
+                    formattedRow.push(rowData[i] || '');
+                }
+
+                result.rows.push(formattedRow);
+            });
+             
+            return result;
+
+        } catch (error) {
+            console.error('Error transforming data:', error);
+            return null;
+        }
+    }
+
+    function transformPackingListData(packingListData) {
+        if (!packingListData || packingListData.length === 0) {
+            return null;
+        }
+
+        const result = {
+            mainHeaders: [],
+            subHeaders: [],
+            sizeMapping: {},
+            rows: []
+        };
+         
+        const rowsMap = new Map();
+        const columnsMap = new Map();
+
+        packingListData.forEach(item => { 
+
+            const rowNumber = item.RowNumber || 0;
+            const colIndex = item.ColIndex || 0;
+            const colName = item.ColName || '';
+            const colValue = item.C_Value || '';
+            const mappedSize = item.Mapped_Size || '';
+             
+            if (mappedSize && !result.sizeMapping[colIndex]) {
+                result.sizeMapping[colIndex] = mappedSize;
+            }
+             
+            if (!columnsMap.has(colIndex)) {
+                columnsMap.set(colIndex, {
+                    mainHeader: `Column_${colIndex}`,  
+                    subHeader: colName
+                });
+            }
+             
+            if (!rowsMap.has(rowNumber)) {
+                rowsMap.set(rowNumber, {});
+            }
+            rowsMap.get(rowNumber)[colIndex] = colValue;
+        });
+         
+        const sortedColumns = Array.from(columnsMap.keys()).sort((a, b) => a - b);
+        sortedColumns.forEach(colIndex => {
+            const colInfo = columnsMap.get(colIndex);
+            result.mainHeaders[colIndex] = colInfo.mainHeader;
+            result.subHeaders[colIndex] = colInfo.subHeader;
+        });
+         
+        const sortedRows = Array.from(rowsMap.keys()).sort((a, b) => a - b);
+        sortedRows.forEach(rowNumber => {
+            const rowData = [];
+            sortedColumns.forEach(colIndex => {
+                rowData[colIndex] = rowsMap.get(rowNumber)[colIndex] || '';
+            });
+            result.rows.push(rowData);
+        });
+
+        return result;
+    }
+     
+    function transformPackingListDataAlternative(packingListData) {
+         const result = {
+            mainHeaders: [],
+            subHeaders: [],
+            sizeMapping: {},
+            rows: []
+         };
+ 
+        const uniqueColumns = [...new Set(packingListData.map(item => item.ColName))];
+         
+        uniqueColumns.forEach((colName, index) => {
+            result.mainHeaders[index] = `Header_${index}`;
+            result.subHeaders[index] = colName;
+
+            const columnData = packingListData.find(item => item.ColName === colName);
+            if (columnData && columnData.Mapped_Size) {
+                result.sizeMapping[index] = columnData.Mapped_Size;
+            }
+        });
+
+        const rowNumbers = [...new Set(packingListData.map(item => item.RowNumber))];
+
+        rowNumbers.forEach(rowNumber => {
+            const rowData = [];
+            uniqueColumns.forEach((colName, colIndex) => {
+                const cellData = packingListData.find(item =>
+                    item.RowNumber === rowNumber && item.ColName === colName
+                );
+                rowData[colIndex] = cellData ? cellData.C_Value : '';
+            });
+            result.rows.push(rowData);
+        });
+
+        return result;
+    }
+     
+    function displayEditableExcelTable(headers, data, existingSizeMapping = {}) {
+        $('#recordCount').html('<i class="fas fa-list me-2"></i>Total Records: ' + data.length);
+
+        const firstRow = headers[0] || [];
+        const secondRow = headers[1] || [];
+
+        window.currentHeaders = headers;
+        window.secondRowHeaders = secondRow;
+
+        let theadHtml = '<tr>';
+        let sizeColumnIndexes = [];
+        let columnSpans = [];
+        let currentIndex = 0;
+
+        while (currentIndex < firstRow.length) {
+            const cellValue = firstRow[currentIndex] || "";
+
+            if (cellValue.trim() !== "") {
+                let colspan = 1;
+                let nextIndex = currentIndex + 1;
+
+                while (nextIndex < firstRow.length && (!firstRow[nextIndex] || firstRow[nextIndex].trim() === "")) {
+                    colspan++;
+                    nextIndex++;
+                }
+
+                if (cellValue.toLowerCase().includes('unit/size')) {
+                    for (let i = currentIndex; i < currentIndex + colspan; i++) {
+                        if (secondRow[i] && secondRow[i].trim() !== "") {
+                            sizeColumnIndexes.push(i);
+                        }
+                    }
+
+                    theadHtml += `<th colspan="${colspan}" style="background-color:#fff3cd;text-align:center;">${cellValue}</th>`;
+                } else {
+                    theadHtml += `<th colspan="${colspan}" style="text-align:center;">${cellValue}</th>`;
+                }
+
+                columnSpans.push({ start: currentIndex, colspan: colspan });
+                currentIndex += colspan;
+            } else {
+                currentIndex++;
+            }
+        }
+        theadHtml += '</tr>';
+
+        theadHtml += '<tr>';
+        for (let i = 0; i < secondRow.length; i++) {
+            const subHeader = secondRow[i] || "";
+
+            if (subHeader.trim() !== "") {
+                if (sizeColumnIndexes.includes(i)) {
+                    const existingSize = existingSizeMapping[i] || "";
+                    theadHtml += `<th style="text-align:center; background-color:#fff3cd;">
+                    <select class="size-mapping-select form-select form-select-sm" data-column-index="${i}">
+                        <option value="">-- Select Size --</option>
+                        ${systemSizes.map(s =>
+                            `<option value="${s.SizeName}" ${s.SizeName === existingSize ? 'selected' : ''}>
+                                ${s.SizeName || ''}
+                            </option>`
+                        ).join('')}
+                    </select>
+                    <div style="font-size:10px; margin-top:2px;">${subHeader}</div>
+                </th>`;
+                } else {
+                    theadHtml += `<th style="text-align:center;">${subHeader}</th>`;
+                }
+            } else {
+                theadHtml += `<th style="text-align:center;"></th>`;
+            }
+        }
+        theadHtml += '</tr>';
+
+        $('#excelTableHead').html(theadHtml);
+
+        let bodyHtml = '';
+        data.forEach((row, rowIndex) => {
+            bodyHtml += '<tr>';
+            for (let i = 0; i < secondRow.length; i++) {
+                const value = row[i] || "";
+                const width = getColumnWidthByIndex(i);
+                const isSizeColumn = sizeColumnIndexes.includes(i);
+                const cellStyle = isSizeColumn ? 'background-color:#fff3cd;' : '';
+
+                bodyHtml += `<td style="width:${width};text-align:center;${cellStyle}">
+                <input type="text" class="editable-input form-control-sm"
+                       value='${value}'
+                       data-row="${rowIndex}"
+                       data-field="${i}"
+                       data-column-index="${i}">
+            </td>`;
+            }
+            bodyHtml += '</tr>';
+        });
+
+        $('#excelTableBody').html(bodyHtml);
+        $('#pasteDataSection').hide();
+        $('#editableTableSection').show();
+
+        sizeMapping = { ...existingSizeMapping }; 
+
+        $('.size-mapping-select').off('change').on('change', function () {
+            const columnIndex = $(this).data('column-index');
+            const selectedSize = $(this).val();
+
+            if (selectedSize) {
+                sizeMapping[columnIndex] = selectedSize;
+            } else {
+                delete sizeMapping[columnIndex];
+            } 
+        });
+    }
+     
+    $('#btnSaveInitial').on('click', function () {
+        debugger
+        switchToEditableMode(window.existingPackingListData);
+    });
+     
+    $('#btnDelete').on('click', function () {
+        var styleId = getQueryStringValue("styleid");
+        var KeyNumber = getQueryStringValue("keynumber");
+        var poNumber = $('#ddlPoNumber').val();
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                deletePackingList(styleId, poNumber, KeyNumber);
+            }
+        });
+    });
+
+    function deletePackingList(styleId, poNumber, KeyNumber) {
+        $.ajax({
+            url: '/BuyerOrder/DeletePackingList',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                StyleID: styleId,
+                PoNumber: poNumber,
+                KeyNumber: KeyNumber
+            }),
+            success: function (response) {
+                if (response.success) {
+                    Swal.fire({
+                        title: 'Deleted!',
+                        text: response.message,
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response.message,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Error deleting packing list: ' + error,
+                    icon: 'error',
+                    confirmButtonText: 'OK'
+                });
+            }
+        });
+    }
+     
+    function storeMainHeadersInLocalStorage(mainHeaders, styleId, poNumber) {
+        const storageKey = `packingList_headers_${styleId}_${poNumber}`;
+        localStorage.setItem(storageKey, JSON.stringify(mainHeaders));
+    }
+     
+    function getMainHeadersFromLocalStorage(styleId, poNumber, KeyNumber) {
+        const storageKey = `packingList_headers_${styleId}_${poNumber}_${KeyNumber}`;
+        const storedHeaders = localStorage.getItem(storageKey);
+        return storedHeaders ? JSON.parse(storedHeaders) : null;
+    }
+     
+    const DEFAULT_MAIN_HEADERS = [
+        "CTN NO", "", "", "CARTON ID", "", "COL. CODE", "COLOUR", "UNIT/SIZE", "", "", "", "", "", "",
+        "", "", "", "", "QTY/", "x", "NO.OF", "TOTAL", "CTN WT"
+    ];
+     
+    function buildHeaderHTML(mainHeaders, subHeaders) {
+        let headerHtml = '<tr>';
+        let currentIndex = 0;
+         
+        while (currentIndex < mainHeaders.length) {
+            const mainHeader = mainHeaders[currentIndex] || "";
+
+            if (mainHeader.trim() !== "") {
+                let colspan = 1;
+                let nextIndex = currentIndex + 1;
+                 
+                while (nextIndex < mainHeaders.length &&
+                    (mainHeaders[nextIndex] === "" || mainHeaders[nextIndex].trim() === "")) {
+                    colspan++;
+                    nextIndex++;
+                }
+
+                const isUnitSize = mainHeader.toLowerCase().includes('unit/size');
+                const bgColor = isUnitSize ? 'background-color:#fff3cd;' : '';
+                const Width = getColumnWidthByIndex(currentIndex)
+
+                headerHtml += `<th colspan="${colspan}" style="text-align:center; ${bgColor} width:${Width}">
+                   ${mainHeader}
+               </th>`;
+
+                currentIndex += colspan;
+            } else {
+                
+                currentIndex++;
+            }
+        }
+        headerHtml += '</tr>';
+         
+        headerHtml += '<tr>';
+        subHeaders.forEach((subHeader, index) => {
+           
+            let mainHeaderIndex = index;
+            while (mainHeaderIndex >= 0 && (mainHeaders[mainHeaderIndex] === "" || mainHeaders[mainHeaderIndex].trim() === "")) {
+                mainHeaderIndex--;
+            }
+
+            const mainHeader = mainHeaders[mainHeaderIndex] || "";
+            const isUnitSize = mainHeader.toLowerCase().includes('unit/size');
+            const bgColor = isUnitSize ? 'background-color:#fff3cd;' : '';
+
+            if (subHeader.includes('Column_')) {
+                subHeader = '' 
+            }
+
+            headerHtml += `<th style="text-align:center; ${bgColor}">
+            ${subHeader}
+        </th>`;
+        });
+        headerHtml += '</tr>';
+
+        return headerHtml;
+    }
+
+</script>

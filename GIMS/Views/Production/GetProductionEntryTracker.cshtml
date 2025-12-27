@@ -1,0 +1,375 @@
+﻿@{
+    var controller = HttpContext.Current.Request.UrlReferrer;
+    string cLayout = "~/Views/Shared/_LayoutProduction.cshtml";
+    if (controller != null)
+    {
+        //GIMS.Models.General ObjG = new GIMS.Models.General();
+        if (controller.AbsolutePath.Contains("ProductionDashboard") )
+        {
+            cLayout = null;
+        }
+    }
+    Layout = cLayout;
+}
+
+<div class="box box-warning">
+
+    @Styles.Render("~/bundles/theme")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/bundles/DataTable")
+    @Scripts.Render("~/bundles/JSDataTable")
+
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+    <link href="~/Content/theme/dist/css/AdminLTE.css" rel="stylesheet" />
+
+    <style>
+        #tblProductionReport {
+            color: #0f0e0e !important;
+        }
+
+        th {
+            color: black;
+        }
+
+        .rounded1 {
+            display: inline;
+            margin: 0 auto;
+            height: 100%;
+            width: 100%;
+        }
+
+        .image-cropper1 {
+            width: 180px;
+            height: 140px;
+            position: relative;
+            overflow: hidden;
+            -webkit-border-radius: 30%;
+            border: 1px solid #ccc;
+        }
+
+
+      
+
+        .header {
+            -webkit-border-top-left-radius: 4px;
+            -webkit-border-top-right-radius: 4px;
+            -webkit-border-bottom-right-radius: 0;
+            -webkit-border-bottom-left-radius: 0;
+            -moz-border-radius-topleft: 4px;
+            -moz-border-radius-topright: 4px;
+            -moz-border-radius-bottomright: 0;
+            -moz-border-radius-bottomleft: 0;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+            box-shadow: inset 0px -3px 0px rgba(0, 0, 0, 0.2);
+            padding: 20px 10px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 300;
+            color: #fff;
+        }
+
+    </style>
+
+    <div class="card-header">
+        @using (Html.BeginForm("DailyProductionExportToExcel", "Production", FormMethod.Post))
+        {
+        <h3 class="card-heading p-1 pl-3" style="font-size: 1.5rem; padding-left: 15px; padding-right: 15px;" id="txtHeadEff">
+            @Html.ActionLink("Back", null, null, null, new { href = Request.UrlReferrer, @class = "btn btn-primary" })
+
+            <label id="lblPremises" style="color: black;"></label>
+            <button id="btnExport" class="btn btn-block btn-primary" style="width: 60px; float: right; "> Export </button>
+            <div style="color:black;float:right;text-align:center">
+                <input id="lblAttenDate" name="lblAttenDate" type="text" style="width: 120px; border: none; text-decoration: underline;text-align:center " value="28-May-2022" />
+
+                <p class="message" id="txtCurrentTime"></p>
+            </div>
+            @Html.Hidden("CompCode")
+        </h3>
+
+        }
+    </div>
+
+    <div class="box-body">
+
+        <div class="form-group ">
+
+            <table id="tblProductionReport" class=" table table-bordered nowrap cell-border ">
+                <thead>
+                    <tr>
+                        <th style='text-align: Left; vertical-align: top;'></th>
+                        <th style='text-align: Left; vertical-align: top;'>
+                            Premises
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;'>
+                            Line
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;'>
+                            Style
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;'>Time</th>
+                        <th style='text-align: Left; vertical-align: top;'>Entry Time</th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Qty
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;'>Summary</th>
+                        <th style='text-align: Left; vertical-align: top;'></th>
+                        <th style='text-align: Left; vertical-align: top;'></th>
+                        <th style='text-align: Left; vertical-align: top;'></th>
+                    </tr>
+
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th></th>
+
+                        <th colspan="3">Grand Total</th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div><!-- /.box-body -->
+
+    </div><!-- /.box -->
+    <div class="header" style="padding-top: 15px;">
+        @*<a class="btn btn-primary" href="/Production/ProductionEntryApp?CompCode=@ViewBag.CompCode">Back to Entry</a>*@
+        @*@Html.ActionLink("Back to previous page", null, null, null, new { href = Request.UrlReferrer, @class = "btn btn-primary" })*@
+    </div>
+    <div id="ImageHandle" style="display: none; position: absolute; max-width: 180px; height: 140px"></div>
+</div>
+<script>
+
+        $(document).ready(function () {
+            $('#lblAttenDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+            $("#CompCode").val('@ViewBag.CompCode');
+
+            if ('@ViewBag.Date' != "")
+                $('#lblAttenDate').val('@ViewBag.Date');
+
+            $('#lblAttenDate').change(function () {
+                // GetAttendance();
+                $("#tblProductionReport").DataTable().rows().remove().draw();
+
+                var AttenDate = $("#lblAttenDate").val();
+
+
+                $('#tblProductionReport').DataTable().ajax.url("/Production/GetProductionEntryTrackerData?compcode=@ViewBag.CompCode&Process=@ViewBag.Process&Date=" + AttenDate).load();
+
+            });
+            $('#btnExport').click(function () {
+                window.open('data:application/vnd.ms-excel;filename=WIP; ,' + encodeURIComponent($('.dataTables_scroll').html()));
+            })
+
+
+
+            GetData();
+        });
+
+
+        function GetData() {
+            var AttenDate = $("#lblAttenDate").val();
+
+            //$("#lblNewJoining").text(AttenDate);
+
+            var oTableRoleUser = "";
+            oTableRoleUser = $("#tblProductionReport").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": "/Production/GetProductionEntryTrackerData?compcode=@ViewBag.CompCode&Process=@ViewBag.Process&Date=" + AttenDate,
+                "bPaginate": false,
+                //"dom": 'lBfrtip',
+                "bFilter": false,
+                "scrollCollapse": false,
+                //"buttons": [{
+                //    extend: "excel",
+                //    //title: '',
+                //    //filename: 'Venta Servicios Adicionales',
+                //    //exportOptions: { modifier: { search: 'applied' } }
+
+                //    title: '',
+                //    header: true,
+                //    messageTop: 'This is the top',
+                //    messageBottom: 'This is the bottom',
+                //    sheetName: 'Single Sheet',  // This is only used in singe sheet mode
+                //    footer: true,
+
+                //    exportOptions: {
+                //        orthogonal: 'export'
+                //    }
+
+                //}
+
+                //    'excelHtml5'
+                //    exportOptions: {
+                //modifier: {
+                //                search: 'applied',
+                //                }
+                //    },
+                // ],
+                columnDefs: [
+                    //{ targets: [0], className: "hidden-xs" },
+                   { targets: [6], className: "text-right" }
+                ],
+                "aoColumns": [
+                            { "visible": false }, {
+                                "mRender": function (data, type, row) {
+                                    $("#lblPremises").text("Unit : " + row[1]);
+                                    var buttons = "<div class='text-wrap width-150'>" + row[1] + " </div> "
+                                    return buttons;
+                                },
+                                "visible": false
+                    }, {}
+                    , {
+                        "mRender": function (data, type, row) {
+                            var buttons = "<div onmouseover='MouseOver(" + row[8] + ", event)'    >" + data+ " </div> "
+                            return buttons;
+                        },
+
+                    }, {
+                        "mRender": function (data, type, row) {
+                            var buttons = "<div   onmouseout='MouseOut(" + row[8] + ", event)' >" + data + " </div> "
+                            return buttons;
+                        }
+                    }
+                    , {
+                        "mRender": function (data, type, row) {
+                            $("#txtCurrentTime").text(row[11]);
+
+                            var buttons = "<div   onmouseout='MouseOut(" + row[8] + ", event)' >" + row[10] + " </div> "
+                            return buttons;
+                        }
+                    }, {
+                        "mRender": function (data, type, row) {
+
+                            return row[5];
+                        }}, { "visible": false }, { "visible": false }, { "visible": false }, { "visible": false }
+
+                ],
+
+                "drawCallback": function (settings) {
+                    var api = this.api();
+                    var rows = api.rows({ page: 'current' }).nodes();
+                    var last = null;
+                    var subTotal = new Array();
+                    var groupID = -1;
+                    var aData = new Array();
+                    var index = 0;
+
+                    api.column(9, { page: 'current' }).data().each(function (group, i) {
+
+                        // console.log(group+">>>"+i);
+
+                        var vals = api.row(api.row($(rows).eq(i)).index()).data();
+                        var salary = vals[5] ? parseFloat(vals[5]) : 0;
+                        var Summary = vals[6] ? vals[6] : "";
+
+                        if (typeof aData[group] == 'undefined') {
+                            aData[group] = new Array();
+                            aData[group].rows = [];
+                            aData[group].Qty = [];
+                            aData[group].Summary = [];
+                        }
+
+                        aData[group].rows.push(i);
+                        aData[group].Qty.push(salary);
+                        aData[group].Summary.push(Summary);
+                    });
+
+
+                    var idx = 0;
+
+
+                    for (var lineRow in aData) {
+
+                        idx = Math.max.apply(Math, aData[lineRow].rows);
+
+                        var sum = 0;
+                        var summary = "";
+                        $.each(aData[lineRow].Qty, function (k, v) {
+                            sum = sum + v;
+                        });
+
+                        $.each(aData[lineRow].Summary, function (k, v) {
+                            summary = v;
+                        });
+
+                        console.log(aData[lineRow].Summary);
+                        $(rows).eq(idx).after(
+                             '<tr class="group" style="font-weight: bold;"> <td >Total</td><td colspan="3" style="text-align: center;" >' + summary + '</td>' +
+                             '<td style="text-align:right;">' + sum + '</td></tr>'
+                         );
+
+                    };
+
+                },
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api(), data;
+
+                    // converting to interger to find total
+                    var intVal = function (i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+
+                    var friTotal = api
+                           .column(6)
+                           .data()
+                           .reduce(function (a, b) {
+                               return intVal(a) + intVal(b);
+                           }, 0);
+
+
+                    $(api.column(5).footer()).html(friTotal);
+                },
+                scrollY: '50vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });
+
+
+        };
+
+
+        function MouseOver(StyleID, e) {
+            var src = "/ExportOrder/Search/ImageHander.ashx?StyleID=" + StyleID;
+            $("#ImageHandle").html('');
+            $("#ImageHandle").append("<div align='center' style='background-color: white; position:absolute' id='DivShow' class='image-cropper1'>"
+                + "<a onclick='OpenImage(" + StyleID + ")' href='javascript:void(0)'><img id='Scontent-" + StyleID + "' align='center'  src='" + src + "' class='rounded1' /></a></div>")
+            var o = {
+                left: e.pageX,//e.pageX + 50,
+                top: e.pageY - 10
+            };
+            $("#ImageHandle").fadeIn("slow").offset(o);
+        }
+        function OpenImage(StyleID) {
+
+            var src = "/ExportOrder/Search/ImageHander.ashx?StyleID=" + StyleID;
+            window.open(src, 'popup_window', 'width=600,height=500,left=100,top=100,resizable=no,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no');
+            $("#ImageHandle").fadeOut("slow")
+            return;
+        }
+        function MouseOut() {
+            $("#ImageHandle").fadeOut("slow")
+        }
+
+</script>

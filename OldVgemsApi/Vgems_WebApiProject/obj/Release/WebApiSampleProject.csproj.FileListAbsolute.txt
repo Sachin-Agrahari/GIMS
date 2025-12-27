@@ -1,0 +1,13 @@
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\WebApiSampleProject.dll.config
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\WebApiSampleProject.dll
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\WebApiSampleProject.pdb
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\Newtonsoft.Json.dll
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\System.Net.Http.Formatting.dll
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\System.Web.Http.dll
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\System.Web.Http.WebHost.dll
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\Newtonsoft.Json.xml
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\System.Net.Http.Formatting.xml
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\System.Web.Http.xml
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\bin\System.Web.Http.WebHost.xml
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\obj\Release\WebApiSampleProject.dll
+D:\Developer1\Documents\Visual Studio 2013\Projects\WebApiSampleProject\WebApiSampleProject\obj\Release\WebApiSampleProject.pdb

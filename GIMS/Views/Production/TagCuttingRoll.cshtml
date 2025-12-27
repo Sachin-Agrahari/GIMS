@@ -1,0 +1,232 @@
+﻿
+@{
+    ViewBag.Title = "TagCuttingRoll";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+<script src="~/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js?v=@DateTime.Now"></script>
+<link href="~/Content/theme/plugins/select2/css/select2.min.css" rel="stylesheet" />
+<script src="~/Content/theme/plugins/select2/js/select2.min.js"></script>
+<link href="~/Assets/DataTable1/css/DataTable.css" rel="stylesheet" />
+<script src="~/Assets/DataTable1/JS/DataTable.js"></script>
+<script src="~/JS/CommnUserControl/CommonControl.js"></script>
+
+
+<div class="table-responsive" style="max-height: 700px; overflow-y: auto;">
+    <input type="hidden" id="hdnReqMtr" />
+    <input type="hidden" id="hdnBalanceReqMtr" />
+    <table class="table table-bordered align-middle" id="tbl_TagRoll" style="width: 800px;">
+        <thead class="table-light" style="position: sticky; top: 0; z-index: 10;">
+            <tr>
+                <th style="width: 10px; text-align: center; font-size: 15px;"></th>
+                <th style="width: 20px; text-align: center; font-size: 15px;">Role No</th>
+                <th style="width: 20px; text-align: center; font-size: 15px;">Bale No</th>
+                <th style="width: 20px; text-align: center; font-size: 15px;">Lot No</th>
+                <th style="width: 20px; text-align: center; font-size: 15px;">Quantity (Mtr)</th>
+                <th style="width: 20px; text-align: center; font-size: 15px;">Used</th>
+                <th style="width: 20px; text-align: center; font-size: 15px;">Left Layer</th>
+                <th style="width: 20px; text-align: center; font-size: 15px;">Layers Length</th>
+                <th style="width: 20px; text-align: center; font-size: 15px;">No Of Layers</th>
+            </tr>
+        </thead>
+        <tbody id="tbody_tbl_TagRoll"></tbody>
+    </table>
+
+    <div class="form-group mt-4">
+        <div class="d-flex justify-content-end text-right">
+            @*<input id="btnsubmit" type="button" value="Save" onclick="ManageFabricRolls();" style="background-color: #12A1D1;" class="btn mx-2 text-white" />*@
+        </div>
+    </div>
+</div>
+
+
+<script>
+    
+   
+    var Style = new URLSearchParams(window.location.search).get('Style');
+    var Key = new URLSearchParams(window.location.search).get('Key');
+    var ReqInMtr = new URLSearchParams(window.location.search).get('ReqInMtr');
+    $('#hdnReqMtr').val(ReqInMtr);
+
+    $(document).ready(function () {
+        BindModalData();
+    })
+
+    function BindModalData() {
+        $.ajax({
+            url: "/Production/CutJobData",
+            type: "Post",
+            datatype: "Json",
+            data: { Style: Style, Key: Key },
+            success: function (data) {
+                $('#tbody_tbl_TagRoll').empty();
+                var Data = JSON.parse(data);
+                var Addrow = '';
+               
+                $.each(Data, function (i, v) {
+                    Addrow += '<tr>' +
+                        '<td style="text-align:center;"><input class="chkRow" id="chkTagroll_' + i + '" type="checkbox" name="chkRow"  onclick="CheckRow(this,' + i + ')" /><input type="hidden" id="Row_' + i + '" /></td>' +
+                        '<td style="text-align:right;" id="lblRoleNo_' + i + '">' + (v.Role_No != null ? v.Role_No : '') + '</td>' +
+                        '<td style="text-align:right;" id="lblbaleNo_' + i + '">' + (v.bale_no != null ? v.bale_no : '') + '</td>' +
+                        '<td style="text-align:right;" id="lblLotno_' + i + '">' + (v.Lot_No != null ? v.Lot_No : '') + '</td>' +
+                        '<td style="text-align:right;"><label id="lblQuanity_' + i + '" >' + (v.Quantity != null ? v.Quantity : '') + '</label></td>' +
+                        '<td style=""><input type="text" disabled id="txtUsedMtr_' + i + '" onkeyup="CalculationInMtr(' + i + ')" value="0" class="form-control text-end" /></td>' +
+                        '<td style="text-align:right"><label id="lblLeftLayer_' + i + '" >0</label></td>' +
+                        '<td style=""><input type="text" id="txtLayersLength_' + i + '" value="0" class="form-control text-end" /></td>' +
+                        '<td style=""><input type="text" id="txtNoOfLayers_' + i + '" value="0" class="form-control text-end" /></td>' +
+                        '</td>';
+                   
+                });
+                $('#tbody_tbl_TagRoll').append(Addrow);
+
+                
+
+            }
+            
+        })
+    }
+
+    function ManageFabricRolls() {
+        var selectedData = [];
+
+        $('#tbody_tbl_TagRoll tr').each(function () {
+            var checkbox = $(this).find('.chkRow');
+            if (checkbox.is(':checked')) {
+                var roleNo = $(this).find('td').eq(1).text().trim();
+                var baleNo = $(this).find('td').eq(2).text().trim();
+                var lotNo = $(this).find('td').eq(3).text().trim();
+                var quantity = $(this).find('td').eq(4).text().trim();
+                var width = $(this).find('td').eq(5).find('input').val().trim();
+                var LayersLength = $(this).find('td').eq(6).find('input').val().trim();
+                var NoOfLayers = $(this).find('td').eq(7).find('input').val().trim();
+
+                selectedData.push({
+                    Style: Style,
+                    KeyNumber: Key,
+                    Role_No: roleNo,
+                    Bale_No: baleNo,
+                    Lot_No: lotNo,
+                    Quantity: quantity,
+                    Width: width,
+                    LayersLength: LayersLength,
+                    NoOfLayers: NoOfLayers
+                });
+            }
+        });
+
+        if (selectedData.length > 0) {
+            $.ajax({
+                url: '/Production/ManageFabricRolls',
+                type: 'POST',
+                datatype: 'json',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ FabricRollsData: selectedData }),
+                success: function (response) {
+                    if (response > 0) {
+                        SavedAlertSwalWitFunction('Data saved successfully!', '/Production/TagCuttingRoll?Style=180977&Key=24-9415');
+                    } else {
+                        AlertSwalReturnValue('Error saving data!');
+                    }
+                },
+                error: function () {
+                    AlertSwalReturnValue('There was an error with the request!');
+                }
+            });
+        } else {
+            AlertSwalReturnValue('Please select at least one item to save!');
+        }
+    }
+
+
+    function CheckRow(checkbox, i) {
+        var Quantity = parseFloat($('#lblQuanity_' + i).text() || 0);
+        var ReqInMtr = parseFloat($('#hdnReqMtr').val() || 0);
+        var AlreadyUsedQuantity = 0;
+
+        $('#tbody_tbl_TagRoll tr').each(function (index) {
+            AlreadyUsedQuantity += parseFloat($('#txtUsedMtr_' + index).val() || 0);
+        });
+
+        var BalanceQuantity = ReqInMtr - AlreadyUsedQuantity ;
+
+        console.log("BalanceQuantity", BalanceQuantity);
+
+        var usedMtrField = $('#txtUsedMtr_' + i);
+        var leftLayerField = $('#lblLeftLayer_' + i);
+        console.log("usedMtrField", usedMtrField);
+        console.log("leftLayerField", leftLayerField);
+
+        if (BalanceQuantity <= 0) {
+            $("#chkTagroll_" + i).prop("checked", false);
+        }
+        else {
+            if ($("#chkTagroll_" + i).prop("checked")) {
+                usedMtrField.prop('disabled', false);
+
+                if (Quantity > BalanceQuantity) {
+                    var remainingMeters = Quantity - BalanceQuantity;
+                    if (remainingMeters > 0) {
+                        usedMtrField.val(BalanceQuantity.toFixed(2));
+                        leftLayerField.text(remainingMeters.toFixed(2));
+                    } else {
+                        alert('Your WidthMtr Is Greater Than ReqMtr !!');
+                    }
+                } else {
+                    // var userMtr = (BalanceQuantity == 0) ? Quantity : (BalanceQuantity < ReqInMtr) ? (ReqInMtr - BalanceQuantity) : 0;
+                    usedMtrField.val(Quantity.toFixed(2));
+                    leftLayerField.text(0);
+
+                    //if (BalanceQuantity >= ReqInMtr && userMtr === 0) {
+                    //    alert('Your WidthMtr Is Greater Than ReqMtr !!');
+                    //}
+                }
+            } else {
+                usedMtrField.prop('disabled', true).val('0');
+                leftLayerField.text('0');
+            }
+
+            HeighLight(checkbox, i);
+        }
+    }
+
+    function CalculationInMtr(i) {
+        var BalanceQuantity = 0;
+        $('#tbody_tbl_TagRoll tr').each(function (index, v) {
+            BalanceQuantity += parseFloat($('#txtUsedMtr_' + index).val() || 0);
+        })
+        var ReqInMtr = parseFloat($('#hdnReqMtr').val() || 0);
+        var Used = parseFloat($('#txtUsedMtr_' + i).val() || 0);
+        var Quantity = parseFloat($('#lblQuanity_' + i).text() || 0);
+
+        if (BalanceQuantity > ReqInMtr + 3) {
+            alert('Used Width Is Greater Than Required In mtr !!');
+            $('#txtUsedMtr_' + i).val('0');
+            $('#lblLeftLayer_' + i).text('0');
+        }
+        else {
+            if (Used > Quantity) {
+                alert('Used Width Is Greater Than Quantity !!');
+                $('#txtUsedMtr_' + i).val('0');
+                $('#lblLeftLayer_' + i).text('0');
+            }
+            else {
+                var BalanceReqMtr = ReqInMtr - Used;
+                var LeftLayer = Quantity - Used;
+                $('#hdnBalanceReqMtr').val(BalanceReqMtr);
+                $('#lblLeftLayer_' + i).text(LeftLayer);
+            }
+
+        }
+
+    }
+
+
+    //function HeighLight(checkbox, i) {
+    //    var row = $(checkbox).closest('tr');
+    //    if (checkbox.checked) {
+    //        row.find('td').css('background-color', '#A8A8A8');
+    //    } else {
+    //        row.find('td').css('background-color', '');
+    //    }
+    //}
+
+</script>

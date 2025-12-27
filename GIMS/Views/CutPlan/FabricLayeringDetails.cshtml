@@ -1,0 +1,832 @@
+﻿
+@{
+    ViewBag.Title = "FabricLayeringDetails";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+    /*.modal-xl-custom {
+        max-width: 65% !important;
+    }
+
+    .container {
+        max-width: 1477px !important;
+    }*/
+    .disabled-link {
+        pointer-events: none;
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .modalbale {
+        --bs-modal-width: 825px !important;
+    }
+    .section-box {
+        border-left: 4px solid;
+        padding: 10px;
+        margin-bottom: 15px;
+        background: #f9f9f9;
+        border-radius: 6px;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+</style>
+
+<div class="container-lg mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <div class="row align-items-center">
+                <div class="col-md-6 col-sm-12">
+                    <h4 class="mb-0 fw-bold text-black">
+                        Fabric Layering Details 
+                    </h4>
+                </div>
+
+
+                <div class="col-md-6 col-sm-12 d-flex  flex-column flex-md-row
+                        justify-content-md-end  align-items-md-center mt-2 mt-md-0 gap-3">
+
+                    <div class="fw-semibold" style="font-size: 15px;">
+                        Date :
+                        <span id="lblDate" class="text-dark"></span>
+                    </div>
+
+                    <div class="fw-semibold" style="font-size: 15px;">
+                        Line :
+                        <span id="lblLineNo" class="text-dark"></span>
+                    </div>
+
+                    <a href="#" class="btn btn-success btn-sm px-3" onclick="PreviousScreen();">← Back</a>
+
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="card-body">
+            <div class="col-sm-12 row">
+                <div class="row" style="">
+                    <div class="col-sm-3">
+                        <label style="font-weight:bold; font-size:14px;">Style No :</label>
+                        <label style=" font-size:13px;" id="lblStyle"></label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label style="font-weight:bold; font-size:14px;">Fabric :</label>
+                        <label style=" font-size:13px;" id="lblFabric"></label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label style="font-weight:bold; font-size:14px;">Plan No :</label>
+                        <label style=" font-size:13px;" id="lblPlanNo"></label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label style="font-weight:bold; font-size:14px;">Marker Length :</label>
+                        <label style=" font-size:13px;" id="lblMarkerLength"></label>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-sm-3">
+                        <label style="font-weight:bold; font-size:14px;">Cut Number :</label>
+                        <label style=" font-size:13px;" id="lblCutNumber"></label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label style="font-weight:bold; font-size:14px;">Size Ratio :</label>
+                        <label style=" font-size:13px;" id="lblSizeRatio"></label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label style="font-weight:bold; font-size:14px;">Layer Plan / Completed :</label>
+                        <label style="font-size:13px;" id="lblLayer"></label> / <label style="font-size:13px;" id="lblComplateLayer"></label>
+                        <label style="display:none; font-size:13px;" id="lblFabricID"></label>
+                        <label style="display:none; font-size:13px;" id="lblAccessoryID"></label>
+                        <label style="display:none; font-size:13px;" id="lblTypeID"></label>
+                        <label style="display:none; font-size:13px;" id="lblColourID"></label>
+                        <label style="display:none; font-size:13px;" id="lblPrintID"></label>
+                        <label style="display:none; font-size:13px;" id="lblStyleID"></label>
+                        <label style="display:none; font-size:13px;" id="lblQualityID"></label>
+                        <label style="display:none; font-size:13px;" id="lblActualQty"></label>
+                        <label style="display:none; font-size:13px;" id="lblBalanceQty"></label>
+
+
+
+                    </div>
+                </div>
+            </div>
+
+
+            <hr />
+
+            <div class="col-sm-12 row">
+                <div style="max-height: 500px; overflow-y: auto;">
+                    <div class="col-12 d-flex flex-wrap align-items-center justify-content-end gap-2">
+                        <input type="button" id="btnAddRow" class="btn btn-danger btn-sm px-3" onclick="AddConsumptionEntry();" value="Add Row" />
+                        <input type="button" id="btnCloseMarker" class="btn btn-sm px-3" style="background:#12A1D1; color:white; display:none;" onclick="CloseMarkerModal();" value="Close Marker" />
+                    </div>
+                    <table id="Tbl_FabricLayeringDetails" class="table table-bordered table-striped table-hover mt-2" style="border-collapse: collapse; table-layout: auto; ">
+                        <thead style="position: sticky; top: 0; background: white; z-index: 1; vertical-align:top;">
+                            <tr>
+                                <th>Sr. No</th>
+                                <th>Roll No</th>
+                                <th>Lot No</th>
+                                <th>Layer Length</th>
+                                <th>No Of Layers</th>
+                                <th>Used Quantity</th>
+                                <th>Width</th>
+                                <th style="width: 300px;" >EndBit</th>
+                                <th style="width: 60px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Tbody_Tbl_FabricLayeringDetails"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal Bale Data Start-->
+<div class="modal modalbale fade" id="mdlSetQuantity" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="container-fluid">
+                    <div class="row w-100 align-items-center">
+                        <div class="col-12 d-flex flex-wrap align-items-center justify-content-end gap-2">
+                            <label for="searchInput" class="fw-bold mb-0" style="font-size: 17px;">Search:</label>
+                            <input type="text" id="searchInput" class="form-control form-control-sm w-auto" placeholder="Search" style="min-width: 200px;" />
+
+                            <input type="button" class="btn btn-primary btn-sm" value="Save" onclick="ManageMapTableData()" />
+
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal" onclick="closeModal('mdlSetQuantity')" aria-label="Close">
+                                &times;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="modal-body">
+                <div class="table-responsive" style="max-height:500px;">
+                    <table id="Tbl_Maptable" class="table table-bordered table-striped table-hover" style="border-collapse: collapse; table-layout: auto;">
+                        <thead id="Thead_Tbl_Maptable" class="table-light sticky-top" style="vertical-align: top;">
+                            <tr>
+                                <th>Sr. No</th>
+                                <th>Roll No</th>
+                                <th>Lot No</th>
+                                <th>Quantity</th>
+                                <th>Penalty</th>
+                                <th>Layer Length</th>
+                                <th>No Of Layers</th>
+                                <th>Current Used</th>
+                                <th>Total Length</th>
+                                <th>Width</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Tbody_Tbl_MapPendingtable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Modal Bale Data End-->
+
+<!--ModalStart-->
+<div class="modal fade" id="mdlSetCloseMarker" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header  text-white py-2" style="background:#12A1D1;">
+                <h6 class="modal-title">Spreader & Cutter</h6>
+                <button type="button" class="btn-close  btn-close-white" data-bs-dismiss="modal" onclick="closeModal('mdlSetCloseMarker')"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Enter Ply Height</label>
+                    <input type="text" id="txtPlyHeight" class="form-control" placeholder="Enter Ply Height">
+                </div>
+
+                <div class="section-box border-primary">
+                    <h6 class="section-title text-primary">Spreader Info</h6>
+
+                    <input class="form-control mb-2" id="txtSpreaderName" placeholder="Spreader Name" >
+
+                    <div class="row g-2">
+                        <div class="col-3">
+                            <label class="small">Start Date</label>
+                            <input type="text" id="txtSpreaderStartDate" class="form-control date-format" style="font-size: 12px;">
+                        </div>
+                        <div class="col-3">
+                            <label class="small">Start Time</label>
+                            <input type="time" id="txtSpreaderStartTime" class="form-control" style="font-size: 12px;">
+                        </div>
+
+                        <div class="col-3">
+                            <label class="small">End Date</label>
+                            <input type="text" id="txtSpreaderEndDate" class="form-control date-format" style="font-size: 12px;">
+                        </div>
+                        <div class="col-3">
+                            <label class="small">End Time</label>
+                            <input type="time" id="txtSpreaderEndTime" class="form-control" style="font-size: 12px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= Cutter Info ================= -->
+                <div class="section-box border-success">
+                    <h6 class="section-title text-success">Cutter Info</h6>
+
+                    <input class="form-control mb-2" id="txtCutterName" placeholder="Cutter Name" >
+
+                    <div class="row g-2">
+                        <div class="col-3">
+                            <label class="small">Start Date</label>
+                            <input type="text" id="txtCutterStartDate" class="form-control date-format" style="font-size: 12px;">
+                        </div>
+                        <div class="col-3">
+                            <label class="small">Start Time</label>
+                            <input type="time" id="txtCutterStartTime" class="form-control" style="font-size: 12px;">
+                        </div>
+
+                        <div class="col-3">
+                            <label class="small">End Date</label>
+                            <input type="text" id="txtCutterEndDate" class="form-control date-format" style="font-size: 12px;">
+                        </div>
+                        <div class="col-3">
+                            <label class="small">End Time</label>
+                            <input type="time" id="txtCutterEndTime" class="form-control" style="font-size: 12px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= Marker Info ================= -->
+                <div class="section-box border-success">
+                    <h6 class="section-title text-danger">Marker Info</h6>
+
+                    <input class="form-control mb-2" id="txtMarkerName" placeholder="Marker Name">
+
+                    <div class="row g-2">
+                        <div class="col-3">
+                            <label class="small">Start Date</label>
+                            <input type="text" id="txtMarkerStartDate" class="form-control date-format" style="font-size: 12px;">
+                        </div>
+                        <div class="col-3">
+                            <label class="small">Start Time</label>
+                            <input type="time" id="txtMarkerStartTime" class="form-control" style="font-size: 12px;">
+                        </div>
+
+                        <div class="col-3">
+                            <label class="small">End Date</label>
+                            <input type="text" id="txtMarkerEndDate" class="form-control date-format" style="font-size: 12px;">
+                        </div>
+                        <div class="col-3">
+                            <label class="small">End Time</label>
+                            <input type="time" id="txtMarkerEndTime" class="form-control" style="font-size: 12px;">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-sm" onclick="ManageSpreaderCutter()">Save</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--ModalEnd-->
+
+<script>
+    var Dates = new URLSearchParams(window.location.search).get('Date');
+    var LineID = new URLSearchParams(window.location.search).get('LineID');
+    var PlanNo = new URLSearchParams(window.location.search).get('PlanNo');
+    var LayerNo = new URLSearchParams(window.location.search).get('LayerNo');
+    var MarkerNo = new URLSearchParams(window.location.search).get('MarkerNo');
+    var KeyNumber = new URLSearchParams(window.location.search).get('KeyNumber');
+    var compCode = new URLSearchParams(window.location.search).get('compCode');
+
+    let LayerLengthVal = "";
+    let CloseMarker = 0;
+
+    $(document).ready(function () {
+        $('#lblDate').text(Dates);
+        GetFabricLayeringDetails();
+        $('#searchInput').on('keyup', function () {
+            var value = $(this).val().toLowerCase();
+            $("#Tbody_Tbl_MapPendingtable tr").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
+        $('.date-format').datepicker({
+            dateFormat: 'dd/M/yy'
+        }).datepicker("setDate", new Date());
+    })
+
+    function GetFabricLayeringDetails() {
+        $.ajax({
+            url: "/CutPlan/GetFabricLayeringDetails",
+            type: "GET",
+            dataType: "json",
+            data: {
+                LineID: LineID,
+                PlanNo: PlanNo,
+                MarkerNo: MarkerNo,
+                LayerNo: LayerNo
+            },
+            beforeSend: function () {
+                $("#Tbody_Tbl_FabricLayeringDetails").html(`
+                    <tr>
+                        <td colspan="100%" class="text-center py-5">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <div class="spinner-border text-primary" role="status"></div>
+                                <div class="ms-3">Please wait, loading data...</div>
+                            </div>
+                        </td>
+                    </tr>
+                `);
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $.each(Data, function (i, v) {
+                    $('#lblLineNo').text(v.lineNo);
+                    $('#lblStyle').text(v.STYLENO);
+                    $('#lblFabric').text(v.FABRIC);
+                    $('#lblPlanNo').text(v.PlanNo);
+                    $('#lblMarkerLength').text(v.MarkerLength);
+                    $('#lblCutNumber').text(v.MarkerNo + '-' + v.LayerNo);
+                    $('#lblSizeRatio').text(v.SizeRatio);
+                    $('#lblLayer').text(v.NoOfPlies);
+
+                    LayerLengthVal = v.LayerLength || "";
+
+                    $('#lblFabricID').text(v.FabricID);
+                    $('#lblAccessoryID').text(v.AccessoryID);
+                    $('#lblTypeID').text(v.AccTypeID);
+                    $('#lblColourID').text(v.ColourID);
+                    $('#lblPrintID').text(v.PrintID);
+                    $('#lblStyleID').text(v.StyleID);
+                    $('#lblQualityID').text(v.QualityID);
+                    if (v.CloseMarker > 0) {
+                        $('#btnAddRow').hide();
+                    } else {
+                        $('#btnAddRow').show();
+                    }
+                    CloseMarker = parseFloat(v.CloseMarker) || 0;
+                })
+                GetTagDetail();
+            }
+
+        });
+    }
+
+    function GetTagDetail() {
+        $.ajax({
+            url: "/CutPlan/GetTagDetail",
+            type: "GET",
+            dataType: "json",
+            data: {
+                PlanNo: PlanNo,
+                MarkerNo: MarkerNo,
+                LayerNo: LayerNo
+            },
+            beforeSend: function () {
+                $("#Tbody_Tbl_FabricLayeringDetails").html(`
+                    <tr>
+                        <td colspan="100%" class="text-center py-5">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <div class="spinner-border text-primary" role="status"></div>
+                                <div class="ms-3">Please wait, loading data...</div>
+                            </div>
+                        </td>
+                    </tr>
+                `);
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                if (Data.length === 0) {
+                    $('#btnCloseMarker').hide();
+                    $("#Tbody_Tbl_FabricLayeringDetails").html(`
+                        <tr>
+                            <td colspan="10" style="text-align:center;color:red;">
+                                No Record Found
+                            </td>
+                        </tr>
+                    `);
+                    return;
+                }
+                else{
+                    $('#btnCloseMarker').show();
+                }
+                var Htmldata = ``;
+                let TotalNoOfLayers = 0;
+                $("#Tbody_Tbl_FabricLayeringDetails").html(``);
+
+
+                $.each(Data, function (i, v) {
+
+                    let endBitHtml = "";
+
+                    if (v.EndbitList && v.EndbitList !== "") {
+
+                        let endBitArray = JSON.parse(v.EndbitList);
+
+                        let srNoRow = "<tr>";
+                        let qtyRow = "<tr>";
+
+                        $.each(endBitArray, function (j, e) {
+                            srNoRow += `<td class="text-end; padding:0px;">${e.SrNo}</td>`;
+                            qtyRow += `<td class="text-end; padding:0px;">${parseFloat(e.Quantity).toFixed(2)}</td>`;
+                        });
+
+                        srNoRow += "</tr>";
+                        qtyRow += "</tr>";
+
+                        endBitHtml = `
+                                <table class="table table-sm table-bordered mb-0">
+                                    <tbody>
+                                        ${srNoRow}
+                                        ${qtyRow}
+                                    </tbody>
+                                </table>
+                            `;
+                    }
+
+
+                    Htmldata += `
+                            <tr id="rowID_${i}">
+                                <td class="text-end">${i + 1}</td>
+                                <td>${v.Role_No}</td>
+                                <td>${v.Lot_No}</td>
+                                <td class="text-end">${v.LayersLength}</td>
+                                <td class="text-end">${v.NoOfLayers || ""}</td>
+                                <td class="text-end">${v.Quantity > 0 ? v.Quantity.toFixed(2) : ""}</td>
+                                <td class="text-end">${v.Width || ""}</td>
+                                <td class="text-center" style="width: 50px;padding: 0px;" >
+                                    ${endBitHtml}
+                                </td>
+                                <td>
+                                    <a class="btn btn-danger btn-sm px-3 ${CloseMarker > 0 ? "disabled-link" : ""}"
+                                       onclick="DeleteDetailsdata(${v.Id}, ${CloseMarker})">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        `;
+
+                    TotalNoOfLayers += parseFloat(v.NoOfLayers) || 0;
+                    if (CloseMarker > 0) {
+                        $('#btnCloseMarker').hide();
+                    } else {
+                        $('#btnCloseMarker').show();
+                    }
+                });
+
+
+                $("#Tbody_Tbl_FabricLayeringDetails").html(Htmldata);
+                $('#lblComplateLayer').text(TotalNoOfLayers || 0);
+            }
+
+        });
+    }
+
+    function AddConsumptionEntry() {
+        $('#mdlSetQuantity').modal('show');
+        $.ajax({
+            url: "/CutPlan/GetFabricLayeringBaledata",
+            type: "GET",
+            dataType: "json",
+            data: {
+                KeyNumber: KeyNumber,
+                PlanNo: PlanNo,
+                MarkerNo: MarkerNo,
+                LayerNo: LayerNo
+            },
+            beforeSend: function () {
+                $("#Tbody_Tbl_MapPendingtable").html(`
+                    <tr>
+                        <td colspan="100%" class="text-center py-5">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <div class="spinner-border text-primary" role="status"></div>
+                                <div class="ms-3">Please wait, loading data...</div>
+                            </div>
+                        </td>
+                    </tr>
+                `);
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                if (Data == null || Data.length === 0) {
+                    $("#Tbody_Tbl_MapPendingtable").html(`
+                        <tr>
+                            <td colspan="10" style="text-align:center;color:red;">
+                                No Record Found
+                            </td>
+                        </tr>
+                    `);
+                    return;
+                }
+                var Htmldata = ``;
+                $("#Tbody_Tbl_MapPendingtable").html(``);
+                $.each(Data, function (i, v) {
+                    Htmldata += `
+                        <tr id="rowID_${i}">
+                            <td style="text-align:right">
+                                <label>${i + 1}</label>
+                                <label style="display:none;" id="lblgrnno_${i}" >${v.grn_no}</label>
+                                <label style="display:none;" id="lblbaleid_${i}" >${v.bale_id}</label>
+                                <label style="display:none;" id="lblStyleID_${i}" >${v.StyleID}</label>
+                            </td>
+                            <td><label>${v.Role_No}</label></td>
+                            <td><label>${v.Lot_No}</label></td>
+                            <td style="text-align:right"><label id="lblQty_${i}" >${v.quantity || ""}</label></td>
+                            <td style="text-align:right"><label>${v.TotalPoint || ""}</label></td>
+
+                            <td style="text-align:center">
+                                <input style="font-size:14px;    width: 55px; text-align:right;" id="txtLayersLength_${i}"
+                                       type="text"
+                                       value="${LayerLengthVal || ""}"
+                                       class="form-control"
+                                       onkeyup="CalculateUsedQty(${i})"
+                                       onchange="CalculateUsedQty(${i})"/>
+                            </td>
+
+                            <td style="text-align:center">
+                                <input style="font-size:14px;    width: 55px; text-align:right;" id="txtNoOfLayers_${i}"
+                                       type="text"
+                                       class="form-control"
+                                       onkeyup="CalculateUsedQty(${i})"
+                                       onchange="CalculateUsedQty(${i})"/>
+                            </td>
+
+                            <td style="text-align:center">
+                                <input style="font-size:14px;    width: 55px; text-align:right;" id="txtCurrentUsed_${i}"
+                                       type="text"
+                                       class="form-control"
+                                       readonly />
+                            </td>
+
+                            <td style="text-align:center">
+                                <input style="font-size:14px;    width: 55px; text-align:right;" id="txtTotalLength_${i}"
+                                       type="text"
+                                       value="${LayerLengthVal || ""}"
+                                       class="form-control"/>
+                            </td>
+
+                            <td style="text-align:center">
+                                <input style="font-size:14px;    width: 55px; text-align:right;" id="txtWidth_${i}"
+                                       type="text"
+                                       value="${v.Width || ""}"
+                                       class="form-control"/>
+                            </td>
+                        </tr>`;
+                });
+
+                $("#Tbody_Tbl_MapPendingtable").html(Htmldata);
+            }
+
+        });
+    }
+
+    function closeModal(id) {
+        $('#' + id).modal('hide');
+        GetFabricLayeringDetails();
+    }
+
+    function PreviousScreen() {
+        window.history.back();
+    }
+
+    function CalculateUsedQty(i) {
+        let layerLength = parseFloat($('#txtLayersLength_' + i).val()) || 0;
+        let noOfLayers = parseFloat($('#txtNoOfLayers_' + i).val()) || 0;
+        let Quantity = parseFloat($('#lblQty_' + i).text()) || 0;
+
+        let usedQty = layerLength * noOfLayers;
+
+        if (usedQty > Quantity) {
+            alert("Used Quantity Is Greater Then Actual Quantity!!");
+            $('#txtCurrentUsed_' + i).val(0);
+            $('#txtNoOfLayers_' + i).val('');
+            return;
+        }
+
+        $('#txtCurrentUsed_' + i).val(usedQty.toFixed(2) || '');
+        $('#txtTotalLength_' + i).val(layerLength);
+    }
+
+    function ManageMapTableData() {
+
+        let fabricRollList = [];
+
+        $('#Tbl_Maptable tbody tr').each(function (i, row) {
+
+            let index = i;
+
+            let LayersLength = parseFloat($('#txtLayersLength_' + index).val()) || 0;
+            let NoOfLayers = parseFloat($('#txtNoOfLayers_' + index).val()) || 0;
+            let UsedQty = parseFloat($('#txtCurrentUsed_' + index).val()) || 0;
+            let TotalLength = parseFloat($('#txtTotalLength_' + index).val()) || 0;
+            let Width = parseFloat($('#txtWidth_' + index).val()) || 0;
+            let PlanNo = $('#lblPlanNo').text();
+
+
+
+            let payload = {
+                Style: $('#lblStyleID').text(),
+                RollStyleID: $('#lblStyleID_' + index).text(),
+                KeyNumber: KeyNumber,
+                Role_No: $(row).find('td:eq(1) label').text(),
+                Bale_No: $(row).find('td:eq(1) label').text(),
+                Lot_No: $(row).find('td:eq(2) label').text(),
+                LayerPlanNo: `${PlanNo}*${MarkerNo}*${LayerNo}`,
+                FabricID: $('#lblFabricID').text() || 0,
+                AccessoryID: $('#lblAccessoryID').text() || 0,
+                ColourID: $('#lblColourID').text() || 0,
+                PrintID: $('#lblPrintID').text() || 0,
+                QualityID: $('#lblQualityID').text() || 0,
+                GrnNo: $('#lblgrnno_' + index).text(),
+                Bale_id: $('#lblbaleid_' + index).text(),
+                ChallanNo: "Sachin Agrahari" + PlanNo,
+                LayersLength: LayersLength,
+                NoOfLayers: NoOfLayers,
+                Quantity: UsedQty,
+                Total_LayerLength: TotalLength,
+                Width: Width,
+
+                ConsumeDate: Dates,
+                LineId: LineID,
+                CompCode: compCode,
+
+                CPL_per: 0,
+                EndBit: 0,
+                EndBitRemark: ""
+            };
+
+            if (UsedQty > 0 && NoOfLayers > 0) {
+                fabricRollList.push(payload);
+            }
+        });
+
+        if (fabricRollList.length === 0) {
+            alert('No valid rows to save');
+            return;
+        }
+
+        $.ajax({
+            url: '/CutPlan/SaveFabricConsumption',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(fabricRollList),
+            success: function (res) {
+                if (res.Status === true) {
+                    SavedAlertSwal(res.Message);
+                } else {
+                    alert(res.Message);
+                }
+                closeModal('mdlSetQuantity');
+
+            },
+
+            error: function (err) {
+                console.error(err);
+                alert('Server error');
+            }
+        });
+    }
+
+    function DeleteDetailsdata(rowId, closeMarker) {
+        if (closeMarker > 0) {
+            return;
+        }
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'This record will be permanently deleted!',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#d33'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    url: '/CutPlan/DeleteDetailsdata',
+                    type: 'POST',
+                    data: { rowId: rowId },
+                    success: function (res) {
+
+                        if (res.Status === true) {
+                            Swal.fire(
+                                'Deleted!',
+                                res.Message,
+                                'success'
+                            );
+                            closeModal('mdlSetQuantity');
+                        } else {
+                            Swal.fire(
+                                'Error',
+                                res.Message,
+                                'error'
+                            );
+                        }
+                    },
+                    error: function () {
+                        Swal.fire(
+                            'Server Error',
+                            'Something went wrong',
+                            'error'
+                        );
+                    }
+                });
+            }
+        });
+    }
+
+    function CloseMarkerModal() {
+        $('#mdlSetCloseMarker').modal('show');
+    }
+
+    function ManageSpreaderCutter() {
+        let PlanNo = $('#lblPlanNo').text();
+
+        const payload = {
+            Style: $('#lblStyleID').text(),
+            PlyHeight: $('#txtPlyHeight').val(),
+            RollStyleID: $('#lblStyleID').text(),
+            LayerPlanNo: `${PlanNo}*${MarkerNo}*${LayerNo}`,
+
+            SpeardingStartTime: $('#txtSpreaderStartTime').val(),
+            SpeardingEndTime: $('#txtSpreaderEndTime').val(),
+            CuttingStartTime: $('#txtCutterStartTime').val(),
+            CuttingEndTime: $('#txtCutterEndTime').val(),
+
+            CutterName: $('#txtCutterName').val(),
+            SpreaderName: $('#txtSpreaderName').val(),
+
+            SpeardingStartDTTM: $('#txtSpreaderStartDate').val(),
+            SpeardingEndDTTM: $('#txtSpreaderEndDate').val(),
+            CuttingStartDTTM: $('#txtCutterStartDate').val(),
+            CuttingEndDTTM: $('#txtCutterEndDate').val(),
+
+            MarkerName: $('#txtMarkerName').val(),
+            MarkerStartDTTM: $('#txtMarkerStartDate').val(),
+            MarkerEndDTTM: $('#txtMarkerEndDate').val(),
+            MarkerStartTime: $('#txtMarkerStartTime').val(),
+            MarkerEndTime: $('#txtMarkerEndTime').val(),
+        };
+
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'You want to close this marker?!',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Save it!',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#d33'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    url: '/CutPlan/ManageSpreaderCutter',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(payload),
+                    success: function (res) {
+                        if (res.Status === true) {
+                            SavedAlertSwal(res.Message);
+                        } else {
+                            alert(res.Message);
+                        }
+                        closeModal('mdlSetCloseMarker');
+
+                    },
+
+                    error: function (err) {
+                        console.error(err);
+                        alert('Server error');
+                    }
+                });
+            }
+        });
+
+
+        
+    }
+
+</script>

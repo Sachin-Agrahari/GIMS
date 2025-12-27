@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/Bundle_JS/utils/DropDownCombo/dropDownCombo.css">
+    <link rel="stylesheet" href="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/jquery-ui.css">
+    <link rel="stylesheet" href="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid.css">
+    <link rel="stylesheet" href="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid-bootstrap.css">
+    <link rel="stylesheet" href="/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css">
+
+
+    <style>
+        .material-table-container {
+            width: 50px;
+        }
+
+        #material-main-grid {
+            width: 100%;
+        }
+
+        .material-catalogue-ifram-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 100vw;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.349);
+            backdrop-filter: blur(10px);
+            z-index: 101;
+        }
+
+            .material-catalogue-ifram-container > span {
+                position: absolute;
+                top: .2%;
+                right: .2%;
+                color: red;
+                border: 0;
+                outline: 0;
+                border-radius: 2px;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+
+            .material-catalogue-ifram-container > iframe {
+                height: 96vh;
+                width: 96vw;
+            }
+
+        .ui-jqgrid {
+            font-size: .75rem;
+        }
+
+        .ui-state-default,
+        .ui-widget-content .ui-state-default {
+            background: #dfeffc;
+            color: black;
+        }
+
+        .jqgrow.ui-row-ltr.ui-widget-content.ui-state-hover {
+            background: #dfeffc !important;
+            color: black !important;
+            border: 1px solid rgb(11, 74, 155) !important;
+        }
+
+        .ui-state-highlight {
+            background: #dfeffc !important;
+            color: black !important;
+            border: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .ui-state-default.ui-th-column-header.ui-th-ltr {
+            border-bottom: 1px solid rgb(121, 201, 247);
+        }
+    </style>
+</head>
+
+<body>
+    <table id="material-main-grid"></table>
+
+    <div class="material-catalogue-ifram-container">
+        <span type="button" class="material-iframe-close-btn"><i class="fa-solid fa-xmark"></i></span>
+        <iframe src="" frameborder="0" id="material-catalogue-iframe"></iframe>
+    </div>
+
+    <script src="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery.min.js"></script>
+    <script src="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery-ui.min.js"></script>
+    <script src="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/i18n/grid.locale-en.js"></script>
+    <script src="/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/jquery.jqGrid.min.js"></script>
+    <script src="/Bundle_JS/Pages/MaterialTable/MaterialTable.js" type="module"></script>
+</body>
+
+</html>

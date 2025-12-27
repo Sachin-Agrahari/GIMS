@@ -1,0 +1,577 @@
+﻿
+<div class="report-container" style="width: 100%; max-width: 100%; font-family: Arial, sans-serif;display:none;  " id="divCuttingReport">
+</div>
+
+
+
+
+<script>        
+
+    async function PrintCuttingReport(ChalanNo, HeadID, LayerNo) {
+        const response = await $.ajax({
+            type: "GET",
+            url: `/CutPlan/CuttingReportPrint?ChallanNo=${encodeURIComponent(ChalanNo)}&HeadID=${encodeURIComponent(HeadID)}&LayerNo=${encodeURIComponent(LayerNo)}`,
+            dataType: "json"
+        });
+
+        let ResData = response;
+        let Data = [];
+        let SizeData = [];
+        let ShobarData = [];
+        let MarkerAvgData = [];
+        let ActualCon = 0;
+        if (typeof response === "string") {
+            ResData = JSON.parse(response);
+            $.each(ResData, function (index, value) {
+                if (index == "Table") {
+                    
+                    Data = value;
+                }
+                else if (index == "Table1") {
+                    
+                    SizeData = value;
+                }
+                else if (index == "Table2") {
+                    ShobarData = value;
+                }else if (index == "Table3") {
+                    MarkerAvgData = value;
+                }
+            })
+        }
+        let UsedActualQty = 0;
+        $.each(Data, function (i, v) {
+            UsedActualQty += parseFloat(v.QuantityUsed || 0);
+        });
+        let actualLayQtySum = 0;
+        $.each(Data, function (i, v) {
+            actualLayQtySum += parseFloat(v.LayQuantity || 0);
+        });
+
+        if (SizeData.length > 0) {
+            ActualCon = parseFloat((UsedActualQty / SizeData[0].TotalQty).toFixed(2));
+        }
+
+        var strsobardata = `
+            <table style="width:100%; border-collapse:collapse; font-family:Arial, sans-serif; border:1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <thead>
+                    <tr style="background-color:#f2f2f2;">
+                        <th style="border:1px solid #ddd; padding:12px; text-align:center; font-size:16px; color:#333;">Size</th>
+                        <th style="border:1px solid #ddd; padding:12px; text-align:center; font-size:16px; color:#333;">PCS</th>
+                        <th style="border:1px solid #ddd; padding:12px; text-align:center; font-size:16px; color:#333;">From</th>
+                        <th style="border:1px solid #ddd; padding:12px; text-align:center; font-size:16px; color:#333;">To</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+                $.each(ShobarData, function (i, v) {
+                    strsobardata += `
+                        <tr style="background-color: ${i % 2 === 0 ? '#ffffff' : '#f9f9f9'};">
+                            <td style="border:1px solid #ddd; padding:10px; text-align:center; color:#444;">${v.Size || ""}</td>
+                            <td style="border:1px solid #ddd; padding:10px; text-align:center; color:#444;">${v.PCS || ""}</td>
+                            <td style="border:1px solid #ddd; padding:10px; text-align:center; color:#444;">${v.SobarFrom || ""}</td>
+                            <td style="border:1px solid #ddd; padding:10px; text-align:center; color:#444;">${v.SobarTo || ""}</td>
+                        </tr>`;
+                });
+                strsobardata += `</tbody></table>`;
+
+        var strRatio = `
+            <table style="width:auto; border:1px solid black; border-collapse:collapse;"><tr>`;
+
+                $.each(SizeData, function (i, v) {
+                    strRatio += `
+                <td style="text-align:center; width:80px; border:1px solid black; padding:5px; color:#444;">${v.Size || ""}</td>`;
+                });
+
+                strRatio += `</tr><tr>`;
+
+                $.each(SizeData, function (i, v) {
+                    strRatio += `
+                    <td style="text-align:center; width:80px; border:1px solid black; padding:5px; color:#444;">${v.Ratio || ""}</td>`;
+                });
+
+        strRatio += `</tr></table>`;
+
+        var SpeardTimetaken = differenceBetweenTwoTimes(Data[0].SpeardingStartDTTM + ' ' + Data[0].SpeardingStartTime, Data[0].SpeardingEndDTTM + ' ' + Data[0].SpeardingEndTime);
+        var CuttingTimetaken = differenceBetweenTwoTimes(Data[0].CuttingStartDTTM + ' ' + Data[0].CuttingStartTime, Data[0].CuttingEndDTTM + ' ' + Data[0].CuttingEndTime);
+        var MarkerTimetaken = differenceBetweenTwoTimes(Data[0].MarkerStartDTTM + ' ' + Data[0].MarkerStartTime, Data[0].MarkerEndDTTM + ' ' + Data[0].MarkerEndTime);
+
+        var strReport = ` <table style="width:1580px; margin-bottom:10px;font-weight:bold;">
+                    <tr>
+                        <td style="text-align: left; color: black; padding-bottom:0px; font-size: 20px; margin-bottom: 10px;">
+                            <h4 style="font-weight:700; margin:0;">Richaco Export Pvt. Ltd (${Data[0].CompCode})</h4>
+
+                        </td>
+                        <td style="text-align: right; color: black; padding-bottom:0px; font-size: 14px; margin-bottom: 10px;">
+                            <span style="margin-right:180px;">Date Sheet Started: ${Data[0].DateSheet || ""}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; color: black; padding-bottom:0px; font-size: 20px; margin-bottom: 10px;">
+
+                            <h5>CUTTING ROOM SPREADING & CUTTING REPORT</h5>
+
+                        </td>
+                        <td style="text-align: left; color: black; padding-bottom:0px; font-size: 18px; margin-bottom: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h4 style="margin: 0; font-weight:bold; text-transform: uppercase;">${(Data[0].FType || '')}</h4>
+                                <span style="margin-right:20px;">Docket No: ${Data[0].DocketNo}</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <table style="width:600px; border:3px solid #000000 ; border-collapse: collapse; font-weight:bold;" class="tableBd">
+                                <tr style="height:34px;">
+                                    <td style=" width:250px; height:30px; padding-left:4px; font-size: 16px;">FACTORY</td>
+                                    <td style="text-align:left;font-size: 16px; padding-left:10px;">${Data[0].CompCode}</td>
+                                </tr>
+                                <tr style="height:34px;">
+                                    <td style=" width:250px; height:30px; padding-left:4px; font-size: 16px;">AGENT / BUYER</td>
+                                    <td style="text-align:left;font-size: 16px; padding-left:10px;"> ${Data[0].Buyer}</td>
+                                </tr>
+                                <tr style="height:34px;">
+                                    <td style="width:250px; height:30px; padding-left:4px; font-size: 16px;">STYLE</td>
+                                    <td style="text-align:left;font-size: 16px; padding-left:10px;"> ${Data[0].Style} </td>
+                                </tr>
+                               
+                                <tr rowspan="2" style="height:150px;">
+                                    <td style=" width:250px; height:30px; text-algin:center; font-size: 16px;">FABRIC SWATCH</td>
+                                    <td style="text-align:left;vertical-align:top; padding-left:4px;">
+                                       FABRIC / COLOR / PRINT
+                            <div style="width:100%;  text-align:center;vertical-align:central;font-size:15px;margin-top:10px;">
+                                          ${Data[0].FabricContent} / ${Data[0].ColourName || ''} 
+                            </div>
+
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                        <td style="">
+                            <table style="width:870px;margin-left:105px; padding-left:4px;border:3px solid #000; border-collapse: collapse;font-weight:bold;font-size: 16px;" class="tableBd">
+
+                                <tr style="height:34px;">
+                                    <td style=" width:200px;   height:34px; font-size: 16px;">DESCRIPTION</td>
+                                    <td colspan="3" style="border:2px solid #000; text-align:left;padding-left:10px;"> ${Data[0].DESCRIPTION}</td>
+                                    <td colspan="3" style="border:2px solid #000; text-align:left;padding-left:10px;"> PLAN NO. : ${ChalanNo}</td>
+                                </tr>
+                               
+                                <tr style="height:70px;">
+                                    <td style="font-size: 16px;height:34px;width;width: 267px;"><b>CURRENT QTY / DOCKET QTY</b></td>
+                                     <td colspan="3" style="border:2px solid #000;text-align:left;padding-left:10px;"><b>${SizeData[0].TotalQty || ''} / ${Data[0].DocketQty}</b></td>
+                                    <td colspan="3" style="border:2px solid #000;  padding-left:10px;font-size: 16px;height:34px;"> CUT REC :- ${Data[0].CutRecNo.toUpperCase()} </td>
+                                
+                                </tr>
+                                
+                                <tr style="height:24px;">
+                                    <td rowspan="2">FABRIC WIDTH</td>
+                                    <td colspan="2" style="text-align:center;">ORDER</td>
+
+                                    <td colspan="1" style="text-align:center;">ACTUAL</td>
+                                    <td colspan="3" style="text-align:center;">Spread Quality Approved</td>
+                                </tr>
+                                <tr style="height:50px;">
+                                    <td colspan="2" style="text-align:center; ">  ${Data[0].OrderedWidth || ''}</td>
+                                    <td colspan="1" style="text-align:center; "> ${Data[0].ActWidth > 0 ? Data[0].ActWidth.toFixed(2) : "" } </td>
+                                    <td colspan="2" style="text-align:center; "></td>
+                                </tr>
+
+                            <tr style="height:70px;">
+                                        <td colspan="" style="text-align:left; ">FABRIC CONSUMPTION</td>
+                                        <td colspan="3" style="text-align:center; ">${ActualCon > 0 ? ActualCon.toFixed(2) : ""}</td>
+                                        <td colspan="" style="text-align:left;     padding-left: 4px;">Planned Piles</td>
+                                        <td colspan="" style="text-align:center;  width:233px;">${Data[0].NoOfPlies > 0 ? Data[0].NoOfPlies : ""}</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                    <table style="width:1580px;font-weight:bold;border: 3px solid #000 !important; border-collapse: collapse; font-size: 18px; " class="tableBd">
+                        <tr style="text-align:center;">
+                            <td style="width: 80px;" rowspan="2">Cut <br />Number</td>
+                            <td style="width: 80px;" rowspan="2">Marker Length</td>
+                            <td style="width: 80px;" rowspan="2">Fabric Spread<br>Length</td>
+                                <td style="width: 80px;" rowspan="2">Ply <br />Height</td>
+                                <td style="width: 120px;border-right:4px solid #000 !important; ">  Size  </td> `
+
+
+        strReport += ` <td colspan="${(Data.length > 12 ? Data.length : 12)}" rowspan="2" style="background-color: lightgrey; height: 100px; border:1px solid black;">
+                            <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+                                ${strRatio}
+                            </div>
+                        </td>`
+        strReport += `         <td style=" border:2px solid #000; text-align: center; font-weight: bolder; width: 8%; font-size: 16px;"  >Total Pieces</td>
+                            </tr>
+                            <tr style="text-align:center;">
+                                <td style="   text-align: center; width: 40px; font-size: 18px;border-right:4px solid #000 !important;">Ratio</td>
+                              `
+    
+        strReport += ` <td style =""> ${SizeData[0].TotalQty || ''} </td>`
+        strReport += ` </tr>
+                            <tr style="height:69px;border-top:4px solid #000;">
+                                <td style="padding: 3px; height: 50px;   font-size: 18px; text-align:center">${HeadID} -  ${Data[0].LayerNo || ''}</td>
+                                <td style="padding: 3px;  text-align:center"><lable id="lblMarkerLength" style="font-size:16px;font-weight:bold">${Data && Data[0] ? Data[0].MarkerLength : ""}</lable></td>
+                                <td style="padding: 3px; text-align:center; font-size: 18px; "><lable id="lblFrbLength" style="font-size:16px;font-weight:bold">${Data && Data[0] ? Data[0].FabricSpreadLen : ""}</lable></td>
+                                <td style="padding: 3px;  font-size: 18px; "><lable id="lblPlyHeight" style="font-size:16px;font-weight:bold">${Data && Data[0] && Data[0].PlyHeight != null ? Data[0].PlyHeight : ""}</lable></td>
+                                <td style="padding: 3px; border-right:4px solid #000 !important; font-size: 18px;">Lot No</td>`
+
+        let actualLotCount = 0;
+        $.each(Data, function (i, v) {
+            strReport += `<td style="text-align:center; width:100px; " >${v.Lot_No || ""}</td>`;
+            actualLotCount++;
+        });
+
+        for (let i = actualLotCount; i < 13; i++) {
+            strReport += `<td style="width:20px;" ></td>`;
+        }
+
+        strReport += `</tr>
+                                                            <tr style="height:69px">
+                                                                <td colspan="4">Bundle/Sobar Numbers </td>
+                                                                <td style="padding: 3px; font-size: 18px; border-right:4px solid #000 !important; ">Roll No</td>`
+        let actualRoleCount = 0;
+        $.each(Data, function (i, v) {
+            strReport += `<td style="text-align:center; width:100px;"> ${v.RoleNo || ""}</td>`;
+            actualRoleCount++;
+        });
+
+        for (let i = actualRoleCount; i < 13; i++) {
+            strReport += `<td style="width:100px;"></td>`;
+        }
+
+        strReport += `</tr>
+                                                         <tr style="height:69px">
+                                                                <td rowspan="6" style="vertical-align:top" colspan="4">
+                                                                        <div id="dvSobarData" style="margin:5px; " >${(ShobarData.length > 0 ? strsobardata : '')}</div>
+                                                                </td>
+                                                                    <td style="padding: 3px; font-size: 18px;border-right:4px solid #000 !important; ">Lay </td>`
+        let actualLayQtyCount = 0;
+        $.each(Data, function (i, v) {
+            strReport += `<td style="text-align:center; width:100px; "> ${v.LayQuantity || ""}</td> `;
+            actualLayQtyCount++;
+        });
+
+        for (let i = actualLayQtyCount; i < 13; i++) {
+            strReport += `<td style="width:100px;" ></td>`;
+        }
+
+        strReport += `</tr>
+                                                            <tr style="height:69px">
+                                                                <td style="padding: 3px; border-right:4px solid #000 !important;">	Total <br /> Piles</td>`
+        let actualPieceCount = 0;
+        // $.each(Data, function (i, v) {
+        $.each(Data, function (i, v) {
+            strReport += `<td style="text-align:center;width:100px; " > ${v.PieceNo || ""}</td> `;
+            actualPieceCount++;
+        });
+
+        for (let i = actualPieceCount; i < 12; i++) {
+            strReport += `<td style="width:100px;" ></td> `;
+        }
+        strReport += `<td style="text-align:center;width:100px; " >${actualLayQtySum > 0 ? actualLayQtySum.toFixed(2) : ""}</td>`
+        strReport += `</tr>
+                                                            <tr style="height:69px">
+                                                                <td style="padding: 3px; font-size: 18px;border-right:4px solid #000 !important;  ">Roll Mtr</td>`
+        let actualRollMtrCount = 0;
+        let actualRollMtrSum = 0;
+        $.each(Data, function (i, v) {
+            strReport += `<td style="text-align:center;" > ${v.RollMtr || ""}</td> `;
+            actualRollMtrCount++;
+            actualRollMtrSum += parseFloat(v.RollMtr || 0);
+        });
+
+        for (let i = actualRollMtrCount; i < 12; i++) {
+            strReport += `<td style="width:100px;" ></td> `;
+        }
+        strReport += `<td style="text-align:center;width:100px; " >${actualRollMtrSum > 0 ? actualRollMtrSum.toFixed(2) : ""}</td>`
+        strReport += `</tr>
+                                                        <tr style="height:69px">
+                                                            <td style="padding: 3px; font-size: 18px;border-right:4px solid #000 !important;  ">Actual fabric <br />  Used </td>`
+        let actualQtyUsedCount = 0;
+        let actualQtyUsedSum = 0;
+        $.each(Data, function (i, v) {
+            strReport += `<td style = "text-align:center;width:100px; "> ${v.QuantityUsed || ""}</td > `;
+            actualQtyUsedCount++;
+            actualQtyUsedSum += parseFloat(v.QuantityUsed || 0);
+        });
+        
+        for (let i = actualQtyUsedCount; i < 12; i++) {
+            strReport += `<td style="width:100px;"  ></td>`;
+        }
+        
+        strReport += `<td style="text-align:center;width:100px; " >${actualQtyUsedSum > 0 ? actualQtyUsedSum.toFixed(2) : ""}</td>`
+        strReport += ` </tr>`;
+
+
+        //strReport += ` <tr style="height:69px">
+        //                        <td style="padding: 3px; font-size: 18px; border-right:4px solid #000 !important;">Balance Fabric Left</td>`
+        //let actualBalQtyUsedCount = 0;
+        //let actualBalQtyUsedSum = 0;
+        //$.each(Data, function (i, v) {
+        //    strReport += `<td style = "text-align:center;width:100px; "> ${v.BalanceFabric || ""}</td > `;
+        //    actualBalQtyUsedCount++;
+        //    actualBalQtyUsedSum += parseFloat(v.BalanceFabric || 0);
+        //});
+
+        //for (let i = actualBalQtyUsedCount; i < 12; i++) {
+        //    strReport += `<td style="width:100px;"  ></td>`;
+        //}
+
+        //strReport += `<td style="text-align:center;width:20px; " >${actualBalQtyUsedSum > 0 ? actualBalQtyUsedSum.toFixed(2) : ""}</td>`
+
+
+        //strReport += ` </tr>`;
+
+
+
+        strReport += `<tr  style="height:138px">
+                                      <td style="padding: 3px; font-size: 18px; border-right:4px solid #000 !important;">End Bits</td>`
+        let EndBitCount = 0;
+        let actualEndBitSum = 0;
+        $.each(Data, function (i, v) {
+            strReport += `<td style="text-align:center;width:100px; vertical-align:top; padding-top:2px;">`;
+            
+            if (v.EndBit != null) {
+                var splitData = v.EndBit.split(',');
+                for (var datasplit of splitData) {
+                    strReport += `<div >${datasplit}</div>`;
+                    actualEndBitSum += parseFloat(datasplit);
+                }
+            }
+
+            strReport += `</td>`;
+            EndBitCount++;
+        });
+
+
+        for (let i = EndBitCount; i < 12; i++) {
+            strReport += `<td  style="width:100px;" ></td>`;    
+        }
+        strReport += `<td style="text-align:center;width:100px; " >${actualEndBitSum > 0 ? actualEndBitSum.toFixed(2) : ""}</td>`;
+        strReport += ` </tr>`; 
+
+
+
+        strReport += `  <tr style="height:69px">
+                                      <td style="padding: 3px; font-size: 18px; border-right:4px solid #000 !important;">Short Excess</td>`
+        let ShortExcessCount = 0;
+        $.each(Data, function (i, v) {
+            strReport += `<td style = "text-align:center;width:100px; "> ${v.ExcessShort != null ? parseFloat(v.ExcessShort).toFixed(2) : ""}</td > `;
+            ShortExcessCount++;
+        });
+
+        for (let i = ShortExcessCount; i < 13; i++) {
+            strReport += `<td  style="width:100px;" ></td>`;
+        }
+        
+      
+
+        strReport += ` </tr> 
+                        <tr >
+                            <td colspan="${(Data.length > 18 ? Data.length : 18)}" style="padding:5px" >
+                                <table style="width:1309px;border-style:hidden " class="border-collapse:collapse;" >
+                                    <tr>
+                                        <td>
+                                            <table style="width:500px;  min-height:90px; border:2px solid #000;">
+                                                <tr>
+                                                    <td colspan="3" style="text-align:center">Spreading</td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="width:200px;padding-left:4px; font-size: 18px;">Layer Man</td>
+                                                    <td style="border:2px solid #000;  padding-left:4px;">Time Started :</td>
+                                                    <td style=" width:150px; padding-left:4px;">${
+                                                        Data[0].SpeardingStartDTTM !== Data[0].SpeardingEndDTTM
+                                                            ? (Data[0].SpeardingStartDTTM || "") + " " + (Data[0].SpeardingStartTime || "")
+                                                            : (Data[0].SpeardingStartTime || "")
+                                                        }</td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding-left:4px; font-size: 18px;">${Data && Data[0] && Data[0].SpreaderName != null ? Data[0].SpreaderName : ""}</td>
+                                                    <td style="border:2px solid #000;   padding-left:4px;">Time Finished : </td>
+                                                    <td style="width:150px; padding-left:4px;">${
+                                                        Data[0].SpeardingEndDTTM !== Data[0].SpeardingStartDTTM
+                                                            ? (Data[0].SpeardingEndDTTM || "") + " " + (Data[0].SpeardingEndTime || "")
+                                                            : (Data[0].SpeardingEndTime || "")
+                                                        }</td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding-left:4px; font-size: 18px;">Date :  ${Data[0].SpeardingStartDTTM || ""}</td>
+                                                    <td style="border:2px solid #000;   padding-left:4px;">Time Taken : </td>
+                                                    <td style=" padding-left:4px;">${SpeardTimetaken != "NaN hrs NaN min" ? SpeardTimetaken : ""}</td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td style="padding-left:10px;border-style: hidden;" >
+                                            <table style="width:500px;  min-height:90px; border:2px solid #000;">
+                                                <tr>
+                                                    <td colspan="3" style="text-align:center">Cutting</td>
+                                                </tr>
+                                                <tr style="border:2px solid #000; font-size: 18px;">
+                                                    <td style="width:200px;padding-left:2px;">Cutter</td>
+                                                    <td style="border:2px solid #000; padding-left:4px;">Time Started :  </td>
+                                                    <td style=" width:150px; padding-left:4px;" >${
+                                                        Data[0].CuttingStartDTTM !== Data[0].CuttingEndDTTM
+                                                            ? (Data[0].CuttingStartDTTM || "") + " " + (Data[0].CuttingStartTime || "")
+                                                            : (Data[0].CuttingStartTime || "")
+                                                        }</td> 
+                                                </tr>
+                                                <tr style="border:2px solid #000; font-size: 18px;">
+                                                    <td style="padding-left:4px; font-size: 18px;"> ${Data && Data[0] && Data[0].CutterName != null ? Data[0].CutterName : ""}</td>
+                                                    <td style="border:2px solid #000; padding-left:4px;">Time Finished : </td>
+                                                    <td style=" width:150px; padding-left:4px;">${
+                                                        Data[0].CuttingStartDTTM !== Data[0].CuttingEndDTTM
+                                                            ? (Data[0].CuttingEndDTTM || "") + " " + (Data[0].CuttingEndTime || "")
+                                                            : (Data[0].CuttingEndTime || "")
+                                                        }</td>
+                                                </tr>
+                                                <tr style="border:2px solid #000; font-size: 18px;">
+                                                    <td style="padding-left:4px; font-size: 18px;">Date :   ${Data[0].CuttingStartDTTM || ""}</td>
+                                                    <td style="border:2px solid #000;   padding-left:4px;">Time Taken :</td>
+                                                    <td style=" padding-left:4px;">
+                                                        ${CuttingTimetaken != "NaN hrs NaN min" ? CuttingTimetaken : ""}
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>`;
+                                    if (Data[0].MarkerName != null) {
+
+                                        
+                                            strReport += `  <td style="padding-left:10px;border-style: hidden;" >
+                                            <table style="width:500px;  min-height:90px; border:2px solid #000;">
+                                                <tr>
+                                                    <td colspan="3" style="text-align:center">Marker</td>
+                                                </tr>
+                                                <tr style="border:2px solid #000; font-size: 18px;">
+                                                    <td style="width:200px;padding-left:2px;">Marker</td>
+                                                    <td style="border:2px solid #000; padding-left:4px;">Time Started :  </td>
+                                                    <td style="width:150px; padding-left:4px;" >${
+                                                Data[0].MarkerStartDTTM !== Data[0].MarkerEndDTTM
+                                                    ? (Data[0].MarkerStartDTTM || "") + " " + (Data[0].MarkerStartTime || "")
+                                                    : (Data[0].MarkerStartTime || "")
+                                                }</td> 
+                                                </tr>
+                                                <tr style="border:2px solid #000; font-size: 18px;">
+                                                    <td style="padding-left:4px; font-size: 18px;"> ${Data && Data[0] && Data[0].MarkerName != null ? Data[0].MarkerName : ""}</td>
+                                                    <td style="border:2px solid #000; padding-left:4px;">Time Finished : </td>
+                                                    <td style=" width:150px; padding-left:4px;">${
+                                                Data[0].MarkerStartDTTM !== Data[0].MarkerEndDTTM
+                                                    ? (Data[0].MarkerEndDTTM || "") + " " + (Data[0].MarkerEndTime || "")
+                                                    : (Data[0].MarkerEndTime || "")
+                                                }</td>
+                                                </tr>
+                                                <tr style="border:2px solid #000; font-size: 18px;">
+                                                    <td style="padding-left:4px; font-size: 18px;">Date :   ${Data[0].MarkerStartDTTM || ""}</td>
+                                                    <td style="border:2px solid #000;   padding-left:4px;">Time Taken :</td>
+                                                    <td style=" padding-left:4px;">
+                                                        ${MarkerTimetaken != "NaN hrs NaN min" ? MarkerTimetaken : ""}
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    `};
+                                            strReport += `</tr>
+                             </table>
+                        </td>
+                      </tr>      
+                   </table>`; 
+       
+        $('#lblfrbConsumptionActual').text(parseFloat(actualQtyUsedSum) / SizeData[0].TotalQty);
+        return strReport;
+        
+       
+    }
+
+    async function printSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (!section) {
+            console.error("Section not found:", sectionId);
+            return;
+        }
+        const wasHidden = section.style.display === "none";
+        if (wasHidden) section.style.display = "block";
+        const clone = section.cloneNode(true);
+        if (wasHidden) section.style.display = "none";
+        const printWindow = window.open('', '', 'height=1000,width=1200');
+        let styles = ' <style> .tableBd td { height: 10px!important; border-width: 2px!important;  } </style>';
+        const links = document.querySelectorAll('link[rel="stylesheet"], style');
+        links.forEach(link => {
+            styles += link.outerHTML;
+        });
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Cutting Report</title>
+                ${styles}
+            </head>
+            <body>
+                ${section.innerHTML}
+            </body>
+            </html>
+        `);
+
+        setTimeout(function () {
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        }, 500)
+
+
+    }
+
+    function differenceBetweenTwoTimes(startTime, endTime) {
+        if (startTime.includes("null")) {
+            return "";
+        }
+        else{
+            function parseDateTime(input) {
+                const monthAbbrToIndex = {
+                    Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+                    Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
+                };
+                if (/^\d{1,2}:\d{2}$/.test(input)) {
+                    const now = new Date();
+                    const [hours, minutes] = input.split(':');
+                    return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes));
+                }
+
+
+                const [datePart, timePart] = input.split(' ');
+                const [day, monthAbbr, year] = datePart.split('/');
+                const [hours, minutes] = timePart.split(':');
+
+                const monthIndex = monthAbbrToIndex[monthAbbr];
+                if (monthIndex === undefined) {
+                    throw new Error(`Invalid month abbreviation: ${monthAbbr}`);
+                }
+
+                return new Date(Date.UTC(year, monthIndex, day, hours, minutes));
+            }
+
+            const start = parseDateTime(startTime);
+            const end = parseDateTime(endTime);
+
+            if (end < start) {
+                end.setDate(end.getDate() + 1);
+            }
+
+            const diffInMillis = end - start;
+            const diffInMinutes = diffInMillis / 60000;
+
+            const days = Math.floor(diffInMinutes / 1440);
+            const hours = Math.floor((diffInMinutes % 1440) / 60);
+            const minutes = Math.round(diffInMinutes % 60);
+
+            let result = "";
+            if (days > 0) result += `${days} day${days > 1 ? 's' : ''} `;
+            if (hours > 0) result += `${hours} hr${hours > 1 ? 's' : ''} `;
+            if (minutes > 0 || result === "") result += `${minutes} min`;
+
+            return result.trim();
+        }
+            
+    }
+
+</script>

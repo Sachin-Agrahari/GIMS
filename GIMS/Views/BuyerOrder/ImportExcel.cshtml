@@ -1,0 +1,296 @@
+﻿@{
+    ViewBag.Title = "ImportExcel";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+
+
+
+<script src="~/Bundle_JS/utils/ExcelReader/ExcelReader.js"></script>
+
+<style>
+    th {
+        position: sticky;
+        top: 0;
+        background-color: #f9f9f9;
+        z-index: 1;
+    }
+
+    table.dataTable > tbody > tr > th, table.dataTable > tbody > tr > td {
+        padding: 0px 0px !important;
+    }
+</style>
+
+<div class="overflow-hidden">
+    <div class="mt-3 ps-0">
+        <div class="card" style="max-height:800px;">
+            <div class="card-header bg-light text-black">
+                <div class="row align-items-center">
+                    <div class="col-sm-8">
+                        <h4 class="m-0">Copy Excel Data</h4>
+                    </div>
+                    <div class="col-sm-4 text-end">
+                      Excel File :-  <input type="file" id="excelFile" accept=".xlsx, .xls" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="container-fluid ">
+                    <nav>
+                        <div class="nav nav-tabs mt-3" id="nav-tab" role="tablist">
+                            <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Excel Data</button>
+                            <button class="nav-link" id="nav-profile-tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Final Data</button>
+                        </div>
+                    </nav>
+
+                    <div class="tab-content" id="nav-tabContent">
+                        <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                            <div id="paste-here-icon" class="text-center" style="margin-top: 200px; height:800px;">
+                                <div id="divPastePng" style="margin-top: 30px;">
+                                    <h3 style="font-size: 24px; font-weight: 600; color: #333; margin-bottom: 20px;">Your Excel Content Here</h3>
+                                    <img src="~/Content/ExcelIcon1.jpg" style="height: 15%; width: 15%; max-width: 150px; max-height: 150px;" />
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="Tbl_StyleColors" class="display nowrap table-bordered datatable dataTable" style="width:100%; ">
+                                    <thead>
+                                    </thead>
+                                    <tbody id="Tbody_Tbl_StyleColors"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="modal-footer mt-2">
+                                <div class="d-flex justify-content-end ">
+                                    <input type="button" id="btnStyleColors" class="btn btn-secondary " onclick="SetFormatData()" value="Final Data" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                        <div id="divPasteIconSizeScales" class="text-center" style="margin-top: 200px; height:800px;">
+                            <div id="divPastePng" style="margin-top: 30px;">
+                                <h3 style="font-size: 24px; font-weight: 600; color: #333; margin-bottom: 20px;">Final Excel Data</h3>
+                                <img src="~/Content/ExcelIcon1.jpg" style="height: 15%; width: 15%; max-width: 150px; max-height: 150px;" />
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="Tbl_FinalData" class="display nowrap table-bordered datatable dataTable" style="width:100%; ">
+                                <thead>
+                                    <tr>
+                                        <th>Sr No.</th>
+                                        <th>Description</th>
+                                        <th>Style</th>
+                                        <th>Color</th>
+                                        <th>FC</th>
+                                        <th>Store</th>
+                                        <th>Date</th>
+                                        <th>Quantity</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="Tbody_Tbl_FinalData"></tbody>
+                            </table>
+                        </div>
+                        <div class="modal-footer mt-2">
+                            <div class="d-flex justify-content-end ">
+                                <input type="button" id="btnSizeScales" class="btn btn-secondary " onclick="ManageFinalData()" value="Save" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $('#Tbl_StyleColors').DataTable({
+            searching: false,
+            scrollY: "550px",
+            scrollCollapse: true,
+            "bPaginate": false,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": false,
+            "bAutoWidth": false
+        });
+  
+        $('#excelFile').on('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+
+                const sheetName = workbook.SheetNames[0];
+                const sheet = workbook.Sheets[sheetName];
+                const json = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+
+                if (json.length === 0) return;
+
+                let dateArray = [];
+
+                for (let i = 0; i < json.length; i++) {
+                    for (let j = 0; j < json[i].length; j++) {
+                        const cellValue = json[i][j].toString().trim();
+
+                        if (cellValue.toUpperCase().startsWith("IN DC DATE -")) {
+                            const parts = cellValue.split(" - ");
+                            if (parts.length > 1) {
+                                const date = parts[1].trim();
+                                if (date !== '') {
+                                    dateArray.push(date);
+                                    for (let k = 1; k <= 3; k++) {
+                                        json[i][j + k] = date;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                console.log("Extracted Dates:", dateArray);
+                
+                let maxColLength = 0;
+                json.forEach(row => {
+                    if (row.length > maxColLength) maxColLength = row.length;
+                });
+                
+                let thead = '<tr>';
+                for (let i = 0; i < maxColLength; i++) {
+                    thead += `<th>Column ${i + 1}</th>`;
+                }
+                thead += '</tr>';
+                $('#Tbl_StyleColors thead').html(thead);
+                let tbody = '';
+                for (let i = 0; i < json.length; i++) {
+                    const firstCell = json[i][0] ?.toString().trim().toUpperCase();
+                    if (firstCell && firstCell.includes("TOTAL")) {
+                        continue;
+                    }
+
+                    tbody += `<tr id="row-${i}">`;
+                    for (let j = 0; j < maxColLength; j++) {
+                        let cellId = `cell-${i}-${j}`;
+                        tbody += `<td id="${cellId}">${json[i][j] !== undefined ? json[i][j] : ''}</td>`;
+                    }
+                    tbody += '</tr>';
+                }
+                $('#Tbl_StyleColors tbody').html(tbody);
+            };
+
+            reader.readAsArrayBuffer(file);
+            $('#Row_1').hide();
+            $('#Row_2').hide();
+            $('#paste-here-icon').hide();
+            $('#divPasteIconSizeScales').hide();
+        });
+        
+
+    });
+
+    function SetFormatData() {
+        let FinalData = [];
+        let rowCount = $("#Tbl_StyleColors tr").length;
+        for (let row = 15; row < rowCount; row++) {
+
+            let Description = $('#cell-' + row + '-0').text();
+            let Style = $('#cell-' + row + '-1').text();
+            let Color = $('#cell-' + row + '-2').text();
+            let FC = $('#cell-' + row + '-3').text();
+
+            let columnCount = $("#Tbl_StyleColors tr").eq(row).find("td").length;
+            for (let col = 0; col < columnCount; col++) {
+                let cellId = `#cell-${2}-${col}`;
+                let cellText = $(cellId).text().trim();
+
+                if (cellText === "HAF" || cellText === "MDC" || cellText === "MDS") {
+                    let cellNo = `#cell-${row}-${col}`;
+                    let cellDate = `#cell-${1}-${col}`;
+                    let qty = $(cellNo).text().trim();
+                    let Date = $(cellDate).text().trim();
+                    if (Date != "") {
+                        if (qty != "" && qty != "0") {
+                            FinalData.push({
+                                Description: Description,
+                                Style: Style,
+                                Color: Color,
+                                FC: FC,
+                                Store: cellText,
+                                Date: Date,
+                                Qty: qty
+                            })
+                        }
+                    }
+                }
+            }
+        }
+        if (FinalData.length > 0) {
+            const SizeScalesTab = document.querySelector('#nav-profile-tab');
+            SizeScalesTab.setAttribute('data-bs-toggle', 'tab');
+            SizeScalesTab.click();
+            $("#Tbody_Tbl_FinalData").empty();
+            FinalData.forEach((item, index) => {
+                let newRow = `
+                    <tr style="text-align:center;" >
+                            <td>${index + 1}</td>
+                            <td>${item.Description}</td>
+                            <td>${item.Style}</td>
+                            <td>${item.Color}</td>
+                            <td>${item.FC}</td>
+                            <td>${item.Store}</td>
+                            <td>${item.Date}</td>
+                            <td>${item.Qty}</td>
+                        </tr>
+                    `;
+                $("#Tbody_Tbl_FinalData").append(newRow);
+            });
+        }
+        $('#Tbl_FinalData').DataTable({
+            searching: false,
+            scrollY: "550px",
+            scrollCollapse: true,
+            "bPaginate": false,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": false,
+            "bAutoWidth": false
+        });
+    }
+
+    function ManageFinalData() {
+        let submittedData = [];
+
+        $('#Tbody_Tbl_FinalData tr').each(function () {
+            let row = $(this).find("td");
+            let rowData = {
+                Description: $(row[1]).text(),
+                Style: $(row[2]).text(),
+                Color: $(row[3]).text(),
+                FC: $(row[4]).text(),
+                Store: $(row[5]).text(),
+                Date: $(row[6]).text(),
+                Quantity: $(row[7]).text()
+            };
+            submittedData.push(rowData);
+        });
+
+        $.ajax({
+            url: '/BuyerOrder/ManageImportExcelData',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(submittedData),
+            success: function (response) {
+                alert("Data submitted successfully!");
+            },
+            error: function (error) {
+                alert("Error submitting data.");
+                console.error(error);
+            }
+        });
+    }
+</script>

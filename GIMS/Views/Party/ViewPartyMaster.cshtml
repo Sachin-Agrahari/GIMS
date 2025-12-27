@@ -1,0 +1,134 @@
+﻿@model IEnumerable<EntityClass.tblPTY_MT>
+@{
+    ViewBag.Title = "ViewPartyMaster";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+    var currentPage = ViewBag.CurrentPage;
+    var totalPages = ViewBag.TotalPages;
+    var searchQuery = ViewBag.SearchQuery;
+}
+<div class="container mt-4">
+    <form method="get">
+        <div class="row col-sm-12">
+            <div class="col-sm-7">
+                <h4 class="px-5">Party Master</h4>
+            </div>
+            <div class="col-sm-5">
+                <div class="input-group col-sm-12 px-4 ">
+                    <select onchange="GetParty('','ddlType')" class="form-control" id="ddlType">
+                        <option value="">--Please Select--</option>
+                        <option value="15011">15011</option>
+                        <option value="Accessory Supplier">Accessory Supplier</option>
+                        <option value="Bank">Bank</option>
+                        <option value="Buyer">Buyer</option>
+                        <option value="Fabric Supplier">Fabric Supplier</option>
+                        <option value="Freight">Freight</option>
+                        <option value="General Supplier">General Supplier</option>
+                        <option value="Jobber">Jobber</option>
+                        <option value="Loan and Advance">Loan and Advance</option>
+                        <option value="Order Debtor">Order Debtor</option>
+                        <option value="Packer">Packer</option>
+                        <option value="Pkg and Forwarding Supplier">Pkg and Forwarding Supplier</option>
+                        <option value="Store">Store</option>
+                        <option value="Transporter">Transporter</option>
+                        <option value="Vehicle">Vehicle</option>
+                    </select>
+                    <input type="text" name="searchQuery" id="searchQuery" class="form-control" value="" placeholder="Search" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                    <button type="button" class="btn me-2 text-white " onclick="GetParty('')" style="background-color: #12A1D1;"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <a href="#" onclick="AddParty()" class="btn text-white" style="background-color: #12A1D1;">Add Party</a>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="table-responsive mt-3 mx-5" style="max-height: 1000px; overflow-y: auto; margin: 0 auto;">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 100px; text-align: center; font-size:15px;">Sr No</th>
+                    <th style="width: 200px; text-align: center; font-size:15px;">Name</th>
+                    <th style="width: 120px; text-align: center; font-size:15px;">Alias Name</th>
+                    <th style="width: 120px; text-align: center; font-size:15px;">Type</th>
+                    <th style="width: 120px; text-align: center; font-size:15px;">Gst No</th>
+                    <th style="width: 200px; text-align: center; font-size:15px;">Action</th>
+                </tr>
+            </thead>
+            <tbody class="tbody" id="tableBody"></tbody>
+        </table>
+    </div>
+    <div class="col-sm-12 row">
+        <div class="col-sm-6 mt-0 px-5 ">
+            <b><label class="px-3">Showing 1 to <span id="lblnoofRows"></span> Of <span id="lblNoOfpages"></span> Pages</label></b>
+        </div>
+        <div class="col-sm-6 text-right">
+            <nav aria-label="Page navigation example">
+                <ul class="pagination justify-content-end mt-0 px-3" id="pagination"></ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<script>
+    var currentPageJS =@currentPage;
+    var totalPages =@totalPages;
+
+    $(document).ready(function () {
+        GetParty('1');
+    })
+
+    function GetParty(page, Type) {
+        if (Type != null) {
+            $('#searchQuery').val('');
+        }
+        else {
+            $('#ddlType').val('');
+        }
+        var searchquery;
+        var url = '/Party/ViewPartyMaster?page=' + page;
+        history.pushState({}, '', url);
+        searchquery = $('#searchQuery').val() != "" ? $('#searchQuery').val() : $('#ddlType option:selected').val()
+        $.ajax({
+            url: '/Party/ViewPartyMaster',
+            data: { page: page, searchquery: searchquery },
+            datatype: 'JSON',
+            success: function (res) {
+                $('.tbody').empty();
+                $.each(res, function (i, v) {
+                    if (page != "") {
+                        var SrNo = (page - 1) * 10 + i + 1;
+                    }
+                    else {
+                        var SrNo = $('.tbody tr').length + 1;
+                    }
+                    var row = '<tr>' +
+                        '<td style="text-align: right; font-size:14px;">' + SrNo + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + v.Name + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + v.Alias + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + v.Type + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + v.GSTNo + '</td>' +
+                        '<td style="text-align: center;">' +
+                        '<a href="/Party/PartyMaster?ID=' + v.PartyID + '&&PartyType=' + v.Type +'"  class="text-white btn px-1 py-1 " style="background-color:#12A1D1">' +
+                        '<i class="fa-regular fa-pen-to-square"></i>' +
+                        '</a>' +
+                        '</td>' +
+                        '</tr>';
+                    $('.tbody').append(row);
+                    if (page < 10) {
+                        var totalPages = Math.ceil(v.TotalCount / 10);
+                        $('#lblNoOfpages').text(totalPages);
+                    }
+                    else {
+                        $('#lblNoOfpages').text(v.TotalCount);
+                    }
+                });
+                $('#lblNoOfpages').text(Math.ceil(totalPages));
+                $('#lblnoofRows').text($('.tbody tr').length);
+                SetPageing(page, 'GetParty', totalPages, '', 'pagination');
+            }
+
+        });
+    }
+
+    function AddParty() {
+        var PartyType = $('#ddlType option:selected').val();
+        window.location.href = '/Party/PartyMaster?PartyType=' + PartyType;
+    }
+</script>

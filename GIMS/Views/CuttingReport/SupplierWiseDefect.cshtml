@@ -1,0 +1,400 @@
+﻿
+@{
+    ViewBag.Title = "SupplierWiseDefect";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+
+<style>
+    .spPrintViewRemark {
+        display: none;
+    }
+
+    .select2-container .select2-selection--single {
+        width: 190px !important;
+    }
+
+    .loader {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .loader-spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+    }
+
+    .fixed-header-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+        .fixed-header-table thead th {
+            position: sticky;
+            top: 0;
+            /*background: #f2f2f2;*/
+            z-index: 2;
+        }
+
+    .fixed-header-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+        .fixed-header-table thead th {
+            position: sticky;
+            /*background: #f2f2f2;*/
+            z-index: 10;
+        }
+    #ui-datepicker-div {
+        z-index: 20 !important;
+    }
+
+
+  
+
+    #reportContainer {
+        max-height: 480px;
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+
+    .fixed-header-table thead tr:first-child th {
+        top: 0;
+    }
+
+    .fixed-header-table thead tr:nth-child(2) th {
+        top: 35px;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
+<div class="container-lg mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <div class="row align-items-center">
+                <div class="col-md-6 col-sm-12">
+                    <h4 class="m-0">Supplier Wise Defect</h4>
+                </div>
+                <div class="col-md-6 col-sm-12 text-md-end text-sm-start mt-2 mt-md-0" style="font-size:15px;">
+                    <a href="#" class="btn btn-sm btn-danger me-2" onclick="BindReportData()"> <i class="fa-solid fa-street-view me-2"></i> Show</a>
+                    <a href="#" class="btn btn-sm btn-success" id="btnPrint" onclick="PrintReport()"> <i class="fa-solid fa-print me-2"></i> Print</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row mb-3">
+
+                <!-- Updated Date inputs with font-size 14px -->
+                <div class="col-md-2 col-sm-6 mb-2">
+                    <label class="form-label" style="font-size: 15px;">From Date</label>
+                    <input onchange="BindVendorData()" type="text" id="txtFromDate" class="form-control date-format" style="height: 30px; font-size: 14px;" />
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2">
+                    <label class="form-label" style="font-size: 15px;">To Date</label>
+                    <input onchange="BindVendorData()" type="text" id="txtToDate" class="form-control date-format" style="height: 30px; font-size: 14px;" />
+                </div>
+
+                <div class="col-md-2 col-sm-6 mb-2" id="">
+                    <label class="form-label" style="font-size: 15px;">Vendor</label>
+                    <select class="form-control" id="ddlVendor">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 col-sm-6 mb-2" id="DvSize" style="display:none;">
+                    <label class="form-label" style="font-size: 15px;">Size</label>
+                    <select class="form-control" id="ddlSize">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+
+
+            </div>
+            <hr />
+
+            <div class="row mb-3">
+                <div id="col-md-2 col-sm-12 divreport">
+                    <div id="reportContainer" class="table-responsive" style="height:480px">
+                        <table id="Tbl_SupplierDefect" class="fixed-header-table" style="width:100%; border-collapse: collapse; border:2px solid black; text-align:center;">
+                            <thead class="">
+                                <tr>
+                                    <th style="border:1px solid black;height:35px; background-color:lightgrey; width:60px">Fabric</th>
+                                    <th style="border:1px solid black;height:35px; background-color:lightgrey; width:60px">Quality</th>
+                                    <th style="border:1px solid black;height:35px; background-color:lightgrey; width:60px">Colour</th>
+                                    <th style="border:1px solid black;height:35px; background-color:lightgrey; width:60px">Print</th>
+                                    <th style="border:1px solid black;height:35px; background-color:lightgrey; width:60px">Total Qty</th>
+                                    <th style="border:1px solid black;height:35px; background-color:lightgrey; width:60px">Pass</th>
+                                    <th style="border:1px solid black;height:35px; background-color:lightgrey; width:60px">Fail</th>
+                                    <th style="border:1px solid black;height:35px; background-color:lightgrey; width:60px">Reject</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tblBody"></tbody>
+                            <tfoot id="Tfoot_Tbl_SupplierDefect">
+                                <tr>
+                                    <td colspan="4"
+                                        style=" position: sticky; bottom: 0; z-index: 10; border:1px solid black; height:35px; background-color:lightgrey; font-weight:bold; text-align:right;padding-right:10px; padding-right:5px; ">
+                                        Total :-
+                                    </td>
+
+                                    <td style="position: sticky; bottom: 0; z-index: 10; border:1px solid black; background:lightgrey; font-weight:bold; text-align:right;padding-right:10px;">
+                                        <label id="txtTotalQty">0</label>
+                                    </td>
+
+                                    <td style="position: sticky; bottom: 0; z-index: 10; border:1px solid black; background:lightgrey; font-weight:bold; text-align:right;padding-right:10px;">
+                                        <label id="txtTotalPass">0</label>
+                                    </td>
+
+                                    <td style="position: sticky; bottom: 0; z-index: 10; border:1px solid black; background:lightgrey; font-weight:bold; text-align:right;padding-right:10px;">
+                                        <label id="txtTotalFail">0</label>
+                                    </td>
+
+                                    <td style="position: sticky; bottom: 0; z-index: 10; border:1px solid black; background:lightgrey; font-weight:bold; text-align:right;padding-right:10px;">
+                                        <label id="txtTotalReject">0</label>
+                                    </td>
+                                </tr>
+                            </tfoot>
+
+                        </table>
+                    </div>
+                    <div id="footerid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var CmpCode = '@Session["CookieConnection"]';
+    var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+        //BindVendorData();
+        $('#reportContainer').hide();
+        $('#btnPrint').hide();
+        $('#ddlVendor').select2();
+        $('#dvPrintCutNumbringRpt').show();
+        $('#report').hide();
+
+        $('.date-format').datepicker({
+            dateFormat: 'dd/M/yy'
+        }).datepicker("setDate", new Date());
+
+
+    })
+
+
+
+
+
+
+    function BindVendorData() {
+        var FromDate = $('#txtFromDate').val();
+        var ToDate = $('#txtToDate').val();
+
+        if (!FromDate || !ToDate) {
+            return;
+            alert("Please Select Date!!")
+        }
+
+        $.ajax({
+            url: "/CuttingReport/BindSupplierMillWiseVendor",
+            dataType: "json",
+            data: { FromDate: FromDate, ToDate: ToDate},
+            type: "GET",
+            success: function (res) {
+                $('#ddlVendor').empty();
+                var Data = JSON.parse(res);
+                var Options = '<option value="0">--Select Vendor--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value="' + v.VendorID + '">' + v.VendoName + '</option>';
+                })
+                $('#ddlVendor').append(Options);
+                $('#ddlVendor').val(res[0].DataValue).trigger('change');
+
+            }
+        })
+    }
+
+    function BindReportData() {
+
+        var Vendor = $('#ddlVendor option:selected').val() || '';
+
+        var FromDate = $('#txtFromDate').val() || '';
+        var ToDate = $('#txtToDate').val() || '';
+
+
+
+        if (!FromDate) {
+            Swal.fire({ text: "Please select to date", icon: "error" });
+            return;
+        }
+        if (!ToDate) {
+            Swal.fire({ text: "Please select from date date", icon: "error" });
+            return;
+        }
+
+
+        $('#tblBody').empty();
+        $('#reportContainer').show();
+
+        $.ajax({
+            url: '/CuttingReport/BinDSuppliterMillWiseReport',
+            dataType: "json",
+            type: "GET",
+            data: {
+                Vendor: Vendor,
+                ToDate: ToDate,
+                FromDate: FromDate
+            },
+            beforeSend: function () {
+                $("#tblBody").html(`
+              <tr>
+                <td colspan="8" class="text-center py-5">
+                  <div class="d-flex justify-content-center align-items-center">
+                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                      <span class="sr-only">Loading...</span>
+                    </div>
+                    <div class="ms-3 fs-5 text-muted">Please wait, loading data...</div>
+                  </div>
+                </td>
+              </tr>
+            `);
+            },
+            success: function (response) {
+                $('#tblBody').empty();
+
+                let TotalQty = 0;
+                let TotalPass = 0;
+                let TotalFail = 0;
+                let TotalReject = 0;
+
+                if (response.success && response.data.length > 0) {
+                    var rows = `<tr>
+                               <td style="height: 35px;font-size:17px;font-weight: bold; text-align: left; border:1px solid black; padding-left:10px" colspan='8'>${response.data[0].VendorName}</td>
+                            </tr>`;
+                    $.each(response.data, function (i, item) {
+                        rows += `<tr>
+                            <td style="border:1px solid black;text-align:left;padding-left:10px; height: 35px;">${item.Fabric || ''}</td>
+                            <td style="border:1px solid black;text-align:left;padding-left:10px; height: 35px;">${item.Quality || ''}</td>
+                            <td style="border:1px solid black;text-align:left;padding-left:10px; height: 35px;">${item.Colour || ''}</td>
+                            <td style="border:1px solid black;text-align:left;padding-left:10px; height: 35px;">${item.Print || ''}</td>
+                            <td style="border:1px solid black; height: 35px; text-align:right; padding-right:10px">${item.TotalQty > 0 ? item.TotalQty.toFixed(0) : ''}</td>
+                            <td style="border:1px solid black; height: 35px; text-align:right; padding-right:10px">${item.PassQty > 0 ? item.PassQty.toFixed(0) : ''}</td>
+                            <td style="border:1px solid black; height: 35px; text-align:right; padding-right:10px">${item.FailQty > 0 ? item.FailQty.toFixed(0) : ''}</td>
+                            <td style="border:1px solid black; height: 35px; text-align:right; padding-right:10px">${ (item.RejectQty > 0 ? item.RejectQty.toFixed(0) : '')}</td>
+                        </tr>`;
+
+                        TotalQty += item.TotalQty || 0;
+                        TotalPass += item.PassQty || 0;
+                        TotalFail += item.FailQty || 0;
+                        TotalReject += item.RejectQty || 0;
+
+                    });
+                    $('#txtTotalQty').text(TotalQty.toFixed(0) || "");
+                    $('#txtTotalPass').text(TotalPass.toFixed(0) || "");
+                    $('#txtTotalFail').text(TotalFail.toFixed(0) || "");
+                    $('#txtTotalReject').text(TotalReject.toFixed(0) || "");
+                    $('#tblBody').html(rows);
+
+                    $('#btnPrint').show();
+                } else {
+                    $('#tblBody').html(`
+                    <tr>
+                        <td colspan="8" class="text-center text-danger" style="border:1px solid black; padding: 20px;">
+                            ${response.message || 'No data available'}
+                        </td>
+                    </tr>
+                `);
+                    $('#btnPrint').hide();
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error(`There is an error in report binding: ${error}, ${xhr}, ${status}`);
+                $('#tblBody').html(`
+                <tr>
+                    <td colspan="8" class="text-center text-danger" style="border:1px solid black; padding: 20px;">
+                        Error loading data. Please try again.
+                    </td>
+                </tr>
+            `);
+                $('#btnPrint').hide();
+            }
+        });
+    }
+
+    function PrintReport() {
+        if ($('#reportContainer').html().trim() === '' || $('#reportContainer').html().indexOf('Report will show here') > -1) {
+            alert('Please generate the report first by clicking the "View" button.');
+            return;
+        }
+
+        var printContents = document.getElementById('reportContainer').innerHTML;
+        var printWindow = window.open('', '_blank', 'width=1500,height=1000');
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Supplier Wise Defect</title>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 20px;
+                    }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        border: 2px solid black;
+                        text-align: center;
+                    }
+                    th, td {
+                        border: 1px solid black !important;
+                        padding: 5px;
+                        print-color-adjust: exact;
+                    }
+
+                    @@media print {
+                        body { margin: 0; }
+                        table, th, td {
+                            border: 1px solid black !important;
+                            print-color-adjust: exact;
+                        }
+                    }
+                </style>
+            </head>
+            <body>
+                <h2 style="text-align: center; margin-bottom: 20px;">Supplier Wise Defect</h2>
+                ${printContents}
+            </body>
+            </html>
+        `);
+
+        printWindow.document.close();
+        printWindow.onload = function () {
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        };
+    }
+
+</script>

@@ -1,0 +1,410 @@
+﻿@{
+    ViewBag.Title = "EmployeeBarCode";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+
+    .inputtext {
+        height: 30px !important;
+    }
+
+    .card-container {
+        width: 50%;
+        float: left;
+        box-sizing: border-box;
+        padding: 5mm;
+    }
+    .id-card {
+        border: 2px solid #000;
+        border-radius: 8px;
+        padding: 10px;
+        height: 206px !important;
+        width: 420px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+    }
+    .id-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+    }
+    .id-details {
+        border-right: 1px solid #000;
+        height: 206px;
+        width: 190px;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+    .id-qr {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 15px;
+    }
+    .id-qr img {
+        width: 150px;
+        height: 150px;
+        padding: 4px;
+        margin-right: 10px;
+    }
+    .id-details p {
+        margin: 2px 0;
+    }
+    .id-details p > span {
+        margin-right: 15px;
+    }
+</style>
+
+<div class="container" style="max-height:20%;">
+    <div class="card mt-2">
+        <div class="card-header d-flex">
+            <div class="row col-sm-12 align-items-center">
+                <div class="col-md-5 col-12 mb-2 mb-md-0">
+                    <h4 class="m-0">Employee BarCode</h4>
+                </div>
+                <div class="col-md-7 col-12 d-flex justify-content-end align-items-center">
+                    @*<button type="button" id="printQrBtn" class="btn text-light fw-bold text-right" style="background:#12A1D1">Print QR Codes</button>*@
+                </div>
+            </div>
+        </div>
+        <div class="card-body"  >
+
+            <div class="col-sm-12 row ">
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Location</b></label>
+                    <select class="form-control" onchange="SetDepartment()" id="ddlLocation">
+                        <option value="0" data-value="0">--Select Location--</option>
+                        @*<option value="123" data-value="ExtraData1">Buyer 1</option>
+                        <option value="456" data-value="ExtraData2">Buyer 2</option>*@
+                    </select>
+
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Department</b></label>
+                    <select onchange="SetDesignation()" class="form-control" id="ddlDepartment">
+                        <option value="0">--Select Department--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>Designation</b></label>
+                    <select class="form-control" id="ddlDesignation">
+                        <option value="0">--Select Designation--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>From Code</b></label>
+                    <input type="text" id="txtFromCode" style="text-transform:uppercase" class="form-control inputtext" placeholder="Enter From Code" />
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;"><b>To Code</b></label>
+                    <input type="text" id="txtToCode" style="text-transform:uppercase" class="form-control inputtext" placeholder="Enter To Code" />
+                </div>
+                <div class="col-sm-2" style="margin-top:22px;">
+                    <input type="button" id="viewQrBtn" class="btn text-light fw-bold text-right"  onclick="BindQrcodes()" value="View" style="background:red; float:left" />
+                    <button type="button" id="printQrBtn" class="btn text-light fw-bold text-right" style="background:#12A1D1;margin-left: 9px;">Print QR</button>
+                </div>
+
+            </div>
+            <hr />
+            <div id="qrContainer" style="display:none" class="mt-2">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        $('#ddlLocation').select2();
+        $('#ddlDepartment').select2();
+        $('#ddlDesignation').select2();
+        SetLocation();
+    });
+
+
+    function SetLocation() {
+        $.ajax({
+            url: '/Line/GetLocation',
+            type:"GET",
+            datatype: 'JSON',
+            contentType: 'application/json',
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlLocation').empty();
+                var Options = "<option value='0' data-value='0'>--Select Location--</option>";
+                $.each(Data, function (i, v) {
+                    Options += `<option value="${v.ID}" data-value="${v.CompanyName}">${v.LOCATION_NAME}</option>`;
+                })
+                $('#ddlLocation').append(Options);
+            }
+        })
+    }
+
+
+    function SetDepartment() {
+        var locationValue = $('#ddlLocation option:selected').data('value');
+        $.ajax({
+            url: '/Line/GetDepartment',
+            data: { CompanyName: locationValue },
+            type: "GET",
+            datatype: 'JSON',
+            contentType: 'application/json',
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlDepartment').empty();
+                var Options = "<option value='0' data-value='0'>--Select Department--</option>";
+                $.each(Data, function (i, v) {
+                    Options += `<option value="${v.ID}" data-value="${v.CompanyName}">${v.DEPARTMENT_NAME}</option>`;
+                })
+                $('#ddlDepartment').append(Options);
+            }
+        })
+    }
+
+
+    function SetDesignation() {
+        var departmentValue = $('#ddlDepartment option:selected').data('value');
+        $.ajax({
+            url: '/Line/GetDesignation',
+            data: { CompanyName: departmentValue },
+            type: "GET",
+            datatype: 'JSON',
+            contentType: 'application/json',
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlDesignation').empty();
+                var Options = "<option value='0' data-value='0'>--Select Department--</option>";
+                $.each(Data, function (i, v) {
+                    Options += `<option value="${v.ID}" data-value="${v.CompanyName}">${v.DESIGNATION_NAME}</option>`;
+                })
+                $('#ddlDesignation').append(Options);
+            }
+        })
+    }
+    
+
+    function BindQrcodes() {
+        $('#qrContainer').show();
+        var Location = $('#ddlLocation').val();
+        var CompanyName = $('#ddlLocation option:selected').data('value');
+        var FromCode = $('#txtFromCode').val();
+        var ToCode = $('#txtToCode').val();
+        if (Location != "0") {
+            $.ajax({
+                url: '/Line/GetEmployeeBarcode',
+                data: { Location: Location, CompanyName: CompanyName, FromCode: FromCode, ToCode: ToCode },
+                method: 'GET',
+                contentType: 'application/json',
+                beforeSend: function () {
+                    $("#qrContainer").append(`
+                        <tr>
+                            <td colspan="100%" class="text-center py-5">
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                    <div class="ms-3 fs-5 text-muted">Please wait, loading data...</div>
+                                </div>
+                            </td>
+                        </tr>
+                             `);
+                },
+                success: function (data) {
+                    if (data.length > 0) {
+                        var Data = JSON.parse(data);
+                        $('#qrContainer').empty();
+                        let html = "";
+                        $.each(Data, function (i, v) {
+                            html += `
+                                    <div class="card-container">
+                                        <div class="id-card">
+                                            <div class="id-row">
+                                                <div class="id-details" style="padding-top: 20px;">
+                                                    <p><span style="font-size:14px"><strong>${v.Code}</strong> </span>  </p>
+                                                    <p><span style="font-size:14px"><span style="font-size:12px;padding-left:10px">${v.EMPL_NAME}</span></p>
+                                                    <p><span style="font-size:12px"><strong>Department:</strong> </span> </br><span style="font-size:12px;padding-left:10px">${v.Department}</span> </p>
+                                                    <p><span style="font-size:12px"><strong>Designation:</strong> </span> </br> <span style="font-size:12px;padding-left:10px">${v.Designation}</span></p>
+                                                </div>
+                                                <div class="id-qr d-flex" style="flex-direction:column; margin-bottom: 7px;">
+                                                      <label class="text-center;font-size:14px;"><strong>${v.Code}</strong></label>
+                                                    <img src="${v.QRCodeImage}" alt="QR Code" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                        })
+                            $("#qrContainer").append(html);
+                    }
+                    else{
+                        $('#qrContainer').empty();
+                        $("#qrContainer").append(`
+                                <tr>
+                                    <td colspan="100%" class="text-center py-5">
+                                       <h4>No Data Available !!</h4>
+                                    </td>
+                                </tr>
+                             `);
+                    }
+                    //for (let i = 1; i <= 10; i++) {
+                    //    let html = `
+                    //    <div class="card-container">
+                    //        <div class="id-card">
+                    //            <div class="id-row">
+                    //                <div class="id-details">
+                    //                    <p><span style="font-size:15px"><strong>Employee Code:</strong> </span> </br> <span style="font-size:15px">RA001044</span></p>
+                    //                    <p><span style="font-size:15px"><strong>Employee Name:</strong></span> </br> <span style="font-size:15px">AKASH</span></p>
+                    //                    <p><span style="font-size:15px"><strong>Department:</strong> </span> </br><span style="font-size:15px">ERP Support</span> </p>
+                    //                    <p><span style="font-size:15px"><strong>Designation:</strong> </span> </br> <span style="font-size:15px">Software Engineer</span></p>
+                    //                </div>
+                    //                <div class="id-qr d-flex" style="flex-direction:column; margin-bottom: 7px;">
+                    //                      <label class="text-center">RA001044</label>
+                    //                    <img src="${Data.imageUrl}" alt="QR Code" />
+                    //                </div>
+                    //            </div>
+                    //        </div>
+                    //    </div>
+                    //`;
+                    //    $("#qrContainer").append(html);
+                    //}
+
+                },
+                error: function (xhr, status, error) {
+                    $('#qrContainer').empty();
+                    console.error('AJAX error:', error);
+                }
+            });
+        }
+        else {
+            alert("First Of All Check Location !!")
+        }
+    }
+
+    $('#printQrBtn').on('click', function () {
+        let qrItems = $('#qrContainer .card-container');
+        if (qrItems.length === 0) {
+            alert("No QR codes available to print.");
+            return;
+        }
+        let printFrame = document.createElement('iframe');
+        printFrame.style.position = 'absolute';
+        printFrame.style.width = '0px';
+        printFrame.style.height = '0px';
+        printFrame.style.border = 'none';
+        document.body.appendChild(printFrame);
+        let doc = printFrame.contentWindow.document;
+        doc.open();
+        doc.write(`
+        <html>
+        <head>
+            <title>Print QR Codes</title>
+            <style>
+                @@page {
+                    size: A4 portrait;
+                    margin: 10mm;
+                }
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 0;
+                    padding: 0;
+                }
+                .page {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    grid-template-rows: repeat(5, 250px);
+                    gap: 3mm;
+                    width: 100%;
+                    box-sizing: border-box;
+                    page-break-after: always;
+                    padding: 2mm;
+                    align-content: start;
+                }
+                .page:last-child {
+                    page-break-after: avoid;
+                }
+                .id-card {
+                        border: 2px solid #000;
+                        border-radius: 8px;
+                        padding: 10px;
+                        height: 210px !important;
+                        width: 420px !important;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 10px;
+                        padding-top: 0px;
+                        padding-bottom: 0px;
+                    }
+               .id-row {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        width: 100%;
+                        height: 100%;
+                    }
+               .id-details {
+                        border-right: 1px solid #000;
+                        height: 206px;
+                        width: 215px;
+                        flex-direction: column;
+                        justify-content: flex-start;
+                    }
+                .id-qr {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding-left: 15px;
+                }
+                .id-qr img {
+                    width: 150px;
+                    height: 150px;
+                    padding: 4px;
+                    margin-right: 10px;
+                }
+                .id-details p {
+                    margin: 5px 0;
+                }
+                .id-details p > span {
+                    margin-right: 15px;
+                }
+            </style>
+        </head>
+        <body>
+    `);
+
+        let totalQRs = qrItems.length;
+        let cardsPerPage = 10;
+        for (let i = 0; i < totalQRs; i += cardsPerPage) {
+            doc.write(`<div class="page">`);
+            for (let j = i; j < i + cardsPerPage && j < totalQRs; j++) {
+                let cardHtml = qrItems.eq(j).find('.id-card').prop('outerHTML');
+                doc.write(cardHtml);
+            }
+            doc.write(`</div>`);
+        }
+        doc.write(`
+            <script>
+                window.onload = function() {
+                    window.print();
+                    window.onafterprint = function() {
+                        window.parent.document.body.removeChild(window.frameElement);
+                    }
+                };
+            <\/script>
+            </body>
+            </html>
+    `);
+        doc.close();
+    });
+
+</script>
+
+
+

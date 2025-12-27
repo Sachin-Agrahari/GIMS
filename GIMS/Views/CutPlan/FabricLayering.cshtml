@@ -1,0 +1,245 @@
+﻿
+@{
+    ViewBag.Title = "FabricLayering";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    .modal-xl-custom {
+        max-width: 65% !important;
+       
+    }
+
+    .container {
+        max-width: 1477px !important;
+    }
+
+  
+    .date-format {
+        width: 180px !important;
+    }
+</style>
+
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <div class="row align-items-center">
+                <div class="col-md-5 col-12 mb-2 mb-md-0">
+                    <h4 class="m-0">Fabric Layering</h4>
+                </div>
+                <div class="col-md-4 col-12 mb-2 mb-md-0">
+                    <h4 class="m-0"><span id="spMode"></span></h4>
+                </div>
+                <div class="col-md-3 col-12 d-flex align-items-center">
+                    <label class="me-2 fw-bold" style="font-size: 17px;">Unit:-</label>
+                    <label id="lblUnit" style="font-size: 17px;font-weight:bold" ></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive mt-2">
+                <div class="row col-sm-12 align-items-end">
+
+                    <div class="col-sm-3">
+                        <label for="txtdate"  style="font-size:14px; font-weight:bold">Plan Date</label>
+                        <input type="text" style="font-size: 12px;"
+                               onchange="GetMapTabledata()"
+                               class="form-control date-format"
+                               id="txtdate" />
+                    </div>
+
+                    <div class="col-sm-9 d-flex justify-content-end">
+                        <div class="col-sm-3" style=" width: 180px !important;">
+                            <label for="ddlStatus" style="font-size:14px; font-weight:bold">Status</label>
+                            <select onchange="GetMapTabledata()" id="ddlStatus" class="form-control" style="font-size: 12px;">
+                                <option value="1">Completed</option>
+                                <option selected value="0">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+                <hr />
+                <div style="max-height: 500px; overflow-y: auto;">
+                    <table id="Tbl_Maptable" class="table table-bordered table-striped table-hover mt-2" style="border-collapse: collapse; table-layout: auto; ">
+                        <thead style="position: sticky; top: 0; background: white; z-index: 1; vertical-align:top;">
+                            <tr>
+                                <th>Table No</th>
+                                <th>Buyer Name</th>
+                                <th>Style No</th>
+                                <th>FABRIC</th>
+                                <th>FABRIC TYPE</th>
+                                <th>PRINT / COLOUR</th>
+                                <th>MARKER RATIO</th>
+                                <th>Docket No</th>
+                                <th>Plan No</th>
+                                <th>Marker No</th>
+                                <th>Layer No</th>
+                                <th>No Of Plies</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Tbody_Tbl_Maptable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    var ApiURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+    var Profile = "@HttpContext.Current.Session["UserProfile"]"
+    var compCode = "@ViewBag.CompCode"
+
+    if (Profile == "ADMIN") {
+        $('#ddlpremises').prop("disabled", false);
+    }
+
+    $(document).ready(function () {
+        $('.loader').hide();
+        
+        $('.date-format').datepicker({
+            dateFormat: 'dd/M/yy'
+        }).datepicker("setDate", new Date());
+
+        $('#lblUnit').text($('#MasterDDL_Premisis option:selected').text())
+
+        $('#searchInput').on('keyup', function () {
+            var value = $(this).val().toLowerCase();
+            $("#Tbody_Tbl_MapPendingtable tr").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
+        GetMapTabledata();
+    })
+    
+    function GetMapTabledata(PlanDates) {
+        $('#Tbody_Tbl_Maptable').empty();
+        var PlanDate = "";
+       
+        var Status = $('#ddlStatus option:selected').val();
+        if (PlanDates == undefined) {
+            PlanDate = $('#txtdate').val();
+        }
+        else {
+            PlanDate = PlanDates;
+        }
+        $.ajax({
+            url: "/CutPlan/GetMapTableAllocationData",
+            type: "JSON",
+            beforeSend: function () {
+                $("#Tbody_Tbl_Maptable").append(`
+                  <tr>
+                    <td colspan="100%" class="text-center py-5">
+                      <div class="d-flex justify-content-center align-items-center">
+                        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                          <span class="sr-only">Loading...</span>
+                        </div>
+                        <div class="ms-3 fs-5 text-muted">Please wait, loading data...</div>
+                      </div>
+                    </td>
+                  </tr>
+                `);
+            },
+            data: { PlanDate: PlanDate, compCode: '@ViewBag.CompCode', Status: Status},
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#Tbody_Tbl_Maptable').empty();
+                var tbodyrows = "";
+
+                var lastLineNo = "";
+                var tbodyrows = "";
+
+                $.each(Data, function (i, v) {
+                   
+                    if (Data.length <= 0) {
+                        tbodyrows = "<tr><td colspan='10' >No Data Available</td></tr>";
+                    }
+                   else if (i == "Table1") {
+                        $.each(v, function (index, value) {
+
+                            var currentLineNo = value.lineNo || "";
+                            if (currentLineNo !== lastLineNo) {
+                                tbodyrows += '<tr class="table-group-header">' +
+                                                    '<td colspan="13" style="font-weight:bold; background:#f0f0f0;">' + currentLineNo + '</td>' +
+                                            '</tr>';
+                                lastLineNo = currentLineNo;
+                            }
+                            tbodyrows += `
+                                    <tr id="tr_Row_${index}">
+                                        <td><label id="lbl_lineNo_${index}">${currentLineNo}</label> </td>
+                                        <td><label id="lbl_BuyerName_${index}">${value.BuyerName || ""}</label></td>
+                                        <td><label id="lbl_STYLENO_${index}">${value.STYLENO || ""}</label></td>
+                                        <td><label id="lbl_FABRIC_${index}">${value.FABRIC || ""}</label></td>
+                                        <td><label id="lbl_FType_${index}">${value.FType || ""}</label></td>
+                                        <td><label id="lbl_ColorPrint_${index}">${value.ColorPrint || ""}</label></td>
+                                        <td><label id="lbl_Size_${index}">${value.Size || ""}</label></td>
+                                        <td><label id="lbl_DocketNo_${index}">${value.DocketNo || ""}</label></td>
+                                        <td><label id="lbl_PlanNo_${index}">${value.PlanNo || ""}</label></td>
+                                        <td style="text-align:right;">
+                                            <label id="lbl_MarkerNo_${index}">${value.MarkerNo || ""}</label>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <label id="lbl_LayerNo_${index}">${value.LayerNo || ""}</label>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <label id="lbl_NoOfPlies_${index}">${value.NoOfPlies || ""}</label>
+                                        </td>
+                                        <td class="text-center">
+                                            <a style="background-color:#FF0000;" 
+                                               class="btn text-white p-1"
+                                               onclick="MapFabricLayeringDetails(${index})">
+                                                <i class="fa-solid fa-arrow-right"></i>
+                                            </a>
+                                        </td>
+                                            <input type="hidden" id="hdnFabricID_${index}" value="${value.FabricID || ""}">
+                                            <input type="hidden" id="hdnStyleID_${index}"  value="${value.StyleID || ""}">
+                                            <input type="hidden" id="hdnBuyerID_${index}"  value="${value.BuyerID || ""}">
+                                            <input type="hidden" id="hdnColourID_${index}" value="${value.ColourID || ""}">
+                                            <input type="hidden" id="hdnPrintID_${index}"  value="${value.PrintID || ""}">
+                                            <input type="hidden" id="hdnLineID_${index}"  value="${value.LineID || ""}">
+                                            <input type="hidden" id="hdnKeyNumber_${index}" value="${value.KeyNumber || ""}">
+                                    </tr>`;
+
+                        });
+                        $('#Tbody_Tbl_Maptable').append(tbodyrows);
+                   }
+                });
+            }
+        })
+    }
+
+   
+    
+
+
+    function MapFabricLayeringDetails(i) {
+        var LineID = $('#hdnLineID_' + i).val();
+        var PlanNo = $('#lbl_PlanNo_' + i).text();
+        var LayerNo = $('#lbl_LayerNo_' + i).text();
+        var MarkerNo = $('#lbl_MarkerNo_' + i).text();
+        var KeyNumber = $('#hdnKeyNumber_' + i).val();
+        var Date = $('#txtdate').val();
+
+        var url = '/CutPlan/FabricLayeringDetails?' +
+            '&LineID=' + LineID +
+            '&LayerNo=' + LayerNo +
+            '&MarkerNo=' + MarkerNo +
+            '&PlanNo=' + PlanNo +
+            '&KeyNumber=' + KeyNumber +
+            '&compCode=' + compCode +
+            '&Date=' + Date;
+
+        window.location.href = url;
+    }
+
+
+    
+</script>

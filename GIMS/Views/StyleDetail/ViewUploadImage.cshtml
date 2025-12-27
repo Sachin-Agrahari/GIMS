@@ -1,0 +1,144 @@
+﻿@{
+    ViewBag.Title = "ViewUploadImage";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+
+<style>
+    .image-preview, .setImage {
+        min-width: 100% !important;
+        min-height: 500px !important;
+        border: 2px dashed #ccc;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        border-radius: 10px;
+        background-color: #fafafa;
+    }
+
+        .image-preview img, .setImage img {
+            max-width: 100% !important;
+            max-height: 500px !important;
+            display: block;
+            padding: 10px;
+        }
+
+    input[type="file"] {
+        padding: 10px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+
+        <div class="card-body col-sm-12 row">
+            <div class="col-sm-12 row">
+                <div class="col-sm-6">
+                    <label>Style Image</label>
+                    <div class="setImage" id="setImage">
+                        <input type="hidden" value="@ViewBag.StyleID" id="hdnStyle" />
+                        <input type="hidden" value="@ViewBag.KeyNumber" id="hdnKeyNumber" />
+                        <input type="hidden" value="@ViewBag.ID" id="hdnID" />
+                        <img src="@ViewBag.imgUrl" alt="Set Image" style="max-width:100%; height:auto;" />
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <label>Buyer Style Image</label>
+                    <div class="image-preview" id="imagePreview">
+                        @if (ViewBag.DocPath != "")
+                        {
+                            <img src="@ViewBag.DocPath" alt="Set Image" style="max-width:100%; height:auto;" />
+                        }
+                        else
+                        {
+                            <span>No Image Selected</span>
+                        }
+                    </div>
+
+                    <div class="row col-sm-12">
+                        <div class="col-sm-6 text-end ">
+                            <h5 class="m-0">Upload Image :-</h5>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="file" id="imageUpload" accept="image/*" onchange="previewImage()" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-sm-12 card-footer bg-light text-black">
+                <div class="d-flex justify-content-start">
+                    <b>URL :-</b><label id="lblUrl" style="font-weight:bold;"></label>
+                </div>
+                <div class="d-flex justify-content-end" style="margin-top:-30px;" >
+                    <input type="button" value="Upload" class="btn btn-mini btn-danger" onclick="UploadImage()" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+
+        function previewImage() {
+            const file = document.getElementById('imageUpload').files[0];
+            const imagePreview = document.getElementById('imagePreview');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    imagePreview.innerHTML = `<img src="${e.target.result}" alt="Preview Image" />`;
+                }
+                reader.readAsDataURL(file);
+            } else {
+                imagePreview.innerHTML = "<span>No Image Selected</span>";
+            }
+        }
+
+        function UploadImage() {
+            debugger
+            var fileInput = $('#imageUpload')[0].files[0];
+            var styleID = $('#hdnStyle').val();
+            var KeyNumber = $('#hdnKeyNumber').val();
+            var ID = $('#hdnID').val();
+            var URL = $('#lblUrl').text();
+            var DocumentTypeID = "14";
+
+            if (!fileInput) {
+                alert('Please select an image first.');
+                return;
+            }
+
+            var formData = new FormData();
+            formData.append("file", fileInput);
+            formData.append("StyleID", styleID);
+            formData.append("KeyNumber", KeyNumber);
+            formData.append("ID", ID);
+            formData.append("DocumentTypeID", DocumentTypeID);
+            formData.append("URL", URL);
+
+            $.ajax({
+                url: '/StyleDetail/UploadImage',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    if (response.success) {
+                        alert(response.message);
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function () {
+                    alert("Image upload failed due to server error.");
+                }
+            });
+        }
+
+    </script>

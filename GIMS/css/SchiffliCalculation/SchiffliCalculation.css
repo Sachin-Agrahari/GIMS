@@ -1,0 +1,156 @@
+﻿body {
+}
+
+.bordered {
+    border: solid #517994 1px;
+    -moz-border-radius: 6px;
+    -webkit-border-radius: 6px;
+    border-radius: 6px;
+    -webkit-box-shadow: 0 1px 1px #517994;
+    -moz-box-shadow: 0 1px 1px #517994;
+    box-shadow: 0 1px 1px #517994;
+}
+
+    .bordered tr:hover {
+        background: #fbf8e9;
+        -o-transition: all 0.1s ease-in-out;
+        -webkit-transition: all 0.1s ease-in-out;
+        -moz-transition: all 0.1s ease-in-out;
+        -ms-transition: all 0.1s ease-in-out;
+        transition: all 0.1s ease-in-out;
+    }
+
+    .bordered td, .bordered th {
+        border-left: 1px solid #ccc;
+        border-top: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+        font-size: 11px;
+          border-color: #517994;
+    }
+
+.appentd {
+    background-color: #F0F8FF;
+}
+
+.bordered th {
+    /*background-color: #F0F8FF;*/
+    background-color: #B2CFD8;
+    border-color: #517994;
+    -moz-box-shadow: 0 1px 0 rgba(255,255,255,.8) inset;
+    box-shadow: 0 1px 0 rgba(255,255,255,.8) inset;
+    border-top: none;
+    text-shadow: 0 1px 0 rgba(255,255,255,.5);
+    font-family: Calibri;
+    
+}
+
+
+
+.btnSave {
+    font: bold 11px Arial,Helvetica,sans-serif;
+    color: #FFF;
+    text-align: center;
+    width: 41px;
+    height: 27px;
+    cursor: pointer;
+    background: url("/images/btn1.png") no-repeat scroll 0px 0px transparent;
+    border: 1px solid #808080;
+}
+.increaseWidth {
+width:125%;
+}
+.Commontxt {
+    width: 57px;
+    background-color: #FFF;
+    border: 1px solid #D1C7AC;
+    text-align: right;
+    font-size: 10px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #8c8c8c;
+    border-bottom: 1px solid #fff;
+}
+
+.DDLClBealeched {
+    background-color: #FFF;
+    border: 1px solid #D1C7AC;
+    font-family: Calibri;
+    font-size: 9px;
+    width: 56px;
+    height: 17px;
+}
+
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #D1C7AC;
+    width: 120px;
+    height: 18px;
+    height: 20px;
+}
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 12px;
+        border: none;
+        width: 120px;
+        font-family: Calibri;
+        margin: 0;
+        height: 20px;
+    }
+
+    .select-editable input {
+        border-style: none;
+        border-color: inherit;
+        border-width: medium;
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 246px;
+        padding: 1px;
+        font-size: 12px;
+        height: 18px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+.ctd1 {
+    display: none;
+}
+
+.ctd2 {
+    display: none;
+}
+
+.ctd3 {
+    display: none;
+}
+
+.ctd4 {
+    display: none;
+}
+
+#th1 {
+    display: none;
+}
+
+#th2 {
+    display: none;
+}
+
+#th3 {
+    display: none;
+}
+
+#th4 {
+    display: none;
+}
+
+

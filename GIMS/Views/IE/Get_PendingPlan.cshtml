@@ -1,0 +1,275 @@
+﻿@{
+    Layout = null;
+}
+
+@Styles.Render("~/bundles/theme")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/jquery")
+
+<script src="/JS/CommnUserControl/jquery-1.7.2.js" type="text/javascript"></script>
+<link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+<script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>
+<script src="/JS/CommnUserControl/grid.locale-en.js" type="text/javascript"></script>
+<script src="/JS/CommnUserControl/jquery.jqGrid.min.js" type="text/javascript"></script>
+<link href="/JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />
+
+<style>
+    .ui-jqgrid .ui-jqgrid-htable th div {
+        overflow: hidden;
+        position: relative;
+        height: 40px;
+    }
+</style>
+
+<div id="Dv_Plan">
+    <div class="form-group text-right  col-md-12">
+        <button id="BtnSavePlanEntry" class="btn btn-primary">Save</button>
+
+    </div>
+    <div class="form-group col-md-12">
+        <table id="Grd_PlanList"></table>
+        <div id="pager"></div>
+    </div>
+</div>
+
+<style>
+    #Dv_Plan, thead {
+        font: 12px/21px "HelveticaNeue","Helvetica Neue",Helvetica,Arial,sans-serif;
+        font-weight: normal;
+        font-size: 12px;
+        font-family: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-text-size-adjust: 100%;
+    }
+</style>
+<script>
+    var MailURL = "/IE";
+
+    $(function () {
+        PlanListGrid();
+
+        $("#BtnSavePlanEntry").click(function () {
+
+
+            var GridJdata = new Array();
+
+            var idDetails = $("#Grd_PlanList").getDataIDs();
+
+            var Arrindex = 0;
+            for (var j = 0; j < idDetails.length; j++) {
+                var CurrRow = j + 1;
+
+                var Id = $('#Grd_PlanList').jqGrid('getCell', CurrRow, 'Id');
+                var PlanPCS = $("#txtPlanPCS-" + CurrRow).val();
+                //var Eff = $("#txtEff-" + CurrRow).find("option:selected").val();
+                var Eff = $("#txtEff-" + CurrRow).val();
+
+                if (Eff == "" || Eff == "0") {
+                    alert("Eff Can't be Blank");
+                    return;
+                }
+
+                if (PlanPCS == "" || PlanPCS == "0") {
+                    alert("Plan PCS Can't be Blank");
+                    return;
+                }
+                if ($('#ckb-' + CurrRow).is(":checked") == true) {
+                    GridJdata[Arrindex] = {
+                        "Id": Id
+                        , "PlanQty": PlanPCS
+                        , "Eff": Eff
+                    }
+
+                    Arrindex += 1;
+                }
+            }
+
+
+            $.ajax({
+                type: 'POST',
+                url: "/IE/ApprovedManualPlan",
+                data: "{Manual_Plan:" + JSON.stringify(GridJdata) + "}",
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                success: function (r) {
+
+                    PlanListGrid();
+
+                }
+            });
+
+        });
+
+    });
+
+    function PlanListGrid() {
+        $('#Grd_PlanList').jqGrid('GridUnload');
+        $("#Grd_PlanList").jqGrid({
+            url: "/IE/Get_PendingPlanData",
+            datatype: 'json',
+            mtype: 'Get',
+            colNames: ['', 'Plan Date', 'Premises', 'Style<br/>(FR Style)', 'Key Number', 'Description', 'Line No', 'OP <br/>Plan', 'Hour', 'Running<br/>Days', 'Eff As<br/>Per Days '
+                , 'Plan As<br/>Per Days ','Produced<br/>Qty', 'Eff As<br/>Per FR', 'Plan As<br/>Per FR', 'Remark', ''],
+            colModel: [
+                {
+                    name: 'Check_Box', index: 'Check_Box', editable: false, index: 'Check_Box', width: 20, align: 'center', resizable: false
+                    , edittype: 'checkbox', formatoptions: { disabled: false }, editoptions: { value: "True:False" }
+                    , formatter: checkboxFormatter, sortable: false, search: false
+                },
+                { name: 'PlanDate', index: 'PlanDate', align: 'Left', width: 90, },
+                { name: 'N_CompCode', index: 'N_CompCode', align: 'Left', width: 90, },
+                { name: 'StyleNo', index: 'StyleNo', align: 'Left', width: 120, },
+                { name: 'Key_no', index: 'Key_no', align: 'Left', width: 80, },
+                { name: 'Desc', index: 'Desc', align: 'Left', width: 80, },
+                { name: 'Line_No', index: 'Line_No', align: 'Left', width: 60, },
+
+                { name: 'OP', index: 'OP', align: 'right', width: 40, },
+                { name: 'hours', index: 'hours', align: 'right', width: 40, },
+                { name: 'Days', index: 'Days', align: 'right', width: 40, },
+
+                { name: 'Eff_Days', index: 'Eff_Days', align: 'right', width: 60, },
+                { name: 'Plan_Days', index: 'Plan_Days', align: 'right', width: 60, },
+
+                { name: 'ProdQty', index: 'ProdQty', align: 'right', width: 60, },
+                { name: 'Eff', index: 'Eff', align: 'right', width: 60, formatter: txtEff },
+
+                { name: 'PlanPCS', index: 'PlanPCS', align: 'right', width: 60, formatter: txtPlanPCS },
+                { name: 'Remark', index: 'Remark', align: 'Left', width: 100 },
+                { name: 'Id', index: 'Id', hidden: true },
+            ],
+            height: 300,
+            width: 740,
+            //height: '90%',
+            rowNum: 100,
+            //pager: $('#pager'),
+            //rowList: [50],
+            viewrecords: true,
+            caption: '',
+            emptyrecords: 'No records found.',
+            jsonReader:
+            {
+                root: "rows",
+                page: "page",
+                total: "total",
+                records: "records",
+                repeatitems: false,
+                Id: "0"
+            },
+            autowidth: true,
+        }).navGrid('#pager', {
+            edit: true,
+            add: true,
+            del: true,
+            search: true,
+            refresh: true,
+            closeAfterSearch: true
+        });
+
+        //$('#Grd_PlanList').jqGrid('GridUnload');
+
+        //$("#Grd_PlanList").jqGrid({
+        //    url: MailURL + "/Get_PendingPlanData",
+        //    mtype: 'POST',
+        //    datatype: 'json',
+        //    serializeGridData: function (getData) {
+        //        return JSON.stringify(getData);
+        //    },
+        //    ajaxGridOptions: { contentType: "application/json" },
+        //    postData: {},
+
+        //    colNames: ['Premises', 'Style', 'Key Number', 'Description', 'Line No', 'Prod. Qty', 'OP', 'Hour', 'Eff', 'Plan PCS', ''],
+        //    colModel: [
+        //        { name: 'N_CompCode', index: 'N_CompCode', align: 'Left', width: 100, },
+        //        { name: 'StyleNo', index: 'StyleNo', align: 'Left', width: 100, },
+        //        { name: 'Key_no', index: 'Key_no', align: 'Left', width: 100, },
+        //        { name: 'Desc', index: 'Desc', align: 'Left', width: 80, },
+        //        { name: 'Line_No', index: 'Line_No', align: 'Left', width: 60, },
+        //        { name: 'ProdQty', index: 'ProdQty', align: 'right', width: 60, },
+        //        { name: 'OP', index: 'OP', align: 'right', width: 40, },
+        //        { name: 'hours', index: 'hours', align: 'right', width: 40, },
+        //        { name: 'Eff', index: 'Eff', align: 'right', width: 40, },
+        //        { name: 'PlanPCS', index: 'PlanPCS', align: 'right', width: 60, formatter: txtPlanPCS },
+        //        { name: 'Id', index: 'Id', hidden: true },
+        //    ],
+        //    height: 260,
+        //    width: 740,
+        //    rowNum: 400,
+        //    rownumbers: true,
+        //    rowList: [10, 20, 40, 60, 100, 500, 1000, 10000],
+        //    sortorder: 'desc',
+        //    emptyrecords: 'Record Not Found',
+        //    viewrecords: true,
+        //    gridview: true,
+        //    footerrow: false,
+        //    shrinkToFit: false,
+        //    cmTemplate: { sortable: false },
+        //    loadComplete: function () {
+        //        // BindManpowerGrid();
+
+
+        //    },
+        //    jsonReader: {
+        //        page: function (obj) { return 1; },
+        //        total: function (obj) { return 1; },
+        //        records: function (obj) { return obj.d.length; },
+        //        root: function (obj) { return obj.d; },
+        //        repeatitems: false,
+        //    },
+        //    afterEditCell: function (id, name, val, IRow, ICol) {
+        //        saverow = IRow;
+        //        savecol = ICol;
+        //    }
+        //})
+
+    }
+
+    function checkboxFormatter(cellvalue, options, rowObject) {
+        return '<input type="checkbox" id="ckb-' + options.rowId + '"  class="check" style="margin-left: 2px;" name="checkboxIsCC" >';
+    }
+
+    function txtEff(cellvalue, options, rowObject) {
+        if (typeof cellvalue === "undefined") {
+            cellvalue = "0";
+        }
+        //var str = '<select id="txtEff-' + options.rowId + '" style="text-align:right;width:90%;" >'
+        //if (cellvalue == "10")
+        //    str += '<option value="10" selected="selected" >10</option>'
+        //else
+        //    str += '<option value="10" >10</option>'
+        //if (cellvalue == "20")
+        //    str += '<option value="20" selected="selected" >20</option>'
+        //else
+        //    str += '<option value="20" >20</option>'
+        //if (cellvalue == "35")
+        //    str += '<option value="35" selected="selected" >35</option>'
+        //else
+        //    str += '<option value="35" >35</option>'
+        //if (cellvalue == "45")
+        //    str += '<option value="45" selected="selected" >45</option>'
+        //else
+        //    str += '<option value="45" >45</option>'
+        //if (cellvalue == "55")
+        //    str += '<option value="55" selected="selected" >55</option>'
+        //else
+        //    str += '<option value="55" >55</option>'
+
+        //if (cellvalue == "65")
+        //    str += '<option value="65" selected="selected" >65</option>'
+        //else
+        //    str += '<option value="65" >65</option>'
+
+        //if (cellvalue == "70")
+        //    str += '<option value="70" selected="selected" >65</option>'
+        //else
+        //    str += '<option value="70" >70</option>'
+        //str += '</select>'
+        //return str;
+        return '<input type="text" onkeypress="return restrictInput(this, event);"    style="text-align:right;width:90%;"    class="txtPer"  value="' + cellvalue + '" id="txtEff-' + options.rowId + '" />';
+    }
+    function txtPlanPCS(cellvalue, options, rowObject) {
+        if (typeof cellvalue === "undefined") {
+            cellvalue = "0";
+        }
+        return '<input type="text" onkeypress="return restrictInput(this, event);"    style="text-align:right;width:90%;"    class="txtPer"  value="' + cellvalue + '" id="txtPlanPCS-' + options.rowId + '" />';
+    }
+
+</script>

@@ -1,0 +1,391 @@
+﻿body {
+}
+
+.MainHeading {
+    font-family: Calibri;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.Heading {
+    font-family: Calibri;
+    font-size: 12px;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.BDropDown {
+    width: 120px;
+    height: 23px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.BDropDropDown {
+    width: 120px;
+    /*height: 25px;*/
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    /*padding-bottom: 4px;*/
+}
+
+
+.Normaltext {
+    width: 114px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 2px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.Datetext {
+    width: 108px;
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 10px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.Numerictext {
+    width: 54px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-left: 2px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.ui-jqgrid .ui-jqgrid-htable th div {
+    overflow: hidden;
+    position: relative;
+    height: 17px;
+    text-align: left !important;
+}
+
+.Button {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 27px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+    border: 1px solid grey;
+}
+
+.DisableButton {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 27px;
+    cursor: pointer;
+    /*background: url(../../../images/btn1.png) 0px 0px no-repeat;*/
+    border: 1px solid grey;
+}
+
+.select-editable {
+    position: relative;
+    background-color: white;
+    border: 1px solid #CCC;
+    width: 120px;
+    height: 18px;
+    height: 20px;
+}
+
+    .select-editable select {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        font-size: 14px;
+        border: none;
+        width: 120px;
+        margin: 0;
+        max-height: 350px;
+    }
+
+    .select-editable input {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 101px;
+        padding: 1px;
+        font-size: 12px;
+        border: none;
+        height: 18px;
+    }
+
+        .select-editable select:focus, .select-editable input:focus {
+            outline: none;
+        }
+
+
+.fileUpload {
+    position: relative;
+    overflow: hidden;
+    margin: 10px;
+}
+
+    .fileUpload input.upload {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+        padding: 0;
+        font-size: 20px;
+        cursor: pointer;
+        opacity: 0;
+        filter: alpha(opacity=0);
+    }
+
+.btn-info {
+    color: #FFF;
+    background-color: #5BC0DE;
+    border-color: #46B8DA;
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 0px;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.42857;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    -moz-user-select: none;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+
+.frame {
+    height: 200px;
+    width: 200px;
+    overflow: hidden;
+}
+
+.zoomin img {
+    height: 200px !important;
+    width: 200px !important;
+    -webkit-transition: all 2s ease !important;
+    -moz-transition: all 2s ease !important;
+    -ms-transition: all 2s ease !important;
+    transition: all 2s ease !important;
+}
+
+    .zoomin img:hover {
+        width: 300px !important;
+        height: 300px !important;
+    }
+
+
+ul#nav {
+    border: 1px solid #454545;
+    display: block;
+    height: 420px;
+    margin: 0;
+    /*padding: 5px;*/
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-TOP: 5px;
+    width: 120px;
+    -moz-border-radius: 9px;
+    -ms-border-radius: 9px;
+    -webkit-border-radius: 9px;
+    -o-border-radius: 9px;
+    /*border-radius: 9px;*/
+    border-top-left-radius: 9px;
+    border-bottom-left-radius: 9px;
+    background: -moz-linear-gradient(#f1f7ff, #d9e1ec);
+    background: -ms-linear-gradient(#f1f7ff, #d9e1ec);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #f1f7ff), color-stop(100%, #d9e1ec));
+    background: -webkit-linear-gradient(#f1f7ff, #d9e1ec);
+    background: -o-linear-gradient(#f1f7ff, #d9e1ec);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#f1f7ff', endColorstr='#d9e1ec');
+    -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#f1f7ff', endColorstr='#d9e1ec')";
+    /*background: linear-gradient(#f1f7ff, #d9e1ec);*/
+    background: linear-gradient(#F1F7FF, #DFEFFC) repeat scroll 0% 0%;
+}
+
+@-moz-keyframes custom_effect {
+    0% {
+        background: rgba(255, 255, 255, 0.0);
+        height: 60px;
+    }
+
+    33% {
+        background: rgba(255, 255, 255, 0.0);
+        height: 160px;
+    }
+
+    66% {
+        background: rgba(255, 255, 255, 1.0);
+    }
+
+    100% {
+        background: rgba(190, 220, 255, 0.8);
+        height: 135px;
+    }
+}
+
+@-webkit-keyframes custom_effect {
+    0% {
+        background: rgba(255, 255, 255, 0.0);
+        height: 60px;
+    }
+
+    33% {
+        background: rgba(255, 255, 255, 0.0);
+        height: 160px;
+    }
+
+    66% {
+        background: rgba(255, 255, 255, 1.0);
+    }
+
+    100% {
+        background: rgba(190, 220, 255, 0.8);
+        height: 135px;
+    }
+}
+
+ul#nav li {
+    -moz-border-radius: 9px;
+    -ms-border-radius: 9px;
+    -webkit-border-radius: 9px;
+    -o-border-radius: 9px;
+    border-radius: 9px;
+    background-color: transparent;
+    border: 1px solid #454545;
+    display: block;
+    height: 60px;
+    line-height: 60px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+    ul#nav li:hover {
+        -moz-animation-name: custom_effect;
+        -moz-animation-duration: 0.4s;
+        -moz-animation-timing-function: ease;
+        -moz-animation-iteration-count: 1;
+        -moz-animation-direction: normal;
+        -moz-animation-delay: 0;
+        -moz-animation-play-state: running;
+        -moz-animation-fill-mode: forwards;
+        -webkit-animation-name: custom_effect;
+        -webkit-animation-duration: 0.4s;
+        -webkit-animation-timing-function: ease;
+        -webkit-animation-iteration-count: 1;
+        -webkit-animation-direction: normal;
+        -webkit-animation-delay: 0;
+        -webkit-animation-play-state: running;
+        -webkit-animation-fill-mode: forwards;
+        background: rgba(190, 220, 255, 0.8);
+        height: 140px;
+    }
+
+ul#nav a {
+    border-style: none;
+    border-width: 0;
+    color: #181818;
+    cursor: pointer;
+    float: left;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 30px;
+    margin-top: 100px;
+    padding-left: 5px;
+    text-align: left;
+    text-decoration: none;
+    text-shadow: 0 1px 1px #FFFFFF;
+    vertical-align: middle;
+    -moz-transition: all 0.1s 0.4s;
+    -ms-transition: all 0.1s 0.4s;
+    -o-transition: all 0.1s 0.4s;
+    -webkit-transition: all 0.1s 0.4s;
+    transition: all 0.1s 0.4s;
+}
+
+    ul#nav a:hover {
+        text-decoration: underline;
+    }
+
+ul#nav li a:first-child {
+    display: block;
+    float: none;
+    line-height: 60px;
+    line-height: 20px;
+    margin-top: 0;
+}
+
+ul#nav li:hover a:first-child {
+    line-height: 60px;
+}
+
+ul#nav li:hover a {
+    margin-top: 0;
+}
+
+
+.ui-corner-all, .ui-corner-top, .ui-corner-right, .ui-corner-tr {
+    border-top-left-radius: 0px !important;
+    border-bottom-left-radius: 0px !important;
+}
+
+.dropdown-content {
+    /*position: absolute;*/
+    min-width: 270px;
+    /*box-shadow: -2px 13px 14px 0px rgba(0, 0, 0, 0.2);*/
+    padding: 4px 36px;
+    z-index: 0;
+    margin-top: -14px;
+    font-family: Calibri;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    margin-left: -3px;
+}
+
+.Subdropdown-content {
+    position: absolute;
+    min-width: 98px;
+    box-shadow: -2px 13px 14px 0px rgba(0, 0, 0, 0.2);
+    padding: 4px 9px;
+    z-index: 0;
+    margin-top: -12px;
+    font-family: Calibri;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    margin-left: 120px;
+}
+.GridRowSelFOrImage{
+    background: -moz-linear-gradient(#e98943, #d9e1ec);
+}

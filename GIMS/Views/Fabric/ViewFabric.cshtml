@@ -1,0 +1,118 @@
+﻿@model IEnumerable<EntityClass.Ol_Fabric>
+@{
+    ViewBag.Title = "ViewFabric";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+    var currentPage = ViewBag.CurrentPage;
+    var totalPages = ViewBag.TotalPages;
+    var searchQuery = ViewBag.SearchQuery;
+}
+<style>
+    .page-link.active, .active > .page-link {
+        z-index: 3 !important;
+        /*color: white !important;*/
+        background-color: #12A1d1 !important;
+        border-color: #12A1d1 !important;
+    }
+
+    .page-link {
+        color: black;
+    }
+</style>
+
+<div class="container mt-4">
+    <form method="get">
+        <div class="row col-sm-12">
+            <div class="col-sm-8">
+                <h4 class="px-5">Fabric Master</h4>
+            </div>
+            <div class="col-sm-4">
+                <div class="input-group col-sm-12 px-4 ">
+                    <input type="text" name="searchQuery" id="searchQuery" class="form-control" value="@searchQuery" placeholder="Search" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                    <button type="button" class="btn me-2 text-white " onclick="GetFabricData('')" style="background-color: #12A1D1;"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <a href="/Fabric/Fabric" class="btn text-white" style="background-color: #12A1D1;">Add Fabric</a>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="table-responsive mt-3 mx-5" style="max-height: 1000px; overflow-y: auto; margin: 0 auto;">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 100px; text-align: center; font-size:15px;">Sr No</th>
+                    <th style="width: 200px; text-align: center; font-size:15px;">FABRIC</th>
+                    <th style="width: 120px; text-align: center; font-size:15px;">UOM</th>
+                    <th style="width: 120px; text-align: center; font-size:15px;">Exclude</th>
+                    <th style="width: 120px; text-align: center; font-size:15px;">DECIMALS</th>
+                    <th style="width: 200px; text-align: center; font-size:15px;">Action</th>
+                </tr>
+            </thead>
+            <tbody class="tbody" id="tableBody"></tbody>
+        </table>
+    </div>
+    <div class="col-sm-12 row">
+        <div class="col-sm-6 mt-0 px-5 ">
+            <b><label class="px-3">Showing 1 to <span id="lblnoofRows"></span> Of <span id="lblNoOfpages"></span> Pages</label></b>
+        </div>
+        <div class="col-sm-6 text-right">
+            <nav aria-label="Page navigation example">
+                <ul class="pagination justify-content-end mt-0 px-3" id="pagination"></ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<script>
+    var currentPageJS =@currentPage;
+    var totalPages =@totalPages;
+
+    $(document).ready(function () {
+        $('.tbody').show();
+        GetFabricData('1',"");
+    });
+
+    function GetFabricData(page) {
+        var url = '/Fabric/ViewFabric?page=' + page;
+        history.pushState({}, '', url);
+        var searchquery = $('#searchQuery').val();
+        $.ajax({
+            url: '/Fabric/ViewFabric',
+            data: { page: page, searchquery: searchquery },
+            datatype: 'JSON',
+            success: function (res) {
+                $('.tbody').empty();
+                $.each(res, function (i, v) {
+                    if (page != "") {
+                        var SrNo = (page - 1) * 10 + i + 1;
+                    }
+                    else {
+                        var SrNo = $('.tbody tr').length + 1;
+                    }
+                    var row = '<tr>' +
+                        '<td style="text-align: right; font-size:14px;">' + SrNo + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + v.FABRIC + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + v.UOM + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + v.Exclude + '</td>' +
+                        '<td style="text-align: right; font-size:14px;">' + (v.DECIMALS === 0 ? '' : v.DECIMALS) + '</td>'+
+                        '<td style="text-align: center;">' +
+                        '<a href="/Fabric/Fabric?ID=' + v.FabricID + '"  class="text-white btn px-1 py-1 " style="background-color:#12A1D1">' +
+                        '<i class="fa-regular fa-pen-to-square"></i>' +
+                        '</a>' +
+                        '</td>' +
+                        '</tr>';
+                    $('.tbody').append(row);
+                    if (page < 10) {
+                        var totalPages = Math.ceil(v.TotalCount / 10);
+                        $('#lblNoOfpages').text(totalPages);
+                    }
+                    else {
+                        $('#lblNoOfpages').text(v.TotalCount);
+                    }
+                });
+                $('#lblNoOfpages').text(Math.ceil(totalPages));
+                $('#lblnoofRows').text($('.tbody tr').length);
+                SetPageing(page, 'GetFabricData', totalPages, '','pagination');
+            }
+
+        });
+    }
+</script>

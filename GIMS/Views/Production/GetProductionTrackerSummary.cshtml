@@ -1,0 +1,379 @@
+﻿@{
+    var controller = HttpContext.Current.Request.UrlReferrer;
+    string cLayout = "~/Views/Shared/_LayoutProduction.cshtml";
+    if (controller != null)
+    {
+       // GIMS.Models.General ObjG = new GIMS.Models.General();
+        if (controller.AbsolutePath.Contains("ProductionDashboard") )
+        {
+            cLayout = null;
+        }
+    }
+    Layout = cLayout;
+}
+
+<div class="box box-warning">
+    <div class="card-header">
+        @*@using (Html.BeginForm("DailyProductionExportToExcel", "Production", FormMethod.Post))
+            {*@
+        <h3 class="card-heading p-1 pl-3" style="font-size: 1.5rem; padding-left: 15px; padding-right: 15px;" id="txtHeadEff">
+
+            @if (GIMS.Models.VaildCheck.CheckLogin() == 1)
+            {
+                GIMS.Models.General ObjG = new GIMS.Models.General();
+                if (ObjG.GetAdmin() == 1)
+                {
+                    @Html.ActionLink(
+                                "Garment View",
+                                "GetProductionStyleList",                         // controller action
+                                "Production",        // controller
+                                null,         // action parameters aka route values
+                                               new { @class = "btn btn-primary m-2", @style = "float:right;" })
+                }
+
+                @Html.ActionLink("Back", null, null, null, new { href = "/ProductionDashboard/", @class = "btn btn-primary" })
+            }
+
+            <button class="btn btn-primary  m-2" id="btnExport" style="float:right;margin-right: 10px;">Excel</button>
+
+            <input id="lblAttenDate" name="lblAttenDate" type="text" style="width: 120px; border: none; text-decoration: underline; float: right;" value="28-May-2022" />
+            @Html.Hidden("Process")
+
+
+        </h3>
+        @*}*@
+    </div>
+
+    <div class="box-body">
+        @Styles.Render("~/bundles/theme")
+        @Scripts.Render("~/bundles/bootstrap")
+        @Scripts.Render("~/bundles/jquery")
+
+        @Styles.Render("~/bundles/DataTable")
+        @Scripts.Render("~/bundles/JSDataTable")
+
+        <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+        <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+        <style>
+            #tblProductionReport {
+                color: #0f0e0e !important;
+            }
+
+            th {
+                color: black;
+            }
+
+            div.dt-buttons {
+                float: right;
+            }
+
+            .header {
+                -webkit-border-top-left-radius: 4px;
+                -webkit-border-top-right-radius: 4px;
+                -webkit-border-bottom-right-radius: 0;
+                -webkit-border-bottom-left-radius: 0;
+                -moz-border-radius-topleft: 4px;
+                -moz-border-radius-topright: 4px;
+                -moz-border-radius-bottomright: 0;
+                -moz-border-radius-bottomleft: 0;
+                border-top-left-radius: 4px;
+                border-top-right-radius: 4px;
+                border-bottom-right-radius: 0;
+                border-bottom-left-radius: 0;
+                box-shadow: inset 0px -3px 0px rgba(0, 0, 0, 0.2);
+                padding: 20px 10px;
+                text-align: center;
+                font-size: 26px;
+                font-weight: 300;
+                color: #fff;
+            }
+
+            @@media screen and (max-width: 700px) {
+                body {
+                    font-size: 12px;
+                }
+
+                table.dataTable thead th, table.dataTable thead td {
+                    padding: 1px 1px;
+                    /*padding: 8px 10px;*/
+                }
+
+                table.dataTable tfoot th, table.dataTable tfoot td {
+                    padding: 1px 1px 1px 1px;
+                    /*padding: 10px 18px 6px 18px;*/
+                }
+            }
+        </style>
+        <div class="form-group  has-success">
+
+            <table id="tblProductionReport" class="table  table-bordered nowrap cell-border ">
+                <thead>
+
+                    <tr>
+                        <th style='text-align: right; vertical-align: top;' rowspan="2">
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;' rowspan="2">
+                            Premises
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;' rowspan="2">
+                            Start Time
+                        </th>
+                        <th style='text-align: right; vertical-align: top;' rowspan="2">
+                            Today Target
+                        </th>
+
+                        <th style='text-align: center; vertical-align: top;' colspan="4">
+                            Hourly
+                        </th>
+                        <th style='text-align: Left; vertical-align: top;' rowspan="2">Compcode</th>
+                        <th style='text-align: right; vertical-align: top;' rowspan="2">GIMS<br />DPR</th>
+                    </tr>
+                    <tr>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Target
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Produce qty
+                        </th>
+
+                        <th style='text-align: left; vertical-align: top;'>
+                            Last Entry
+                        </th>
+                        <th style='text-align: right; vertical-align: top;'>
+                            Achieved%
+                        </th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div><!-- /.box-body -->
+
+    </div><!-- /.box -->
+    <div class="header" style="padding-top: 15px;">
+
+    </div>
+</div>
+
+
+<script>
+
+        $(document).ready(function () {
+
+            //window.open('http://production.richagroup.com/Production/GetProductionTrackerSummary', '_self');
+
+            $('#lblAttenDate').datepicker({
+                dateFormat: 'dd-M-yy',
+            }).datepicker("setDate", "0");
+
+            if ('@ViewBag.Date' != "")
+                $('#lblAttenDate').val('@ViewBag.Date');
+
+            $("#Process").val('@ViewBag.Process');
+
+            $("#btnExport").click(function () {
+                $("#tblProductionReport").DataTable().buttons(0, 0).trigger();
+            })
+
+            $('#lblAttenDate').change(function () {
+                var AttenDate = $("#lblAttenDate").val();
+                window.open('/Production/GetProductionTrackerSummary?Date=' + AttenDate, '_self');
+
+                //  $("#tblProductionReport").DataTable().rows().remove().draw();
+
+                // $('#tblProductionReport').DataTable().ajax.url("/Production/GetProductionTrackerSummaryData?Process=@ViewBag.Process&Date=" + AttenDate).load();
+            });
+
+            GetData();
+        });
+
+
+        function GetData() {
+            var AttenDate = $("#lblAttenDate").val();
+
+            var oTableRoleUser = "";
+            oTableRoleUser = $("#tblProductionReport").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": "/Production/GetProductionTrackerSummaryData?Process=@ViewBag.Process&Date=" + AttenDate,
+                "bPaginate": false,
+                //"dom": 'lBfrtip',
+                "bFilter": false,
+                "scrollCollapse": true,
+                buttons: [
+                    {
+                        extend: 'excel'
+                    },
+                    {
+                        extend: 'csv'
+                    },
+                ],
+                //"buttons": [
+                //    'excelHtml5'
+                //],
+                columnDefs: [
+                    { targets: [0], className: "hidden-xs text-right" },
+                   { targets: [0,  3, 4,5, 7,9], className: "text-right" },
+                   {
+                       "targets": [6],
+                       "createdCell": function (td, cellData, rowData, row, col) {
+                           if (cellData >= 100) {
+                               $(td).css('color', 'green')
+                           }
+                           else if (cellData < 100) {
+                               $(td).css('color', 'red')
+                           }
+                       }
+                   },
+                   //{ 'visible': false, 'targets': [4] }
+                ],
+                columns: [
+                    { title: "", data: "Srno" },
+                     {
+                         title: "Premises", data: "N_CompCode"
+                         , render: function (data, type, row, meta) {
+                             if (type === "display") {
+                                // data = '<a href="/stitch/GetStitchReport?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                 data = '<a href="/Production/GetProductionEntryTracker?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                             }
+                             return data;
+                         }
+                    }, {
+                        title: "Start Time<br/>(No of Line)", data: "StartTime", render: function (data, type, row, meta) {
+                            data = row.StartTime ;
+                            return data;
+                        }
+                    },
+                     {
+                         title: "Total<br/> Target", data: "PlanQty", render: function (data, type, row, meta) {
+                             if (type === "display") {
+                                 data = '<a href="/IE/Get_FR_Plan?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                             }
+                             return data;
+                         }
+                     }, {
+                         title: "Target<br/> Plan", data: "TargetPlan", render: function (data, type, row, meta) {
+                             if (type === "display") {
+                                 data = '<a href="/IE/Get_FR_Plan?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                             }
+                             return data;
+                         }
+                     },
+                     {
+                         title: "Produce<br/> Qty", data: "ProdQty", render: function (data, type, row, meta) {
+                             if (type === "display") {
+                                 data = '<a href="/Production/GetProductionEntryTracker?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                             }
+                             return data;
+                         }
+                    },
+                    {
+                        title: "Last<br/> Entry", data: "MaxTimeSlot", render: function (data, type, row, meta) {
+                            if (type === "display") {
+                                if (data.split('-')[1] != undefined)
+                                    data = '<label title="' + data+ '">' + data.split('-')[1]+ '<label>';
+                            }
+                            return data;
+                        }
+                    },
+                   // { title: "Last Entry", data: "MaxTimeSlot" },
+                     {
+                         title: "Achieved", data: "Achieve", render: function (data, type, row, meta) {
+                             //if (type === "display") {
+                             //    data = '<a href="/Production/GetProductionEntryTracker?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                             //}
+                             return data == 0 ? 0 : (data > 100 ? "+" + (data - 100) : data - 100) + "%";
+                         }
+                     },
+                    { title: "CompCode", data: "CompCode", visible: false },
+                    {
+                        title: "GIMS<br />DPR", data: "TotalOutput"
+                        , render: function (data, type, row, meta) {
+                            if (type === "display") {
+                                data = '<a href="/stitch/GetStitchReport?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                                //data = '<a href="/Production/GetProductionEntryTracker?CompCode=' + row.CompCode + '&Date=' + $("#lblAttenDate").val() + '">' + data + '</a>';
+                            }
+                            return data;
+                        }
+                    },
+
+                ],
+                //'rowCallback': function(row, data, index){
+                //    if (data.Achieve < 100) {
+                //        $(row).find('td:eq(3)').css('color', 'red');
+                //    }
+                //    if (data.Achieve >= 100) {
+                //        $(row).find('td:eq(3)').css('color', 'Green');
+                //    }
+                //},
+                //"aoColumns": [
+                //          {}, {}, {}, {}, { "visible": false }
+                //],
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api(), data;
+
+                    // converting to interger to find total
+                    var intVal = function (i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+                    var friTotalPlan = api
+                           .column(3)
+                           .data()
+                           .reduce(function (a, b) {
+                               return intVal(a) + intVal(b);
+                           }, 0);
+
+                    var friTargetPlan = api
+                        .column(4)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    var friTotalProd = api
+                         .column(5)
+                         .data()
+                         .reduce(function (a, b) {
+                             return intVal(a) + intVal(b);
+                         }, 0);
+
+                    // Update footer by showing the total with the reference of the column index
+                    $(api.column(1).footer()).html('Total');
+                    $(api.column(3).footer()).html(friTotalPlan);
+                    $(api.column(4).footer()).html(friTargetPlan);
+                    $(api.column(5).footer()).html(friTotalProd);
+                },
+                scrollY: '50vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });
+
+
+        };
+
+
+</script>

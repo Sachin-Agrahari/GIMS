@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHU Output Board</title>
+    <link rel="stylesheet" href="../../../Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="./DHU_Output_Board.css">
+    <link rel="stylesheet" href="../../../Font awesome/fontawesome-free-6.4.2-web/css/all.css">
+</head>
+
+<body>
+    <main class="container-fluid main-section">
+
+        <section>
+            <div class="row">
+                <!-- Group -->
+                <div class="col-6" id="groupColumn">
+                    <div class="row group-title mt-1 mb-1">
+                        <div class="col-lg-12 text-center ">
+                            <span>
+                                GROUP
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 col-lg-4 col-md-4 col-xl-4 ">
+                            <div class="row   shadow rounded block-tiles">
+                                <span class="block-title">
+                                    GROUP EFFICIENCY
+                                </span>
+                                <span class="block-rate mt-1  block-rate-num" id="groupEff">
+
+                                </span>
+                                <span class="block-measure group-eff-percent-badge">
+
+                                </span>
+
+                            </div>
+                        </div>
+                        <div class="col-4 col-lg-4 col-md-4 col-xl-4 ">
+                            <div class="row  shadow rounded block-tiles">
+                                <span class="block-title">
+                                    GROUP OUTPUT / PLANNED
+                                </span>
+                                <span class="block-rate mt-1 block-rate-num" id="groupOut">
+
+                                </span>
+                                <span class="block-measure  group-out-percent-badge">
+
+                                </span>
+
+                            </div>
+                        </div>
+                        <div class="col-4 col-lg-4 col-md-4 col-xl-4 ">
+                            <div class="row   shadow rounded block-tiles">
+                                <span class="block-title">
+                                    GROUP DHU
+                                </span>
+                                <span class="block-rate mt-1 block-rate-num" id="groupDhu">
+
+                                </span>
+                                <span class="block-measure">
+                                    <i></i> <span></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-12 p-1" >
+                            <div class=" chart-container ">
+                                <canvas id="groupChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Unit -->
+                <div class="col-6  px-3" id="unitColumn">
+                    <div class="row group-title mt-1 mb-1">
+                        <div class="col-lg-12 text-center  ">
+                            <span id="unit-title">
+                                UNIT 
+                            </span>
+                            <span >
+                                <select id="unit-select-dropdown" size="1">
+                                    
+                                </select>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 col-lg-4 col-md-4 col-xl-4">
+                            <div class="row   shadow rounded block-tiles">
+                                <span class="block-title">
+                                    UNIT EFFICIENCY
+                                </span>
+                                <span class="block-rate mt-1  block-rate-num" id="unitEff">
+                                </span>
+                                <span class="block-measure unit-eff-percent-badge">
+
+                                </span>
+
+                            </div>
+                        </div>
+                        <div class="col-4 col-lg-4 col-md-4 col-xl-4 ">
+                            <div class="row  shadow rounded block-tiles">
+                                <span class="block-title">
+                                    UNIT OUTPUT / PLANNED
+                                </span>
+                                <span class="block-rate mt-1 block-rate-num" id="unitOut">
+
+                                </span>
+                                <span class="block-measure  unit-out-percent-badge">
+
+                                </span>
+
+                            </div>
+                        </div>
+                        <div class="col-4 col-lg-4 col-md-4 col-xl-4 ">
+                            <div class="row  shadow rounded block-tiles">
+                                <span class="block-title">
+                                    UNIT DHU
+                                </span>
+                                <span class="block-rate mt-1 block-rate-num" id="unitDhu">
+
+                                </span>
+                                <span class="block-measure">
+                                    <i></i> <span></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-12 p-1">
+                            <div class=" chart-container">
+                                <canvas id="unitChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="../../../Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.js"></script>
+    <script src="../../../Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+    <script src="../../../Helper/chart.js"></script>
+    <script src="./DHU_Output_Board.js" type="module"></script>
+    <script  type="module">
+        // const urlData  = new URLSearchParams()
+        import {renderData} from "./DHU_Output_Board.js"
+        let date = "2024-03-12"
+        let compCode = "GG236"
+
+        renderData(compCode,date, "a", true)
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" Inherits="MasterPage" Codebehind="MasterPage.master.cs" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link href="JS/CommnUserControl/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="JS/CommnUserControl/custom.min.css" rel="stylesheet" />
+
+    <style>
+        .dropdown-submenu {
+            position: relative;
+        }
+
+            .dropdown-submenu .dropdown-menu {
+                top: 0;
+                left: 100%;
+                margin-top: -1px;
+            }
+    </style>
+
+
+    <%--<script src="/JS/CommnUserControl/jquery-1.7.2.js" type="text/javascript"></script>--%>
+    <%--<script src="/JS/CommnUserControl/jquery-1.12.4.js"></script>
+    <script type="text/javascript" src="/JS/CommnUserControl/bootstrap.min.js"></script>--%>
+
+    <%--<script src="JS/CommnUserControl/bootstrap.bundle.min_new.js"></script>--%>
+
+
+    <script src="/JS/MasterPage/MasterPage-2.9.js" type="text/javascript"></script>
+    <%--   <script src="/JS/CommnUserControl/grid.locale-en.js" type="text/javascript"></script>
+    <script src="/JS/CommnUserControl/jquery.jqGrid.min.js" type="text/javascript"></script>--%>
+
+    <%--    <script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>--%>
+
+    <%--<link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />    
+    <link href="JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />--%>
+
+    <script src="/JS/API/Party_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Style_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Brand_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/ExportOrder.js" type="text/javascript"></script>
+    <script src="/JS/API/Fabric_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Print_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Colour_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Quality_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Process_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/GetSetJQXCombo.js" type="text/javascript"></script>
+    <script src="/JS/API/Accessory_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/AccSize_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/AccType_Js.js" type="text/javascript"></script>
+
+    <script src="/JS/API/User_Js.js" type="text/javascript"></script>
+    <%--    <script src="/JS/CommnUserControl/CommonControl.js" type="text/javascript"></script>--%>
+
+
+    <%--        <script src="/JS/CommnUserControl/jquery-1.12.4.js"></script>
+    <script src="/ExportOrder/bootstrap/js/bootstrap.js"></script>
+    <script src="/ExportOrder/bootstrap/js/bootstrap.min.js"></script>--%>
+
+    <script src="/JS/CommnUserControl/jquery-1.12.4.js"></script>
+    <script src="/ExportOrder/bootstrap/js/bootstrap.min.js"></script>
+
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        body {
+            background: #F7F7F7;
+        }
+
+        .row {
+            margin-right: 0px !important;
+            margin-left: 0px !important;
+        }
+    </style>
+
+
+
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <input type="hidden" id="MasterCountMainMenu" />
+        <input type="hidden" id="MasterUID" />
+        <input type="hidden" id="MasterLoginName" />
+        <input type="hidden" id="MasterUserProfile" />
+        <input type="hidden" id="MastermFlag" />
+        <input type="hidden" id="MasterPremisesR" />
+        <input type="hidden" id="MasterCookieConnection" />
+        <input type="hidden" id="MasterCompanyName" />
+        <input type="hidden" id="MasterCompanyID" />
+        <input type="hidden" id="MasterCompanyUnit" />
+        <input type="hidden" id="MasterPrmisesID" />
+        <input type="hidden" id="MasterGroupPremises" />
+        <input type="hidden" id="MasterFestival" />
+        <input type="hidden" id="MasterStyleID" />
+        <div class="container body">
+            <div class="main_container">
+
+                <div class="top_nav">
+                    <nav class="navbar navbar-inverse  ">
+                        <div class="container-fluid">
+                            <!--Navbar Header Start Here-->
+                            <div class="navbar-header">
+                                <a class="navbar-brand" href="#">Richa Group</a>
+                            </div>
+                            <!--Navbar Header End Here-->
+                            <!--Menu Start Here-->
+
+                            <%--                            <div id="Mastermainmenu" class="Ms_menu_mn Divstyle-1" style="height: 32px !important; background-color: #12A1D1; max-width: 1820px; width: 100%;" align="left">
+                               
+                            </div>--%>
+
+                            <nav>
+
+
+
+                                <div class="dropdown">
+                                    <%--     <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown">
+                                    Tutorials
+                                    <span class="caret"></span>
+                                </button>--%>
+                                    <div class="nav navbar-nav">
+                                        <li class="active"><a class="dropdown-toggle" data-toggle="dropdown" href="#">Buyer Order  
+                                        <span class="caret"></span>
+                                        </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a tabindex="-1" href="#">HTML</a></li>
+                                                <li><a tabindex="-1" href="#">CSS</a></li>
+                                                <li class="dropdown-submenu">
+                                                    <a class="test" tabindex="-1" href="#">New dropdown <span class="caret"></span></a>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a tabindex="-1" href="#">2nd level dropdown</a></li>
+                                                        <li><a tabindex="-1" href="#">2nd level dropdown</a></li>
+                                                        <li class="dropdown-submenu">
+                                                            <a class="test" href="#">Another dropdown <span class="caret"></span></a>
+                                                            <ul class="dropdown-menu">
+                                                                <li><a href="#">3rd level dropdown</a></li>
+                                                                <li><a href="#">3rd level dropdown</a></li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </div>
+                                </div>
+
+                            </nav>
+                            <div class="navbar-header navbar-right">
+
+                                <select id="MasterDDL_Premisis" class="dropdown">
+                                </select>
+
+
+                            </div>
+
+                            <!--Menu End Here-->
+                        </div>
+                    </nav>
+                </div>
+
+
+                <%--             <script type="text/javascript"
+                    src="<%= Page.ResolveClientUrl("~/JS/CommnUserControl/jquery-1.12.4.js") %>"></script>
+                     <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/CommnUserControl/bootstrap.min.js") %>"></script>
+  
+
+
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/CommnUserControl/jquery-1.7.2.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/MasterPage/MasterPage-2.7.js") %>"></script>
+
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Party_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Style_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Brand_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/ExportOrder.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Fabric_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Print_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Colour_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Quality_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Process_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/GetSetJQXCombo.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/Accessory_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/AccSize_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/AccType_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/API/User_Js.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/CommnUserControl/CommonControl.js") %>"></script>
+
+                <link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+                <link href="JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />--%>
+
+
+
+
+                <%--                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/ExportOrder/bootstrap/js/bootstrap.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/ExportOrder/bootstrap/js/bootstrap.min.js") %>"></script>--%>
+
+                <!--<nav> tag end-->
+                <!--Default Navbar End Here-->
+
+                <%-- <script src="js/jquery-2.1.4.min.js"></script>  
+    <script src="js/bootstrap.min.js"></script>  --%>
+
+                <%--         <script type="text/javascript" src="<%= Page.ResolveClientUrl("~/JS/CommnUserControl/bootstrap/bootstrap.bundle.min.js") %>"></script>--%>
+
+
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+
+                <script>
+                    $(document).ready(function () {
+                        $('.dropdown-submenu a.test').on("click", function (e) {
+                            $(this).next('ul').toggle();
+                            e.stopPropagation();
+                            e.preventDefault();
+                        });
+                    });
+                </script>
+
+                <%--                <script type="text/javascript" src="<%= Page.ResolveClientUrl("https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js") %>"></script>
+                <script type="text/javascript" src="<%= Page.ResolveClientUrl("https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.min.js") %>"></script>--%>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

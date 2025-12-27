@@ -1,0 +1,99 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>GetProductionMachineSupport</title>
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/Bundle_JS/Pages/ProductionMachine/ProductionMachineSupport.css" />
+    <link rel="stylesheet" href="~/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css" />
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css" />
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid.css"
+</head>
+<body>
+
+
+    <div class="container-fluid ">
+            <h4 class="text-center py-2" style="border-bottom: 1px solid black">Machine Support</h4>
+            <div class="row">
+                <form class="col-lg-6 mx-auto my-lg-3  p-5 rounded" id="complaint_close-form">
+                    <div><span>Ticket Raise Date: </span> <span id="ticket_date"></span></div>
+                    <div class="col-lg-12 col-md-12">
+                        <div class="row">
+                            <div class="col-lg-9 col-md-9">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6 my-3">
+                                        <label class="d-block my-1" for="machineNameInput">Machine Name:</label>
+                                        <input style="border:2px solid #e2e8f0" class="col-lg-12 col-md-12 bg-white rounded p-1  btn-outline-0" type="text" name="machine_name" id="machineNameInput" readonly />
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 my-3">
+                                        <label class="d-block my-1" for="machineModelNumberInput">Model Number:</label>
+                                        <input style="border:2px solid #e2e8f0" class="col-lg-12 col-md-12 bg-white rounded p-1  btn-outline-0" type="text" name="model_number" id="machineModelNumberInput" readonly />
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 my-3">
+                                        <label class="d-block my-1" for="machineReasonInput">Reason:</label>
+                                        <select style="border:2px solid #e2e8f0" class="col-lg-12 col-md-12 bg-white rounded p-1  btn-outline-0" type="text" name="reason" id="machineReasonInput">
+                                        </select>
+                                        @*<input style="border:2px solid #e2e8f0" class="col-lg-12 col-md-12 bg-white rounded p-1  btn-outline-0" type="text" name="reason" id="machineReasonInput" />*@
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 my-3">
+                                        <label class="d-block my-1" for="machineStatusDDL">Status:</label>
+                                            <select style="border:2px solid #e2e8f0" class="col-lg-12 col-md-12 bg-white rounded p-1  btn-outline-0" type="text" name="remarks" id="machineStatusDDL">
+                                                <option></option>
+                                                <option value="pending">Pending</option>
+                                                <option value="active">Active</option>
+                                                <option value="close">Close</option>
+                                            </select>
+                                        @*<input style="border:2px solid #e2e8f0" class="col-lg-12 col-md-12 bg-white rounded p-1  btn-outline-0" type="text" name="remarks" id="machineStatusInput" />*@
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3 pb-3 ">
+                                <div class="h-100 rounded position-relative" style="background-color:#fbbf24">
+                                    <div class="rounded " style="height: 184px; width: 199px">
+                                        <img src="" id="machinePreviewImg" class="h-100 w-100 object-fit-fill rounded" />
+                                    </div>
+                                    <div class="position-absolute d-flex justify-content-center align-items-center" id="imgUpBtn" style="background-color:white; padding:4px 6px; border-radius:50%; right:2%; bottom:2%">
+                                        <i class="fa-duotone fa-solid fa-file-arrow-up fs-5"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row my-1">
+                        <div class="col-lg-6 col-md-6 my-1">
+                            <label class="d-block my-1" for="machineRemarksInput">Remarks:</label>
+                            <textarea cols="40" rows="3" style="border:2px solid #e2e8f0" class="col-lg-12 col-md-12 bg-white rounded p-1  btn-outline-0" name="remarks" id="machineRemarksInput"  readonly>
+                            </textarea>
+                            
+                        </div>
+                       
+                        <div class="col-lg-6 col-md-6 my-1">
+                            <label class="d-block my-1" for="machineSolutionInput">Solution :</label>
+                            <textarea cols="40" rows="3" style="border:2px solid #e2e8f0" class="col-lg-12 col-md-12 bg-white rounded p-1  btn-outline-0" name="machineSolutionInput" id="machineSolutionInput">
+                            </textarea>
+                      
+                        </div>
+
+                    </div>
+                    <div class="invisible">
+                        <label class="d-block" for="machineImageInput">Repaired Machine Image:</label>
+                        <input type="file" name="machineImg" id="machineImageInput" />
+                    </div>
+                    <div class="text-center">
+                        <button class="border-0 btn-outline-0 px-3 py-1 rounded   shadow" style="background-color:#fbbf24" type="button" id="submitBtn">Close Ticket</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    <script src="~/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/jquery.jqGrid.min.js"></script>
+    <script src="~/Bundle_JS/Pages/ProductionMachine/CloseProductionMachineComplaint.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+﻿@{
+    ViewBag.Title = "Enrollment ";
+    Layout = "";
+}
+<title>@ViewBag.Title</title>
+
+@Styles.Render("~/bundles/theme")
+@Styles.Render("~/bundles/DataTable")
+@Styles.Render("~/bundles/ModelPopup")
+
+<style>
+    /*.dataTables_filter, .dataTables_info {
+        display: none;
+    }*/
+
+    table.dataTable {
+        font-size: 0.8em;
+    }
+
+        table.dataTable thead th {
+            vertical-align: top;
+        }
+
+        table.dataTable.compact thead th, table.dataTable.compact thead td {
+            padding: 4px 4px 4px 4px;
+            padding-top: 4px;
+            padding-right: 4px;
+            padding-bottom: 4px;
+            padding-left: 4px;
+        }
+
+    .width-150 {
+        width: 150px;
+    }
+</style>
+
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-solid box-primary">
+                <!--<div class="box-header">
+                    <h3 class="box-title">@ViewBag.Title</h3>
+                </div> /.box-header -->
+                <div class="box-body table-responsive">
+                    <div class="margin">
+                        <div class="streaming-table">
+                            <span id="found" class="label label-info"></span>
+                            <div class="form-group">
+                                <table id="tblShpTrackDetail" class="table  table-bordered nowrap cell-border ">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="3">VENDOR/ FACILITY</th>
+                                            <th rowspan="3">INVOICE NO</th>
+                                            <th rowspan="3">PO NO</th>
+                                            <th rowspan="3">GAC</th>
+                                            <th rowspan="3">MODE </th>
+                                            <th rowspan="3">QTY </th>
+                                            <th rowspan="3">PKGS </th>
+                                            <th colspan="8">DRIVER DETAILS (Based on Different Shipping Conditions) (Name, Transporter Name, Licence Plate No, seal No.) </th>
+
+                                            <th rowspan="3">LOCAL DESTINATION</th>
+                                            <th rowspan="3">DATE & TIME OF DEPARTURE </th>
+                                            <th rowspan="3">PL WEIGHT</th>
+                                        </tr>
+                                        <tr>
+                                            <th>FULL Load</th>
+                                            <th colspan="2">AIR/Domestic Air</th>
+                                            <th colspan="3">LTL Console</th>
+                                            <th colspan="2">Rail</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Fty to Mumbai Port</th>
+                                            <th>Fty to Airport</th>
+                                            <th>Airport to Mumbai Port</th>
+                                            <th>Fty to Domestic Transporter Warehouse</th>
+                                            <th>Domestic Transporter warehouse to Mumbai Transporter Warehouse</th>
+                                            <th>Mumbai Transporter Warehouse to Mumbai Port</th>
+                                            <th>Fty to Railway Station</th>
+                                            <th>Railway Station to Mumbai Port</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/JSDataTable")
+@Scripts.Render("~/bundles/JSModelPopup")
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        var oTableRoleUser = "";
+        var ControlerName = "/Enrolment/AttendanceDetail";
+
+        oTableRoleUser = $("#tblShpTrackDetail").dataTable({
+            "bRetrieve": true,
+            "bProcessing": true,
+            "dom": 'lBfrtip',
+            "sAjaxSource": "/Production/GetData?AttendanceDate=@ViewBag.AttendanceDate&location=@ViewBag.location&type=@ViewBag.type",
+            "buttons": [
+                'copyHtml5',
+                'excelHtml5',
+                'csvHtml5',
+                'pdfHtml5'
+            ],
+            //"pageLength": 10,
+            "bPaginate": false,
+            "bFilter": true,
+            "searching": true,
+            "scrollY": "400px",
+            "scrollX": "400px",
+            "scrollCollapse": true,
+            // info:false,
+            columnDefs: [
+
+            ],
+            "aoColumns": [
+                {}, {
+                    "mRender": function (data, type, row) {
+                        var buttons = "<div class='text-wrap width-150'>" + row[1] + " </div> "
+                        return buttons;
+                    }
+                }, {
+                    "mRender": function (data, type, row) {
+                        var buttons = "<div class='text-wrap width-150'>" + row[2] + " </div> "
+                        return buttons;
+                    }
+                }, {
+                    "mRender": function (data, type, row) {
+                        var buttons = "<div class='text-wrap width-150'>" + row[3] + " </div> "
+                        return buttons;
+                    }
+                }
+                , {}
+                , {}
+                , {}
+                , {
+                    "mRender": function (data, type, row) {
+                        var buttons = "<div style='width: 40px;'>" + row[7] + " </div> "
+                        return buttons;
+                    }
+                }, {
+                    "mRender": function (data, type, row) {
+                        var buttons = "<div style='width: 40px;'>" + row[8] + " </div> "
+                        return buttons;
+                    }
+                }, {
+                    "mRender": function (data, type, row) {
+                        var buttons = "<div style='width: 40px;'>" + row[9] + " </div> "
+                        return buttons;
+                    }
+                }
+                , {
+                    "mRender": function (data, type, row) {
+                        var buttons = "<div style='width: 40px;'>" + row[10] + " </div> "
+                        return buttons;
+                    }
+                }
+                , {}
+            ]
+        });
+
+        var table = $('#tblAttendanceDetail').DataTable();
+
+        $('a.toggle-vis').on('click', function (e) {
+            e.preventDefault();
+            var column = table.column($(this).attr('data-column'));
+            column.visible(!column.visible());
+        });
+
+        $('#txtSearch').keyup(function () {
+            table.search($(this).val()).draw();
+        })
+
+
+    });
+
+
+
+
+
+</script>

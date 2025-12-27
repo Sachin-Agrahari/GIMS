@@ -1,0 +1,308 @@
+﻿
+@{
+    ViewBag.Title = "AccessoryMaster";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <h4 class="m-0">Accessory Master</h4>
+        </div>
+        <div class="card-body col-sm-12 row">
+            <div class="col-sm-12 row ">
+                <div class="col-sm-3">
+                    <label for="txtAccessory" class="form-label mt-2">Accessory</label>
+                    <input type="text" name="Accessory" class="form-control resetFocus" placeholder="Enter Accessory" id="txtAccessory" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtAliasName" class="form-label mt-2">Alias Name</label>
+                    <input type="text" name="AliasName" class="form-control" id="txtAliasName" placeholder="Enter Alias Name" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtGroupCat" class="form-label mt-2">Group Cat</label>
+                    <input type="text" name="GroupCat" class="form-control" id="txtGroupCat" placeholder="Enter Group Cat" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="ddlUOM" class="form-label mt-2">UOM</label>
+                    <select name="UOM" class="form-control" id="ddlUOM">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <input type="hidden" id="hdnId" />
+            </div>
+            <div class="col-sm-12 row ">
+                <div class="col-sm-3">
+                    <label for="ddlValidUOM" class="form-label mt-2">ValidUOM</label>
+                    <select name="ValidUOM" class="form-control" multiple="multiple" id="ddlValidUOM"></select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtPoExtra" class="form-label mt-2">PO Extra</label>
+                    <input name="POExtra" oninput="this.value = this.value.slice(0, 3)" type="text" class="form-control number text-end" onkeydown="return onlyNumbers(event)" id="txtPoExtra" value="0" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtGrnExtra" class="form-label mt-2">GRN Extra (%)</label>
+                    <input name="GRNExtra" oninput="this.value = this.value.slice(0, 3)" type="text" class="form-control number text-end" onkeydown="return onlyNumbers(event)" id="txtGrnExtra" value="0" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtDecimals" class="form-label mt-2">Decimal Place</label>
+                    <input name="Decimals" oninput="this.value = this.value.slice(0, 3)" type="text" class="form-control text-end" onkeydown="return onlyNumbers(event)" id="txtDecimals" value="0" />
+                </div>
+            </div>
+            <div class="col-sm-12 row ">
+                <div class="col-sm-3">
+                    <label for="ddlGroup" class="form-label mt-2">Group</label>
+                    <select name="Group" class="form-control" id="ddlGroup">
+                        <option value="0">--Please Select--</option>
+                        <option value="Y">PRODUCTION</option>
+                        <option value="N">GENERAL</option>
+                        <option value="B">BOTH</option>
+                    </select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="ddlLedgergroup" class="form-label mt-2">Ledger Group</label>
+                    <select name="LedgerGroup" class="form-control" multiple="multiple" id="ddlLedgergroup">
+                        <option value="0">--Please Select--</option>
+                        <option selected value="A">A</option>
+                        <option value="T">T</option>
+                        <option value="S">S</option>
+                        <option value="C">C</option>
+                    </select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtLocal" class="form-label mt-2">Local</label>
+                    <input name="Local" type="text" oninput="this.value = this.value.slice(0, 3)" class="form-control text-end" onkeydown="return onlyNumbers(event)" id="txtLocal" value="0" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtImported" class="form-label mt-2">Imported</label>
+                    <input name="Imported"  oninput="this.value = this.value.slice(0, 3)"  type="text" class="form-control text-end" onkeydown="return onlyNumbers(event)" id="txtImported" value="0" />
+                </div>
+            </div>
+            <div class="col-sm-12 row">
+                <div class="col-sm-3">
+                    <label for="txtdyed" class="form-label mt-2">Dyed</label>
+                    <input name="Dyed" oninput="this.value = this.value.slice(0, 3)" type="text" class="form-control text-end" onkeydown="return onlyNumbers(event)" id="txtdyed" value="0" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtBudGroup" class="form-label mt-2">BudGroup</label>
+                    <select name="BudGroup" class="form-control" id="ddlbudgroup">
+                        <option value="0">--Please Select--</option>
+                        <option value="A">ACCESSORY</option>
+                        <option value="G">GROUP</option>
+                    </select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="ddlbudgetgroup" class="form-label mt-2">Budget Group</label>
+                    <select name="BudgetGroup" class="form-control" id="ddlbudgetgroup"></select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="chkOption" class="form-label mt-2">Select Options</label><br>
+                    <div class="checkbox-group">
+                        <input class="ms-1 me-1" type="checkbox" id="txtStockValuation">
+                        <label class="ms-1 me-1" for="chkOption1">Stock Valuation</label>
+
+                        <input class="ms-1 me-1" type="checkbox" id="txtIEItem">
+                        <label class="ms-1 me-1" for="chkOption2">IE Item</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 mt-4 d-flex justify-content-end">
+                <input id="btnsubmit" type="button" value="Save" onclick="ManageAccessory()" style="background-color: #12A1D1;" class="btn text-white mx-2" />
+                <a href="/Accessory/ViewAccessoryMaster" style="background-color: #12A1D1;" class="btn text-white">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#ddlLedgergroup').select2();
+        $('#ddlbudgetgroup').select2();
+        $('#ddlValidUOM').select2();
+        var AccessoryID = (new URL(location.href)).searchParams.get('ID');
+        if (AccessoryID != null) {
+            SetAccessoryData(AccessoryID);
+        }
+        else {
+            BindUOM();
+            BindAccessoryData();
+        }
+    })
+
+    function BindUOM(SelectedUOM, SelectedValidUOM) {
+        $.ajax({
+            url: "/Accessory/BindUOM",
+            type: "Post",
+            datatype: "Json",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlUOM').empty();
+                $('#ddlValidUOM').empty();
+                var Options = '<option value="0" >--Please Select--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option  value=' + v.UNITS + ' >' + v.UNITS + '</option>';
+                })
+                $('#ddlUOM').append(Options);
+                $('#ddlValidUOM').append(Options);
+                if (SelectedUOM != null && SelectedUOM != undefined && SelectedUOM != "") {
+                    $('#ddlUOM').val(SelectedUOM);
+                }
+                if (SelectedValidUOM != null && SelectedValidUOM != undefined && SelectedValidUOM != "") {
+                    var selectedOptions = SelectedValidUOM.split(",");
+                    for (var i in selectedOptions) {
+                        $("#ddlValidUOM").find("option[value='" + selectedOptions[i].trim() + "']").prop("selected", true);
+                    }
+                    $("#ddlValidUOM").trigger('change');
+                }
+
+
+            }
+        })
+    }
+
+    function BindAccessoryData(Selected) {
+        $.ajax({
+            url: "/Accessory/BindAccessoryData",
+            type: "Post",
+            datatype: "Json",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlbudgetgroup').empty();
+                var Options = '<option value="0" >--Please Select--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.ID + ' >' + v.ACCESSORY + '</option>';
+                })
+                $('#ddlbudgetgroup').append(Options);
+                if (Selected != null && Selected != undefined && Selected != "") {
+                    $('#ddlbudgetgroup').val(Selected);
+                }
+            }
+        })
+    }
+
+    function ManageAccessory() {
+        var Leadger = $('#ddlLedgergroup option:selected').val();
+        var Accessory = $('#txtAccessory').val();
+        var VdValidUOM = $('#ddlValidUOM option:selected');
+        var VdGroup = $('#ddlGroup option:selected').val();
+        var VdBudGroup = $('#ddlbudgroup option:selected').val();
+        var VdBudgetGroup = $('#ddlbudgetgroup option:selected').val();
+        var VdUOM = $('#ddlUOM option:selected').val();
+        if (!Leadger || Leadger.split(',')[0] !== 'A') {
+            return AlertSwal('Please Check LedgerGroup "A"');
+        }
+        else if (!Accessory) {
+            $('#txtAccessory').focus();
+            return AlertSwal('Please Fill Accessory Fields !!');
+        }
+        else if (VdUOM == "0") {
+            $('#ddlUOM').focus();
+            return AlertSwal('Please Select UOM !!');
+        }
+        else if (VdValidUOM.length == 0) {
+            $('#ddlValidUOM').focus();
+            return AlertSwal('Please Select ValidUOM !!');
+        }
+        if (VdGroup == "0") {
+            $('#ddlGroup').focus();
+            return AlertSwal('Please Select Group !!');
+        }
+        else if (VdBudGroup == "0") {
+            $('#ddlbudgroup').focus();
+            return AlertSwal('Please Select BudGroup !!');
+        }
+        else if (VdBudgetGroup == "0") {
+            $('#ddlbudgetgroup').focus();
+            return AlertSwal('Please Select Budget Group !!');
+        }
+        var obj = {
+            Accessory: Accessory,
+            AliasName: $('#txtAliasName').val(),
+            GroupCat: $('#txtGroupCat').val(),
+            UOM: VdUOM,
+
+            ValidUOM: $('#ddlValidUOM option:selected')
+                .toArray().map(item => item.text).join(),
+            POExtra: $('#txtPoExtra').val(),
+            GRNExtra: $('#txtGrnExtra').val(),
+            Decimals: $('#txtDecimals').val(),
+
+            Group: $('#ddlGroup option:selected').val(),
+            LedgerGroup: $('#ddlLedgergroup option:selected')
+                .toArray().map(item => item.text).join(),
+
+            Local: $('#txtLocal').val(),
+            Imported: $('#txtImported').val(),
+
+            Dyed: $('#txtdyed').val(),
+            BudGroup: VdBudGroup,
+            BudgetGroup: VdBudgetGroup,
+            StockValuation: $("#txtStockValuation").prop("checked") ? 'Y' : 'N',
+
+            IEItem: $("#txtIEItem").prop("checked") ? 1 : 0,
+            AccessoryID: $('#hdnId').val()
+        }
+
+        $.ajax({
+            url: "/Accessory/ManageAccessory",
+            datatype: "json",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                if (res == 'Record Saved SuccessFully !!') {
+                    SavedAlertSwalWitFunction(res, '/Accessory/ViewAccessoryMaster');
+                }
+                else if (res == 'Update Record SuccessFully !!') {
+                    SavedAlertSwalWitFunction(res, '/Accessory/ViewAccessoryMaster');
+                }
+                else {
+                    AlertSwal(res);
+                }
+            }
+        })
+    }
+
+    function SetAccessoryData(AccessoryID) {
+        $.ajax({
+            url: "/Accessory/SetAccessoryData",
+            data: { AccessoryID: AccessoryID },
+            type: "Post",
+            datatype: "Json",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#txtAccessory').val(v.ACCESSORY);
+                    $('#txtDecimals').val(v.DECIMALS);
+                    $('#txtAliasName').val(v.alias_name);
+                    $('#txtDaysL').val(v.DaysL);
+                    $('#txtDaysI').val(v.DaysI);
+                    $('#ddlGroup').val(v.GROUPS);
+                    $('#ddlEvaluation').val(v.Evaluation);
+                    $('#ddlbudgroup').val(v.BudGroup);
+                    $('#ddldefreqfor').val(v.Def_required_For);
+                    $('#txtGroupCat').val(v.groupCat);
+                    $('#txtPoExtra').val(v.po_extra);
+                    $('#txtGrnExtra').val(v.GrnAvg)
+                    if (v.mg != null) {
+                        var result = v.mg.split('').join(',');
+                        $('#ddlLedgergroup').val(result.split(',')).trigger('change');
+                    }
+                    $('#txtLocal').val(v.DaysL);
+                    $('#txtImported').val(v.DaysI);
+                    $('#txtdyed').val(v.daysD);
+                    if (v.Evaluation != 'N') {
+                        $("#txtStockValuation").prop('checked', true);
+                    }
+                    if (v.IE_Item != 0) {
+                        $("#txtIEItem").prop('checked', true);
+                    }
+                    $('#hdnId').val(v.ID);
+                    BindUOM(v.UOM, v.VALIDUOM);
+                    BindAccessoryData(v.GroupAccessory);
+                });
+                $('#btnsubmit').val('Update');
+            }
+        })
+    }
+</script>

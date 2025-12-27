@@ -1,0 +1,392 @@
+﻿@{
+    ViewBag.Title = "Permission";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+    .form-control {
+        height: 31px !important;
+        font-size: 0.8rem !important;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black d-flex justify-content-between align-items-center col-sm-12">
+            <div class="col-sm-6">
+                <h5>Allocate Page Premises</h5>
+            </div>
+            <div class="col-sm-6 text-end">
+                @*<input type="button"  class="btn btn-sm text-white" style="background-color:#12A1D1; font-weight:bold" value="User Permission" onclick="AsignUserPermission()" />*@
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="col-sm-12 row">
+                <div class="col-sm-12 row pb-3">
+                    <div class="col-sm-2">
+                        <label for="txtPaycode" style="width:70px;  font-weight:bold;">
+                            PayCode
+                            <input type="checkbox" id="chkPayCode" style="margin-left:3%;" onchange="toggleLoginFields(this)" />
+                        </label>
+                        <input type="text" onkeyup="SetLoginData()" class="form-control" placeholder="Enter Your PayCode" id="txtPaycode" />
+                        <label id="lblchkvalidcode"></label>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <label  for="ddlLogin" style="width:70px; font-weight:bold;">
+                            Login
+                            <input type="checkbox" id="chkLogin" style="margin-left:3%;" onchange="toggleLoginFields(this)" />
+                        </label>
+                        <select class="form-control" onchange="SetPaycode()" id="ddlLogin">
+                            <option value="0">--Select Login--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label style="font-weight:bold;" for="ddlPageType">Page Type</label>
+                        <select class="form-control" onchange="SetAllocatePageDetails()" id="ddlPageType"><option value="">--Select PageType--</option></select>
+                    </div>
+                    <div class="col-sm-6 text-end">
+                        <label style="font-weight:bold;" for="">Assign User Permission</label><br />
+                        <input type="button" class="btn btn-sm text-white" style="background-color:#12A1D1; font-weight:bold" value="User Permission" onclick="AsignUserPermission()" />
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="col-sm-12 row" id="dvAsignPageList">
+                <div class="col-sm-12">
+                    <!-- Scrollable & Responsive container -->
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-bordered table-striped table-hover mt-2" id="Tbl_AsignPagesList" style="border-collapse: collapse; table-layout: auto; ">
+                            <thead style="position: sticky; top: 0; z-index: 1; background-color: lightgrey;">
+                                <tr>
+                                    <th style="width:10%;" >Sr No</th>
+                                    <th style="width:35%" >Page Permission</th>
+                                    <th>Assign Premises</th>
+                                </tr>
+                            </thead>
+                            <tbody id="Tbody_Tbl_AsignPagesList" style="background-color: #f8f9fa;">
+                                <!-- Table rows will be inserted here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+<!--Start Modal-->
+<div class="modal fade" id="mdlAssignPremises" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document" style="width: 500px;">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle" style="font-size:15px;">Assign Premises List</h5>
+                <input type="text" id="searchInput" class="form-control form-control-sm" style="width:30%; margin-left: 30%;" placeholder="Search" />
+                <button type="button" class="close btn btn-sm btn-secondary" data-dismiss="modal" onclick="closeModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                    <table class="table table-bordered table-striped table-hover mt-2" id="Tbl_Premises" style="width: 450px; border-collapse: collapse; table-layout: auto;">
+                        <thead class="table-light" style="position: sticky; top: 0; z-index: 10;">
+                            <tr>
+                                <th>Sr No</th>
+                                <th>Status</th>
+                                <th>Premises</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Tbody_Tbl_Premises"></tbody>
+                    </table>
+
+                    <div class="form-group mt-4">
+                        <div class="d-flex justify-content-end text-right"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="d-flex justify-content-end " id="divfooterbutton">
+                    <input id="btnSubmitdata"  type="button" class="btn btn-sm btn-danger  m-0 p-1" value="Submit" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--End Modal-->
+
+
+
+
+<script>
+
+    var ApiPort = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+        $('#dvAsignPageList').hide();
+        $('#ddlLogin').select2();
+        $('#ddlPageType').select2();
+        GetUserRightDetails();
+        GetPageDetails();
+        $('#searchInput').on('keyup', function () {
+            var value = $(this).val().toLowerCase();
+            $("#Tbody_Tbl_Premises tr").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
+    })
+
+    function GetUserRightDetails() {
+        $.ajax({
+            url: '/Permission/GetUserRightDetails',
+            datatype: 'JSON',
+            type: 'GET',
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlLogin').empty();
+                var Options = '<option value="0" >--Select Login--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.DataValue + ' >' + v.DataText + '</option>';
+                })
+                $('#ddlLogin').append(Options);
+            }
+        })
+    }
+
+    function GetPageDetails() {
+        $.ajax({
+            url: '/Permission/GetPageDetails',
+            datatype: 'JSON',
+            type: 'GET',
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlPageType').empty();
+                var Options = '<option  value="0" >--Select Page Type--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.DataValue + ' >' + v.DataText + '</option>';
+                })
+                $('#ddlPageType').append(Options);
+            }
+        })
+    }
+
+    function SetPaycode() {
+        $('#lblchkvalidcode').text('');
+        var LoginCode = $('#ddlLogin option:selected').val();
+        $('#txtPaycode').val(((LoginCode == "null" || LoginCode == "0" ) ? "" : LoginCode));
+    }
+
+    function SetAllocatePageDetails() {
+        var PageType = $('#ddlPageType option:selected').val();
+        var Login = "";
+        var Paycode = $('#txtPaycode').val();
+        var UserCode = $('#ddlLogin option:selected').text();
+        if (Paycode != "") {
+            Login = Paycode;
+        }
+        else {
+            Login = UserCode;
+        }
+        $.ajax({
+            url: '/Permission/SetAllocatePageDetails',
+            datatype: 'JSON',
+            type: 'GET',
+            data: { PageID: PageType, Login: Login},
+            success: function (data) {
+                $('#dvAsignPageList').show();
+                var Data = JSON.parse(data);
+                $('#Tbody_Tbl_AsignPagesList').empty();
+                var Tbodydata = "";
+                var AsignPremises = [];
+                $.each(Data, function (index, value) {
+
+                    if (index == "Table") {
+                        $.each(value, function (i, v) {
+                            AsignPremises.push({
+                                PermissionName: v.PermissionName,
+                                AsignPermision: v.AsignPremises
+                            });
+                        });
+                    }
+                    else if (index == "Table1") {
+                        $.each(value, function (i, v) {
+                            var asignPremiseText = '';
+                            var foundItem = AsignPremises.find(x => x.PermissionName === v.PermissionName);
+                            if (foundItem) {
+                                asignPremiseText = foundItem.AsignPermision || '';
+                            }
+                            Tbodydata += '<tr id="rowId_' + i + '">' +
+                                '<td>' + (i + 1) + '</td>' +
+                                '<td>' + v.PermissionName + '</td>' +
+                                '<td><div class="col-sm-12 row" >' +
+                                    '<div class="col-sm-6" >' +
+                                        '<label id="lblasignpremises">' + asignPremiseText + '</label>' +
+                                        '<input type="hidden" value="' + v.PermissionID + '" id="hdnPermissionid_' + i + '" />' +
+                                    '</div>' +
+                                    '<div class="col-sm-6 text-end">' +
+                                        '<input onclick="SetAllocateAssignPremises(' + i + ')" type="button" class="btn btn-sm m-0 p-1 btn-success" id="btnAsignPremises" value="Assign" />' +
+                                    '</div>' +
+                                '</div></td>' +
+                                '</tr>';
+                        })
+                        $('#Tbody_Tbl_AsignPagesList').append(Tbodydata);
+                    }
+                })
+            }
+        })
+    }
+
+    function SetAllocateAssignPremises(i) {
+        var Login = "";
+        var Paycode = $('#txtPaycode').val();
+        var UserCode = $('#ddlLogin option:selected').text();
+        if (Paycode != "") {
+            Login = Paycode;
+        }
+        else {
+            Login = UserCode;
+        }
+        var PermissionID = $('#hdnPermissionid_' + i).val();
+        $.ajax({
+            url: '/Permission/SetAllocateAssignPremises',
+            datatype: 'JSON',
+            type: 'GET',
+            data: { Login: Login, PermissionID: PermissionID },
+            success: function (data) {
+                $('#mdlAssignPremises').modal('show');
+                var Data = JSON.parse(data);
+                $('#Tbody_Tbl_Premises').empty();
+                var Tbodydata = "";
+                var table1CompCodes = [];
+
+                $.each(Data, function (index, value) {
+                    if (index == "Table1") {
+                        $.each(value, function (i, v) {
+                            table1CompCodes.push(v.CompCode);
+                        });
+                    }
+                });
+                
+                $.each(Data, function (index, value) {
+                    if (index == "Table") {
+                        $.each(value, function (i, v) {
+                            var isChecked = table1CompCodes.includes(v.CompCode) ? 'checked' : '';
+                            Tbodydata += '<tr id="rowId_' + i + '" >' +
+                                '<td>' + (i + 1) + '</td>' +
+                                '<td><input value="' + v.id + '" type="hidden" id="hdnpremises_' + i + '" />' +
+                                '<input type="checkbox" id="chkbox_' + i + '" ' + isChecked + ' /></td>' +
+                                '<td>' + v.CompCode + '</td></tr>';
+                        });
+                        $('#Tbody_Tbl_Premises').append(Tbodydata);
+                    }
+                });
+                $('#divfooterbutton').html('<input onclick="ManageAllocatePremises(' + i + ')"  type="button" class="btn btn-sm btn-danger  m-0 p-1" value="Submit" />')
+            }
+        })
+
+    }
+
+    function closeModal() {
+        $('#mdlAssignPremises').modal('hide');
+    }
+
+    function SetLoginData() {
+        $('#Tbody_Tbl_AsignPagesList').empty();
+        var paycode = $('#txtPaycode').val().toUpperCase();
+        $.ajax({
+            url: `${ApiPort}Employee/GetEmployee?Code=${paycode}&Status=1`,
+            datatype: 'JSON',
+            type: 'GET',
+            success: function (res) {
+                if (res.Code != "") {
+                    $('#lblchkvalidcode').text('Valid Code !!').css('color', 'green');
+                    $('#ddlLogin').select2('destroy');
+                    $('#ddlLogin').val('0');
+
+                    if ($('#ddlLogin option[value="' + paycode + '"]').length > 0) {
+                        $('#ddlLogin').val(paycode);
+                        SetAllocatePageDetails();
+                    } else {
+                        $('#ddlLogin').val('0');
+                    }
+                    $('#ddlLogin').select2();
+                } else {
+                    $('#lblchkvalidcode').text('InValid Code !!');
+                }
+            },
+            error: function (xhr, status, error) {
+                $('#lblchkvalidcode').text('InValid Code !!').css('color', 'red');
+            }
+        })
+    }
+
+    function ManageAllocatePremises(i) {
+        var Login = "";
+        var Paycode = $('#txtPaycode').val();
+        var UserCode = $('#ddlLogin option:selected').text();
+        var PermissionID = $('#hdnPermissionid_' + i).val();
+        if (Paycode != "") {
+            Login = Paycode;
+        }
+        else {
+            Login = UserCode;
+        }
+        var Checkdata = [];
+        $('#Tbody_Tbl_Premises input[type=checkbox]:checked').each(function () {
+            var index = this.id.split('_')[1];
+            var PremisesID = $('#hdnpremises_' + index).val();
+            Checkdata.push({
+                PremisesID: PremisesID
+            });
+        }); 
+
+        $.ajax({
+            url: '/Permission/ManageAllocatePremises',
+            datatype: 'JSON',
+            type: 'POST',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({ Checkdata,Login,PermissionID }),
+            success: function (res) {
+                if (res.status == "success") {
+                    SavedAlertSwal('Data Saved SuccessFully !!');
+                    closeModal();
+                    SetAllocatePageDetails();
+                    SetAllocatePageDetails();
+                } else {
+                    alert("An error occurred: " + res.message);
+                }
+            }
+        })
+    }
+
+    function toggleLoginFields(clickedCheckbox) {
+        var chkPayCode = document.getElementById("chkPayCode");
+        var chkLogin = document.getElementById("chkLogin");
+
+        if (clickedCheckbox === chkPayCode) {
+            chkLogin.checked = false;
+        } else {
+            chkPayCode.checked = false;
+        }
+
+        document.getElementById("txtPaycode").disabled = !chkPayCode.checked;
+        document.getElementById("ddlLogin").disabled = !chkLogin.checked;
+    }
+
+    function AsignUserPermission() {
+        var Login = "";
+        var Paycode = $('#txtPaycode').val();
+        var UserCode = $('#ddlLogin option:selected').val();
+        if (Paycode != "") {
+            Login = Paycode;
+        }
+        else {
+            Login = UserCode;
+        }
+        window.location.href = `/permissionNew/UserPermissions.aspx?UserName=**${Login}&GroupID=1`
+    }
+
+</script>

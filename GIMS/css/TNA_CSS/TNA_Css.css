@@ -1,0 +1,166 @@
+﻿body {
+}
+
+.inputGroup {
+    padding-left: 500px;
+}
+
+.inpSize {
+    width: 80px;
+    font: bold 12px Arial, Helvetica, sans-serif;
+}
+
+Select {
+    font: bold 12px Arial, Helvetica, sans-serif;
+}
+
+.ui-jqgrid tr.jqgrow td {
+    /* IE 5.5+ and CSS3 */
+    white-space: pre-wrap; /* CSS3 */
+    overflow: hidden;
+    height: 30px;
+    vertical-align: middle;
+    padding-Left: 5px;
+}
+
+.bullet_toggle_minus {
+    background: url('../../images/bullet_toggle_minus.png') no-repeat scroll 0px 0px transparent !important;
+}
+
+/* bullet_toggle_plus icon image for trigger */
+.bullet_toggle_plus {
+    background: url('../../images/bullet_toggle_plus.png') no-repeat scroll 0px 0px transparent !important;
+}
+
+#DaysDelayed {
+    padding-right: 9px;
+}
+
+.state_inactive {
+    background-color: #FF9999 !important;
+    border: 1px solid #A6C9E2;
+    color: #222222;
+}
+
+.ui-datepicker {
+    font-size: 8pt !important;
+}
+
+#content {
+    width: 1300px;
+    height: 400px;
+}
+
+.btndiv {
+    width: 1225px;
+}
+
+.tdleft {
+    float: right;
+    padding-right: 15px;
+}
+
+.tn {
+    text-align: left;
+}
+
+.btn_primary {
+    font: bold 9px Arial, Helvetica, sans-serif;
+    color: #222222;
+    text-align: center;
+    width: 110px;
+    height: 25px;
+    cursor: pointer;
+    background-color: #cbe6fa;
+    /*background: url(../../images/btn1.png);*/
+}
+
+.btn_primary7 {
+    font: bold 12px Arial, Helvetica, sans-serif;
+    color: #222222;
+    text-align: center;
+    width: 110px;
+    height: 25px;
+    background-color: #cbe6fa;
+    cursor: pointer;
+    /* background: url(../../images/btn1.png);*/
+}
+
+.active {
+    font: bold 12px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 90px;
+    height: 30px;
+    cursor: pointer;
+    background-color: #F0AD4E;
+    border-color: #EEA236;
+}
+
+.Dactive {
+    font: bold 12px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 90px;
+    height: 30px;
+    cursor: pointer;
+    background: url(../../images/btn1.png);
+}
+
+.Activedelayed {
+    font: bold 12px Arial, Helvetica, sans-serif;
+    width: 90px;
+    height: 30px;
+    border-color: #EEA236;
+    background-color: #F0AD4E;
+    pointer-events: none;
+    box-shadow: none;
+    cursor: pointer;
+    opacity: 0.65;
+    color: #FFFFFF;
+}
+
+.auto-style1 {
+    font-size: large;
+}
+
+.btn_primary7 {
+    font: bold 12px Arial, Helvetica, sans-serif;
+    color: #222222;
+    text-align: center;
+    width: 110px;
+    height: 25px;
+    background-color: #cbe6fa;
+    cursor: pointer;
+    background: url(../../images/btn1.png);
+}
+
+.TxtDate {
+    width: 75px;
+    font-family: Calibri;
+}
+
+.TxtREMARK {
+    width: 85px;
+    font-family: Calibri;
+}
+
+.DStatus {
+    width: 80px;
+    font-family: Calibri;
+}
+
+/*.ui-jqgrid .ui-jqgrid-htable th div {
+    overflow: hidden;
+    position: relative;
+    height: 40px !important;
+}*/
+.ui-jqgrid-sortable {
+    overflow: hidden;
+    position: relative;
+    height: 40px !important;
+}
+
+#GrdTna td{
+    padding-left:2px;
+}

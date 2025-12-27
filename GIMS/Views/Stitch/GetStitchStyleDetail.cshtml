@@ -1,0 +1,266 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>Stitch</title>
+
+
+    @Styles.Render("~/bundles/bootstrap5.3")
+    @Scripts.Render("~/bundles/JSbootstrap5.3")
+
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/bundles/DataTable")
+    @Scripts.Render("~/bundles/JSDataTable")
+
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div>
+        <table id="tblStitchReport"
+               class="table  table-striped nowrap cell-border"
+               style="font-size: 0.8rem">
+            <thead>
+                <tr>
+                    <th style="vertical-align: top">Sno</th>
+                    <th style="vertical-align: top">Hour</th>
+                    <th style="vertical-align: top">Checked</th>
+                    <th style="vertical-align: top">Passed</th>
+                    <th style="vertical-align: top">Defectives</th>
+                    <th style="vertical-align: top">First Time Pass %</th>
+                    <th style="vertical-align: top">Defects</th>
+                    <th style="vertical-align: top">Repaired</th>
+                    <th style="vertical-align: top">Rejects</th>
+                    <th style="vertical-align: top">DHU %</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div>
+            <canvas width="500" height="100" id="myChart"></canvas>
+        </div>
+    </div>
+</body>
+</html>
+
+<script src="~/Dashboard/assets/vendors/chartjs/Chart.js"></script>
+<script>
+    function GetTable() {
+        var oTableRoleUser = "";
+        oTableRoleUser = $("#tblStitchReport").dataTable({
+            bRetrieve: false,
+            bProcessing: true,
+           // sAjaxSource: "http://192.168.41.149:5500/pages/charts/js/data.json",
+            "sAjaxSource": "/Stitch/GetStitchStylHrData?compcode=@ViewBag.CompCode&FromDate=@ViewBag.FromDate&StyleId=&LineNo=@ViewBag.LineNo",
+            bPaginate: false,
+            info: false,
+           // dom: "lBfrtip",
+            bFilter: false,
+            //scrollCollapse: true,
+            columnDefs: [
+                { targets: [2, 3, 4, 5, 6, 7, 8, 9], className: "text-right" },
+                { 'visible': false, 'targets': [0] }
+            ],
+            order: [[0, 'asc']],
+            columns: [
+                {
+                    title: "Hour",
+                    data: "SrNo",
+                },
+                {
+                    title: "Hour",
+                    data: "HourNo",
+                },
+                {
+                    title: "Checked",
+                    data: "Checked",
+                },
+                {
+                    title: "Passed",
+                    data: "Pass",
+                },
+                {
+                    title: "Defectives",
+                    data: "AlterPCS",
+                },
+                {
+                    title: "First time pass %",
+                    data: "Pass",
+                },
+                {
+                    title: "Defects",
+                    data: "AlterPCS",
+                },
+                {
+                    title: "Repaired",
+                    data: "AlterPass",
+                },
+                {
+                    title: "Rejects",
+                    data: "Reject",
+                },
+
+                {
+                    title: "DHU %",
+                    data: "DHU",
+                },
+            ],
+            scrollY: "38vh",
+            sScrollX: "100%",
+            sScrollXInner: "99.9%",
+            destroy: true,
+            processing: true,
+            language: {
+                loadingRecords: "&nbsp;",
+                processing: "Loading...",
+            },
+        });
+    }
+
+    GetTable();
+    const apiData = async function () {
+        let data = await fetch(
+             "/Stitch/GetStitchStylHrData?compcode=@ViewBag.CompCode&FromDate=@ViewBag.FromDate&StyleId=&LineNo=@ViewBag.LineNo"
+        );
+        let res = data.json();
+         
+        return res;
+    };
+
+    apiData().then((data) => GetChart(data));
+    function GetChart(datas) {
+        const ctx = document.getElementById("myChart");
+        if (!datas) return;
+        let allD = [...datas.aaData];
+        allD.map((item) => console.log(item.HourNo));
+
+        // allData.map(item=> console.log(item))
+
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: allD.map((item) => item.HourNo),
+
+                datasets: [
+                    {
+                      //  backgroundColor: "#0073cf",
+                        backgroundColor: [
+                            'rgb(255, 99, 132)',
+                            'rgb(54, 162, 235)',
+                            'rgb(255, 205, 86)',
+                            'rgb(255, 99, 132)',
+                            'rgb(54, 162, 235)',
+                            'rgb(255, 205, 86)',
+                            'rgb(255, 99, 132)',
+                            'rgb(54, 162, 235)',
+                            'rgb(255, 205, 86)',
+                            'rgb(255, 99, 132)',
+                            'rgb(54, 162, 235)',
+                            'rgb(255, 205, 86)'
+                        ],
+                        borderColor: "#0073cf",
+                        label: "Data",
+                        data: allD.map((item) => item.AlterPCS),
+                        barPercentage: 0.6,
+                    },
+                ],
+              
+            },
+
+            options: {
+                hover: {
+                    animationDuration: 0,
+                },
+                layout: {
+                    padding: {
+                        left: 0,
+                        right: 0,
+                        top: 30,
+                        bottom: 0,
+                    },
+                },
+
+                legend: {
+                    display: false,
+                },
+                animation: {
+                    duration: 2000,
+                    onComplete: function () {
+                        var chartInstance = this.chart,
+                            ctx = chartInstance.ctx;
+
+                        ctx.font = Chart.helpers.fontString(
+                            Chart.defaults.global.defaultFontSize,
+                            Chart.defaults.global.defaultFontStyle,
+                            Chart.defaults.global.defaultFontFamily
+                        );
+                        ctx.textAlign = "center";
+                        ctx.textBaseline = "bottom";
+
+                        this.data.datasets.forEach(function (dataset, i) {
+                            var meta = chartInstance.controller.getDatasetMeta(i);
+                            meta.data.forEach(function (bar, index) {
+                                //var data = dataset.data[index];
+                                //ctx.fillText(data, bar._model.x, bar._model.y - 5);
+
+                                var data = dataset.data[index];
+                                let dhu = allD.map((item) => item.dhu)
+                                ctx.fillText(`${data} (${dhu[index] > 0 ? dhu[index] : ""})`, bar._model.x, bar._model.y - 5);
+
+                            });
+                        });
+                    },
+                },
+                scales: {
+                    xAxes: [
+                        {
+                            gridLines: {
+                                color: "rgba(0, 0, 0, 0)",
+                            },
+                        },
+                    ],
+                    yAxes: [
+                        {
+                            gridLines: {
+                                color: "rgba(0, 0, 0, 0)",
+                            },
+
+                            ticks: {
+                                beginAtZero: true,
+                            },
+                        },
+                    ],
+                },
+                tooltips: {
+                    enabled: true,
+                },
+            },
+        });
+    }
+
+   GetChart();
+
+</script>
+

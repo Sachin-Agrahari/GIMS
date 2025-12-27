@@ -1,0 +1,275 @@
+﻿
+@{
+    ViewBag.Title = "AfterWashCheckingReport";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    .spPrintViewRemark {
+        display: none;
+    }
+
+    .select2-container .select2-selection--single {
+        width: 205px !important;
+    }
+</style>
+
+
+<div class="container mt-4">
+    <div class="card shadow-lg" style="min-width:1369px;margin-left: -73px;">
+        <div class="card-header bg-light text-black">
+            <div class="row col-sm-12">
+                <div class="col-sm-5">
+                    <h4 class="m-0">After Washing Checking Report</h4>
+                </div>
+                <div class="col-sm-7  text-end " style="font-size:15px;">
+                    <a href="#" class="btn btn-sm btn-danger" onclick="GetAfterWashCheckingReport()">View</a>
+                    <a href="#" class="btn btn-sm btn-success" onclick="printSection('dvPrint')">Print</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="col-sm-12 row ">
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Premises</label>
+                    <select class="form-control" id="ddlpremises"><option value="0">--Select Premises--</option></select>
+                </div>
+                <div class="col-sm-2">
+                    @*<label class="form-label" style="font-size: 15px;">Line No</label>
+                    <select class="form-control" id="ddlMachineNo"><option value="0">--Select Line--</option></select>*@
+                    <label class="form-label" style="font-size: 15px;">Machine No</label>
+                    <select class="form-control" id="ddlMachineNo">
+                        <option value="0">--Select Line--</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Date</label>
+                    <input type="date" id="txtdate" style="height:29px; font-size: 14px;" class="form-control" />
+                </div>
+            </div>
+            <hr />
+            <div id="dvPrint" class="mt-2" style="height: 550px; overflow-y: auto; overflow-x: hidden;">
+                <table style="width:1380px; margin-bottom:10px;font-weight:bold; ">
+                    <tr>
+                        <td style="text-align: left; color: black; padding-bottom:0px; margin-bottom: 10px;">
+                            <h6 style="font-weight:700; margin:0;">
+                                Richaco Export Pvt. Ltd (<span class="tdpremises"></span>)
+                            </h6>
+                            AFTER WASH CHECKING REPORT
+                        </td>
+                    </tr>
+                </table>
+                <div id="dvPrintAfterWashCheckingRpt"  >
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    var CmpCode = '@Session["CookieConnection"]';
+    var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+        $('#dvPrint').hide();
+        $('#ddlpremises').select2();
+        $('#ddlMachineNo').select2();
+        GetPremises();
+    })
+
+    function GetPremises() {
+        $.ajax({
+            url: BaseURL + '/Premises/BindPremises?Fillter=PROD',
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlpremises').empty();
+                var Options = '<option value="0">--Premises--</option>';
+                $.each(data, function (index, item) {
+                    Options += '<option value="' + item.CompCode + '">' + item.N_CompCode + '</option>';
+                });
+                $('#ddlpremises').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.log("Error fetching data: " + error);
+            }
+        });
+    }
+    
+    function GetAfterWashCheckingReport() {
+        $('#dvPrint').show();
+        $('#dvPrintAfterWashCheckingRpt').empty();
+        var Premises = $('#ddlpremises').val();
+        var MachineNo = $('#ddlMachineNo').val();
+        var Dates = $('#txtdate').val();
+        $.ajax({
+            url: "/CuttingReport/AfterWashCheckingReportData",
+            dataType: "json",
+            type: "GET",
+            data: { Premises: Premises, MachineNo: MachineNo, Dates: Dates },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                let htmlData = '';
+                let groupedData = {};
+                let colCount = 0;
+
+                $.each(Data, function (index, item) {
+                    if (!groupedData[item.GroupId]) {
+                        groupedData[item.GroupId] = {
+                            header: item,
+                            defects: []
+                        };
+                    }
+                    groupedData[item.GroupId].defects.push(item);
+                });
+
+                 
+                $.each(groupedData, function (id, group) {
+                    const item = group.header;
+                    const defects = group.defects;
+                    
+                    if (colCount === 0) {
+                        htmlData += '<div class="row col-sm-12" style="display: flex; flex-wrap: wrap; padding: 7px;">';
+                    }
+
+                    htmlData += `
+                            <div class="col-sm-6" style="width: 50%; padding: 5px; box-sizing: border-box;">
+                                <table style="width: 100%; border-collapse: collapse; border: 2px solid #000;">
+                                    <tr>
+                                        <td style="border: 2px solid #000; width: 225px;"><label style="font-weight:bold; padding-left: 5px; ">DATE</label></td>
+                                        <td colspan="2" style="text-align:center; border: 2px solid #000; ">
+                                            <label style="font-weight:bold;">${item.Dates}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 2px solid #000;"><label style="font-weight:bold; padding-left: 5px;">BUYER</label></td>
+                                        <td colspan="2" style="text-align:center; border: 2px solid #000;">
+                                            <label style="font-weight:bold;">${item.BuyerName}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 2px solid #000;"><label style="font-weight:bold; padding-left: 5px;">STYLE NO</label></td>
+                                        <td colspan="2" style="text-align:center; border: 2px solid #000;">
+                                            <label style="font-weight:bold;">${item.STYLENO}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 2px solid #000;"><label style="font-weight:bold; padding-left: 5px;">WASHED PCS / AUDITED PCS</label></td>
+                                        <td colspan="2" style="text-align:ceznter; border: 2px solid #000;">
+                                            <label style="font-weight:bold; padding-left: 5px;">${item.AuditPcs} / ${item.CheckedPCS}</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:center; border: 2px solid #000;"><label style="font-weight:bold;">DEFECTS</label></td>
+                                        <td style="text-align:center; border: 2px solid #000;"><label style="font-weight:bold;">OK</label></td>
+                                        <td style="text-align:center; border: 2px solid #000;"><label style="font-weight:bold;">NOT OK</label></td>
+                                    </tr>`;
+
+                    
+                    $.each(defects, function (i, v) {
+                        htmlData += `
+                            <tr>
+                                <td style="border: 2px solid #000;"><label style="font-weight:bold; padding-left: 5px;">${v.Defect}</label></td>
+                                <td style="text-align:center; border: 2px solid #000;">
+                                    <label style="font-weight:bold;">${(v.OK == 0 ? "" : v.OK)}</label>
+                                </td>
+                                <td style="text-align:center; border: 2px solid #000;">
+                                    <label style="font-weight:bold;">${(v.NotOK == 0 ? "" : v.NotOK )}</label>
+                                </td>
+                            </tr>`;
+                    });
+
+                  
+                    htmlData += `
+                                <tr>
+                                    <td style="border: 2px solid #000;"><label style="font-weight:bold; padding-left: 5px;">REMARKS</label></td>
+                                    <td colspan="2" style="text-align:center; border: 2px solid #000;"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        `;
+
+                    colCount++;
+                    
+                    if (colCount === 2) {
+                        htmlData += '</div>';
+                        colCount = 0;
+                    }
+                });
+                
+                if (colCount > 0) {
+                    htmlData += '</div>';
+                }
+                $('#dvPrintAfterWashCheckingRpt').append(htmlData);
+                $('.tdpremises').text(Premises);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function printSection(sectionId) {
+        const section = document.getElementById(sectionId);
+            if (!section) {
+                console.error("Section not found:", sectionId);
+                return;
+            }
+
+            const printWindow = window.open('', '', 'height=1000,width=1200');
+            let styles = '';
+
+
+            document.querySelectorAll('link[rel="stylesheet"], style').forEach(link => {
+                styles += link.outerHTML;
+            });
+
+
+            styles += `
+                <style>
+                  @@page {
+                    size: portrait;
+                    @@bottom-center {
+                      content: "Page " counter(page) " of " counter(pages);
+                      font-size: 12px;
+                      color: black;
+                    }
+                  }
+                </style>
+            `;
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    ${styles}
+                </head>
+                <body>
+                    ${section.innerHTML}
+                </body>
+                </html>
+            `);
+
+            setTimeout(() => {
+                printWindow.document.close();
+                printWindow.focus();
+                printWindow.print();
+                printWindow.close();
+            }, 500);
+    }
+
+</script>

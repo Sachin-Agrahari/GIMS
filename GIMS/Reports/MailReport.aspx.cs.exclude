@@ -1,0 +1,56 @@
+﻿using Microsoft.ApplicationBlocks.Data;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class Reports_MailReport : System.Web.UI.Page
+{
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        string ReportType = "0", MultiPremises = "0";
+        if (Request.QueryString["ReportType"] != null)
+            ReportType = Request.QueryString["ReportType"].ToString();
+
+        if (Request.QueryString["MultiPremises"] != null)
+            MultiPremises = Request.QueryString["MultiPremises"].ToString();
+
+        string UserProfile = "";
+
+        string MailFlag = "0", Premises = "", FDate = "", TDate = "", ShortQty = "0";
+
+        string CompCode = "";
+
+        if (Request.QueryString["MailFlag"] != null)
+            MailFlag = Request.QueryString["MailFlag"].ToString();
+
+        if (Request.QueryString["Premises"] != null)
+            CompCode = Request.QueryString["Premises"].ToString();
+
+        if (Request.QueryString["FDate"] != null)
+            FDate = Request.QueryString["FDate"].ToString();
+
+        if (Request.QueryString["TDate"] != null)
+            TDate = Request.QueryString["TDate"].ToString();
+
+        if (Request.QueryString["ShortQty"] != null)
+            ShortQty = Request.QueryString["ShortQty"].ToString();
+
+
+        string str = "SP_DailyFRShipData '" + FDate + "','" + TDate + "','" + CompCode + "','','','',1," + ShortQty + "";
+        DataSet ds = SqlHelper.ExecuteDataset(ConfigurationManager.ConnectionStrings["ConnectionString"].ToString(), CommandType.Text, str);
+        //ScriptManager.RegisterStartupScript(this, GetType(), "Alert", "CommonLoad('" + CompCode + "','" + ReportType + "','"
+        //    + UserProfile + "','" + MultiPremises + "','" + MailFlag + "','" + FDate + "','" + TDate + "','" + ShortQty + "');", true);
+
+        CommanClass Rt = new CommanClass();
+        ltrReport.Text = Rt.ShippedStyleReport(ds, FDate, TDate, ShortQty, "2", "1", Request.QueryString["MailFlag"].ToString());
+
+
+    }
+}
+

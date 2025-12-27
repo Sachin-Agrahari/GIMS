@@ -1,0 +1,62 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Statistics Board</title>
+    <link rel="stylesheet"
+          href="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css" />
+    <link rel="stylesheet"
+          href="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css" />
+    <link rel="stylesheet" href="/Bundle_JS/Bootstrap/DataTables/datatables.css" />
+    <link href="~/Bundle_JS/Pages/DHU/DHU_Dashboard/DHU_dashboard_tv_view.css" rel="stylesheet" />
+     
+    <link href="/Bundle_JS/Bootstrap/selectize.js-master/selectize.js-master/dist/css/selectize.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container-fluid">
+
+        <div class="stat-main-container">
+            <div class="top-bar-container row d-sm-block d-block  d-md-block d-lg-block d-xl-block d-xxl-block"></div>
+            <div class="row center-stat-container">
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="defect-iframe-parent-container">
+        <span id="iframe-close"><i class="fa-solid fa-circle-xmark "></i></span>
+        <iframe src="" frameborder="0" id="defect-iframe"></iframe>
+    </div>
+
+
+    <script src="/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript"
+            src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+    <script src="/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
+
+    <script src="/Bundle_JS/Bootstrap/selectize.js-master/selectize.js-master/dist/js/selectize.js"></script>
+    <script src="/Bundle_JS/Bootstrap/selectize.js-master/selectize.js-master/dist/js/selectize.min.js"></script>
+
+    @*<script src="/Bundle_JS/modal/modalJs.js"></script>*@
+    @*<script src="/Dashboard/assets/vendors/chartjs/Chart.min.js"></script>*@
+    <script src="/Bundle_JS/utils/chart.js"></script>
+    @*<script type="module" src="/Bundle_JS/Pages/ProdDashBoard/statboard_small.js"></script>*@
+    @*<script type="module" src="/Bundle_JS/Pages/DHU/DHU_Dashboard/DHU_dashboard_tv_view.js"></script>*@
+    <script type="module">
+        import topBar from "/Bundle_JS/Pages/DHU/DHU_Dashboard/DHU_dashboard_tv_view-0.1.js"
+        topBar('@ViewBag.CompCode', '@ViewBag.Line', '@ViewBag.Date', null, @ViewBag.ChangeUnit, "",@ViewBag.refreshTime);
+
+    </script>
+</body>
+</html>

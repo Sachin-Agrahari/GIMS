@@ -1,0 +1,128 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>DataResuable</title>
+    <link rel="stylesheet" href="~/Bundle_JS/utils/DropDownCombo/dropDownCombo.css">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/jquery-ui.css">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid.css">
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid-bootstrap.css">
+    <style>
+        .ui-jqgrid {
+            font-size: .6rem;
+            font-family: "Raleway"
+        }
+
+        html,
+        body {
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .grid-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sub_grid-action-box {
+            width: 100%;
+            padding: .3rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+        }
+
+            .sub_grid-action-box > button {
+                margin: 0 1rem;
+                outline: none;
+                border: 0;
+                border-radius: 4px;
+                font-size: .7rem;
+                border: 2px solid rgb(255, 255, 255);
+                background: #dfeffc;
+                color: black;
+                padding: 6px 5px;
+                cursor: pointer;
+            }
+
+        .search-bar_input,
+        .row-input {
+            border: 1px solid black;
+            border-radius: 4px;
+            padding: 5px 2px;
+            width: 98%;
+        }
+
+        .ui-jqgrid tr.jqgrow td,
+        .ui-jqgrid .ui-jqgrid-btable tbody tr.jqgrow td {
+            white-space: nowrap;
+        }
+
+        input:disabled {
+            background-color: rgba(255, 255, 255, 0);
+            border: 0;
+        }
+
+        .ui-jqgrid {
+            font-size: .65rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+        }
+
+        .ui-state-default,
+        .ui-widget-content .ui-state-default {
+            background: #dfeffc;
+            color: black;
+        }
+
+        .jqgrow.ui-row-ltr.ui-widget-content.ui-state-hover {
+            background: #dfeffc !important;
+            color: black !important;
+        }
+
+        .ui-state-highlight {
+            background: #dfeffc !important;
+            color: black !important;
+        }
+
+        .ui-pg-button .ui-corner-all .ui-state-hover {
+            background-image: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div>
+    </div>
+
+    <div class="grid-container">
+        <div class="sub_grid-action-box">
+            <button type="button" id="save-sub-grid">
+                Save Data
+            </button>
+        </div>
+        <table id="fabric_reuse-sub-grid"></table>
+        <div id="fabric_reuse-sub-pager"></div>
+
+
+    </div>
+
+
+
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery.min.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/jquery-ui.min.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/i18n/grid.locale-en.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/jquery.jqGrid.min.js"></script>
+
+    <script type="module" src="~/Bundle_JS/Pages/Fabric_Reuse/Fabric_sub_resuse.js"></script>
+</body>
+</html>

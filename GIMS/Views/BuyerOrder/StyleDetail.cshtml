@@ -1,0 +1,79 @@
+﻿
+@{
+    ViewBag.Title = "StyleDetail";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+<script type="text/javascript" src="~/Assets/DataTable1/JS/DataTable.js"></script>
+<link href="~/Assets/DataTable1/css/DataTable.css" rel="stylesheet" />
+<link href="/Bundle_JS/Pages/Style_Detail/style-0.1.css" rel="stylesheet" />
+<div class="style-parent-container">
+    <div class="large-view-img">
+        <div class="overlay">
+            <span class="close-overlay" id="close-large"><i class="fa-regular fa-circle-xmark"></i></i></span>
+            <img src="" alt="" id="large-view-img-src">
+        </div>
+    </div>
+    <div class="style-content-container"><!--  -->
+        <div class="detail-container">
+            <div class="row p-0 m-0">
+                <div class="col-lg-3 style-detail-container">
+
+                    <div class="input-group search-container" id="style-search">
+
+                    </div>
+
+                    <!-- <input type="search" class="style-search" placeholder="Search Style"> -->
+                    <div class="detail-img">
+                        <img alt="Loading..."
+                             class="detail-first-img" />
+                        <img alt="Loading..."
+                             class="detail-second-img" />
+                    </div>
+
+                    <div id="detail-container">
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <div class="row style-link-container">
+                        <div class="col-lg-3" id="style_link_parentContainer_1"></div>
+                        <div class="col-lg-3" id="style_link_parentContainer_2"></div>
+                        <div class="col-lg-3" id="style_link_parentContainer_3"></div>
+                        <div class="col-lg-3" id="style_link_parentContainer_4"></div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="style-table-loader">
+        Loading
+        <span>.</span>
+        <span>.</span>
+        <span>.</span>
+    </div>
+
+    <div class="style-iframe-parent-container" id="style-iframe-container">
+        <span id="iframe-close"><i class="fa-solid fa-circle-xmark "></i></span>
+        <span id="iframe-popup"><i class="fa-solid fa-expand "></i></span>
+        <iframe src="" frameborder="0" id="style-iframe" width="800" height="300"></iframe>
+    </div>
+
+    <div style="position: absolute">
+        <!-- <section id="dialog-form"></section> -->
+    </div>
+    <div style="position: absolute">
+        <section id="dialog-form1"></section>
+    </div>
+</div>
+
+@*<script type="module" src="/Bundle_JS/Pages/Style_Detail/style.js"></script>*@
+
+
+<script type="module">
+    import fetchingStyleDetails from "/Bundle_JS/Pages/Style_Detail/style-0.5.js?v=@DateTime.Now"
+       fetchingStyleDetails('@ViewBag.KeyNumber', '@HttpContext.Current.Session["LoginName"]');
+</script>

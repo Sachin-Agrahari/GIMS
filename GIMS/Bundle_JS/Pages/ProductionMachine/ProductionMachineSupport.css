@@ -1,0 +1,39 @@
+﻿body {
+    background-color: #f8fafc;
+
+}
+
+*{
+    font-family:"Segoe UI"
+}
+
+label{
+    font-size:15px
+}
+
+
+#ui-datepicker-div{
+    z-index: 110 !important
+}
+
+.ui-jqgrid tr.jqgrow td, .ui-jqgrid tr.jqgroup td{
+    white-space:nowrap !important;
+}
+
+.ui-state-default, .ui-widget-content .ui-state-default {
+    background: #1d9bc6 !important;
+    font-weight: 600 !important;
+    font-size: .78rem !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white !important;
+}
+
+
+.ui-state-active, .ui-widget-content .ui-state-active {
+    background: #facc15 !important;
+    color:black !important
+}
+
+label{
+    text-align:left;
+}

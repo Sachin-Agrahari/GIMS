@@ -1,0 +1,717 @@
+﻿body {
+}
+
+
+.MainTable {
+    width: 1320px;
+}
+
+.GridStyle {
+    width: 1320px;
+}
+
+.GridStyleColumn {
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.Pnl {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: none;
+    width: 1320px;
+}
+
+.Inserpnlshow {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: normal;
+    width: 1320px;
+    padding-left: 1px;
+}
+
+.InsertdivStyle {
+    width: 100%;
+}
+
+.tdFabric {
+    width: 127px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdPrint {
+    width: 120px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdColour {
+    width: 120px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdQuality {
+    width: 120px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdCuttableWidth {
+    width: 35px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdGreyWidth {
+    width: 40px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdFabricType {
+    width: 50px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdSampleAvg {
+    width: 50px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdProcessFabric {
+    width: 90px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdProcess {
+    width: 50px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdConsunit {
+    width: 50px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdPUnit {
+    width: 50px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdPurchaseType {
+    width: 50px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdRequiredFor {
+    width: 100px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.tdRIHDaysTypeDays {
+    width: 80px;
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+/**/
+
+.tdStyleHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 60px;
+}
+
+.tdFabricHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 127px;
+}
+
+
+
+.tdPrintHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 120px;
+}
+
+.tdColourHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 120px;
+}
+
+.tdQualityHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 120px;
+}
+
+.tdCuttableWidthHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 35px;
+}
+
+.tdGreyWidthHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 40px;
+}
+
+.tdFabricTypeHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 50px;
+}
+
+.tdSampleAvgHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 50px;
+}
+
+.tdProcessFabricHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 90px;
+}
+
+.tdProcessHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 50px;
+}
+
+.tdConsunitHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 50px;
+}
+
+.tdPUnitHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 50px;
+}
+
+.tdPurchaseTypeHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 50px;
+}
+
+.tdRequiredForHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 100px;
+}
+
+.tdRIHDaysTypeDaysHead {
+    border-left: 1px solid #9EB6CE;
+    border-bottom: 1px solid #9EB6CE;
+    padding-top: 3px;
+    padding-bottom: 2px;
+    background: #D3DBE9 url("WebResource.axd?d=KPFFaIZC0yzJUG-sMaK4sArGjQpSaWTkYG5Tz5za9hfFZtwTCGNbWULGhRv5ZEhmwoIskid451IzCC-6rrx5tM-r0rNfMNykgVWx1-EjHYFlZQIl9jMXgqbAcLiZdjCSOP8yDdm9bmBB63FVS5q1MZqc-og1&t=635419005247459772") repeat-x scroll 0px -200px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: normal;
+    width: 80px;
+}
+
+.upperString {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 75px;
+}
+
+.dropdown {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 150px;
+}
+
+.droptype {
+    font-family: Calibri;
+    font-size: 13px;
+}
+
+.purchasetype {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 70px;
+}
+
+.tbc {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 50px;
+}
+
+.val {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 58px;
+    text-align: right;
+}
+
+.timedate {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 60px;
+    text-align: right;
+}
+
+.rihdays {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 24px;
+    text-align: right;
+}
+
+.tick {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 18px;
+    text-align: right;
+}
+
+.authorized {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 110px;
+}
+
+.BudgetQuantity {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 50px;
+    text-align: right;
+}
+
+.HeaderCss {
+    Font-Size: 11px;
+    width: 40px;
+    text-align: center;
+    color: darkgreen;
+}
+
+.Type {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 85px;
+}
+
+.headerBudget {
+    Font-Size: 11px;
+    width: 15px;
+    text-align: center;
+    color: darkgreen;
+}
+
+.leadTime {
+    font-family: Calibri;
+    font-size: 13px;
+    width: 35px;
+    text-align: right;
+}
+
+.SelectHeader {
+    Font-Size: 11px;
+    width: 30px;
+    text-align: center;
+    color: darkgreen;
+}
+
+.Button {
+    font-size: 13px;
+    font-family: Calibri;
+    float: right;
+    font-weight: bold;
+}
+
+.tbl {
+    font-family: Calibri;
+    color: gray;
+    font-size: 12px;
+    width: 120px;
+}
+
+.Pnl {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: none;
+}
+
+a.mylink {
+    color: #990000;
+    text-decoration: none;
+    font-family: Calibri;
+    font-size: 14px;
+}
+
+
+.S_DropDown {
+    width: 70px;
+    height: 20px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.B_DropDown {
+    width: 120px;
+    height: 20px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.BB_DropDown {
+    width: 135px;
+    height: 20px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+
+.text {
+    width: 40px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 2px;
+    height: 15px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.textRemark {
+    width: 200px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 2px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.textdate {
+    width: 70px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 2px;
+    height: 15px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.boxShadow {
+    box-shadow: inset 0 0 1em gold, 0 0 1em red;
+}
+
+.text_valNew {
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-right: 2px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    width: 127px;
+    height: 20px;
+}
+
+.text_val {
+    width: 35px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-right: 2px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.Label {
+    width: 50px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+}
+
+.Button {
+    font-family: Calibri;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+    height: 30px;
+    width: 70px;
+    background-color: gray;
+}
+
+.styleNew {
+    border: 1px solid gray;
+    text-align: left;
+    width: 300px;
+}
+
+.style11 {
+    border: 1px solid gray;
+    text-align: left;
+    width: 180px;
+}
+
+.style12 {
+    border: 1px solid gray;
+    text-align: left;
+    width: 185px;
+}
+
+.th {
+    padding-right: 5px;
+}
+
+.info {
+    font-weight: 700;
+    padding-right: 5px;
+}
+
+#Table2 {
+    width: 98%;
+}
+
+.styleTd {
+    border-bottom: 1px solid gray;
+    border-left: 1px solid gray;
+    border-right: 1px solid gray;
+    text-align: left;
+}
+
+.styleTdExceptBottom {
+    border-left: 1px solid gray;
+    border-right: 1px solid gray;
+    text-align: left;
+}
+
+.style37 {
+    border: 1px solid gray;
+    text-align: left;
+    padding-left: 5px;
+}
+
+.style38 {
+    width: 142px;
+}
+
+.style39 {
+    border-bottom: 1px solid gray;
+    border-left: 1px solid gray;
+    border-right: 1px solid gray;
+    text-align: left;
+    width: 172px;
+}
+
+.style40 {
+    border-left: 1px solid gray;
+    border-right: 1px solid gray;
+    text-align: left;
+    width: 172px;
+}
+
+.modalBackground {
+    background-color: dimgrey;
+    filter: alpha(opacity=50);
+    opacity: 0.5;
+}
+
+.auto-style1 {
+    border: 1px solid gray;
+    text-align: left;
+    width: 200px;
+}
+
+.auto-style2 {
+    border: 1px solid gray;
+    text-align: left;
+    width: 123px;
+    padding-left: 5px;
+}
+
+.auto-style4 {
+    border: 1px solid gray;
+    text-align: right;
+    width: 70px;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 12px;
+    font-family: Calibri;
+}
+
+.Title {
+    border: 1px solid gray;
+    text-align: left;
+    width: 110px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.auto-style5 {
+    border: 1px solid gray;
+    text-align: left;
+    width: 73px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+#TbleInserBom {
+    width: 100%;
+    font-family: Vrinda;
+    font-size: medium;
+    padding-right: 50px;
+    padding-left: 2px;
+    text-align: right;
+    border: 1px solid black;
+    border-collapse: collapse;
+    height: 242px;
+    text-align: left;
+}

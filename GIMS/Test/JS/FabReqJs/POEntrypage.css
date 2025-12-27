@@ -1,0 +1,756 @@
+﻿body {
+}
+
+.GridDiv {
+    border-radius: 4px;
+    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.rgview {
+    border: 0px none;
+    /*padding: 2px 2px 2px 2px;*/
+    border-radius: 5px;
+    display: normal;
+    margin-top: -17px;
+ 
+}
+
+    .rgview input {
+        width: 50px;
+        text-align: right;
+    }
+
+    .rgview table {
+        background: #FFFFFF;
+        box-shadow: 1px 1px -1px #CCC;
+    }
+
+    .rgview th, .rgview td {
+        padding: 3px 3px;
+    }
+
+    .rgview th {
+        height: 9px;
+        background-color: #DFEFFC;
+        color: black;
+        border: 1px solid #ccc;
+        font-family: Calibri;
+        font-size: 12px;
+    }
+
+        .rgview th a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .rgview tr:hover {
+        background: #d8e4bc;
+    }
+
+    .rgview td {
+        border: 1px solid #ccc;
+        font-size: 10px;
+    }
+
+    .rgview pager {
+        text-align: right;
+        /*height:10px;*/
+    }
+
+.dataTables_paginate {
+    text-align: left !important;
+    color: red !important;
+    background-color: #DFEFFC;
+}
+
+h2 {
+    font-size: 30px;
+    margin-left: -73%;
+    margin-top: -18px;
+}
+
+hr {
+    margin-top: 1px;
+    border-top: 0px solid red;
+}
+
+.BorderStyle {
+    background-color: #FFF;
+    width: 1131px;
+    border: 3px solid #0DA9D0;
+    border-radius: 8px;
+    padding: 12px;
+    height: auto;
+    margin-top: -51px;
+}
+
+.searchBorderStyle {
+    background-color: #FFF;
+    width: 644px;
+    height: 250px;
+    border: 3px solid #0DA9D0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: -51px;
+}
+
+.modalBackground {
+    background-color: Gray;
+    filter: alpha(opacity=70);
+    opacity: 0.7;
+}
+
+.multiselect {
+    width: 185px;
+    height: 25px;
+    overflow: auto;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+    margin-left: 0px;
+    position: absolute;
+}
+
+.Stylemultiselect {
+    width: 183px;
+    height: 200px;
+    /*overflow: auto;*/
+    border-radius: 0px;
+    border: 1px solid #6bbad7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 0px #6bbad7;
+    background-color: white;
+    position: absolute;
+    /*z-index:1;*/
+}
+
+.SelecttxtInner {
+    width: 181px;
+    height: 22px;
+    border-radius: 2px;
+    border: 1px solid #6BBAD7;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 3px #6BBAD7;
+}
+
+.SeachSelecttxtInner {
+    width: 178px;
+    height: 22px;
+    /*border: 1px solid #6BBAD7;*/
+    /*font-weight: 200;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 0px 0px 3px #6BBAD7;*/
+}
+
+.selectInner {
+    width:120px;
+    height: 25px;
+    border-radius: 2px;
+    border: 1px solid #6BBAD7;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 0px 0px 3px #6BBAD7;
+}
+
+.csstxtkey {
+    width: 185px;
+    height: 25px;
+    overflow: auto;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+    margin-left: 5px;
+}
+
+h5 {
+    font-family: Verdana;
+}
+
+.multiselect label {
+    display: block;
+}
+
+.multiselect-on {
+    /*color:#ffffff;*/
+    background-color: #000099;
+}
+
+.tblGrid {
+    float: left;
+    padding-left: 0px;
+    width: 100%;
+}
+
+.tbltextbox {
+    font-size: 11px;
+    font-family: Verdana;
+    background-color: white;
+    margin-top: 10px;
+    float: left;
+    margin-top: -2px;
+    width:100%;
+}
+
+.btnCssPage {
+    font: bold 11px Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    width: 80px;
+    height: 30px;
+    cursor: pointer;
+    background: url(../../../images/btn1.png) 0px 0px no-repeat;
+}
+
+.auto-style2 {
+    width: 194px;
+}
+
+#NewBatch_dialog {
+    width: 100%;
+}
+
+.NewBatch_dialog {
+    border: 3px #becbcb solid;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    -moz-box-shadow: 0px -6px 11px 2px #888888;
+    -webkit-box-shadow: 0px -6px 11px 2px #888888;
+    box-shadow: 0px -6px 11px 2px #888888;
+    display: normal;
+}
+
+.txttable {
+    /*margin-top: 50px;*/
+    width: 100%;
+}
+
+.searchtxt {
+    width: 100%;
+    padding-top: 4%;
+}
+
+.yes {
+    background-color: #2FBDF1;
+    border: 1px solid #0DA9D0;
+    float: right;
+    margin-top: -10px;
+    margin-right: -9px;
+}
+
+.None {
+    display: none;
+}
+
+.tblExpand {
+    width: 100%;
+}
+
+.Show {
+    display: normal;
+}
+
+.Hide {
+    display: none;
+}
+
+.PopUptxt {
+    font-family: Vrinda;
+    font-size: small;
+    color: #0E0808;
+    width: 200px;
+    text-align: left;
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+.txtmoddleft {
+    width: 350px;
+    border: 1px solid black;
+    border-collapse: collapse;
+    height: 31px;
+}
+
+.txtmodd {
+    width: 180px;
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+.lblvalue {
+    float: right;
+}
+
+.seartxt {
+    float: right;
+    float: right;
+    margin-right: 8px;
+}
+
+.tblExpand {
+    width: 897px;
+    border-radius: 3px;
+    border: 1px solid #6BBAD7;
+    box-shadow: 0px 0px 0px #6BBAD7;
+    float: left;
+}
+
+.ui-dialog .ui-dialog-titlebar {
+    display: none !important;
+}
+
+.modpopo {
+    float: left;
+}
+
+.lblhead {
+    font-family: Verdana;
+    font-size: 17px;
+    color: #666666;
+    text-align: left;
+    float: right;
+    padding-left: 13px;
+}
+
+.modalBackground {
+    background-color: Gray;
+    filter: alpha(opacity=70);
+    opacity: 0.7;
+}
+
+.modcsstxt {
+    width: 140px;
+    height: 22px;
+    text-align: left;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+    font-size: 1em;
+}
+
+.ui-widget select {
+    font-family: Lucida Grande,Lucida Sans,Arial,sans-serif;
+}
+
+.modtxtremark {
+    width: 90%;
+    height: 17px;
+    float: left;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.modtxt {
+    width: 45%;
+    height: 17px;
+    float: left;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.seltextcss {
+    width: 88px;
+    height: 17px;
+    float: left;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+    /*box-shadow: 1px 1px 5px #6bbad7;*/
+}
+
+.seltext {
+    width: 61px;
+    height: 17px;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+    margin-left: 3px;
+}
+
+.cssPuchaseUmo {
+    width: 80px;
+    height: 22px;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    /*box-shadow: 1px 1px 5px #6bbad7;*/
+}
+
+.cssQuality {
+    width: 70px;
+    height: 22px;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.Extrafabricsel {
+    width: 70px;
+    height: 22px;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    /*box-shadow: 1px 1px 5px #6bbad7;*/
+}
+
+.modeExtracss {
+    width: 165px;
+    height: 24px;
+    border-radius: 3px;
+    border: 1px solid #DE5EAB;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+}
+
+.csstxtExpnd {
+    width: 180px;
+    height: 26px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-weight: 200;
+    font-size: 13px;
+    font-family: Verdana;
+    box-shadow: 1px 1px 5px #6bbad7;
+}
+
+.btndiv {
+    float: right;
+    margin-right: 11px;
+}
+
+.tblExpand {
+    width: 400px;
+    /*border-radius: 3px;
+    border: 1px solid #6BBAD7;
+    box-shadow: 0px 0px 0px #6BBAD7;
+    float: left;*/
+    height: auto;
+}
+
+.auto-style11 {
+    font-family: Vrinda;
+    font-size: small;
+    color: #0E0808;
+    text-align: left;
+}
+
+.csstxtExpnd {
+    height: 15px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-family: Vrinda;
+    font-size: 10px;
+    color: #0E0808;
+    box-shadow: 1px 1px 5px #6bbad7;
+    width: 80px;
+    text-align: right;
+}
+
+.cssLbl {
+    font-family: Vrinda;
+    font-size: 11px;
+    color: #0E0808;
+}
+
+.selcsstxtExpnd {
+    height: 22px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-family: Vrinda;
+    font-size: 10px;
+    color: #0E0808;
+    box-shadow: 1px 1px 5px #6bbad7;
+    width: 85px;
+}
+
+.remarksel {
+    height: 22px;
+    border-radius: 3px;
+    border: 1px solid #6bbad7;
+    font-family: Vrinda;
+    font-size: 10px;
+    color: #0E0808;
+    box-shadow: 1px 1px 5px #6bbad7;
+    width: 111px;
+}
+
+.Extrapre {
+    width: 1000px;
+    height: auto;
+}
+
+.auto-style12 {
+    float: none;
+    font-family: Vrinda;
+    font-size: small;
+    color: #0E0808;
+    text-align: right;
+}
+
+#errmsg {
+    color: red;
+    font-family: Calibri;
+    font-size: medium;
+}
+
+#FabdetError {
+    color: red;
+    font-family: Calibri;
+    font-size: medium;
+}
+
+.RemarksTable {
+    font-size: 11px !important;
+    font-family: Verdana;
+    background-color: white !important;
+    margin-top: 10px;
+    float: left;
+    margin-top: -2px;
+    width: 100%;
+}
+
+.auto-style2 {
+    width: 210px;
+    vertical-align: top;
+}
+
+.auto-style3 {
+    color: #666666;
+    width: 200px;
+    text-align: left;
+    padding-left: 20px;
+    vertical-align: top;
+    height: 30px;
+}
+
+.auto-style5 {
+    color: #666666;
+    width: 180px;
+    text-align: left;
+    padding-left: 5px;
+    vertical-align: middle;
+    height: 15px;
+}
+
+.auto-style6 {
+    color: #000000;
+}
+
+.Grid {
+    background-color: #fff;
+    margin: 5px 0 10px 0;
+    border: solid 1px #525252;
+    border-collapse: collapse;
+    font-family: Calibri;
+    color: #474747;
+}
+
+    .Grid td {
+        padding: 2px;
+        border: solid 1px #c1c1c1;
+    }
+
+    .Grid th {
+        padding: 4px 2px;
+        color: #fff;
+        background: #363670;
+        border-left: solid 1px #525252;
+        font-size: 0.9em;
+    }
+
+.style37 {
+    border: 1px solid gray;
+    text-align: left;
+    padding-left: 5px;
+}
+
+.auto-style4 {
+    border: 1px solid gray;
+    text-align: right;
+    width: 100px;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 12px;
+    font-family: Calibri;
+    height: 15px;
+}
+
+a.mylink {
+    color: #990000;
+    text-decoration: none;
+    font-family: Calibri;
+    font-size: 14px;
+}
+
+
+.S_DropDown {
+    width: 80px;
+    height: 20px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.B_DropDown {
+    width: 120px;
+    height: 15px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.BB_DropDown {
+    width: 135px;
+    height: 18px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.Title {
+    border: 1px solid gray;
+    text-align: left;
+    width: 125px;
+    padding-left: 5px;
+    padding-right: 5px;
+    height: 15px;
+}
+
+.text {
+    width: 40px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 2px;
+    height: 15px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.textRemark {
+    width: 200px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 2px;
+    height: 15px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.textdate {
+    width: 70px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 2px;
+    height: 15px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.boxShadow {
+    box-shadow: inset 0 0 1em gold, 0 0 1em red;
+}
+
+.text_valNew {
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: right;
+    padding-right: 2px;
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    width: 127px;
+    height: 15px;
+    width: 120px;
+}
+
+.text_val {
+    width: 50px;
+    height: 15px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+}
+
+.text_valNumeric {
+    width: 50px;
+    height: 15px;
+    font-size: 12px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    box-shadow: 1px 1px 5px #CCC;
+    border: 1px solid #CCC;
+    text-align: right;
+}
+
+.auto-style14 {
+    border: 1px solid gray;
+    text-align: left;
+    padding-left: 5px;
+    width: 200px;
+    height: 15px;
+}
+
+.auto-style15 {
+    height: 23px;
+    width: 210px;
+    vertical-align: top;
+}

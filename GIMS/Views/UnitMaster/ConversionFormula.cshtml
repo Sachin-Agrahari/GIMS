@@ -1,0 +1,138 @@
+﻿
+@{
+    ViewBag.Title = "ConversionFormula";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <h4 class="m-0">Unit Conversion Master</h4>
+        </div>
+        <div class="card-body col-sm-12 row">
+            <div class="col-sm-12 row ">
+                <div class="col-sm-2">
+                    <label for="ddlUnit" class="form-label mt-2">Unit</label>
+                    <select class="form-select" id="ddlUnit">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label for="ddlUnit1" class="form-label mt-2">P Unit</label>
+                    <select class="form-select" id="ddlUnit1">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <input type="hidden" id="hdnId" />
+                <div class="col-sm-2">
+                    <label for="ddlSymbal" class="form-label mt-2">Symbal</label>
+                    <select class="form-select" id="ddlSymbal">
+                        <option value="0">--Please Select--</option>
+                        <option value="/">/</option>
+                        <option value="*">*</option>
+                    </select>
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtvalue" class="form-label mt-2">Value</label>
+                    <input type="text" class="form-control" id="txtvalue" onkeydown="return onlyNumbers(event)"  placeholder="Enter Value" />
+                </div>
+                <div class="col-sm-3">
+                    <label for="txtdescription" class="form-label mt-2">Description</label>
+                    <input type="text" class="form-control" id="txtdescription" placeholder="Enter Description" />
+                </div>
+            </div>
+            <div class="col-12 mt-4 d-flex justify-content-end">
+                <input id="btnsubmit" type="button" value="Save" onclick="ManageConversion()" style="background-color: #12A1D1;" class="btn text-white mx-2" />
+                <a href="/UnitMaster/ViewConversionFormula" style="background-color: #12A1D1;" class="btn text-white">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#ddlUnit').select2();
+        $('#ddlUnit1').select2();
+        var UnitID = (new URL(location.href)).searchParams.get('ID');
+        if (UnitID != null) {
+            SetConversionUnit(UnitID);
+        }
+        else {
+            GetUnitMaster();
+        }
+    })
+
+    function GetUnitMaster(IUnit,PUnit) {
+        $.ajax({
+            url: "/UnitMaster/GetUnitMaster",
+            type: "POST",
+            dataType: "JSON",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlUnit').empty();
+                $('#ddlUnit1').empty();
+                var Options = '<option value="" >--Please Select--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.id + ' >' + v.UNITS + '</option>';
+                })
+                $('#ddlUnit').append(Options);
+                $('#ddlUnit1').append(Options);
+                if (IUnit != null && IUnit != "" && IUnit != undefined) {
+                    $('#ddlUnit').val(IUnit);
+                }
+                if (PUnit != null && PUnit != "" && PUnit != undefined) {
+                    $('#ddlUnit1').val(PUnit);
+                }
+            }
+        })
+    }
+
+    function ManageConversion() {
+        var obj = {
+            IUnit: $('#ddlUnit option:selected').val(),
+            PUnit: $('#ddlUnit1 option:selected').val(),
+            Symbol: $('#ddlSymbal option:selected').val(),
+            Value: $('#txtvalue').val(),
+            Description: $('#txtdescription').val(),
+            UnitID: $('#hdnId').val()
+        }
+        $.ajax({
+            url: "/UnitMaster/ManageConversion",
+            dataType: "JSON",
+            type: "Post",
+            contentType: "application/Json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                if (res == 'Data Saved Successfully !!') {
+                    SavedAlertSwalWitFunction(res, '/UnitMaster/ViewConversionFormula');
+                }
+                else if (res == 'Data Updated Successfully !!') {
+                    SavedAlertSwalWitFunction(res, '/UnitMaster/ViewConversionFormula');
+                }
+                else {
+                    AlertSwal(res);
+                }
+            }
+        })
+    }
+
+    function SetConversionUnit(UnitID) {
+        $.ajax({
+            url: "/UnitMaster/SetConversionUnit",
+            data: { UnitID: UnitID },
+            type: "Post",
+            datatype: "Json",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $.each(Data, function (i, v) {
+                    $('#txtvalue').val(v.value1);
+                    $('#txtdescription').val(v.Description);
+                    $('#hdnId').val(v.id);
+                    GetUnitMaster(v.iunit, v.Punit); 
+                    $('#ddlSymbal').val(v.Symbol);
+                });
+                $('#btnsubmit').val('Update');
+            }
+        })
+    }
+</script>

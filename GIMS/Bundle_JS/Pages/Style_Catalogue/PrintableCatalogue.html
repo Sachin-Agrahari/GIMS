@@ -1,0 +1,207 @@
+﻿ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+</head>
+<style>
+    body,html{
+        padding: 0px;
+        margin:0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI'
+    }
+
+    .print-page-actions {
+        display:flex;
+        justify-content: space-around;
+        border: 2px solid rgb(10 96 129);
+        background-color: rgba(255,255,255,.7);
+        width: 99%;
+        margin: .5rem auto;
+        position: sticky;
+        top: .5%;
+        font-size: .7rem;
+        padding: 4px 2px;
+        border-radius: 4px;
+        backdrop-filter: blur(5px)
+        
+    }
+    #printable {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        grid-gap: .5rem
+    }
+
+    .print-item {
+        border: 2px solid #30aac6;
+        
+        padding: 2px 5px;
+        height: 18rem;
+    }
+
+    .print-top-info{
+        display: flex;
+        justify-content: space-between;
+        font-size: .8rem 
+    }
+
+    .print-material{
+        font-size: .75rem
+    }
+
+    .print-img-container{
+        height: 60%;
+        width: 100%
+    }
+
+    .print-img-container img {
+            height: 100%;
+            width:100%;
+            object-fit: cover
+    }
+
+    .print-fabric-sub-qty1{
+        display: flex;
+        justify-content:space-between;
+      
+        font-size: .8rem
+    }
+
+   
+
+    @media print{
+        @page {
+           
+            margin: 0mm
+        }
+        body {
+            padding: .5cm
+        }
+        #printBtn{
+            display: none
+        }
+
+        .print-item:nth-child(9n) {
+            page-break-after: always;
+        }
+
+        .print-item:nth-child(9n + 1) {
+            margin-top: 1cm
+        }       
+        .print-item:nth-child(9n + 2) {
+            margin-top: 1cm
+        } 
+        .print-item:nth-child(9n + 3) {
+            margin-top: 1cm
+        }
+
+        .print-page-actions{
+            display: none
+        }
+
+    }
+    
+</style>
+
+<body>
+    <div class="print-page-actions">
+        <div>
+            <input type="checkbox" checked id="premise" />
+            <label for="premise">Show Premises</label>
+        </div>
+        <div>
+            <input type="checkbox" checked id="last-ship-dt" />
+            <label for="last-ship-dt">Show Last Ship Date</label>
+        </div>
+        <div>
+            <input type="checkbox" checked id="buyer" />
+            <label for="buyer">Show Buyer</label>
+        </div>
+        <div>
+            <input type="checkbox" checked id="bo" />
+            <label for="bo">Show Bo Qty</label>
+        </div>
+        <div>
+            <input type="checkbox" checked id="ship" />
+            <label for="ship">Show Ship Qty</label>
+        </div> <div>
+            <input type="checkbox" checked id="cancelled" />
+            <label for="cancelled">Show Cancelled</label>
+        </div>
+        <button id="printBtn">Print Page</button>
+    </div>
+    <div id="printable">
+
+    </div>
+    <script src="/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+    <script type="module">
+        import { IMG_URL } from "../../Helper/helper.js";
+        //function gettingPrintableData(data) {
+
+        //    let printableSection = document.getElementById("printable")
+        //    let printBtn = document.getElementById("printBtn")
+        //    let receivedData = [...data]
+
+        //    printableSection.innerHTML = receivedData.map(item => {
+        //        console
+        //        return `<div class="print-item">
+        //                        <div class="print-top-info">
+        //                            <span class="print-premise">${item ?.Premises}</span>
+        //                            <span>${item ?.Process}</span>
+        //                            <span>${item ?.buyername}</span>
+        //                        </div>
+        //                        <div class="print-material">${item ?.Material}</div>
+        //                        <div class="print-img-container">
+        //                              <img src="${IMG_URL}Test/ImageHander.ashx?ImgID=${item ?.ImgID}" />
+        //                        </div>
+        //                        <div>
+        //                           <div class="print-fabric-sub-qty1">
+        //                               <div class="print-cancelled-qty"><span>Cancelled Qty:</span> <span>${item ?.CancelledQty}</span></div>
+        //                               <div><span>Order Qty:</span> <span>${item ?.OrderQty}</span> </div>
+        //                            </div>
+        //                            <div class="print-fabric-sub-qty1">
+        //                                <div><span>Short Shipped:</span> <span>${item ?.ShortShipped}</span> </div>
+        //                                <div class="print-ship-qty"><span>Shipped Qty:</span> <span>${item ?.Shipped_Quantity}</span> </div>
+        //                            </div>
+        //                            <div class="print-fabric-sub-qty1 print-last-ship-dt">
+        //                                <div><span>Last Shipped Date:</span> <span>${item ?.LastShippedDt}</span> </div>
+                                       
+        //                            </div>
+        //                        </div>
+        //                    </div>
+        //                    `
+        //    }).join("")
+
+
+
+        //    function toggleData(id, elem) {
+        //        $(`#${id}`).on("change", function () {
+        //            if (this.checked) {
+        //                $(`.${elem}`).show()
+        //            } else {
+        //                $(`.${elem}`).hide()
+        //            }
+        //        })
+        //    }
+
+
+
+        //    toggleData("premise", "print-premise")
+        //    toggleData("last-ship-dt", "print-last-ship-dt")
+        //    toggleData("ship", "print-ship-qty")
+        //    toggleData("cancelled", "print-cancelled-qty")
+        //    //toggleData("buyer", "print-last-ship-dt")
+        //}
+        //    printBtn.addEventListener("click", function () {
+        //        window.print()
+        //    })
+
+        //window.top.gettingPrintableData = gettingPrintableData
+    </script>
+</body>
+
+</html>

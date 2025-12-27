@@ -1,0 +1,845 @@
+﻿    @{
+        ViewBag.Title = "Export_order_TechPack";
+        Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+    }
+
+    <style>
+        .table-container {
+            height: 650px;
+            overflow-y: auto;
+            overflow-x: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+        }
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #495057;
+            color: white;
+        }
+
+        .editable-input {
+            border: none !important;
+            background: transparent !important;
+            width: 100%;
+            padding: 4px 8px;
+        }
+
+        .editable-input:focus {
+            background-color: #fff3cd !important;
+            outline: 2px solid #ffc107;
+        }
+
+        .col-md-3 > p {
+            margin-top: 0;
+            margin-bottom: 1rem !important;
+            font-size: 16px !important;
+            font-weight: bold !important;
+        }
+
+        .invalid-input {
+            background-color: #ffe6e6 !important;
+            border: 1px solid #ff6b6b !important;
+        }
+    </style>
+
+    <div class="container mt-4">
+        <!-- Header Section -->
+        <div class="card shadow-sm mb-2">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-export me-2"></i>TechPack
+                    </h4>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" checked name="techPackType" id="rdoProduction" value="Production">
+                            <label class="form-check-label" for="rdoProduction" style="font-size: 18px;">Production</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="techPackType" id="rdoFinishing" value="Finishing">
+                            <label class="form-check-label" for="rdoFinishing" style="font-size: 18px;">Finishing</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button id="btnAdd" type="button" class="btn btn-success btn-sm">
+                            <i class="fas fa-plus me-1"></i>Add
+                        </button>
+                        <button id="btnDelete" type="button" class="btn btn-danger btn-sm" style="">
+                            <i class="fa-solid fa-trash me-1"></i><span>Delete</span>
+                        </button>
+                        <button id="btnSaveInitial" type="button" class="btn btn-danger btn-sm">
+                            <i class="fas fa-save me-1"></i>Update
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row align-items-center" style="padding-top: 0.5rem;padding-bottom: 1rem; padding-left: 15px;">
+                <div class="col-md-4 d-flex justify-content-between">
+                    <p id="KeyNumber" style="font-size: 16px; font-weight: 700;"></p>
+                    <p id="styleID" style="font-size: 16px; font-weight: 700;"></p>
+                </div>
+
+                <div class="col-md-8">
+
+                    <div id="mesurmentTypesText">
+                        <from class=" d-flex justify-content-end">
+                            <div class="me-3 d-flex justify-content-center align-content-center pt-3">
+                                <label style="margin-top: 8px;  margin-right: 10px; font-size: 16px; font-weight: 700;"></">Length</label>
+                                <input type="number" class="form-control" id="txtLength" required style="width:100px !important;height: 40px !important;"/>
+                            </div>
+                            <div class="me-3 d-flex justify-content-center align-content-center pt-3">
+                                <label style="margin-top: 8px;  margin-right: 10px; font-size: 16px; font-weight: 700;"></">Width</label>
+                                <input type="number" class="form-control" id="txtWidth" required style="width:100px !important;height: 40px !important;"/>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <div>
+                                    <p style="margin-top: 8px;  margin-right: 10px; font-size: 16px; font-weight: 700;">Measurement </p>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" checked name="MeasurementType" required id="rdoInches" value="Inch">
+                                        <label class="form-check-label" for="rdoInches" style="font-size: 16px; font-weight: 700;">Inch</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="MeasurementType" id="rdoCM" value="CM" required>
+                                        <label class="form-check-label" for="rdoCM" style="font-size: 16px; font-weight: 700;">C M</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </from>
+                    </div>
+
+                    <div id="mesurmentTypesDropdowen" style="margin-left: 66%; margin-right: 2%;">
+                        <div class="d-flex">
+                            <label style="margin-top: 8px; margin-right: 10px; font-size: 16px; font-weight: 700;">Mesurments</label>
+                            <select class="form-control" id="ddlMesurment" >
+                                <option>select Mesurments</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="initialDataSection">
+                <div class="card-body p-0">
+                    <div id="initialTableContainer" class="table-container" style="height:680px">
+                        <div id="initialEmptyState" class="d-flex flex-column align-items-center d-none justify-content-center h-100 text-muted">
+                            <i class="fas fa-table display-1 mb-3 opacity-25"></i>
+                            <h5>No Data Available</h5>
+                            <p>Click "Add" to import data</p>
+                        </div>
+                        <table id="initialTable" class="table table-bordered table-sm mb-0" style="display: none;">
+                            <thead id="initialTableHead"></thead>
+                            <tbody id="initialTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paste Data Section -->
+        <div id="pasteDataSection" class="mt-4" style="display:none;">
+            <div class="card border-info">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-paste me-2"></i>Paste Excel Data
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="pasteArea" class="form-label">Paste Excel Data:</label>
+                        <textarea id="pasteArea" class="form-control font-monospace" rows="8"
+                              placeholder="Copy data from Excel and paste here (Ctrl+V)"></textarea>
+                    </div>
+                    <div class="alert alert-info mt-3 mb-0">
+                        <i class="fas fa-info-circle me-1"></i>
+                        <small><strong>Tip:</strong> Empty columns will be automatically removed.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editable Table Section -->
+        <div id="editableTableSection" style="display:none;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div id="recordCount" class="badge bg-info fs-6"></div>
+                        <div class="btn-group">
+                            <button id="btnSave" type="button" class="btn btn-success btn-sm">
+                                <i class="fas fa-save me-1"></i>Save
+                            </button>
+                            <button id="btnCancel" type="button" class="btn btn-danger btn-sm ms-2">
+                                <i class="fas fa-times me-1"></i>Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-container">
+                        <table class="table table-bordered table-sm mb-0">
+                            <thead id="excelTableHead"></thead>
+                            <tbody id="excelTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var initialTechPackData = [];
+        var excelParsedData = [];
+        var isInitialLoad = true;  
+
+        function getColumnWidthByIndex(index) {
+            if (index === 0) return "80px";
+            if (index === 1) return "300px";
+            if (index >= 2 && index <= 3) return "60px";
+            return "50px";
+        }
+
+        function isNumericColumnByIndex(index) {
+            return index >= 2;
+        }
+
+        function validateNumericInput(value) {
+            var regex = /^[0-9./-]*$/;
+            return regex.test(value);
+        }
+
+        function handleInputValidation(input) {
+            var columnIndex = parseInt($(input).data('column-index'));
+            var value = $(input).val();
+
+            if (isNumericColumnByIndex(columnIndex)) {
+                if (!validateNumericInput(value)) {
+                    $(input).addClass('invalid-input');
+
+                    var hasAlphabetical = /[a-zA-Z]/.test(value);
+                    if (hasAlphabetical) {
+                        Swal.fire({
+                            text: "Alphabetical characters not allowed! Only numbers, minus sign (-), and forward slash (/) are permitted.",
+                            icon: "error",
+                            timer: 3000,
+                            showConfirmButton: false
+                        });
+                    }
+
+                    var cleanValue = value.replace(/[^0-9./-]/g, '');
+                    $(input).val(cleanValue);
+                    $(input).attr('title', 'Only numbers, minus sign (-), and forward slash (/) are allowed');
+
+                    var rowIndex = $(input).data('row');
+                    var field = $(input).data('field');
+                    if ($(input).closest('#excelTableBody').length) {
+                        excelParsedData[rowIndex][field] = cleanValue;
+                    } else {
+                        initialTechPackData[rowIndex][field] = cleanValue;
+                    }
+                } else {
+                    $(input).removeClass('invalid-input');
+                    $(input).removeAttr('title');
+                }
+            }
+        }
+
+        $(document).ready(function () {
+            $('#mesurmentTypesDropdowen').hide();
+            $('#mesurmentTypesText').hide();
+            var keyNumber = getQueryStringValue("keynumber");
+            var StyleName = getQueryStringValue("StyleName");
+            $('#KeyNumber').text(`Key Number : ${keyNumber}`)
+            $('#styleID').text(`Style Name : ${StyleName}`)
+            BindMesurmentDropdown();
+        });
+
+        $('#btnAdd').on('click', function () {
+            $('#btnSaveInitial').hide();
+            $('#btnDelete').hide();
+            $('#initialDataSection').hide();
+            $('#pasteDataSection').show();
+            $('#pasteArea').focus();
+            $('#mesurmentTypesDropdowen').hide();
+            $('#mesurmentTypesText').show();
+        });
+
+        $('input[name="techPackType"]').change(function () {
+            isInitialLoad = true;  
+            BindMesurmentDropdown();  
+        });
+         
+        $('#ddlMesurment').off('change').on('change', function () {
+            if (!isInitialLoad) {
+                GetInitialLoadData();
+            }
+        });
+
+        $('#pasteArea').on('paste', function (e) {
+            setTimeout(function () {
+                var pastedData = $('#pasteArea').val().trim();
+                if (pastedData) {
+                    parseExcelData(pastedData);
+                }
+            }, 100);
+        });
+
+        function parseExcelData(pastedData) { 
+            var rows = pastedData.split('\n').map(row => row.trim()).filter(row => row.length > 0);
+            if (rows.length === 0) return;
+            var firstRowCols = rows[0].split('\t').length;
+            var secondRowCols = rows[1].split('\t').length;
+            var headers;
+            var dataStartIndex;
+
+            if (firstRowCols < secondRowCols && firstRowCols < 6) {
+                var firstPart = rows[0].split('\t');
+                var secondPart = rows[1].split('\t');
+                var lastHeaderFirstPart = firstPart[firstPart.length - 1].replace(/"/g, '');
+                var firstHeaderSecondPart = secondPart[0].replace(/"/g, '');
+                var combinedHeader = lastHeaderFirstPart + firstHeaderSecondPart;
+
+                headers = firstPart.slice(0, -1);
+                headers.push(combinedHeader);
+                headers = headers.concat(secondPart.slice(1));
+
+                dataStartIndex = 2;
+            } else {
+                headers = rows[0].split('\t');
+                dataStartIndex = 1;
+            }
+
+            headers = headers.map(h => h.trim().replace(/"/g, ''));
+            if (headers.length === 0) return;
+            excelParsedData = [];
+
+            for (var i = dataStartIndex; i < rows.length; i++) {
+                var allValues = rows[i].split('\t');
+                var rowData = {};
+                var hasData = false;
+
+                for (var colIndex = 0; colIndex < headers.length; colIndex++) {
+                    var value = '';
+                    if (colIndex < allValues.length) {
+                        value = allValues[colIndex].trim();
+                    }
+                    rowData[colIndex.toString()] = value;
+                    if (value.length > 0) hasData = true;
+                }
+
+                console.log(`Row ${i} mapped data:`, rowData);
+
+                if (hasData) {
+                    excelParsedData.push(rowData);
+                }
+            } 
+            window.currentHeaders = headers;
+            displayEditableExcelTable(headers, excelParsedData);
+        }
+
+        function displayEditableExcelTable(headers, data) {
+            $('#recordCount').html('Total Records: ' + data.length);
+
+            var headerHtml = '<tr>';
+            headers.forEach(function (header, index) {
+                var width = getColumnWidthByIndex(index);
+                headerHtml += `<th style="width:${width}">${header}</th>`;
+            });
+            headerHtml += '</tr>';
+            $('#excelTableHead').html(headerHtml);
+
+            var bodyHtml = '';
+            data.forEach(function (row, rowIndex) {
+                bodyHtml += '<tr>';
+                headers.forEach(function (header, columnIndex) {
+                    var cellValue = row[columnIndex.toString()] || "";
+                    var width = getColumnWidthByIndex(columnIndex);
+                    bodyHtml += `<td style="width:${width}">
+                    <input type="text" class="editable-input form-control-sm"
+                           value='${cellValue}'
+                           data-row="${rowIndex}"
+                           data-field="${columnIndex}"
+                           data-column-index="${columnIndex}">
+                 </td>`;
+                });
+                bodyHtml += '</tr>';
+            });
+
+            $('#excelTableBody').html(bodyHtml);
+            $('#pasteDataSection').hide();
+            $('#editableTableSection').show();
+
+            $('#excelTableBody input').on('input', function () {
+                var rowIndex = $(this).data('row');
+                var field = $(this).data('field');
+                handleInputValidation(this);
+                excelParsedData[rowIndex][field] = $(this).val();
+            });
+
+            $('#excelTableBody input').on('keypress', function (e) {
+                var columnIndex = parseInt($(this).data('column-index'));
+                if (isNumericColumnByIndex(columnIndex)) {
+                    var char = String.fromCharCode(e.which);
+                    if (/[a-zA-Z]/.test(char)) {
+                        e.preventDefault();
+                        Swal.fire({
+                            text: "Alphabetical characters not allowed! Only numbers, minus sign (-), and forward slash (/) are permitted.",
+                            icon: "error",
+                            timer: 3000,
+                            showConfirmButton: true
+                        });
+                        return;
+                    }
+                    if (!/[0-9./-]/.test(char) && e.which !== 8 && e.which !== 46) {
+                        e.preventDefault();
+                    }
+                }
+            });
+        }
+
+        function displayInitialData(data) {
+            if (!data || data.length === 0) {
+                $("#initialEmptyState").show();
+                $("#initialTable").hide();
+                return;
+            }
+            $("#initialEmptyState").hide();
+            $("#initialTable").show();
+
+            var groupedData = {};
+            data.forEach(item => {
+                var key = item.RowNumber;
+                if (!groupedData[key]) {
+                    groupedData[key] = [];
+                }
+                groupedData[key].push(item);
+            });
+
+            var allColumnNames = [];
+            if (Object.keys(groupedData).length > 0) {
+                var firstRowKey = Object.keys(groupedData)[0];
+                var firstRowData = groupedData[firstRowKey];
+
+                firstRowData.forEach(item => {
+                    allColumnNames.push(item.Col_Name);
+                });
+            }
+
+            var restructuredData = {};
+            Object.keys(groupedData).forEach(rowKey => {
+                restructuredData[rowKey] = {};
+                var rowData = groupedData[rowKey];
+
+                rowData.forEach((item, index) => {
+                    restructuredData[rowKey][allColumnNames[index]] = item.Col_Value;
+                });
+            });
+
+            window.currentInitialHeaders = allColumnNames;
+
+            var headerHtml = '<tr>';
+            allColumnNames.forEach((colName, index) => {
+                var width = getColumnWidthByIndex(index);
+                headerHtml += `<th style="width:${width}">${colName}</th>`;
+            });
+            headerHtml += '</tr>';
+            $("#initialTableHead").html(headerHtml);
+
+            var bodyHtml = '';
+            Object.keys(restructuredData).forEach((rowKey, rowIndex) => {
+                var row = restructuredData[rowKey];
+                bodyHtml += '<tr>';
+                allColumnNames.forEach((colName, columnIndex) => {
+                    var value = row[colName] || '';
+                    var width = getColumnWidthByIndex(columnIndex);
+                    bodyHtml += `<td style="width:${width}">
+                    <input type="text" class="form-control form-control-sm"
+                           value='${value}'
+                           data-row="${rowIndex}"
+                           data-field="${columnIndex}"
+                           data-column-index="${columnIndex}"
+                           data-original-col-name="${colName}">
+                    </td>`;
+                });
+                bodyHtml += '</tr>';
+            });
+            $("#initialTableBody").html(bodyHtml);
+
+            initialTechPackData = [];
+            Object.keys(restructuredData).forEach((rowKey) => {
+                var row = restructuredData[rowKey];
+                var indexedRow = {};
+                allColumnNames.forEach((colName, index) => {
+                    indexedRow[index.toString()] = row[colName] || '';
+                });
+                initialTechPackData.push(indexedRow);
+            });
+
+            $('#initialTableBody input').on('input', function () {
+                var rowIndex = $(this).data('row');
+                var field = $(this).data('field');
+                handleInputValidation(this);
+                initialTechPackData[rowIndex][field.toString()] = $(this).val();
+            });
+
+            $('#initialTableBody input').on('keypress', function (e) {
+                var columnIndex = parseInt($(this).data('column-index'));
+                if (isNumericColumnByIndex(columnIndex)) {
+                    var char = String.fromCharCode(e.which);
+                    if (/[a-zA-Z]/.test(char)) {
+                        e.preventDefault();
+                        Swal.fire({
+                            text: "Alphabetical characters not allowed! Only numbers, minus sign (-), and forward slash (/) are permitted.",
+                            icon: "error",
+                            timer: 3000,
+                            showConfirmButton: true
+                        });
+                        return;
+                    }
+                    if (!/[0-9./-]/.test(char) && e.which !== 8 && e.which !== 46) {
+                        e.preventDefault();
+                    }
+                }
+            });
+        }
+
+        $('#btnSave').on('click', function () {
+            var styleId = getQueryStringValue("styleid");
+            var keyNumber = getQueryStringValue("keynumber");
+            var description = getQueryStringValue("description");
+            var Length = $('#txtLength').val() || ''
+            var Width = $('#txtWidth').val() || ''
+            var Meauserment = $('input[name="MeasurementType"]:checked').val();
+            var selectedType = $('input[name="techPackType"]:checked').val();
+            
+            if (!Meauserment) { Swal.fire({ text: "Please select Measurement!", icon: "error" })
+                return;
+            }
+
+            if (!selectedType) {
+                Swal.fire({ text: "Please select Production or Finishing!", icon: "error" })
+                return;
+            }
+
+            if (selectedType == "Production") {
+                if (!Length || Length == 0) {
+                    Swal.fire({ text: "Length is required!", icon: "error" })
+                    return;
+                }
+                if (!Width || Width == 0) {
+                    Swal.fire({ text: "Width is required!", icon: "error" })
+                    return;
+                }
+                return
+            }
+
+            if (excelParsedData.length === 0) {
+                Swal.fire({ text: "No Excel data to save!", icon: "error" })
+                return;
+            }
+
+            var payload = {
+                StyleID: styleId || '',
+                KeyNumber: keyNumber || '',
+                Description: description || '',
+                TechPackType: selectedType || '',
+                headers: window.currentHeaders || [],
+                excelData: excelParsedData,
+                Length: Length || '0',
+                Width: Width || '0',
+                Measurement: Meauserment || ''
+            };
+
+            $.ajax({
+                url: '/BuyerOrder/SaveExcelData',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire({
+                            text: "Excel Data Saved Successfully👍",
+                            icon: "success"
+                        }).then(() => {
+                            $('#editableTableSection').hide();
+                            $('#pasteDataSection').hide();
+                            $('#initialDataSection').show();
+                            $('#btnSaveInitial').show();
+                            $('#btnDelete').show();
+                            $('#btnAdd').show();
+                            $('#pasteArea').val('');
+                            excelParsedData = [];
+                            window.currentHeaders = [];
+                            isInitialLoad = true;
+                            BindMesurmentDropdown();  
+                        });
+                    } else {
+                        Swal.fire({ text: "Error Saving Data '" + response.message + "'", icon: "error" });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({ text: "Error saving data: " + error, icon: "error" });
+                }
+            });
+        });
+
+        function getQueryStringValue(key) {
+            return new URLSearchParams(window.location.search).get(key);
+        }
+
+        $('#btnCancel').on('click', function () {
+            $('#editableTableSection').hide();
+            $('#pasteDataSection').hide();
+            $('#initialDataSection').show();
+            $('#btnSaveInitial').show();
+            $('#btnDelete').show();
+            $('#pasteArea').val('');
+            excelParsedData = [];
+        });
+
+        function GetInitialLoadData() {
+            var styleId = getQueryStringValue("styleid");
+            var keyNumber = getQueryStringValue("keynumber");
+            var description = getQueryStringValue("description");
+            var selectedType = $('input[name="techPackType"]:checked').val();
+            var width = $('#ddlMesurment').val();
+            var length = $('#ddlMesurment').find(':selected').data('length');
+             
+            if (!width || width === '' || width === 'select Mesurments') {
+                $("#pasteDataSection").show();
+                $("#initialTableContainer").hide();
+                $("#btnSaveInitial").hide();
+                $("#btnDelete").hide();
+                $("#btnAdd").hide();
+                $("#initialTable").hide();
+                $('#mesurmentTypesDropdowen').hide();
+                $('#mesurmentTypesText').show();
+                return;
+            }
+
+            $.ajax({
+                url: '/BuyerOrder/GetExportOrderTechPackData',
+                type: "GET",
+                data: {
+                    KeyNumber: keyNumber,
+                    StyleID: styleId,
+                    Descreption: description,
+                    TechPackType: selectedType,
+                    Length: length || 0,
+                    Width: width || 0
+                },
+                success: function (response) {
+                    if (response.success && response.data) {
+                        $("#initialDataSection").show()
+                        $("#btnSaveInitial").show();
+                        $("#btnAdd").show();
+                        $("#btnDelete").show();
+                        $("#initialTableContainer").show();
+                        $("#pasteDataSection").hide();
+                        $('#mesurmentTypesDropdowen').show();
+                        $('#mesurmentTypesText').hide();
+                        displayInitialData(response.data);
+                    } else {
+                        $("#pasteDataSection").show();
+                        $("#initialTableContainer").hide();
+                        $("#btnSaveInitial").hide();
+                        $("#btnDelete").hide();
+                        $("#btnAdd").hide();
+                        $("#initialTable").hide();
+                        $('#mesurmentTypesDropdowen').hide();
+                        $('#mesurmentTypesText').show();
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching data:", error);
+                }
+            });
+        }
+
+        $('#btnSaveInitial').on('click', function () {
+            if (initialTechPackData.length === 0) {
+                Swal.fire({ text: "No data to save!", icon: "error" });
+                return;
+            }
+
+            var styleId = getQueryStringValue("styleid");
+            var keyNumber = getQueryStringValue("keynumber");
+            var description = getQueryStringValue("description");
+            var width = $('#ddlMesurment').val();
+            var length = $('#ddlMesurment').find(':selected').data('length');
+            var Measurement = $('#ddlMesurment').find(':selected').data('measurement');
+
+            var selectedType = $('input[name="techPackType"]:checked').val();
+            if (!selectedType) {
+                Swal.fire({ text: "Please select Production or Finishing!", icon: "error" });
+                return;
+            }
+
+            var payload = {
+                StyleID: styleId || '',
+                KeyNumber: keyNumber || '',
+                Description: description || '',
+                TechPackType: selectedType || '',
+                headers: window.currentInitialHeaders || [],
+                excelData: initialTechPackData,
+                Length: length || 0,
+                Width: width || 0,
+                Measurement: Measurement
+            };
+
+            $.ajax({
+                url: '/BuyerOrder/SaveExcelData',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire({
+                            text: "Initial TechPack Data Updated Successfully 👍",
+                            icon: "success"
+                        }).then(() => {
+                            $('#initialDataSection').show();
+                            $('#btnSaveInitial').show();
+                            $('#btnAdd').show();
+                            $('#btnDelete').show();
+                            $('#editableTableSection').hide();
+                            $('#pasteDataSection').hide();
+                            GetInitialLoadData();
+                        });
+                    } else {
+                        Swal.fire({ text: "Error Saving Data: " + response.message, icon: "error" });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({ text: "Error saving data: " + error, icon: "error" });
+                }
+            });
+        });
+
+        $('#btnDelete').on('click', function () {
+            var styleId = getQueryStringValue("styleid");
+            var keyNumber = getQueryStringValue("keynumber");
+            var selectedType = $('input[name="techPackType"]:checked').val();
+            var width = $('#ddlMesurment').val();
+            var length = $('#ddlMesurment').find(':selected').data('length');
+            var Measurement = $('#ddlMesurment').find(':selected').data('measurement');
+
+            if (!selectedType) {
+                Swal.fire({ text: "Please select Production or Finishing!", icon: "error" });
+                return;
+            }
+
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This will delete the selected TechPack!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Yes",
+                cancelButtonText: "No"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var payload = {
+                        StyleID: styleId || '',
+                        KeyNumber: keyNumber || '',
+                        TechPackType: selectedType,
+                        Length: length,
+                        Width: width,
+                        Measurement: Measurement
+                    };
+
+                    $.ajax({
+                        url: '/BuyerOrder/DeleteTechPack',
+                        type: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify(payload),
+                        success: function (response) {
+                            if (response.success) {
+                                Swal.fire({
+                                    text: "TechPack deleted successfully 👍",
+                                    icon: "success"
+                                }).then(() => {
+                                    isInitialLoad = true;
+                                    BindMesurmentDropdown();  
+                                });
+                            } else {
+                                Swal.fire({ text: "Error deleting TechPack: " + response.message, icon: "error" });
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({ text: "Error deleting TechPack: " + error, icon: "error" });
+                        }
+                    });
+                }
+            });
+        });
+
+        function BindMesurmentDropdown() {
+            var styleId = getQueryStringValue("styleid");
+            var keyNumber = getQueryStringValue("keynumber");
+            var techPackType = $('input[name="techPackType"]:checked').val() || '';
+
+            $.ajax({
+                url: '/BuyerOrder/BindMesurment',
+                type: 'GET',
+                dataType: 'json',
+                data: {
+                    KeyNumber: keyNumber,
+                    StyleID: styleId,
+                    TechPackType: techPackType
+                },
+                success: function (response) {
+                    var $dropdown = $('#ddlMesurment');
+                    $dropdown.empty();
+
+                    if (response.success && response.data.length > 0) {
+                        $dropdown.append('<option value="">Select Measurement</option>');
+
+                        $.each(response.data, function (i, item) {
+                            var length = item.Length || '';
+                            var width = item.Width || '';
+                            var Measurement = item.Measurement || '';
+
+                            var option = $('<option>')
+                                .val(width)
+                                .attr('data-length', length)
+                                .attr('data-measurement', Measurement)
+                                .text(length + ' × ' + width + ' (' + Measurement + ')');
+
+                            $dropdown.append(option);
+                        });
+                         
+                        $dropdown.find('option').each(function () {
+                            if ($(this).val() !== null && $(this).val() !== undefined && $(this).val() !== "") {
+                                $(this).prop('selected', true);
+                                return false;
+                            }
+                        });
+                         
+                        isInitialLoad = false;  
+                        GetInitialLoadData();
+                    } else {
+                        $dropdown.append('<option value="">No Measurements Found</option>');
+                        $("#pasteDataSection").show();
+                        $("#initialTableContainer").hide();
+                        $("#btnSaveInitial").hide();
+                        $("#btnDelete").hide();
+                        $("#btnAdd").hide();
+                        $('#mesurmentTypesDropdowen').hide();
+                        $('#mesurmentTypesText').show();
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching measurements:", error);
+                    Swal.fire({ text: "Error fetching measurements!", icon: "error" });
+                }
+            });
+        }
+
+    </script>
+
+ 

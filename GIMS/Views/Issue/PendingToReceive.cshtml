@@ -1,0 +1,308 @@
+﻿ @{
+    ViewBag.Title = "GRNDetails";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<link href="~/Assets/DataTable1/css/DataTable.css" rel="stylesheet" />
+<script src="~/Assets/DataTable1/JS/DataTable.js"></script>
+
+<style>
+    .dt-column-order{
+        display:none;
+    }
+    .dt-length{
+        display:none;
+    }
+    .card-body  {
+        padding-top:0px !important;
+    }
+</style>
+
+<div class="">
+    <div class="card shadow-lg mt-4">
+        <div class="card-header rounded-top-4 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">
+                <i class="fas fa-file-alt me-2"></i>
+                <span id="PageHeading"></span>
+            </h4>
+            <input type="button" id="btnView" class="btn btn-primary" value="View" />
+        </div>
+        <div class="card-body bg-light rounded-bottom-4">
+            <div class="table-responsive" id="Fabric">
+                <table id="grnTableFabric" class="table table-bordered table-hover table-sm w-100">
+                    <thead class="thead-dark text-white sticky-top bg-dark">
+                        <tr>
+                            <th style="height: 45px;text-align:center; width: 30px;"></th>
+                            <th style="height: 45px;text-align:center; width: 100px;">From Unit</th>
+                            <th style="height: 45px;text-align:center; width: 80px;">To Unit</th>
+                            <th style="height: 45px;text-align:center; width: 120px;">Challan No</th>
+                            <th style="height: 45px;text-align:center; width: 120px;">Challan Date</th>
+                            <th style="height: 45px;text-align:center; width: 100px;">Buyer</th>
+                            <th style="height: 45px;text-align:center; width: 100px;">StyleNo</th>
+                            <th style="height: 45px;text-align:center; width: 120px;">Key Number</th>
+                            <th style="height: 45px;text-align:center; width: 100px;">Fabric</th>
+                            <th style="height: 45px;text-align:center; width: 100px;">Print</th>
+                            <th style="height: 45px;text-align:center; width: 100px;">Colour</th>
+                            <th style="height: 45px;text-align:center; width: 80px;">Quality</th>
+                            <th style="height: 45px;text-align:center; width: 80px;">Process</th>
+                            <th style="height: 45px;text-align:center; width: 80px;">UOM</th>
+                            <th style="height: 45px;text-align:center; width: 80px;">Width</th>
+                            <th style="height: 45px;text-align:center; width: 150px;">Received Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="table-responsive" id="Accessory">
+                <table id="grnTableAccessory" class="table table-bordered table-hover table-sm w-100">
+                    <thead class="thead-dark text-white sticky-top bg-dark">
+                        <tr>
+                            <th style="height: 45px;text-align:center; width: 30px;"></th>
+                            <th style="height: 45px;text-align:center; width: 100px;">From Unit</th>
+                            <th style="height: 45px;text-align:center; width: 90px;">To Unit</th>
+                            <th style="height: 45px;text-align:center; width: 130px;">Challan No</th>
+                            <th style="height: 45px;text-align:center; width: 120px;">Challan Date</th>
+                            <th style="height: 45px;text-align:center; width: 110px;">Buyer</th>
+                            <th style="height: 45px;text-align:center; width: 110px;">StyleNo</th>
+                            <th style="height: 45px;text-align:center; width: 130px;">Key Number</th>
+                            <th style="height: 45px;text-align:center; width: 110px;">Accessory</th>
+                            <th style="height: 45px;text-align:center; width: 110px;">Print</th>
+                            <th style="height: 45px;text-align:center; width: 110px;">Colour</th>
+                            <th style="height: 45px;text-align:center; width: 90px;">Size</th>
+                            <th style="height: 45px;text-align:center; width: 90px;">UOM</th>
+                            <th style="height: 45px;text-align:center; width: 150px;">Received Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblAccessory"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var mType = "";
+    $(document).ready(function () {
+        $('#Fabric').hide();
+        $('#Accessory').hide();
+        const urlParams = new URLSearchParams(window.location.search);
+        mType = urlParams.get('M_Type'); 
+        if (mType == 'F') {
+            const Knits_Flag = urlParams.get('Knits_Flag'); 
+            $('#PageHeading').text('Pending To Receive fabric ')
+            $('#Fabric').show();
+            $('#Accessory').hide();
+            BindFabricDetails(Knits_Flag);
+        } else if (mType == 'A') {
+            $('#PageHeading').text('Pending To Receive Accessory')
+            $('#Fabric').hide();
+            $('#Accessory').show();
+            BindAccessoryDetails();
+        }
+
+        $("#btnView").click(function () {
+            var countCheckedCheckboxes = $("input[name='chkRecCheckbox']").filter(':checked').length;
+
+            var ChallanNo = "";
+            var vendor = "0";
+            var Import = 0;
+            var Process = '';
+            if (countCheckedCheckboxes > 0) {
+                if (mType == 'F') {
+                    var allRows = $("#grnTableFabric tbody tr");
+                    allRows.each(function (index, row) {
+                        if ($(".checkClass" + index).is(':checked')) {
+                            vendor = $("#hdvendor_" + index).val();
+                            Import = $("#hdImport_" + index).val();
+                            ChallanNo += $("#lblChallanNo_" + index).text() + ',';
+                            Process = $("#lblProcess_" + index).text();
+
+                        }
+                    });
+
+                }
+                else {
+                    var allRows = $("#grnTableAccessory tbody tr");
+                    allRows.each(function (index, row) {
+                        if ($(".checkClass" + index).is(':checked')) {
+                            vendor = $("#hdvendor_" + index).val();
+                            Import = $("#hdImport_" + index).val();
+                            ChallanNo += $("#lblChallanNo_" + index).text() + ',';
+
+                        }
+                    });
+
+                }
+                window.parent.getselectedchallan(vendor, ChallanNo, Import, Process);
+               
+               
+            }
+            else {
+                alert("Select Challan");
+                return;
+            }
+
+        });
+
+    });
+
+    function BindFabricDetails(Knits_Flag) {
+        $.ajax({
+            url: '/Issue/PendingToReceiveData',
+            type: 'GET',
+            data: {
+                CompCode: '@Session["CookieConnection"]',
+                M_Type: 'F',
+                Knits_Flag: Knits_Flag
+            },
+            success: function (data) {
+                if (Array.isArray(data) && data.length > 0) {
+                    let tbodyHtml = '';
+                    var index = 0;
+                    data.forEach(row => {
+                        tbodyHtml += `<tr>
+                            <td><input name='chkRecCheckbox' type='checkbox' onChange="ChangeCheckBOX(this,'groupClass${row.UnitIndex}')" 
+                                    class='checkClass${index} groupClass${row.UnitIndex}' />
+                                <input type='hidden' id='hdvendor_${index}' value='${row.PartyId}' />
+                                <input type='hidden' id='hdImport_${index}' value='${row.Import}' />                                 
+                            </td>
+                            <td>${row.FromUnit ?? ''}</td>
+                            <td>${row.ToUnit ?? ''}</td>
+                             <td><span><label id='lblChallanNo_${index}'>${row.Challanno ?? ''}</label></span></td>
+                            <td>${formatDate(row.ChallanDt)}</td>
+                            <td>${row.Buyer ?? ''}</td>
+                            <td>${row.STYLENO ?? ''}</td>
+                            <td style="text-align:left;">${row.Key_number ?? ''}</td>
+                            <td>${row.Fabric ?? ''}</td>
+                            <td>${row.Print ?? ''}</td>
+                            <td>${row.Colour ?? ''}</td>
+                            <td style="text-align:left;">${row.Quality ?? ''}</td>
+                            <td><label id='lblProcess_${index}'>${row.Process ?? ''}</label></td>
+                            <td style="text-align:right;">${row.UOM ?? ''}</td>
+                            <td style="text-align:right;">${row.Width ?? ''}</td>
+                            <td style="text-align:right;">${row.Rec_Qty ?? 0}</td>
+                        </tr>`;
+
+                        index++;
+                    });
+                    $('#grnTableFabric tbody').html(tbodyHtml);
+                    if ($.fn.DataTable.isDataTable('#grnTableFabric')) {
+                        $('#grnTableFabric').DataTable().clear().destroy();
+                    }
+                    $('#grnTableFabric').DataTable({
+                        fixedHeader: true,
+                        responsive: true,
+                        autoWidth: false,
+                        scrollX: true,
+                        pageLength: 10,
+                        ordering: true,
+                        paging: false,
+                        searching: false,
+                        language: {
+                            search: "Search:",
+                            emptyTable: "No data available",
+                            lengthMenu: "Show _MENU_ entries"
+                        }
+                    });
+                } else {
+                    //window.parent.$("#dialog-ToBeReceiveModal1").dialog("close");
+                    window.parent.GrnToBeReceivePopupClose();
+                    $('#grnTableFabric tbody').html('<tr><td colspan="15" class="text-center text-danger">No data found</td></tr>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error loading GRN data:', error);
+            }
+        });
+    }
+
+    var SelectedClass = '';
+    function ChangeCheckBOX(element, className)
+    {  
+       
+
+        if (element.checked)
+            $("input[name='chkRecCheckbox']").not("." + className).prop('disabled', true);
+
+        var countCheckedCheckboxes = $("input[name='chkRecCheckbox']").filter(':checked').length;
+        if (countCheckedCheckboxes == 0) {            
+            $("input[name='chkRecCheckbox']").not("." + className).prop('disabled', false);
+        }
+ 
+    }
+
+    function BindAccessoryDetails() {
+        $.ajax({
+            url: '/Issue/PendingToReceiveData',
+            type: 'GET',
+            data: {
+                CompCode: '@Session["CookieConnection"]',
+                M_Type: 'A'
+            },
+            success: function (data) {
+                if (Array.isArray(data) && data.length > 0) {
+                    let tbodyHtml = '';
+                    var index = 0;
+                    data.forEach(row => {
+                        tbodyHtml += `<tr>
+                            <td><input name='chkRecCheckbox' type='checkbox' onChange="ChangeCheckBOX(this,'groupClass${row.UnitIndex}')" 
+                                    class='checkClass${index} groupClass${row.UnitIndex}' />
+                                <input type='hidden' id='hdvendor_${index}' value='${row.PartyId}' />
+                                <input type='hidden' id='hdImport_${index}' value='${row.Import}' />
+                            </td>
+                            <td>${row.FromUnit ?? ''}</td>
+                            <td>${row.ToUnit ?? ''}</td>
+                            <td><span><label id='lblChallanNo_${index}'>${row.Challanno ?? ''}</label></span></td>
+                            <td>${formatDate(row.ChallanDt)}</td>
+                            <td>${row.Buyer ?? ''}</td>
+                            <td>${row.STYLENO ?? ''}</td>
+                            <td style="text-align:left;">${row.Key_number ?? ''}</td>
+                            <td>${row.ACCESSORY ?? ''}</td>
+                            <td>${row.Print ?? ''}</td>
+                            <td>${row.Colour ?? ''}</td>
+                            <td style="text-align:right;">${row.SIZEs ?? ''}</td> 
+                            <td style="text-align:right;">${row.UOM ?? ''}</td> 
+                            <td style="text-align:right;">${row.Rec_Qty ?? 0}</td>
+                        </tr>`;
+
+                        index++;
+                    });
+                    $('#tblAccessory').html(tbodyHtml);
+                    if ($.fn.DataTable.isDataTable('#grnTableAccessory')) {
+                        $('#grnTableAccessory').DataTable().clear().destroy();
+                    }
+                    $('#grnTableAccessory').DataTable({
+                        fixedHeader: false,
+                        autoWidth: false,
+                        responsive: true,
+                        scrollX: true,
+                        scrollY: "550px",
+                        paging: false,
+                        ordering: true,
+                        searching: false,
+                        language: {
+                            search: "Search:",
+                            emptyTable: "No data available",
+                            lengthMenu: "Show _MENU_ entries"
+                        }
+                    });
+                } else {
+                    //window.parent.$("#dialog-ToBeReceiveModal1").dialog("close");
+                    window.parent.GrnToBeReceivePopupClose();
+                    $('#grnTableAccessory tbody').html('<tr><td colspan="15" class="text-center text-danger">No data found</td></tr>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error loading GRN data:', error);
+            }
+        });
+    }
+
+    function formatDate(jsonDate) {
+        if (!jsonDate || jsonDate.includes("/Date") === false) return jsonDate;
+        const timestamp = parseInt(jsonDate.replace(/\/Date\((\d+)\)\//, '$1'));
+        const date = new Date(timestamp);
+        return date.toLocaleDateString('en-IN');
+    }
+</script>

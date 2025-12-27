@@ -1,0 +1,426 @@
+﻿
+@{
+    ViewBag.Title = "CuttingAllocation";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    .modal-xl-custom {
+        max-width: 83% !important;
+        width: 83% !important;
+    }
+
+    .container {
+        max-width: 1477px !important;
+    }
+</style>
+
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <div class="row align-items-center">
+                <div class="col-md-5 col-12 mb-2 mb-md-0">
+                    <h4 class="m-0">Cutting Allocation</h4>
+                </div>
+                <div class="col-md-4 col-12 mb-2 mb-md-0">
+                    <h4 class="m-0"><span id="spMode"></span></h4>
+                </div>
+                <div class="col-md-3 col-12 d-flex align-items-center">
+                    <label class="me-2 fw-bold" style="font-size: 17px;">Unit:-</label>
+                    @*<input type="text" id="searchInput" class="form-control form-control-sm w-100" placeholder="Search" />*@
+                    @*<label class="me-2 fw-bold" style="font-size: 17px;" id="lblunit"></label>*@
+                    <select class="form-control" onchange="GetMapTabledata()" disabled id="ddlpremises"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive mt-2">
+                <div class="col-sm-12 row">
+                    <div class="col-sm-3">
+                        <label for="txtdate">Plan Date</label>
+                        <input type="date" onchange="GetMapTabledata()" class="form-control" id="txtdate" />
+                    </div>
+                    <div class="col-sm-9 text-end" style=" margin-top:20px;    padding-left: 50%;">
+                        <div class="input-group">
+                            <select onchange="GetMapTabledata()" id="ddlStatus" class="form-control">
+                                <option value="2" >Please Select</option>
+                                <option value="1">Completed</option>
+                                <option value="0">Pending</option>
+                            </select>
+                            <a href="#" id="btnAdd" onclick="OpenModal()" style="background-color: #12A1D1;" class="btn text-white"><i class="fas fa-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+                <div style="max-height: 500px; overflow-y: auto;">
+                    <table id="Tbl_Maptable" class="table table-bordered table-striped table-hover mt-2" style="border-collapse: collapse; table-layout: auto; ">
+                        <thead style="position: sticky; top: 0; background: white; z-index: 1; vertical-align:top;">
+                            <tr>
+                                <th>Table No</th>
+                                <th>Buyer Name</th>
+                                <th>Style No</th>
+                                <th>FABRIC</th>
+                                <th>FABRIC TYPE</th>
+                                <th>PRINT / COLOUR</th>
+                                <th>MARKER RATIO</th>
+                                <th>Docket No</th>
+                                <th>Plan No</th>
+                                <th>Marker No</th>
+                                <th>Layer No</th>
+                                <th>No Of Plies</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Tbody_Tbl_Maptable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal Start-->
+<div class="modal fade" id="mdlSetQuantity" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl-custom" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="container-fluid">
+                    <div class="row w-100 align-items-center">
+                        <div class="col-12 d-flex flex-wrap align-items-center justify-content-end gap-2">
+                            <label for="searchInput" class="fw-bold mb-0" style="font-size: 17px;">Search:</label>
+                            <input type="text" id="searchInput" class="form-control form-control-sm w-auto" placeholder="Search" style="min-width: 200px;" />
+
+                            <input type="button" class="btn btn-primary btn-sm" value="Save" onclick="ManageMapTableData()" />
+
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal" onclick="closeModal()" aria-label="Close">
+                                &times;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="modal-body">
+                <div class="table-responsive" style="max-height:500px;">
+                    <table id="Tbl_Maptable" class="table table-bordered table-striped table-hover" style="border-collapse: collapse; table-layout: auto;">
+                        <thead id="Thead_Tbl_Maptable" class="table-light sticky-top" style="vertical-align: top;">
+                            <tr>
+                                <th>Buyer</th>
+                                <th>Style</th>
+                                <th>FABRIC</th>
+                                <th>FABRIC TYPE</th>
+                                <th>PRINT / COLOUR</th>
+                                <th>MARKER RATIO</th>
+                                <th>Docket No</th>
+                                <th>Cut Plan</th>
+                                <th>Table</th>
+                                <th>Total Quantity</th>
+                                @*<th>Action</th>*@
+                            </tr>
+                        </thead>
+                        <tbody id="Tbody_Tbl_MapPendingtable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Modal End-->
+
+
+<script>
+    var ApiURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+    var Profile = "@HttpContext.Current.Session["UserProfile"]"
+    var compCode = "@ViewBag.CompCode"
+
+    if (Profile == "ADMIN") {
+        $('#ddlpremises').prop("disabled", false);
+    }
+
+    $(document).ready(function () {
+        $('.loader').hide();
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const formattedDate = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('txtdate').value = formattedDate;
+        GetPremises();
+        $('#ddlpremises').select2();
+        $('#searchInput').on('keyup', function () {
+            var value = $(this).val().toLowerCase();
+            $("#Tbody_Tbl_MapPendingtable tr").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
+    })
+
+    function GetMapPendingTableData() {
+        var compCode = $('#ddlpremises option:selected').val();
+        $('#mdlSetQuantity').modal('show');
+        $.ajax({
+            url: "/CutPlan/GetMapPendingTableData",
+            data: {compCode: compCode },
+            type: "JSON",
+            beforeSend: function () {
+                $("#Tbody_Tbl_MapPendingtable").append(`
+                  <tr>
+                    <td colspan="100%" class="text-center py-5">
+                      <div class="d-flex justify-content-center align-items-center">
+                        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                          <span class="sr-only">Loading...</span>
+                        </div>
+                        <div class="ms-3 fs-5 text-muted">Please wait, loading data...</div>
+                      </div>
+                    </td>
+                  </tr>
+                `);
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#Tbody_Tbl_MapPendingtable').empty();
+                var tbodyrows = "";
+                $.each(Data, function (index, value) {
+                    if (index == "Table") {
+                        $.each(value, function (i, v) {
+                            tbodyrows += '<tr id="tr_Row_' + i + '" >' +
+                                '<td ><label id="lbl_BuyerName_' + i + '">' + (v.BuyerName || "") + '</label></td>' +
+                                '<td ><label id="lbl_STYLENO_' + i + '">' + (v.STYLENO || "") + '</label></td>' +
+                                '<td ><label id="lbl_FABRIC_' + i + '">' + (v.FABRIC || "") + '</label></td>' +
+                                '<td ><label id="lbl_FType_' + i + '">' + (v.FType || "") + '</label></td>' +
+                                '<td ><label id="lbl_ColorPrint_' + i + '">' + (v.ColorPrint || "") + '</label></td>' +
+                                '<td ><label id="lbl_Size_' + i + '">' + (v.Size || "") + '</label></td>' +
+                                '<td ><label id="lbl_DocketNo_' + i + '">' + (v.DocketNo || "") + '</label></td>' +
+                                '<td ><label id="lbl_CutPlan_' + i + '">' + (v.CutPlan || "") + '</label></td>' +
+                                '<td id="lbl_LineNo_' + i + '"><select class="ddlTableno form-control" id="ddlTableNo_' + i + '" ><option value="0" >--Select TableNo--</option></select></td>' +
+                                '<td style="text-align:right" id="lbl_CutPlan_' + i + '">' + (v.Quantity != null ? Number(v.Quantity).toFixed(2) : "") + '</td>' +
+                                //'<td style="text-align:right" ><a id="btnsubmit" onclick="ManageMapTableData(' + i + ',\' UpdatePlanRecord \')"  style="background-color: #12A1D1;" class="btn text-white mx-2" ><i class="fas fa-save"></i><a/></td>' +
+                                '</tr>';
+                        })
+                        $('#Tbody_Tbl_MapPendingtable').append(tbodyrows);
+                    }
+
+                    else if (index == "Table1") {
+                        var options = '<option value="0" >--Select TableNo--</option>';
+                        $('.ddlTableno').empty();
+                        $.each(value, function (i, v) {
+                            options += '<option value="' + v.ID + '" >' + v.TableNO + '</option>';
+                        })
+                        $('.ddlTableno').append(options);
+                    }
+                })
+            }
+        })
+    }
+
+    function GetMapTabledata(PlanDates) {
+        $('#Tbody_Tbl_Maptable').empty();
+        var PlanDate = "";
+        var compCode = $('#ddlpremises option:selected').val();
+        var Status = $('#ddlStatus option:selected').val();
+        if (PlanDates == undefined) {
+            PlanDate = $('#txtdate').val();
+        }
+        else {
+            PlanDate = PlanDates;
+        }
+        $.ajax({
+            url: "/CutPlan/GetMapTableData",
+            type: "JSON",
+            beforeSend: function () {
+                $("#Tbody_Tbl_Maptable").append(`
+                  <tr>
+                    <td colspan="100%" class="text-center py-5">
+                      <div class="d-flex justify-content-center align-items-center">
+                        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                          <span class="sr-only">Loading...</span>
+                        </div>
+                        <div class="ms-3 fs-5 text-muted">Please wait, loading data...</div>
+                      </div>
+                    </td>
+                  </tr>
+                `);
+            },
+            data: { PlanDate: PlanDate, compCode: compCode, Status: Status},
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#Tbody_Tbl_Maptable').empty();
+                var tbodyrows = "";
+
+                var lastLineNo = "";
+                var tbodyrows = "";
+
+                $.each(Data, function (i, v) {
+                    //if (i == "Table") {
+                    //    $.each(v, function (index, value) {
+                    //        $('#ddlpremises').val(value.N_CompCode);
+                    //    });
+                    //}
+                    if (Data.length <= 0) {
+                        tbodyrows = "<tr><td colspan='10' >No Data Available</td></tr>";
+                    }
+                   else if (i == "Table1") {
+                        $.each(v, function (index, value) {
+
+                            var currentLineNo = value.lineNo || "";
+                            if (currentLineNo !== lastLineNo) {
+                                tbodyrows += '<tr class="table-group-header">' +
+                                    '<td colspan="13" style="font-weight:bold; background:#f0f0f0;">' + currentLineNo + '</td>' +
+                                    '</tr>';
+                                lastLineNo = currentLineNo;
+                            }
+                                tbodyrows += '<tr id="tr_Row_' + index + '">' +
+                                    '<td><label id="lbl_lineNo_' + index + '">' + currentLineNo + '</label></td>' +
+                                    '<td><label id="lbl_BuyerName_' + index + '">' + (value.BuyerName || "") + '</label></td>' +
+                                    '<td><label id="lbl_STYLENO_' + index + '">' + (value.STYLENO || "") + '</label></td>' +
+                                    '<td><label id="lbl_FABRIC_' + index + '">' + (value.FABRIC || "") + '</label></td>' +
+                                    '<td ><label id="lbl_FType_' + i + '">' + (value.FType || "") + '</label></td>' +
+                                    '<td ><label id="lbl_ColorPrint_' + i + '">' + (value.ColorPrint || "") + '</label></td>' +
+                                    '<td ><label id="lbl_Size_' + i + '">' + (value.Size || "") + '</label></td>' +
+                                    '<td><label id="lbl_DocketNo_' + index + '">' + (value.DocketNo || "") + '</label></td>' +
+                                    '<td><label id="lbl_PlanNo_' + index + '">' + (value.PlanNo || "") + '</label></td>' +
+                                    '<td style="text-align:right;"><label id="lbl_MarkerNo_' + index + '">' + (value.MarkerNo || "") + '</label></td>' +
+                                    '<td style="text-align:right;"><label id="lbl_LayerNo_' + index + '">' + (value.LayerNo || "") + '</label></td>' +
+                                    '<td style="text-align:right;"><label id="lbl_NoOfPlies_' + index + '">' + (value.NoOfPlies || "") + '</label></td>' +
+                                    '<td class="text-center">' +
+                                    '<a style="background-color: #FF0000;" class="btn text-white p-1  " onclick="DeleteMapTabledata(' + index + ')">' +
+                                    '<i class="fa fa-trash"></i>' +
+                                    '</a>' +
+                                    '</td>' +
+                                        '</tr>';
+                        });
+                        $('#Tbody_Tbl_Maptable').append(tbodyrows);
+                   }
+                });
+            }
+        })
+    }
+
+    function ManageMapTableData() {
+        var rowCount = $('#Tbody_Tbl_MapPendingtable tr').length;
+        var dataList = [];
+        var PlanDate = $('#txtdate').val();
+
+        for (var i = 0; i < rowCount; i++) {
+            var TableNo = $('#ddlTableNo_' + i + ' option:selected').val();
+            if (TableNo != "0"){
+                var CutPlan = $('#lbl_CutPlan_' + i).text();
+                var DocketNo = $('#lbl_DocketNo_' + i).text();
+                let parts = CutPlan.split(',');
+                var CutPlanNo = parts[0].trim();
+                var MarkerNo =  parts[1].split(':')[1].trim();
+                var LayerNo = parts[2].split(':')[1].trim();
+                dataList.push({
+                    DocketNo: DocketNo,
+                    Ch_Ord_No: CutPlanNo,
+                    MarkerLength: MarkerNo,
+                    LayerNo: LayerNo,
+                    lineNo: TableNo
+                });
+            }
+
+        }
+
+        $.ajax({
+            url: '/CutPlan/ManageMapTableData',
+            datatype: 'JSON',
+            contentType: 'application/json; charset=utf-8',
+            type:'POST',
+            data: JSON.stringify({
+                DataList: dataList,
+                PlanDate: PlanDate
+            }),
+            success: function (res) {
+                if (res.status === 'success') {
+                    SavedAlertSwal('Update Data SuccessFully !!');
+                    closeModal();
+                    GetMapTabledata(PlanDate);
+                } else {
+                    AlertSwal('Error Update data !!');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.log("AJAX Error: ", error);
+                AlertSwal('Server error occurred!');
+            }
+        });
+
+    }
+
+    function OpenModal() {
+        $('.loader').show();
+        GetMapPendingTableData();
+    }
+
+    function closeModal() {
+        $('#mdlSetQuantity').modal('hide');
+    }
+
+    function DeleteMapTabledata(i) {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var CutPlan = $('#lbl_PlanNo_' + i).text();
+                var DocketNo = $('#lbl_DocketNo_' + i).text();
+                var MarkerNo = $('#lbl_MarkerNo_' + i).text();
+                var LayerNo = $('#lbl_LayerNo_' + i).text();
+                var PlanDate = $('#txtdate').val();
+                $.ajax({
+                    url: '/CutPlan/DeleteMapTabledata',
+                    datatype: 'json',
+                    contentType: 'application/json; charset=utf-8',
+                    data: {
+                        CutPlan: CutPlan,
+                        DocketNo: DocketNo,
+                        MarkerNo: MarkerNo,
+                        LayerNo: LayerNo
+                    },
+                    success: function (res) {
+                        if (res.status === 'success') {
+                            Swal.fire("Deleted!", "Data deleted successfully.", "success");
+                            closeModal();
+                            GetMapTabledata(PlanDate);
+                        } else {
+                            Swal.fire("Error", "Error updating data!", "error");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.log("AJAX Error: ", error);
+                        Swal.fire("Error", "Server error occurred!", "error");
+                    }
+                });
+            }
+        });
+    }
+
+    function GetPremises() {
+        let url = `${ApiURL}/Premises/BindPremises?Fillter=PROD`;
+        $('#ddlpremises').find('option').remove();
+
+        $.ajax({
+            url: url,
+            method: 'GET',
+            dataType: 'json',
+            success: function (result) {
+                $('#ddlpremises').append($("<option></option>").attr("value", "0").text("--Select Unit--"));
+                $.each(result, function (index, item) {
+                    $('#ddlpremises').append($("<option></option>").attr("value", item.CompCode).text(item.N_CompCode));
+                });
+                $('#ddlpremises').val(compCode).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                alert("Error: " + error);
+            }
+        });
+    }
+</script>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Production DashBoard</title>
+    <link
+      rel="stylesheet"
+      href="../../../Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../../../Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="../../_Layout/menu.css" />
+    <link
+      rel="stylesheet"
+      href="../../../Font awesome/fontawesome-free-6.4.2-web/css/all.css"
+    />
+    <link rel="stylesheet" href="../../../Bootstrap/DataTables/datatables.css" />
+    <link rel="stylesheet" href="../../../Bootstrap/selectize.js-master/selectize.js-master/dist/css/selectize.css">
+    <link rel="stylesheet" href="../../../Bootstrap/selectize.js-master/selectize.js-master/dist/css/selectize.bootstrap5.css">
+    <link rel="stylesheet" href="./DHU_dashboard_tv_view.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+
+      <div  class="stat-main-container" >
+        <div class="top-bar-container row d-sm-block d-block  d-md-block d-lg-block d-xl-block d-xxl-block"></div>
+        <div class="row center-stat-container">
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="defect-iframe-parent-container">
+      <span  id="iframe-close"><i class="fa-solid fa-circle-xmark "></i></span>
+      <iframe src="" frameborder="0" id="defect-iframe" ></iframe>
+    </div>
+    
+
+    <script src="../../../Bootstrap/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script
+    type="text/javascript"
+    src="../../../Bootstrap/jquery/jquery-3.7.1.min.js"
+    ></script>
+    <script src="../../../Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
+    <script src="../../../modal/modalJs.js"></script>
+    <script src="../../../Bootstrap/selectize.js-master/selectize.js-master/dist/js/selectize.js"></script>
+    <script src="../../../Bootstrap/selectize.js-master/selectize.js-master/dist/js/selectize.min.js"></script>
+   
+    <script src="../../../Helper/chart.js" type="module"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+
+    <!-- <script src="../../../Helper/chartjs-plugin-datalabels.js"></script>
+    <script src="../../../Helper/chartjs-plugin-datalabels.min.js"></script> -->
+    <script type="module" src="./DHU_dashboard_tv_view.js"></script>
+    <script type="module">
+      import topBar from "./DHU_dashboard_tv_view.js"
+
+      
+      let urlData  = new URLSearchParams(window.location.search)
+      let refreshTimeInterval  = urlData.get("refreshTime")
+      let lineNumber  = urlData.get("lineNum")
+      topBar('GG236', "L1", '2024-02-16',"154828", 1, "");
+    
+  </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+  

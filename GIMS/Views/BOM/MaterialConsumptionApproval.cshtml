@@ -1,0 +1,263 @@
+﻿
+@{
+    ViewBag.Title = "MaterialConsumptionApproval";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+
+
+<style>
+    .ui-jqgrid .ui-jqgrid-htable th div {
+        overflow: hidden;
+        position: relative;
+        height: 40px !important;
+    }
+</style>
+<div class="container-fluid">
+     
+    <div >
+        <table style="width: 100%;">
+            <tr>
+                <td colspan="5" ><label style="font-weight: bold;">Fabric Consumption Approval</label></td>
+            </tr>
+            <tr>
+                <td>  <label>Style :</label><label id="lblStyle"></label></td>
+
+                <td>
+                    <label>Order Qty :</label>
+                    <label id="lblOrderQty"></label>
+                </td>
+
+                <td>
+                    <label>Cancelled Qty :</label>
+                    <label id="lblCancelledQty"></label>
+                </td>
+
+                <td>
+                    <label>Revised Qty :</label>
+                    <label id="lblRevisedQty"></label>
+                </td>
+                <td>
+                    <button type="button" onclick="Save()" class="btnNew">Save</button>
+                </td>
+            </tr>
+        </table>
+        
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div>
+                <table id="GridList"></table>
+                <div id="GridListPagging"></div>
+            </div>
+        </div>
+    </div>
+</div>
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@*@Styles.Render("~/bundles/bootstrapCss")*@
+@*@Styles.Render("~/bundles/bootstrap5.3")*@
+
+<script src="/JS/CommnUserControl/jquery-1.7.2.js"></script>
+<link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+<script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js"></script>
+<script src="/JS/CommnUserControl/grid.locale-en.js"></script>
+<script src="/JS/CommnUserControl/jquery.jqGrid.min.js"></script>
+<script src="/JS/CommnUserControl/jquery.jqGrid.src.js"></script>
+<link href="/JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />
+<script>
+
+    $(document).ready(function () {
+        BindGrid();
+    });
+
+    function checkboxFormatter(cellvalue, options, rowObject) {
+
+
+        return '<input type="checkbox" id="ckb-' + options.rowId + '"  class="check" style="margin-left: 2px;" name="checkboxIsCC" >';
+    }
+    function BindGrid() {
+        var MatType = '';
+        if ('@ViewBag.type' != "M")
+            MatType = '@ViewBag.type';
+
+        $('#GridList').jqGrid('GridUnload')
+        $("#GridList").jqGrid({
+            url: "/BOM/GetMaterialConsumptionApprovalData?KEY_NUMBER=@ViewBag.KeyNumber&MatType=@ViewBag.type",
+            mtype: 'POST',
+            datatype: 'json',
+            loadonce: true,
+            serializeGridData: function (getData) {
+                return JSON.stringify(getData);
+            },
+            ajaxGridOptions: { contentType: "application/json" },
+            postData: {  },
+            colNames: ['', 'Key number', 'Style#', 'Total<br/>OrderQty', 'Cancel<br/>Qty', 'Revised<br/>Qty', 'Item', 'Process','Avg.', 'UOM', 'MatType', 'Required_QTY', 'LastExtra_Per',
+                'Required<br/>Qty', 'Extra<br/>%', 'Requisition<br/>Qty', 'PO<br/>Qty', 'PO Extra<br/>%', 'PO Extra<br/>Qty', 'PO Extra<br/>Amount', '', '', '', '', '', '', 'Fabric Status', 'Fabric Remark', 'Merchant Status', 'Merchant Remark'
+                , '', '', '', '', '', '', '', ''
+            ],
+            colModel: [
+                {
+                    name: 'Check_Box', index: 'Check_Box', editable: false, index: 'Check_Box', width: 20, align: 'center', resizable: false
+                    , edittype: 'checkbox', formatoptions: { disabled: false }, editoptions: { value: "True:False" }
+                    , formatter: checkboxFormatter, sortable: false, search: false
+                },
+                { name: 'Key_number', index: 'Key_number', align: 'left', width: 80, search: false },
+                { name: 'StyleNo', index: 'StyleNo', align: 'left', width: 100, search: true },
+                { name: 'TotalOrderQty', index: 'TotalOrderQty', align: 'right', width: 50, search: false, hidden: true },
+                { name: 'CancelQty', index: 'CancelQty', align: 'right', width: 50, hidden: true },
+                { name: 'OrderQty', index: 'OrderQty', align: 'right', width: 50, search: true, hidden: true},
+                { name: 'Item', index: 'Item', align: 'left', width: 180, search: false },
+                { name: 'Process', index: 'Process', align: 'left', width: 70, search: false },
+                { name: 'Matavg', index: 'Matavg', align: 'right', width: 40, search: false },
+                { name: 'UOM', index: 'UOM', align: 'left', width: 40, search: false },
+                { name: 'MatType', index: 'MatType', align: 'left', width: 30, search: false, hidden: true   },
+                { name: 'CurrentRequired', index: 'CurrentRequired', align: 'right', width: 50, search: false, hidden: true  },
+
+                { name: 'LastExtra_Per', index: 'LastExtra_Per', align: 'right', width: 40, search: false, hidden: true },
+
+                { name: 'Required_QTY', index: 'Required_QTY', align: 'right', width: 50, search: false },
+                { name: 'Extra_Per', index: 'Extra_Per', align: 'right', width: 50, search: false },
+                { name: 'Requisition_Qty', index: 'Requisition_Qty', align: 'right', width: 70, search: false },
+                { name: 'PO_Qty', index: 'PO_Qty', align: 'right', width: 70, search: false },
+                { name: 'ExtraPoPer', index: 'ExtraPoPer', align: 'right', width: 50, search: false },
+                { name: 'ExtraPoQty', index: 'ExtraPoQty', align: 'right', width: 50, search: false },
+                { name: 'ExtraPoAmount', index: 'ExtraPoAmount', align: 'right', width: 50, search: false },
+
+                { name: 'StyleId', index: 'StyleId', align: 'left', width: 70, search: false, hidden: true },
+                { name: 'style_fab_id', index: 'style_fab_id', align: 'left', width: 70, hidden: true },
+                { name: 'FabricId', index: 'FabricId', align: 'left', width: 70, hidden: true },
+                { name: 'ColourId', index: 'ColourId', align: 'left', width: 70, hidden: true },
+                { name: 'PrintId', index: 'PrintId', align: 'left', width: 70, hidden: true },
+                { name: 'QualityID', index: 'QualityID', align: 'left', width: 70, hidden: true },
+                { name: 'dFabricStatus', index: 'dFabricStatus', align: 'left', width: 120, search: false, formatter: DDLFabricStatus, hidden: ('@ViewBag.type' == 'F' ? false : true) },
+                { name: 'dFabricRemark', index: 'dFabricRemark', align: 'left', width: 150, search: false, formatter: DDLFabricRemark, hidden: ('@ViewBag.type' == 'F' ? false : true) },
+
+                { name: 'dMerchantStatus', index: 'dMerchantStatus', align: 'left', width: 120, search: false, formatter: DDLMerchantStatus, hidden: ('@ViewBag.type' == 'F' ? true: false ) },
+                { name: 'dMerchantRemark', index: 'dMerchantRemark', align: 'left', width: 150, search: false, formatter: DDLMerchantRemark, hidden: ('@ViewBag.type' == 'F' ? true : false) },
+
+                { name: 'Size', index: 'Size', align: 'left', width: 70, hidden: true },
+                { name: 'Type', index: 'Type', align: 'left', width: 70, hidden: true },
+                { name: 'Accessory', index: 'Accessory', align: 'left', width: 70, hidden: true },
+                { name: 'FabricRemark', index: 'FabricRemark', align: 'left', width: 70, hidden: true },
+                { name: 'FabricStatus', index: 'FabricStatus', align: 'left', width: 70, hidden: true },
+                { name: 'MerchantRemark', index: 'MerchantRemark', align: 'left', width: 70, hidden: true },
+                { name: 'MerchantStatus', index: 'MerchantStatus', align: 'left', width: 70, hidden: true },
+                { name: 'BOM_id', index: 'BOM_id', align: 'left', width: 70, hidden: true },
+            ],
+            pager: '#GridListPagging',
+            viewrecords: true,
+            height: 400,
+            width: '800px',
+            rowNum: 1000,
+            sortorder: 'desc',
+            multiSearch: true,
+            autowidth: false,
+            shrinkToFit: false,
+            cmTemplate: { sortable: false },
+            gridview: true,
+            ignoreCase: true,
+            loadComplete: function () {
+
+            },
+            jsonReader: {
+                page: function (obj) { return 1; },
+                total: function (obj) { return 1; },
+                records: function (obj) { return obj.d.length; },
+                root: function (obj) { return obj.d; },
+                repeatitems: false,
+            },
+            afterEditCell: function (id, name, val, IRow, ICol) {
+                saverow = IRow;
+                savecol = ICol;
+            }
+        });
+
+        jQuery("#GridList").jqGrid('filterToolbar', {
+            autosearch: true, reloadAfterSubmit: false, stringResult: true, searchOnEnter: false, defaultSearch: "cn"
+        });
+    }
+
+    function DDLMerchantStatus(cellvalue, options, rowObject) {
+        $("#lblStyle").text(rowObject.StyleNo);
+        $("#lblOrderQty").text(rowObject.TotalOrderQty);
+        $("#lblCancelledQty").text(rowObject.CancelQty);
+        $("#lblRevisedQty").text(rowObject.OrderQty);
+
+        var str = '<select  id="DDLRemark-' + options.rowId + '" class="WashProcess" onchange="ValiDateCellQty(' + options.rowId + ')" style="  font-weight: 200;font-size: 12px;  font-family: Calibri;box-shadow: 1px 1px 5px #CCC;">';
+        str += '<option value=""></option>';
+        str += '<option value="Debit To Party" ' + SelectedValue("Debit To Party", rowObject.MerchantStatus)+' >Debit To Party</option>';
+        str += '   <option value = "Buyer Liability" ' + SelectedValue("Buyer Liability", rowObject.MerchantStatus) +'  > Buyer Liability</option > ';
+        str += '    <option value = "Merchant Liability" ' + SelectedValue("Merchant Liability", rowObject.MerchantStatus) +'  > Merchant Liability</option > ';
+        str += '    <option value = "Reusable" ' + SelectedValue("Reusable", rowObject.MerchantStatus) +'  > Reusable</option > ';
+        str += '</select>';
+        return str;
+    }
+    function SelectedValue(Val1, Val2) {
+       var ret = "";
+        if (Val1 == Val2)
+            ret = "selected='seleted' ";
+        return ret;
+    }
+
+    function DDLMerchantRemark(cellvalue, options, rowObject) {
+        return ' <textarea id="txtRemark-' + options.rowId + '" class="fabric-input" type="text"  onkeyPress="ValiDateCellQty(' + options.rowId + ')"    >' + rowObject.MerchantRemark +'</textarea> '
+    }
+
+    function DDLFabricStatus(cellvalue, options, rowObject) {
+
+        var str = '<select  id="DDLFabric-' + options.rowId + '" class="WashProcess" onchange="ValiDateCellQty(' + options.rowId + ')" style="  font-weight: 200;font-size: 12px;  font-family: Calibri;box-shadow: 1px 1px 5px #CCC;">';
+        str += '    <option value=""></option>';
+        str += '    <option value = "PO TO BE REDUCED" ' + SelectedValue("PO TO BE REDUCED", rowObject.FabricStatus) + '  >PO TO BE REDUCED</option > ';
+        str += '    <option value = "FABRIC PROCESSED" ' + SelectedValue("FABRIC PROCESSED", rowObject.FabricStatus) + '  >FABRIC PROCESSED</option > ';
+        str += '</select>';
+        return str;
+    }
+
+    function DDLFabricRemark(cellvalue, options, rowObject) {
+        return ' <textarea id="txtFabricRemark-' + options.rowId + '" class="fabric-input" type="text"   onkeyPress="ValiDateCellQty(' + options.rowId + ')"  >' + rowObject.FabricRemark + '</textarea> '
+    }
+
+    function ValiDateCellQty(rowid) {
+        $("#ckb-" + rowid).prop("checked", true);
+    }
+
+
+    function GetGridDetailDataForSave() {
+
+        var idDetails = jQuery("#GridList").getDataIDs();
+        var GridJdata = new Array();
+        var Arrindex = 0;
+        var DataType = $("#HDataType").val();
+
+        for (var j = 0; j < idDetails.length; j++) {
+            var CurrRow = idDetails[j];
+            //var Chk = $('#ckb-' + CurrRow + ':checked').val();
+            if ($('#ckb-' + CurrRow).is(":checked") == true) {
+                GridJdata[Arrindex] = {
+                    "BOM_id": $('#GridList').jqGrid('getCell', CurrRow, 'BOM_id')
+                    , "MerchantStatus": $('#DDLRemark-' + CurrRow).find("option:selected").val()
+                    , "MerchantRemark": $('#txtRemark-' + CurrRow).text()
+                    , "FabricStatus": $('#DDLFabric-' + CurrRow).find("option:selected").val()
+                    , "FabricRemark": $('#txtFabricRemark-' + CurrRow).text()
+                }
+            }
+        }
+        return GridJdata;
+    }
+
+    function Save() {
+        $.ajax({
+            type: 'POST',
+            url: "/BOM/MaterialConsumptionApprovalSave",
+            data: "{GridJdata:" + JSON.stringify(GetGridDetailDataForSave()) + ",type:" + JSON.stringify('@ViewBag.type') + "}",
+            enctype: 'multipart/form-data',
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            success: function (response) {
+                var Success = response;
+                alert('Record Saved successfully ! ');
+            }
+        });
+    }
+
+</script>

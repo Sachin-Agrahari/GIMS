@@ -1,0 +1,98 @@
+﻿
+@{
+    ViewBag.Title = "LiveConnection";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+
+<div class="container mt-5">
+
+    <div class="row col-sm-12">
+        <div class="col-sm-9">
+            <h3 id="hoverable-rows">Live Connections <a class="anchor-link" href="#hoverable-rows" aria-label="Link to this section: Hoverable rows"></a></h3>
+        </div>
+        <div class="col-sm-3">
+
+            <button type="button" class="btn btn-primary float-end" onclick="GetData(1)">Refresh</button>
+        </div>
+    </div>
+    <div class="bd-example">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Date </th>
+                    <th scope="col">Group </th>
+                    <th scope="col">Type</th>
+                    <th scope="col" style="text-align: right;">Connections Count</th>
+                </tr>
+            </thead>
+            <tbody class="tbody"></tbody>
+            <tfoot class="tfoot"></tfoot>
+        </table>
+    </div>
+</div>
+
+
+
+<script>
+
+    $(document).ready(function () {
+        GetData(0);
+    })
+
+    function GetData(Refresh) {
+
+        $.ajax({
+            url: '/Utils/LiveConnectionData',
+            data: { Refresh: Refresh},
+            dataType: "json",
+            type: "POST",
+            success: function (res) {
+                $('.tbody').empty();
+                $('.tfoot').empty();
+                var page = 1;
+                var Total = 0;
+                res.forEach(function (item) {
+                    var SrNo = page++;
+                    Total += parseFloat(item.NumberOfConnections);
+
+                    var row = '<tr>' +
+                        '<td style="text-align: left; font-size:14px;">' + SrNo + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + item.DTTM + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + item.GroupName + '</td>' +
+                        '<td style="text-align: left; font-size:14px;">' + item.DBName + '</td>' +
+                        '<td style="text-align: right; font-size:14px;">' + item.NumberOfConnections + '</td>' +
+                        '</tr>';
+
+                    $('.tbody').append(row);
+                });
+                var row = '<tr>' +
+                    '<th style="text-align: left; font-size:14px;"> </th>' +
+                    '<th style="text-align: left; font-size:14px;"> </th>' +
+                    '<th style="text-align: left; font-size:14px;"> </th>' +
+                    '<th style="text-align: left; font-size:14px;">Total </th>' +
+                    '<th style="text-align: right; font-size:14px;">' + Total + '</th>' +
+                    '</tr>';
+
+                $('.tfoot').append(row);
+                //$.each(res, function (i, v) {
+
+                //    //if (page < 10) {
+                //    //    var totalPages = Math.ceil(v.TotalCount / 10);
+                //    //    $('#lblNoOfpages').text(totalPages);
+                //    //}
+                //    //else {
+                //    //    $('#lblNoOfpages').text(v.TotalCount);
+                //    //}
+                //});
+
+            },
+
+            error: function (err) {
+                console.error("Error occurred while fetching autocomplete data", err);
+                $('.tbody').empty();
+            }
+        });
+    }
+
+</script>

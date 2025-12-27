@@ -1,0 +1,132 @@
+﻿body {
+}
+
+        .Stylemultiselect {
+            width: 183px;
+            height: 200px;
+            border-radius: 0px;
+            border: 1px solid #6bbad7;
+            font-size: 13px;
+            font-family: Verdana;
+            box-shadow: 0px 0px 0px #6bbad7;
+            background-color: white;
+            position: absolute;
+            margin-top: -3px;
+        }
+
+        .select-editable {
+            position: relative;
+            background-color: white;
+            border: 1px solid #84A0AA;
+            width: 120px;
+            height: 18px;
+            height: 24px;
+        }
+
+            .select-editable select {
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                font-size: 14px;
+                border: none;
+                width: 120px;
+                margin: 0;
+                height: 24px;
+            }
+
+            .select-editable input {
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 100px;
+                padding: 1px;
+                font-size: 12px;
+                border: none;
+                height: 22px;
+            }
+
+                .select-editable select:focus, .select-editable input:focus {
+                    outline: none;
+                }
+
+        .MDropDown {
+            width: 120px;
+            height: 25px;
+            font-size: 14px;
+            font-family: Calibri;
+            text-align: left;
+            padding-left: 1px;
+            border-radius: 3px;
+            border: 1px solid #84A0AA;
+            padding-bottom: 4px;
+        }
+
+        .lblHeadername {
+            width: 120px;
+            font-size: 14px;
+            font-family: Calibri;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .txt {
+            border: 1px solid #84A0AA;
+            width: 100px;
+            height: 22px;
+        }
+
+       .CSSTableGenerator {
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    box-shadow: 0px 0px 0px #888;
+    border: 1px solid #cccccc;
+
+}
+
+    .CSSTableGenerator table {
+        border-collapse: collapse;
+        border-spacing: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0px;
+        padding: 0px;
+    }
+
+    .CSSTableGenerator td {
+        vertical-align: middle;    
+        border: 1px solid #cccccc;
+        border-width: 0px 1px 1px 0px;
+        text-align: left;
+        padding: 4px;
+        font-size: 12px;
+        font-family: Arial;
+        font-weight: normal;
+        color: #000000;
+    }
+
+    .CSSTableGenerator tr:last-child td {
+        border-width: 0px 1px 0px 0px;
+    }
+
+    .CSSTableGenerator tr td:last-child {
+        border-width: 0px 0px 1px 0px;
+    }
+
+    .CSSTableGenerator tr:last-child td:last-child {
+        border-width: 0px 0px 0px 0px;
+    }
+
+
+        .BtnSave {
+             background-color: #008CBA;
+    border: medium none;
+    color: #FFF;
+    padding: 4px 6px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 11px;
+    margin: 5px 2px;
+    cursor: pointer;
+        }

@@ -1,0 +1,954 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" Inherits="RichaMAster" EnableViewState="true" CodeFile="RichaMAster.master.cs" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<%@ Register Assembly="Telerik.Web.UI" Namespace="Telerik.Web.UI" TagPrefix="telerik" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" class="HTmlBody">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Richa Group</title>
+    <link rel="icon" href="~/images/Masterimg.png" type="image/png" />
+
+    <script src="/JS/CommnUserControl/jquery-1.7.2.js" type="text/javascript"></script>
+    <%--<script src="/JS/MasterPage/MasterPage-3.1.js" type="text/javascript"></script>--%>
+    <script src="/JS/CommnUserControl/grid.locale-en.js" type="text/javascript"></script>
+    <script src="/JS/CommnUserControl/jquery.jqGrid.min.js" type="text/javascript"></script>
+    <link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+    <script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>
+    <%--<link href="JS/CommnUserControl/ui.jqgrid.css" rel="stylesheet" />--%>
+    <link href="JS/CommnUserControl/CommonClass.css" rel="stylesheet" />
+    <script src="/JS/API/Party_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Style_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Brand_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/ExportOrder.js" type="text/javascript"></script>
+   <%-- <script src="/JS/API/Fabric_Js.js" type="text/javascript"></script>--%>
+    
+ 
+    <script src="/JS/API/Quality_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/Process_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/GetSetJQXCombo.js" type="text/javascript"></script>
+    <script src="/JS/API/Accessory_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/AccSize_Js.js" type="text/javascript"></script>
+    <script src="/JS/API/AccType_Js.js" type="text/javascript"></script>
+    <script type="text/jscript">
+        document.write('<script src="/JS/API/Fabric_Js.js?dev=' + Math.floor(Math.random() * 100) + '"\><\/script>');
+        document.write('<script src="/JS/API/Colour_Js.js?dev=' + Math.floor(Math.random() * 100) + '"\><\/script>');
+        document.write('<script src="/JS/API/Print_Js.js?dev=' + Math.floor(Math.random() * 100) + '"\><\/script>');
+        document.write('<script src="/JS/MasterPage/MasterPage-3.1.js?dev=' + Math.floor(Math.random() * 100) + '"\><\/script>');
+    
+    </script>
+    
+
+    <script src="/JS/API/User_Js.js" type="text/javascript"></script>
+    <script src="/JS/CommnUserControl/CommonControl.js" type="text/javascript"></script>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        /*@media screen and (min-width: 1300px) {
+            html {
+                transform: scale(1.1,1.1);
+            }
+        }*/
+
+        .select2-results__options{
+            max-height:350px !important; 
+        }
+
+        .GreetingText {
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: #afe222 1px 1px, #000 2px 2px, #000 3px 3px;
+            position: relative;
+            -moz-transition: all 0.3s ease-out;
+            -o-transition: all 0.3s ease-out;
+            -webkit-transition: all 0.3s ease-out;
+            transition: all 0.3s ease-out;
+        }
+
+        .HTmlBody {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            font-size: 100%;
+            font: inherit;
+            vertical-align: baseline;
+        }
+
+        .Mainbody {
+            font: 12px/21px "HelveticaNeue","Helvetica Neue",Helvetica,Arial,sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        #Mastermainmenu {
+            display: block;
+            position: relative;
+        }
+
+            #Mastermainmenu, #Mastermainmenu ul {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                position: relative;
+            }
+
+                #Mastermainmenu ul a {
+                    float: left;
+                }
+
+                #Mastermainmenu ul ul a {
+                    float: none;
+                }
+
+                #Mastermainmenu .ms-mega-mn a {
+                    float: none;
+                    padding: 0;
+                }
+
+                #Mastermainmenu ul ul, #Mastermainmenu .ms-mega-mn, #Mastermainmenu .ms-mega-mn ol li {
+                    opacity: 0;
+                    visibility: hidden;
+                    display: none !important /9;
+                    -webkit-transition: opacity 150ms ease-in-out;
+                    -moz-transition: opacity 150ms ease-in-out;
+                    -o-transition: opacity 150ms ease-in-out;
+                    -ms-transition: opacity 150ms ease-in-out;
+                    transition: opacity 150ms ease-in-out;
+                }
+
+                #Mastermainmenu li:hover > ul, #Mastermainmenu li:hover > .ms-mega-mn, #Mastermainmenu li:hover > .ms-mega-mn ol li {
+                    opacity: 1;
+                    visibility: visible;
+                    display: block !important /9;
+                }
+
+                #Mastermainmenu ul:after {
+                    content: "";
+                    clear: both;
+                    display: block;
+                }
+
+                #Mastermainmenu ul li {
+                    float: left;
+                    -webkit-transition: all 150ms ease-in-out;
+                    -moz-transition: all 150ms ease-in-out;
+                    -o-transition: all 150ms ease-in-out;
+                    -ms-transition: all 150ms ease-in-out;
+                    transition: all 150ms ease-in-out;
+                }
+
+                #Mastermainmenu .arrow:after {
+                    content: "";
+                    float: right;
+                    text-align: right;
+                    width: 0;
+                    height: 0;
+                    display: block;
+                    border-left: 3px solid rgba(0,0,0,0);
+                    border-right: 3px solid rgba(0,0,0,0);
+                    border-top: 3px solid #fff;
+                    top: 9px;
+                    margin: 0 0 0 5px;
+                    position: relative;
+                    border-left: 3px solid transparent/9;
+                    border-right: 3px solid transparent/9;
+                }
+
+                #Mastermainmenu ul li ul li .arrow:after {
+                    border-top: 3px solid transparent;
+                    border-bottom: 3px solid transparent;
+                    border-left: 3px solid black;
+                    margin: -2px 0 0 5px;
+                }
+
+                #Mastermainmenu .right {
+                    float: right;
+                }
+
+                    #Mastermainmenu .right ul, #Mastermainmenu .right .ms-mega-mn {
+                        right: 0;
+                    }
+
+                #Mastermainmenu ul ul {
+                    background: #fff;
+                    border: 1px solid #e0e0e0;
+                    border-top: 0;
+                    border-bottom: 0;
+                    position: absolute;
+                    top: 100%;
+                    width: 170px;
+                    -webkit-box-shadow: 0 1px 1px rgba(0,0,0,.04);
+                    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+                }
+
+                    #Mastermainmenu ul ul ul {
+                        position: absolute;
+                        left: 100%;
+                        border-top: 1px solid #e0e0e0;
+                        top: -1px;
+                    }
+
+                    #Mastermainmenu ul ul li a {
+                        padding: 8px 12px;
+                        border-bottom: 1px solid #e4e4e4;
+                        color: #404040 !important;
+                        font-weight: bold !important;
+                        padding: 1px 11px 3px !important;
+                    }
+
+                    #Mastermainmenu ul ul li {
+                        float: none;
+                        position: relative;
+                        -webkit-transition: none;
+                        -moz-transition: none;
+                        -o-transition: none;
+                        -ms-transition: none;
+                        transition: none;
+                        background: #F3F5F9 !important;
+                    }
+
+                        #Mastermainmenu ul ul li a:active, #Mastermainmenu ul ul li:hover {
+                            background: #f5f5f5 !important;
+                        }
+
+        .Divstyle-1#Mastermainmenu, .Divstyle-1#Mastermainmenu ul li {
+            background-color: #12A1D1;
+            background-image: linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -o-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -moz-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -webkit-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -ms-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+        }
+
+            .Divstyle-1#Mastermainmenu ul li:hover {
+                background-color: #F3F5F9;
+            }
+
+        #Mastermainmenu ul li a {
+            display: block;
+            padding: 4px 11px 7px !important;
+            color: #FFF;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .dropbtn {
+            color: #39C;
+            font-size: 12px;
+            border: medium none;
+            cursor: pointer;
+            padding: 0px;
+        }
+
+        .MasterUserProfile {
+            position: relative;
+            display: inline-block;
+        }
+
+        .MasterUserProfile-content a {
+            color: #000;
+            text-decoration: none;
+            display: block;
+            padding: 3px 11px;
+            font-size: 12px;
+        }
+
+        .MasterUserProfile:hover .MasterUserProfile-content {
+            display: block;
+        }
+
+        .Ms-lblLogin {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 0px !important;
+            font-size: 11px !important;
+        }
+
+        a.ParentsubHeader {
+            text-transform: capitalize !important;
+        }
+
+        .SubParent:hover {
+            background-color: #D6E2EA;
+        }
+
+        .SubClildHover:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .subchildparentchild:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .fillSubParentChild:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .Subparent1 {
+            background-color: #F3F5F9 !important;
+        }
+
+            .Subparent1 > a:hover {
+                background-color: wheat !important;
+            }
+
+        .Subparent2 > a:hover {
+            background-color: wheat !important;
+        }
+
+        .Subparent3 > a:hover {
+            background-color: wheat !important;
+        }
+
+        .MainParentAddcss a {
+            color: black !important;
+        }
+
+        #Mastermainmenu ul li a:hover {
+            background-color: #F3F5F9;
+        }
+
+        .ParentsubHeader {
+            background-color: transparent !important;
+            font-size: 11px !important;
+            padding: 0px 6px 1px !important;
+            color: #404040 !important;
+            display: block !important;
+            clear: both !important;
+            font-weight: normal !important;
+            line-height: 1.42857 !important;
+            color: #999 !important;
+            white-space: normal !important;
+        }
+
+        .liSubparent3 {
+            background-color: transparent !important;
+        }
+
+        .HeaderGrouping {
+            color: #428BCA !important;
+            font-size: 16px !important;
+            font-weight: bold !important;
+            padding-left: 0px !important;
+        }
+
+        .ms-mega-mn div h4 {
+            border-bottom: 1px solid transparent !important;
+        }
+
+        .SubParentChildParent {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            right: 0;
+            margin-right: 135px;
+            /*margin-top: -118px;*/
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .SubParentChildParentLeft {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            left: 0;
+            margin-left: 135px;
+            /* margin-top: -93px;*/
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .SubParentChildParentEmb {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            right: 0;
+            margin-right: 135px;
+            margin-top: -13px;
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .OLEmbroidery > ol > li > a:hover {
+            background-color: wheat !important;
+        }
+
+        .OLEmbroidery > ol > li > a {
+            padding: 0px 11px 0px !important;
+            font-size: 10px !important;
+            font-family: "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+            color: #404040 !important;
+        }
+
+        .MasterAerro {
+            background: none repeat scroll 0% 0% #FFF;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #000;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+            display: none;
+            position: absolute;
+            right: 135px;
+            z-index: 9999;
+            height: auto;
+            margin-top: 3px;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+
+            .MasterAerro::before {
+                content: "";
+                border-bottom: 8px solid rgba(144, 20, 20, 0.2);
+                border-right: 8px solid transparent;
+                border-left: 8px solid transparent;
+                position: absolute;
+                top: -8px;
+                right: 12px;
+                z-index: 9999999;
+            }
+
+        .Masterpolaroid:hover {
+            border: 1px solid #E9DEDE;
+            cursor: pointer;
+        }
+
+        div.Masterpolaroid {
+            width: 110px;
+            background-color: white;
+            height: 85px;
+        }
+
+        .Mastertxtcontainer {
+            margin-top: 0px;
+        }
+
+            .Mastertxtcontainer > p {
+                text-align: center !important;
+            }
+
+        .dhtmlwindow {
+            z-index: 99999 !important;
+        }
+
+        #mask {
+            width: 1295px !important;
+        }
+
+        .Addmenu-mn {
+            position: absolute;
+            z-index: 9999999;
+        }
+
+        .ChangeLeftHcol-4 {
+            display: none;
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            left: 0;
+            margin-top: -28px;
+            margin-left: 162px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+            .ChangeLeftHcol-4 .col-1 {
+                float: left;
+                margin: 9px 9px;
+            }
+
+            .ChangeLeftHcol-4 .col-1 {
+                width: 200px;
+                min-height: 60px;
+            }
+
+            .ChangeLeftHcol-4 div h4 {
+                font-size: 14px;
+                font-weight: 700;
+                color: #404040;
+                border-bottom: 1px solid #e4e4e4;
+                padding: 0 0 8px 0;
+                margin: 0 0 10px 0;
+            }
+
+            .ChangeLeftHcol-4 ol {
+                list-style: none;
+                padding: 0;
+            }
+
+                .ChangeLeftHcol-4 ol li:hover {
+                    color: #777;
+                    font-size: 12px;
+                    padding: 0;
+                    font-weight: 400;
+                    background-color: #fff;
+                    background-image: none;
+                }
+
+                .ChangeLeftHcol-4 ol li {
+                    width: 100%;
+                }
+
+        .col-1 > ol > li > a:hover {
+            background-color: wheat !important;
+        }
+
+        .Hcol-4 {
+            display: none;
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            right: 0;
+            margin-top: -28px;
+            margin-right: 167px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+        .HRight {
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            left: 0;
+            margin-top: -28px;
+            margin-left: -160px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+        .Hcol-4 .col-1 {
+            float: left;
+            margin: 9px 9px;
+        }
+
+        .Hcol-4 .col-1 {
+            width: 200px;
+            min-height: 60px;
+        }
+
+        .Hcol-4 div h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #404040;
+            border-bottom: 1px solid #e4e4e4;
+            padding: 0 0 8px 0;
+            margin: 0 0 10px 0;
+        }
+
+        .Hcol-4 ol {
+            list-style: none;
+            padding: 0;
+        }
+
+            .Hcol-4 ol li:hover {
+                color: #777;
+                font-size: 12px;
+                padding: 0;
+                font-weight: 400;
+                background-color: #fff;
+                background-image: none;
+            }
+
+            .Hcol-4 ol li {
+                width: 100%;
+            }
+
+        .col-1 > ol > li > a:hover {
+            background-color: wheat !important;
+        }
+
+        .MasterGlobalSearch {
+            width: 38px;
+            height: 38px;
+            float: right;
+            padding-right: 11px;
+            background-color: #12a1d1;
+            margin-right: 2px;
+            border-bottom-right-radius: 5px;
+            border-bottom-left-radius: 5px;
+        }
+
+        ::-moz-placeholder { /* Firefox 19+ */
+            width: 150px;
+            font-size: 13px;
+            font-weight: bold;
+            font-family: Calibri;
+            text-align: left;
+            padding-left: 2px;
+            height: 20px;
+            border-radius: 4px;
+            box-shadow: 1px 1px 5px #CCC;
+            border: 1px solid #CCC;
+            color: #0c0902;
+            font-style: italic;
+        }
+
+        .GlobalMasterSearch {
+            width: 130px;
+            box-sizing: border-box;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: transparent;
+            background-image: url('searchicon.png');
+            background-position: 10px 10px;
+            background-repeat: no-repeat;
+            padding: 7px 20px 7px 40px;
+            -webkit-transition: width 0.4s ease-in-out;
+            transition: width 0.4s ease-in-out;
+        }
+
+            .GlobalMasterSearch:focus {
+                width: 100%;
+                background-color: white;
+            }
+
+        #TxtglobalSearch:focus {
+            width: 200px;
+        }
+
+        .loadinggif {
+            /*background: url('http://www.hsi.com.hk/HSI-Net/pages/images/en/share/ajax-loader.gif') no-repeat right center;*/
+            /*background: url('/images/loader.gif') no-repeat right center;*/
+            background: url('/images/loader.gif') no-repeat right center #C4EEFA;
+            /*background-color: #6DB3F2;*/
+            /*background-image: url('images/checked.png');*/
+        }
+
+        .ui-jqgrid .ui-jqgrid-htable th div {
+            overflow: hidden;
+            position: relative;
+            height: auto !important;
+            text-align: left;
+        }
+
+        #jqgh_JqGridStyleWise_Master_OrderQty, #jqgh_JqGridStyleWise_Master_ShippedQty {
+            text-align: right;
+        }
+    </style>
+
+
+    <script>
+
+        //window.addEventListener('beforeunload', function (e) {
+        //    // Cancel the event as stated by the standard.
+        //    e.preventDefault();
+
+        //    alert("ds");
+
+        //    window.open("/Logout.aspx");
+
+        //    //var request = GetRequest();
+
+        //    //request.open("GET", "Logout.aspx", true);
+        //    //request.send();
+
+
+        //    e.returnValue = '';
+        //});
+
+        //var clicked = false;
+        //function CheckBrowser() {
+        //    if (clicked == false) {
+        //        //Browser closed
+        //    }
+        //    else {
+        //        //redirected 
+        //        clicked = false;
+        //    }
+        //}
+
+        //function bodyUnload() {
+
+        //}
+
+        //function GetRequest() {
+
+        //    var request = null;
+        //    if (window.XMLHttpRequest) {
+        //        //incase of IE7,FF, Opera and Safari browser
+        //        request = new XMLHttpRequest();
+        //    }
+        //    else {
+        //        //for old browser like IE 6.x and IE 5.x
+        //        request = new ActiveXObject('MSXML2.XMLHTTP.3.0');
+        //    } onunload="bodyUnload();"
+        //    return request;
+        //}
+
+    </script>
+</head>
+
+<%--style="background-image: url('/images/background.jpg');--%>
+<body style="background-repeat: repeat;" class="HTmlBody Mainbody">
+    <form id="form1" runat="server">
+        <input type="hidden" id="MasterCountMainMenu" />
+        <input type="hidden" id="MasterUID" />
+        <input type="hidden" id="MasterLoginName" />
+        <input type="hidden" id="MasterUserProfile" />
+        <input type="hidden" id="MastermFlag" />
+        <input type="hidden" id="MasterPremisesR" />
+        <input type="hidden" id="MasterCookieConnection" />
+        <input type="hidden" id="MasterCompanyName" />
+        <input type="hidden" id="MasterCompanyID" />
+        <input type="hidden" id="MasterCompanyUnit" />
+        <input type="hidden" id="MasterPrmisesID" />
+        <input type="hidden" id="MasterGroupPremises" />
+        <input type="hidden" id="MasterFestival" />
+        <input type="hidden" id="MasterStyleID" />
+
+        <asp:ToolkitScriptManager ID="ToolkitScriptManager1" runat="server"></asp:ToolkitScriptManager>
+
+        <%--  <telerik:RadScriptManager ID="RadScriptManager1" runat="server">
+        </telerik:RadScriptManager>--%>
+
+        <%--
+        <div id="Master_ImageHandle" style="display: none; position: absolute; width: 180px; height: 140px; z-index: 9999;"></div>--%>
+
+
+        <img src="/images/SortAsc.png" id="ImgCollapseExpand" alt="Collapse or Expand"
+            style="position: absolute; z-index: 1; height: 25px; width: 30px; display: none; float: left; margin-left: 20px; margin-top: 5px;" onclick="ClickExpand();" />
+
+        <div id="Div1024" align="center" style="width: 100%">
+            <%--     <img src="/images/SortAsc.png" id="ImgCollapseExpand" alt="Collapse or Expand" style="position:absolute;z-index:1;height:10px;width:10px;" onclick="ClickExpand();" />--%>
+
+
+            <%--<div style="height: 5px; background-color: #12A1D1; max-width: 1320px; width: 100%; position: relative; margin-top: 0px; margin: 0 auto; padding: 0; top: -1px; left: 0px;">
+                 </div>--%>
+            <div onmouseout="MouseOutDivForgetPassword()" id="MasterDivForgetpassword" style="width: 300px; display: none; position: absolute; z-index: 999999; right: 0; margin-right: 284px; margin-top: 5px; background-color: #F6FBFA; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 5px;">
+                <table style="height: 112px; margin-left: 21px;">
+                    <tr>
+                        <td style="font-size: 10px; font-family: delle-sans,Myriad Pro,ProximaNova-Semibold,sans-serif; font-weight: 700;">Old Password</td>
+                        <td>:
+                                <input id="MastertxtOldpwd" type="password" style="border: 1px solid wheat; font-size: 11px !important; height: 21px !important; width: 130px" /></td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 10px; font-family: delle-sans,Myriad Pro,ProximaNova-Semibold,sans-serif; font-weight: 700;">New Password</td>
+                        <td>:
+                                <input id="Mastertxtpwd1" type="password" style="border: 1px solid wheat; font-size: 11px !important; height: 21px !important; width: 130px" /></td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 10px; font-family: delle-sans,Myriad Pro,ProximaNova-Semibold,sans-serif; font-weight: 700;">Confirm Password</td>
+                        <td>:
+                                <input id="Mastertxtpwd2" type="password" style="border: 1px solid wheat; font-size: 11px !important; height: 21px !important; width: 130px" /></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label id="validate-status" style="color: red; font-size: 9px;"></label>
+                        </td>
+                        <td align="center">
+                            <input type="button" id="MasterBtnSave" style="border: 1px solid wheat; width: 50px" value="Save" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div id="2Div1024" style="height: 50px; width: 100%;   position: relative; margin-top: 0px; margin: 0 auto; padding: 0; background-color: #12a1d1;">
+                <div style="height: 50px; width: 100%;  ">
+
+                    <img src='<% =ResolveUrl("~/images/richa-group-logo.png") %>' style="float: left" onclick="ClickExpand();" />
+                    <img src='<% =ResolveUrl("~/images/richa-group-logo.png") %>' style="float: left; width: 73px; height: 47px; display: none" />
+
+                    <table style="float: right; width: 435px; height: 34px; margin-right: 0px; font-family: delle-sans,Myriad Pro,ProximaNova-Semibold,sans-serif; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; background-color: #12A1D1; font-weight: normal; margin-top: 0px;">
+                        <tr>
+
+                            <td style="width: 248px;">
+
+
+                                <img src='<% =ResolveUrl("~/images/Profile.png") %>' style="float: left" class="MasterLogout" />
+                                <div class="MasterUserProfile MasterLogout">
+                                    <label class="dropbtn Ms-lblLogin" id="MasterLBL_LoginName" style="color: white !important; display: initial!important; max-width: 1295px !important; margin-bottom: 5px !important; font-weight: 700!important;"></label>
+                                    
+                                    <div class="MasterUserProfile-content" id="UserProfile-content" style="display: none; position: absolute; right: 0px; background-color: #F6FBFA; min-width: 160px; margin-top: -2px; z-index: 9999;">
+                                        <table style="margin-left: 8px;">
+                                            <tr style="border-bottom: 1px solid grey">
+                                                <td>
+                                                    <img src='<% =ResolveUrl("~/images/ForgetPass.png") %>' style="width: 20px; height: 20px" />
+                                                </td>
+                                                <td><a href="javascript:void(0)" onclick="FunMasterForgetPassword()" style="text-align: right; font-size: 10px;">Change Password</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <img src='<% =ResolveUrl("~/images/Logout.png") %>' style="width: 20px; height: 20px;" id="MasterLogoutImgLink" />
+                                                </td>
+                                                <td><a href="javascript:void(0)" style="text-align: right; font-size: 10px;" id="MasterBtnLogout">Logout</a></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="width: 5px; color: white; vertical-align: top; display: none" id="MasterTD">|
+                            </td>
+                            <td style="width: 47px" align="center">
+                                <img src='<% =ResolveUrl("~/images/GRID_menu.png") %>' id="MasterImgExpandMenu" style="width: 33px; height: 33px; margin-top: -6px; display: none" />
+                                <div class="MasterAerro" style="width: 382px;" id="MasterDivImgExpandMenu">
+                                    <table style="width: 290px !important; margin-top: 7px !important; margin-bottom: 9px; height: 227px !important;" align="center" class="MasterTblExpandMenu">
+                                        <tr>
+                                            <td align="center">
+                                                <div class="Masterpolaroid">
+                                                    <img class="MasterMenuImg" src='<% =ResolveUrl("~/Dasboard _icon/GIMS.jpg") %>' onclick="MasterMenuImg1()" style="width: 60px; height: 60px;" />
+                                                    <div class="Mastertxtcontainer">
+                                                        <p>GIMS</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td align="center">
+                                                <div class="Masterpolaroid">
+                                                    <img class="MasterMenuImg" src='<% =ResolveUrl("~/Dasboard _icon/shipping.jpg") %>' onclick="MasterMenuImg2()" style="width: 60px; height: 60px;" />
+                                                    <div class="Mastertxtcontainer">
+                                                        <p>SHIPPING</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td align="center">
+                                                <div class="Masterpolaroid">
+                                                    <img class="MasterMenuImg" src='<% =ResolveUrl("~/Dasboard _icon/CallLog.png") %>' onclick="MasterMenuImg3()" style="width: 60px; height: 60px;" />
+                                                    <div class="Mastertxtcontainer">
+                                                        <p>CALL LOG</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center">
+                                                <div class="Masterpolaroid">
+                                                    <img class="MasterMenuImg" src='<% =ResolveUrl("~/Dasboard _icon/HR.jpg") %>' onclick="MasterMenuImg4()" style="width: 60px; height: 60px;" />
+                                                    <div class="Mastertxtcontainer">
+                                                        <p>HR</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td align="center">
+                                                <div class="Masterpolaroid">
+                                                    <img class="MasterMenuImg" src='<% =ResolveUrl("~/Dasboard _icon/GatePass.jpg") %>' onclick="MasterMenuImg5()" style="width: 60px; height: 60px;" />
+                                                    <div class="Mastertxtcontainer">
+                                                        <p>GATE PASS</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                            <td style="width: 5px; color: white; vertical-align: top;">
+                                 <div     style="border-radius: 16px;
+                                              border: 1px solid white;
+                                              color: white;
+                                              width: 82px;
+                                              font-size: 0.70rem; 
+                                              text-align: center; 
+                                              margin-left: 15px;
+                                              height: 22px;
+                                              background: rgb(8, 90, 121);"
+                                     <%--style="background-color:rgb(8, 90, 121); background: #f9a501;" border-radius: 4px; border:2px solid white; color: white; width: 5%; font-size: .85rem; padding: 2px 10px"--%>
+                                     >
+                                    <span style="font-size:1rem !important">&#9993;</span>  <a href="/Production/Entry/Defect_and_Solution/DefaultPOPM.aspx" style="color: white;"  target="_blank" > Ticket</a>
+                                </div>
+                            </td>
+                            <td style="width: 125px !important; width: 125px !important; vertical-align: top;">
+                                <select id="MasterDDL_Premisis" style="border: 1px solid #3C8DBC; width: 123px !important; border-radius: 3px; height: 21px; font-size: 12px; padding: 0px 6px !important; color: #000 !important;">
+                                </select>
+                                <label class="dropbtn Ms-lblLogin GreetingText" id="MasterLBL_greetmsg" style="color: white !important; display: initial!important; max-width: 1295px !important; margin-bottom: 5px !important; font-weight: 700!important;"></label>
+
+                            </td>
+                        </tr>
+               <%--         <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>Support</td>
+                        </tr>--%>
+                    </table>
+
+                    <div class="MasterGlobalSearch" style="display: none">
+                        <img src="/images/search.png" id="ImgglobalSearch" alt="Global Seacrh Style"
+                            style="float: left; height: 30px; width: 30px;" onclick="GlobalSearch();" />
+                    </div>
+                    <%--<input type="text" id="TxtglobalSearch" style="height: 32px; width: 120px; border: 1px solid #1ba5d3; float: right; font-size: 15px; font-weight: bold; color: #151313; font-family: Courier, Monaco, monospace; position: absolute; margin-top: 82px; margin-left: 45%; border-radius: 7px;"  placeholder="Master Style Search" />--%>
+                    <%--                    <input type="text" id="TxtglobalSearch" style="height: 35px; width: 120px;padding-left  border: 1px solid #1ba5d3; float: right; background-color: transparent; border-top: none; border-left: none; border-right: none; font-size: 15px; font-weight: bold; color: #151313; font-family: Courier, Monaco, monospace; " placeholder="Master Style Search" class="loadinggif" />--%>
+                </div>
+            </div>
+
+            <div id="Mastermainmenu" class="Ms_menu_mn Divstyle-1" style="height: 32px !important; background-color: #12A1D1;   width: 100%;" align="left">
+                <ul class="menu-mn" onmouseout="MenuChangeOT()" onmouseover="MenuChangeOV()" id="MasterMainParent" style="height: 32px;"></ul>
+            </div>
+
+            <input type="text" id="TxtglobalSearch" style="height: 22px; width: 200px; float: right; position: absolute; margin-top: 2px; margin-left: 40%; background-color: #e6f6fe; font-size: 16px; color: rgb(122, 122, 121); border: 1px solid #cec7c7; letter-spacing: 1px; border-radius: 2px; display: block;"
+                placeholder="Style Search" />
+
+            <div id="MasterContentPlaceHolder" class="" align="center" style="overflow: auto; background-color: white;  min-height: 630px;  height: 100%; width: 100%;  margin-top: 0px; bottom: 0px;">
+
+                <div id="DivWelComeFestival" style="width: 95%; height: 500px; position: absolute; z-index: 999999; background-color: transparent; right: 0; margin-top: -36px; display: none; margin-right: 31px;">
+                    <img id="ImgWelComeDelete" src="/images/Delete.png" style="position: absolute; z-index: 999999; width: 22px; height: 22px; right: 0; margin-top: 0px;" />
+                    <img id="MainImgWelCome" src="/images/Diwali.jpg" style="width: 1264px; height: 500px; margin-top: 7px; display: none; right: 0" />
+                </div>
+                <table id="masterTableContentPlaceHolder" align="center" style="width: 100%; float: left" onmouseover="PlaceHoldTbl(this,event)">
+                    <tr>
+                        <td align="center">
+                            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                            </asp:ContentPlaceHolder>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div id="DivStyle_Master" style="display: none">
+            <table style="margin-bottom: 3px;">
+                <tr>
+
+                    <td>
+                        <label style="font-weight: bold; font-size: 12px;">Style :</label>
+                        <input id="txtsearchstyle_Master" type="text" style="width: 120px; height: 28px;" class="textNormal" />
+                    </td>
+                     
+                    <td colspan="2">
+                         <input type="button" id="btnMasterAddNotification" value="Add Notification" class="btnNew" style="width: 150px;float:right;" />
+                        <input type="button" id="btnMasterSearchStyle" value="View" class="btnNew" style="width: 57px;float:right;" />
+                    </td>
+
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <table id="JqGridStyleWise_Master"></table>
+                        <div id="JqGridStyleWisePagging_Master"></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <footer style="width: 100% !important; background-color: #12A1D1; height: 30px; position: fixed; bottom: 0; z-index: 1;">
+            <center>
+                <span style="color: white; text-align: center; font-weight: normal !important;font-family:Calibri !important">© Richa Group. All rights reserved.  </span>
+            </center>
+        </footer>
+
+
+
+
+    </form>
+</body>
+</html>

@@ -1,0 +1,80 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>GetProductionMachineSupport</title>
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/bootstrap-5.3.2-dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/Bundle_JS/Pages/ProductionMachine/ProductionMachineSupport.css" />
+    <link rel="stylesheet" href="~/Bundle_JS/Font awesome/fontawesome-free-6.4.2-web/css/all.css" />
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.css" />
+    <link rel="stylesheet" href="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/css/trirand/ui.jqgrid.css" />
+    <style>
+        .ui-row-ltr{
+            font-size:14px;
+        }
+        .ui-jqgrid .ui-jqgrid-htable th {
+            
+            font-size: 14px !important; 
+        }
+        .ui-jqgrid tr.jqgrow td, .ui-jqgrid tr.jqgroup td {             
+            padding: 5px;
+        }
+        .ui-th-column, .ui-jqgrid .ui-jqgrid-htable th.ui-th-column { 
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="my-2 z-3">
+        <div class="d-flex justify-content-end  align-items-center">
+            <div class=" d-flex flex-column">
+                <label for="ticket_status" style="font-size:.9rem; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Status:</label>
+                <select id="ticket_status" class="border-1 border-primary btn-outline-primary rounded-1 form-select p-0 pe-5">
+                    <option></option>
+                    <option value="pending">Pending</option>
+                    <option value="active">Active</option>
+                    <option value="close">Closed</option>
+                </select>
+            </div>
+            <div class="d-flex">
+                <div class="px-1 d-flex flex-column">
+                    <label for="fromDate" style="font-size:.9rem; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">From:</label>
+                    <input id="fromDt" name="fromDate" type="text" class="border-1 border-warning btn-outline-warning rounded-1" />
+                </div>
+                <div class="px-1 d-flex flex-column">
+                    <label for="toDate" style="font-size:.9rem; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">To:</label>
+                    <input id="toDt" name="toDate" type="text" class="border-1 border-warning btn-outline-warning rounded-1" />
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="margin-left:20px">
+        <table id="ticketListGrid"></table>
+        <div id="ticketListGridPager"></div>
+    </div>
+
+
+    <div id="iframeContainer">
+
+    </div>
+
+
+    <script src="~/Bundle_JS/Bootstrap/jquery/jquery-3.7.1.min.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/jquery-ui-1.13.2.custom/jquery-ui.js"></script>
+    <script src="~/Bundle_JS/Bootstrap/Guriddo_jqGrid_JS_demo/js/trirand/jquery.jqGrid.min.js"></script>
+    <script src="~/Bundle_JS/Pages/ProductionMachine/ProductionMachineSupport.js" type="module"></script>
+    <script type="module">
+        import { mainFuntion } from "../../Bundle_JS/Pages/ProductionMachine/ProductionMachineSupport.js"
+
+        mainFuntion('@HttpContext.Current.Session["LoginName"].ToString()')
+ 
+    </script>
+</body>
+</html>

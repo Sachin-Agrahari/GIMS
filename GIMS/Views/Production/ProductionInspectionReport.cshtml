@@ -1,0 +1,660 @@
+﻿@{
+    ViewBag.Title = "ProductionInspectionReport";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<style>
+    #MasterContentPlaceHolder {
+        overflow: hidden !important;
+    }
+    .report-table-custom th,
+    .report-table-custom td {
+        vertical-align: middle;
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    .report-table-custom th {
+        background: #f8f9fa;
+        font-weight: 600;
+    }
+
+    .title-header {
+        background: #000;
+        color: #fff;
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .status-pass {
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .status-fail {
+        color: #dc3545;
+        font-weight: bold;
+    }
+
+    .defect-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 4px;
+    }
+
+    .defect-code {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .defect-qty {
+        color: #dc3545;
+        font-weight: bold;
+    }
+
+</style>
+
+<div class="container-sm mt-4">
+    <div class="card shadow-lg" style="margin-left: -73px;">
+     
+        <div class="card-header bg-light text-black">
+
+            <div class="row col-sm-12">
+                <div class="col-sm-5">
+                    <h4 class="m-0">Final Inspection Report</h4>
+                </div>
+                <div class="col-sm-7  text-end " style="font-size:15px;">
+                    <Button type="button" class="btn btn-sm btn-primary" id="btnView">View</Button>
+                    <Button type="button" class="btn btn-sm btn-success" id="btnPrint" onclick="PrintReport()">Print</Button>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+       
+            <div class="col-sm-12 row ">
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Buyer</label>
+                    <select class="form-control" onchange="GetBuyerStyle()" id="ddlBuyer">
+                        <option value="0">--Select Bayer--</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Style</label>
+                    <select onchange="GetKeyNumberStyleWise()" class="form-control" id="ddlStyle">
+                        <option value="0">--Select Style--</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="form-label" style="font-size: 15px;">Key</label>
+                    <select class="form-control" id="ddlKeyno">
+                        <option value="">--Select keyNo--</option>
+                    </select>
+                </div> 
+            </div>
+            <hr />
+            
+            <div class="row mb-3">
+                <div id="col-md-2 col-sm-12 divreport">
+                    <div id="reportContainer" class="table-responsive" style="height:480px">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        $('#ddlStyle').select2();
+        $('#ddlKeyno').select2();
+        $('#ddlBuyer').select2(); 
+        
+        $('#btnPrint').hide()
+        GetBuyer();
+         $('#reportContainer').hide()
+    })
+
+    function GetBuyer() {
+        $('#ddlStyle').empty();
+        $('#ddldocektNo').empty();
+        $('#ddlKeyno').empty();
+
+
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#Tbody_Tbl_MarkerDetails').empty();
+
+        $.ajax({
+            url: "/CuttingReport/GetEligibleBuyersForCutPlan",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerId: @ViewBag.BuyerID },
+            success: function (res) {
+                $('#ddlBuyer').empty();
+                var Data = JSON.parse(res);
+                var Options = '<option value="0">--Select Buyer--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value="' + v.BuyerID + '">' + v.Buyer + '</option>';
+                })
+                $('#ddlBuyer').append(Options);
+                $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+    function GetBuyerStyle() {
+         var BuyerID = $('#ddlBuyer option:selected').val();
+         $('#ddldocektNo').empty();
+         $('#ddlKeyno').empty();
+
+         $('#ddlFabric').empty();
+         $('#ddlColor').empty();
+         $('#ddlPrint').empty();
+         $('#Tbody_Tbl_MarkerDetails').empty();
+
+         $.ajax({
+             url: "/CuttingReport/GetEligibleStyleForPanalChecking",
+             dataType: "json",
+             type: "GET",
+             data: { BuyerID: BuyerID, StyleId: @ViewBag.StyleID },
+             success: function (data) {
+                 var Data = JSON.parse(data);
+                 $('#ddlStyle').empty();
+                 var Options = '<option value="0">--Please Select--</option>'
+                 if (!Data || Data.length === 0) {
+                     $('#ddlStyle').append('<option value="">No data available</option>');
+                     return;
+                 }
+                 $.each(Data, function (index, item) {
+                     Options += '<option value="' + item.StyleId + '">' + item.STYLENO + '</option>';
+                 });
+                 $('#ddlStyle').append(Options);
+                 $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+             },
+             error: function (xhr, status, error) {
+                 console.error("Error fetching key data:", error);
+             }
+         });
+    }
+
+    function GetKeyNumberStyleWise() {
+
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+
+        $.ajax({
+            url: "/CuttingReport/GetEligibleKeyNoForPanalChecking",
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: '@ViewBag.Key_number' },
+            success: function (data) {
+
+                var Data = JSON.parse(data);
+                $('#ddlKeyno').empty();
+                var Options = '<option value="0">--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlKeyno').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + item.KEY_NUMBER + '">' + item.KEY_NUMBER + '</option>';
+                });
+                $('#ddlKeyno').append(Options);
+                if ('@ViewBag.Key_number' != '') {
+                    $('#ddlKeyno').val('@ViewBag.Key_number').trigger('change');
+                }
+                else {
+                    $('#ddlKeyno').val(Data[0].KEY_NUMBER).trigger('change');
+                    $('#ddlKeyno').val(Data[0].KEY_NUMBER).trigger('change');
+                }
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    } 
+
+    $('#btnView').on('click', function () {
+
+        let keyNo = $('#ddlKeyno').val();
+        let styleID = $('#ddlStyle').val();
+        let BuyerID = $('#ddlBuyer').val();
+        $('#reportContainer').html('');
+        fetch(`/Production/BindInspectionReport?KeyNo=${keyNo || ''}&styleID=${styleID || ''}&BuyerID=${BuyerID || ''}`)
+            .then(res => res.json())
+            .then(data => {
+
+                $('#reportContainer').show();
+                $('#btnPrint').show();
+
+                let rawData = JSON.parse(data.data);
+                console.log(rawData);
+
+                if (!rawData || rawData.length === 0) {
+                    $('#reportContainer').html('<div style="text-align:center; padding:50px; color:#666; font-size:16px;">No inspection data found.</div>');
+                    return;
+                }
+
+                let firstItem = rawData[0];
+
+                // Group data by Check + SrNo
+                let groupedByCheck = {};
+                rawData.forEach(row => {
+                    let chk = row.CheckNumber || 'Check';
+                    let srNo = row.SrNo || '1';
+                    let key = `${chk}_${srNo}`;
+                    let type = row.SourceType;
+
+                    if (!groupedByCheck[key]) groupedByCheck[key] = { Visual: [], Spec: [], Package: [], CheckName: chk, SrNo: srNo };
+                    groupedByCheck[key][type].push(row);
+                });
+
+                // Sort keys
+                let checks = Object.keys(groupedByCheck).sort((a, b) => {
+                    let [chkA, srA] = a.split('_').map(x => isNaN(x) ? x : Number(x));
+                    let [chkB, srB] = b.split('_').map(x => isNaN(x) ? x : Number(x));
+                    return chkA === chkB ? srA - srB : chkA.localeCompare(chkB);
+                });
+
+                // Header info
+                let html = `
+            <table style="width:100%; border-collapse: collapse; margin-bottom: 15px; font-size:14px;">
+                <tr>
+                    <td style="padding:6px; font-weight:bold; border:1px solid #333;">UNIT</td>
+                    <td style="padding:6px; border:1px solid #333;">${firstItem.Unit}</td>
+                    <td style="padding:6px; font-weight:bold; border:1px solid #333;">BUYER</td>
+                    <td style="padding:6px; border:1px solid #333;">${firstItem.BuyerName}</td>
+                    <td style="padding:6px; font-weight:bold; border:1px solid #333;">STYLE</td>
+                    <td style="padding:6px; border:1px solid #333;">${firstItem.STYLENO}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px; font-weight:bold; border:1px solid #333;">COLOUR</td>
+                    <td style="padding:6px; border:1px solid #333;">${firstItem.ColourName}</td>
+                    <td style="padding:6px; font-weight:bold; border:1px solid #333;">ORDER QTY</td>
+                    <td style="padding:6px; border:1px solid #333;">${firstItem.OrderQuantity} PCS</td>
+                    <td style="padding:6px; font-weight:bold; border:1px solid #333;">PACKING QTY</td>
+                    <td style="padding:6px; border:1px solid #333;">${firstItem.PackingQty} PCS</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px; font-weight:bold; border:1px solid #333;">INSPECTED QTY</td>
+                    <td style="padding:6px; border:1px solid #333;">${firstItem.InspectQty} PCS</td>
+                    <td style="padding:6px; font-weight:bold; border:1px solid #333;">PO NUMBER</td>
+                    <td style="padding:6px; border:1px solid #333;">${firstItem.PONumber}</td>
+                    <td style="border:1px solid #333;"></td>
+                    <td style="border:1px solid #333;"></td>
+                </tr>
+            </table>
+            `;
+
+                // Table header
+                html += `
+            <table style="width:100%; border-collapse: collapse; font-size:14px; text-align:center;">
+                <tr style="background:#e6e6e6; font-weight:bold;">
+                    <td rowspan="2" style="padding:6px; color:black; border:1px solid #333;">TYPE / DEFECT</td>`;
+
+                checks.forEach(key => {
+                    html += `<td colspan="2" style="padding:6px; color:black; border:1px solid #333;">${groupedByCheck[key].CheckName} ${groupedByCheck[key].SrNo}</td>`;
+                });
+
+                html += `</tr><tr style="background:#cce5ff; font-weight:bold;">`;
+
+                checks.forEach(() => {
+                    html += `<td style="padding:6px; border:1px solid #333;">Defect</td>`;
+                    html += `<td style="padding:6px; border:1px solid #333;">Qty</td>`;
+                });
+
+                html += `</tr>`;
+
+                // Max rows function
+                function getMaxRowsForType(type) {
+                    let max = 0;
+                    checks.forEach(chk => {
+                        if (groupedByCheck[chk][type].length > max) max = groupedByCheck[chk][type].length;
+                    });
+                    return max;
+                }
+
+                // Rows per type
+                ['Visual', 'Spec', 'Package'].forEach(type => {
+
+                    let maxRows = getMaxRowsForType(type);
+                    let totalPerCheck = {};
+                    let passFailPerCheck = {};   // store PASS/FAIL
+
+                    checks.forEach(chk => {
+                        totalPerCheck[chk] = 0;
+                        passFailPerCheck[chk] = [];
+                    });
+
+                    for (let i = 0; i < maxRows; i++) {
+
+                        html += `<tr style="background:#f9f9f9;">`;
+
+                        if (i === 0) {
+                            html += `<td rowspan="${maxRows + 1}" style="border:1px solid #333; text-align:left; font-weight:bold; padding-left:5px;">
+                            ${type.toUpperCase()}
+                        </td>`;
+                        }
+
+                        checks.forEach(chk => {
+
+                            let item = groupedByCheck[chk][type][i];
+
+                            if (item) {
+
+                                let defectName = item.StitchRemark || '';
+                                let qty = parseInt(item.NoOfPcs || 0);
+
+                                totalPerCheck[chk] += qty;
+
+                                let cVal = '';
+                                if (type == 'Visual') cVal = item.Visual_Check ?.toUpperCase();
+                                if (type == 'Spec') cVal = item.Spec_Check ?.toUpperCase();
+                                if (type == 'Package') cVal = item.Pack_Package_Check ?.toUpperCase();
+
+                                if (cVal) passFailPerCheck[chk].push(cVal);
+                                if (qty > 0) {
+                                    html += `
+                                        <td style="border:1px solid #333; text-align:left; padding-left:5px;">${defectName}</td>
+                                        <td style="border:1px solid #333; text-align:center;">${qty > 0 ? qty + "PCS" : ""}</td>
+                                    `;
+                                }
+                              
+                            }
+                            else {
+                                html += `
+                                <td style="border:1px solid #333;"></td>
+                                <td style="border:1px solid #333;"></td>
+                            `;
+                            }
+                        });
+
+                        html += `</tr>`;
+                    }
+
+                    // Total Row
+                    html += `<tr style="background:#d9edf7; font-weight:bold;">`;
+
+                    checks.forEach(chk => {
+
+                        // PASS/FAIL logic
+                        let finalStatus = "PASS";
+
+                        if (passFailPerCheck[chk].includes("FAIL")) {
+                            finalStatus = "FAIL";
+                        }
+
+                        html += `
+                        <td style="border:1px solid #333; text-align:center;">${finalStatus}</td>
+                        <td style="border:1px solid #333; text-align:center;">${totalPerCheck[chk]} PCS</td>
+                    `;
+                    });
+
+                    html += `</tr>`;
+                });
+
+                html += `</table>`;
+
+                console.log(html);
+                $('#reportContainer').html(html);
+            })
+            .catch(err => {
+                console.error(err);
+                Swal.fire({ text: "Error loading inspection report!", icon: "error" });
+            });
+    });
+
+
+
+    //$('#btnView').on('click', function () {
+    //    debugger;
+
+    //    let keyNo = $('#ddlKeyno').val();
+    //    let styleID = $('#ddlStyle').val();
+    //    let BuyerID = $('#ddlBuyer').val();
+
+    //    fetch(`/Production/BindInspectionReport?KeyNo=${keyNo || ''}&styleID=${styleID || ''}&BuyerID=${BuyerID || ''}`)
+    //        .then(response => response.json())
+    //        .then(data => {
+
+    //            let index = 1;
+    //            $('#reportContainer').show();
+    //            $('#btnPrint').show();
+
+    //            let rawData = JSON.parse(data.data);
+                 
+    //            let groupedByColor = {};
+
+    //            rawData.forEach(row => {
+    //                let color = row.ColourName || "No Color";
+    //                let po = row.PONumber;
+    //                let type = row.SourceType;
+    //                let chk = row.CheckNumber || "Check";
+
+    //                if (!groupedByColor[color]) groupedByColor[color] = {};
+    //                if (!groupedByColor[color][po]) groupedByColor[color][po] = {};
+    //                if (!groupedByColor[color][po][chk]) groupedByColor[color][po][chk] = { Visual: [], Spec: [], Package: [] };
+
+    //                groupedByColor[color][po][chk][type].push(row);
+    //            });
+
+    //            let html = "";
+    //            let colorIndex = 0;
+
+    //            // LOOP COLOR WISE =================================
+    //            Object.keys(groupedByColor).forEach(color => {
+    //                colorIndex++;
+
+    //                let colorData = groupedByColor[color];
+    //                let firstItemInColor = rawData.find(x => x.ColourName === color);
+
+    //                if (firstItemInColor) {
+                      
+    //                    html += `
+    //                    <table border="1" style="border-collapse:collapse; width:100%; margin-bottom:20px; font-size:14px; border:2px solid #000;">
+    //                        <tr>
+    //                            <td style="border:1px solid black; width:200px; text-align:left; font-weight:bold; padding-left:5px">UNIT</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center">${firstItemInColor.Unit || ''}</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:left; font-weight:bold; padding-left:5px">Buyer</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center">${firstItemInColor.BuyerName || ''}</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:left; font-weight:bold; padding-left:5px">Style</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center">${firstItemInColor.STYLENO || ''}</td>
+    //                        </tr>
+    //                        <tr>
+    //                            <td style="border:1px solid black; width:200px; text-align:left; font-weight:bold; padding-left:5px">COLOUR</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center">${color}</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:left; font-weight:bold; padding-left:5px">ORDER QUANTITY</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center">${firstItemInColor.OrderQuantity} PCS</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:left; font-weight:bold; padding-left:5px">PACKING QUANTITY</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center">${firstItemInColor.PackingQty} PCS</td>
+    //                        </tr>
+    //                        <tr>
+    //                            <td style="border:1px solid black; width:200px; text-align:left; font-weight:bold; padding-left:5px">QUANTITY INSPECTED</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center">${firstItemInColor.InspectQty} PCS</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:left; font-weight:bold; padding-left:5px">PONUMBER</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center">${firstItemInColor.PONumber}</td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center"></td>
+    //                            <td style="border:1px solid black; width:200px; text-align:center"></td>
+    //                        </tr>
+    //                    </table>`;
+    //                }
+
+    //                Object.keys(colorData).forEach(po => {
+    //                    let onePO = colorData[po];
+    //                    let poItem = rawData.find(x => x.PONumber === po && x.ColourName === color);
+
+    //                    //html += `
+    //                    //<div style="font-weight:bold; margin:10px 0 5px 0; font-size:14px; color:#333;">
+    //                    //    PO: ${po}
+    //                    //</div>`;
+
+    //                    Object.keys(onePO).forEach(checkNum => {
+    //                        let visual = onePO[checkNum].Visual;
+    //                        let spec = onePO[checkNum].Spec;
+    //                        let pack = onePO[checkNum].Package;
+
+    //                        let visualTotal = visual.map(x => Number(x.NoOfPcs) || 0).reduce((a, b) => a + b, 0);
+    //                        let specTotal = spec.map(x => Number(x.NoOfPcs) || 0).reduce((a, b) => a + b, 0);
+    //                        let packTotal = pack.map(x => Number(x.NoOfPcs) || 0).reduce((a, b) => a + b, 0);
+
+    //                        html += `
+    //                        <div style="font-weight:bold; margin:10px 0; font-size:15px;">
+    //                            ${index} Check
+    //                        </div>`;
+
+    //                        // Defect table with custom column widths
+    //                        html += `
+    //                        <table border="1" style="width:100%; border-collapse:collapse; border:2px solid #000; font-size:14px; text-align:left;">
+    //                            <tr style="font-weight:bold; background:#e6e6e6;">
+    //                                <td style="border:1px solid black; width:200px; text-align:center">VISUAL</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${visual[0] ?.Visual_Check.toUpperCase() || ""}</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">SPEC</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${spec[0] ?.Spec_Check.toUpperCase() || ""}</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">PACK & PACKAGE</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${pack[0] ?.Pack_Package_Check.toUpperCase() || ""}</td>
+    //                            </tr>`;
+
+    //                        let maxLen = Math.max(visual.length, spec.length, pack.length);
+    //                        let hasRows = false;
+
+    //                        for (let i = 0; i < maxLen; i++) {
+    //                            let v = visual[i] || {};
+    //                            let s = spec[i] || {};
+    //                            let p = pack[i] || {};
+
+    //                            let vText = v.StitchRemark || "";
+    //                            let vQty = v.NoOfPcs ? v.NoOfPcs + " PCS" : "";
+    //                            let sText = s.StitchRemark || "";
+    //                            let sQty = s.NoOfPcs ? s.NoOfPcs + " PCS" : "";
+    //                            let pText = p.StitchRemark || "";
+    //                            let pQty = p.NoOfPcs ? p.NoOfPcs + " PCS" : "";
+
+    //                            if (!vText && !vQty && !sText && !sQty && !pText && !pQty) {
+    //                                continue;
+    //                            }
+
+    //                            hasRows = true;
+
+    //                            html += `
+    //                            <tr>
+    //                                <td style="border:1px solid black; width:200px; text-align:left; padding-left:5px">${vText}</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${vQty}</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:left; padding-left:5px">${sText}</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${sQty}</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:left; padding-left:5px">${pText}</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${pQty}</td>
+    //                            </tr>`;
+    //                        }
+
+    //                        if (hasRows) {
+    //                            html += `
+    //                            <tr style="font-weight:bold; background:#f8f9fa;">
+    //                                <td colspan="1" style="border:1px solid black; text-align:right; width:200px">Visual Total:</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${visualTotal} PCS</td>
+    //                                <td colspan="1" style="border:1px solid black; text-align:right; width:200px">Spec Total:</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${specTotal} PCS</td>
+    //                                <td colspan="1" style="border:1px solid black; text-align:right; width:200px">Package Total:</td>
+    //                                <td style="border:1px solid black; width:200px; text-align:center">${packTotal} PCS</td>
+    //                            </tr>`;
+    //                        }
+
+    //                        html += `</table>`;
+    //                        index++;
+    //                    });
+    //                });
+
+    //                let colorKeys = Object.keys(groupedByColor);
+    //                if (colorIndex < colorKeys.length) {
+    //                    html += `<hr style="margin:30px 0; border:1px solid #ccc;">`;
+    //                }
+    //            });
+
+    //            if (Object.keys(groupedByColor).length === 0) {
+    //                html = '<div style="text-align:center; padding:50px; color:#666; font-size:16px;">No inspection data found for the selected criteria.</div>';
+    //            }
+
+    //            $("#reportContainer").html(html);
+
+    //        })
+    //        .catch(err => {
+    //            console.error("Error:", err);
+    //            Swal.fire({
+    //                text: "Error loading inspection report!",
+    //                icon: "error"
+    //            });
+    //        });
+    //});
+
+    function PrintReport() {
+
+        if ($('#reportContainer').html().trim() === '' || $('#reportContainer').html().indexOf('Report will show here') > -1) {
+            alert('Please generate the report first by clicking the "View" button.');
+            return;
+        } 
+           
+        var printContents = document.getElementById('reportContainer').innerHTML;
+        var printWindow = window.open('', '_blank', 'width=1500,height=1000');
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>FINAL INSPECTION RESULT</title>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 20px;
+                    }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        border: 2px solid black;
+                        text-align: center;
+                    }
+                    th, td {
+                        border: 1px solid black;
+                        padding: 5px;
+                        print-color-adjust: exact;
+                    }
+                    th {
+                        background-color: #f2f2f2 !important;
+                    }
+                    .order-row {
+                        background-color: #e6f7ff !important;
+                    }
+                    @@media print {
+                        body { margin: 0; }
+                        table, th, td {
+                            border: 1px solid black !important;
+                            print-color-adjust: exact;
+                        }
+                    }
+                </style>
+            </head>
+            <body>
+                <h2 style="text-align: center; margin-bottom: 20px;">FINAL INSPECTION RESULT</h2>
+                ${printContents}
+            </body>
+            </html>
+        `);
+
+        printWindow.document.close();
+        printWindow.onload = function () {
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        };
+    }
+
+</script>
+
+

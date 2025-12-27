@@ -1,0 +1,396 @@
+﻿@model EntityClass.tblSize_MA
+@{
+    Layout = null;
+
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    @Styles.Render("~/bundles/bootstrap5.3")
+    @Scripts.Render("~/bundles/JSbootstrap5.3")
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/bundles/select2")
+
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+    @Scripts.Render("~/bundles/select2js")
+
+    @Styles.Render("~/bundles/DataTable")
+    @Scripts.Render("~/bundles/JSDataTable")
+    <style>
+        .link {
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <script src="~/Content/notifire/notij.js"></script>
+    <link href="~/Content/notifire/noti.css" rel="stylesheet" />
+    <div class="box box-warning ">
+        <div class="card-header">
+            @Html.Hidden("Size_type", "@ViewBag.Size_type")
+            @Html.Hidden("KeyNumber", "@ViewBag.KeyNumber")
+            @Html.Hidden("StyleId", "@ViewBag.StyleId")
+
+
+        </div>
+
+        <div class="box-body">
+
+            <div class="form-group ">
+
+                <table id="tblStyleMeasurementReport" class=" table table-bordered nowrap cell-border ">
+                    <thead>
+
+                        <tr>
+                            <th style='text-align: Left; vertical-align: top;'>Garment </th>
+                            <th style='text-align: Left; vertical-align: top;'>
+                                Point of Measurement
+                            </th>
+                            <th style='text-align: right; vertical-align: top;'>
+                                TOL +/-
+                            </th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S1</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S2</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S3</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S4</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S5</th>
+                            <th style='text-align: Left; vertical-align: top;'> @Model.S6</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S7</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S8</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S9</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S10</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S11</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S12</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S13</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S14</th>
+                            <th style='text-align: right; vertical-align: top;'>@Model.S15</th>
+                            <th style='text-align: right; vertical-align: top;'></th>
+                        </tr>
+
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div><!-- /.box-body -->
+
+        </div><!-- /.box -->
+
+    </div>
+
+    <script type="text/javascript">
+        //Edit event handler.
+        $("body").on("click", "#tblStyleMeasurementReport TBODY .Edit", function () {
+            var row = $(this).closest("tr");
+            $("td", row).each(function () {
+                if ($(this).find(".text").length > 0) {
+                    $(this).find(".text").show();
+                    $(this).find(".label").hide();
+                }
+            });
+            row.find(".Update").show();
+            row.find(".Cancel").show();
+            $(this).hide();
+        });
+
+        //Update event handler.
+        $("body").on("click", "#tblStyleMeasurementReport TBODY .Update", function () {
+            var row = $(this).closest("tr");
+            $("td", row).each(function () {
+                if ($(this).find(".text").length > 0) {
+                    var span = $(this).find(".label");
+                    var input = $(this).find(".text");
+                    span.html(input.val());
+                    span.show();
+                    input.hide();
+                }
+            });
+            row.find(".Edit").show();
+            row.find(".Cancel").hide();
+            $(this).hide();
+
+            _Style_Measurement.Key_Number + "','" + _Style_Measurement.StyleId + "','" + _Style_Measurement.SizeType + "','" + _Style_Measurement.FabricType
+                + "','" + _Style_Measurement.PointofMeasurement + "'," + _Style_Measurement.tolerance
+                + "," + _Style_Measurement.S1 + "," + _Style_Measurement.S2 + "," + _Style_Measurement.S3 + "," + _Style_Measurement.S4 + "," + _Style_Measurement.S5
+                + "," + _Style_Measurement.S6 + "," + _Style_Measurement.S7 + "," + _Style_Measurement.S8 + "," + _Style_Measurement.S9 + "," + _Style_Measurement.S10
+                + "," + _Style_Measurement.S11 + "," + _Style_Measurement.S12 + "," + _Style_Measurement.S13 + "," + _Style_Measurement.S14 + "," + _Style_Measurement.S15
+                + ",getdate(),'" + _Style_Measurement.EntryBy + "',getdate(),'" + _Style_Measurement.UpdateBy 
+
+            var _Style_Measurement = {};
+            _Style_Measurement.Key_Number = $("KeyNumber").val();
+            _Style_Measurement.StyleId = $("StyleId").val();
+            _Style_Measurement.SizeType = $("Size_type").val();
+            _Style_Measurement.FabricType = $("Size_type").val();
+            _Style_Measurement.PointofMeasurement = row.find(".PointofMeasurement").find(".label").html();
+            _Style_Measurement.tolerance = row.find(".tolerance").find(".label").html();
+            $.ajax({
+                type: "POST",
+                url: "/StyleMeasurement/SaveData",
+                data: '{_Style_Measurement:' + JSON.stringify(_Style_Measurement) + '}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json"
+            });
+        });
+
+        //Cancel event handler.
+        $("body").on("click", "#tblStyleMeasurementReport TBODY .Cancel", function () {
+            var row = $(this).closest("tr");
+            $("td", row).each(function () {
+                if ($(this).find(".text").length > 0) {
+                    var span = $(this).find(".label");
+                    var input = $(this).find(".text");
+                    input.val(span.html());
+                    span.show();
+                    input.hide();
+                }
+            });
+            row.find(".Edit").show();
+            row.find(".Update").hide();
+            $(this).hide();
+        });
+    </script>
+
+    <script>
+
+        $(document).ready(function () {
+
+            GetData();
+
+            $("#btnAdd").click(function () {
+
+
+
+
+                //$("td", $row).each(function () {
+                //    if ($(this).find(".text").length > 0) {
+                //        $(this).find(".text").show();
+                //        $(this).find(".label").hide();
+                //    }
+                //});
+
+
+                //var dataTable = $('#tblStyleMeasurementReport').DataTable();
+                //dataTable.row.add(['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']).draw();
+            })
+
+
+        });
+
+
+        function GetData() {
+
+            var oTableRoleUser = "";
+            oTableRoleUser = $("#tblStyleMeasurementReport").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": "/StyleMeasurement/GetStyle_Measurement?KeyNumber=@ViewBag.KeyNumber&StyleId=@ViewBag.StyleId",
+                "bPaginate": false,
+                //"dom": 'lBfrtip',
+                "bFilter": false,
+                "scrollCollapse": false,
+                columnDefs: [
+                    //{ targets: [0], className: "hidden-xs" },
+                    { targets: [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17], className: "text-right" },
+                ],
+                "aoColumns": [
+                    {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+
+                            buttons += ' <select class="text form-select"> ';
+                            if (data == "SL")
+                                buttons += '  <option value="SL" selected="selected" >SL</option> '
+                            else
+                                buttons += '  <option value="SL">SL</option> '
+                            if (data == "SW")
+                                buttons += '  <option value="SW" selected="selected" >SW</option> '
+                            else
+                                buttons += '  <option value = "SW" > SW</option > '
+                            buttons += ' </select> '
+                            buttons += '  </span >'
+                            return buttons;
+                        }
+                    }, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                            buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }}
+                        , {
+                            "mRender": function (data, type, row) {
+                                var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                                return buttons;
+                            }}
+                        , {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }} , {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        } ,"visible":'@Model.S4'== ''? false : true}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        } ,"visible":'@Model.S5'== ''? false : true}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        } ,"visible":'@Model.S6'== ''? false : true}
+                        , {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        } ,"visible":'@Model.S7'== ''? false : true}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }
+                     ,"visible":'@Model.S8'== ''? false : true}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                             buttons += ' <input class="text form-control" type="text" value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }
+                     ,"visible":'@Model.S9'== ''? false : true}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                             buttons += ' <input class="text form-control" type="text"  value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        } ,"visible":'@Model.S10'== ''? false : true}, {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                                buttons += ' <input class="text form-control" type="text"  value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }
+                        , "visible": '@Model.S11' == '' ? false : true
+                    }
+                    , {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                            buttons += ' <input class="text form-control" type="text"  value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }
+                        , "visible": '@Model.S12' == '' ? false : true
+                    }
+                    , {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                            buttons += ' <input class="text form-control" type="text"  value="' + data + '" style="display:none;" /></span >'
+                            return buttons;
+                        }
+                        , "visible": '@Model.S13' == '' ? false : true
+                    }
+                    , {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data+'</span>';
+                            buttons += ' <input class="text form-control" type="text"  value="' + data + '" style="display:none;" /></span >'
+
+                            return buttons;
+                        }
+                         ,"visible":'@Model.S14'== ''? false : true
+                    }
+                    , {
+                        "mRender": function (data, type, row) {
+                            var buttons = ' <span><span class="label">' + data + '</span>';
+                            buttons += ' <input class="text form-control" type="text"  value="' + data + '" style="display:none;" /></span >'
+
+                            return buttons;
+                        }
+                        ,"visible":'@Model.S15'== ''? false : true
+                    }
+                      , {
+                          "mRender": function (data, type, row, meta) {
+
+                              var buttons = ' <div class="link"> ';
+                              if (meta.row == 0) { 
+                                  buttons += '      <a class="btn btn-primary" href="javascript:;"  >Add</a> '; 
+                              }
+                              else {
+                                  buttons += '      <a class="Edit" href="javascript:;">Edit</a> ';
+                                  buttons += '      <a class="Update" href="javascript:;" style="display:none">Update</a> ';
+                                  buttons += '      <a class="Cancel" href="javascript:;" style="display:none">Cancel</a> ';
+                              }
+                            buttons += '   </div> ';
+
+                            return buttons;
+                        }
+
+                    }
+                ],
+                scrollY: '50vh',
+                "sScrollX": "99%",
+                "sScrollXInner": "99.9%",
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });
+
+            setTimeout(function () {
+                var $row = $('#tblStyleMeasurementReport tbody').find('tr:first').each(function () {
+                    $.each(this.cells, function () {
+                        if ($(this).find(".text").length > 0) {
+                            $(this).find(".text").show();
+                            $(this).find(".label").hide();
+                        }
+                    });
+                });
+            }, 100);
+
+
+
+
+        };
+
+
+
+    </script>
+</body>
+</html>

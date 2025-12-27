@@ -1,0 +1,1334 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" Inherits="Dashboard_DashboardMaster" CodeBehind="DashboardMaster.master.cs" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GIMS Dashboard </title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.css" />
+
+    <link rel="stylesheet" href="assets/vendors/chartjs/Chart.min.css" />
+
+    <link rel="stylesheet" href="assets/vendors/perfect-scrollbar/perfect-scrollbar.css" />
+    <link rel="stylesheet" href="assets/css/app-1.1.css" />
+    <link rel="shortcut icon" href="assets/images/favicon.svg" type="image/x-icon" />
+
+
+    <script src="/JS/CommnUserControl/jquery-1.12.4.js"></script>
+    <link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+    <script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js"></script>
+
+    <%-- <script src="/JS/MasterPage/MasterPage-2.9.js" type="text/javascript"></script>--%>
+
+    <script src="assets/js/slick-loader.min.js"></script>
+    <link href="assets/js/slick-loader.min.css" rel="stylesheet" />
+
+
+    <script>
+        jQuery.browser = {};
+        (function () {
+            jQuery.browser.msie = false;
+            jQuery.browser.version = 0;
+            if (navigator.userAgent.match(/MSIE ([0-9]+)\./)) {
+                jQuery.browser.msie = true;
+                jQuery.browser.version = RegExp.$1;
+            }
+        })();
+    </script>
+    <script src="/JS/CommnUserControl/grid.locale-en.js" type="text/javascript"></script>
+    <script src="/JS/CommnUserControl/jquery.jqGrid.min.js" type="text/javascript"></script>
+    <link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+    <script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>
+    <link href="assets/css/JqGrid.css" rel="stylesheet" />
+    <script src="Multiselect/bootstrap-multiselect.js"></script>
+
+    <%--    <script src="assets/js/pages/dashboard-1.3.js"></script>--%>
+    <style type="text/css">
+        .ui-dialog-titlebar {
+            font-size: 16px;
+            font-weight: bold;
+            padding:;
+            padding-left: 25px;
+        }
+
+
+
+        /*.sidebar-wrapper {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 10;
+            z-index: 10;
+            background-color: #fff;
+            bottom: 10;
+            border-right: 1px solid #eee;
+            box-shadow: 0 0 10px #ececec;
+            left: -260px;
+            transition: left .6s ease-out;
+            padding-top: 49px;
+        }*/
+    </style>
+
+    <script>
+        function iframeChange() {
+            SlickLoader.enable();
+        }
+        function CreateURLDash(URL) {
+            if (URL != "") {
+                if (URL.toString().indexOf("ChangeMasterPage") == -1) {
+                    if (URL.toString().indexOf("?") != -1) {
+                        URL = URL + "&ChangeMasterPage=true";
+                    }
+                    else {
+                        URL = URL + "?ChangeMasterPage=true";
+                    }
+                }
+            }
+            return URL;
+        }
+
+        var i = 0;
+
+        function iframeLoad(URL, obj) {
+           
+            if (URL.toString().indexOf(".aspx") != -1) {
+                if (URL.toString().indexOf("ChangeMasterPage") == -1) {
+                    obj.src = CreateURLDash(URL.toString());
+                }
+            }
+
+            if (URL.toString().indexOf("OrderSummary.aspx") != -1) {
+
+                setTimeout(function () {
+                      $("#TrDetailGrouping").show();
+                $("#btnExecute").hide();
+                }, 500)
+              
+            }
+            else if (URL.toString().indexOf("PendingDashboard.aspx") != -1) {
+
+                $("#TrDetailGrouping").hide();
+                $("#btnExecute").show();
+            }
+            else if (URL.toString().indexOf("Dashboard.aspx") != -1) {
+                Reset();
+                $("#TrDetailGrouping").hide();
+                $("#btnExecute").show();
+            }
+            else if (URL.toString().indexOf("ProdDashboard.aspx") != -1) {
+                Reset();
+                $("#TrDetailGrouping").hide();
+                $("#btnExecute").show();
+            }
+            else {
+                $("#TrDetailGrouping").hide();
+                $("#btnExecute").show();
+            }
+
+            if (getUrlVars(URL.toString())["Fillter"] == "hide")
+                $("#btnFillter").hide();
+            else
+                $("#btnFillter").show()
+
+
+            if (getUrlVars(URL.toString())["dvDate_master"] == "false") {
+                $("#dvFrom_master").hide();
+                $("#dvTo_master").hide();
+            }
+            else {
+                $("#dvFrom_master").show();
+                $("#dvTo_master").show();
+            }
+
+            if (getUrlVars(URL.toString())["dvPremises_master"] == "false") {
+                $("#dvPremises_master").hide();
+            }
+            else {
+                $("#dvPremises_master").show();
+            }
+            obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
+            SlickLoader.disable();
+        }
+
+        $(document).ready(function () {
+            BindMenu();
+        });
+
+        function Reset() {
+            var today = new Date();
+
+            var day = today.getDate();
+            var mm = today.getMonth();
+            var year = today.getFullYear();
+
+            let monthNames = ["Jan", "Feb", "Mar", "Apr",
+                                    "May", "Jun", "Jul", "Aug",
+                                    "Sep", "Oct", "Nov", "Dec"];
+
+            var FromDt = '01-Jan' + '-' + year;
+            //var ToDt = day + '-' + monthNames[mm] + '-' + year;
+            var ToDt = '31-Dec-' + (year + 1);
+
+            $("#txtFrom").val(FromDt);
+            $("#txtTo").val(ToDt);
+
+            setTimeout(function () {
+                DeselectOption("ddlMasterBuyer");
+                DeselectOption("ddlMasterBrand");
+                DeselectOption("ddlMasterDivision");
+                DeselectOption("ddlMasterSeason");
+                DeselectOption("ddlMasterDesc");
+                DeselectOption("ddlMasterPDMerchant");
+                DeselectOption("ddlMasterProdMerchant");
+            }, 1000);
+        }
+
+
+        function getUrlVars(URL) {
+            var vars = [], hash;
+            var hashes = URL.slice(URL.indexOf('?') + 1).split('&');
+            for (var i = 0; i < hashes.length; i++) {
+                hash = hashes[i].split('=');
+                vars.push(hash[0]);
+                vars[hash[0]] = hash[1];
+            }
+            return vars;
+        }
+
+        function Li_Click(Ctrl) {
+            $('li').removeClass('active_li');
+            $(Ctrl).addClass("active_li");
+        };
+
+
+        function BindMenu() {
+
+            $('#Dv_Menu').empty();
+            $.ajax(
+            {
+                type: "GET",
+                url: "index.aspx/BindMenu",
+                contentType: "application/json; charset=utf-8",
+                data: {},
+                dataType: "json",
+                success: function (response) {
+
+                    var sou = response.d;
+                    $("#Dv_Menu").append(sou);
+                    !function (e) {
+                        var t = {};
+                        function r(n) {
+                            if (t[n]) return t[n].exports;
+                            var o = t[n] = { i: n, l: !1, exports: {} };
+                            return e[n].call(o.exports, o, o.exports, r), o.l = !0, o.exports
+                        } r.m = e, r.c = t, r.d = function (e, t, n) { r.o(e, t) || Object.defineProperty(e, t, { enumerable: !0, get: n }) }, r.r = function (e) { "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, { value: "Module" }), Object.defineProperty(e, "__esModule", { value: !0 }) }, r.t = function (e, t) { if (1 & t && (e = r(e)), 8 & t) return e; if (4 & t && "object" == typeof e && e && e.__esModule) return e; var n = Object.create(null); if (r.r(n), Object.defineProperty(n, "default", { enumerable: !0, value: e }), 2 & t && "string" != typeof e) for (var o in e) r.d(n, o, function (t) { return e[t] }.bind(null, o)); return n }, r.n = function (e) { var t = e && e.__esModule ? function () { return e.default } : function () { return e }; return r.d(t, "a", t), t }, r.o = function (e, t) { return Object.prototype.hasOwnProperty.call(e, t) }, r.p = "/", r(r.s = 2)
+                    }([, , function (e, t, r) { e.exports = r(3) }, function (e, t) {
+                        for (var r = document.querySelectorAll(".sidebar-item.has-sub"), n = function () {
+                            var e = r[o]; r[o].querySelector(".sidebar-link").addEventListener("click", (function (t) {
+                            t.preventDefault(); var r = e.querySelector(".submenu");
+
+                                     var CheckVal = r.classList.contains("active");
+                                    $('.' + r.attributes[1].nodeValue + '.active').removeClass('active');
+                                    CheckVal ? r.classList.remove("active") : r.classList.add("active")
+                        }))
+                        }, o = 0; o < r.length; o++) n();
+
+                        //var i = document.querySelectorAll(".sidebar-toggler");
+                        //for (o = 0; o < i.length; o++) {
+                        //    i[o].addEventListener("click", (function () {
+                        //        var e = document.getElementById("sidebar"); e.classList.contains("active") ? e.classList.remove("active") : e.classList.add("active")
+                        //    }))
+                        //} 
+                        //if ("function" == typeof PerfectScrollbar) { var c = document.querySelector(".sidebar-wrapper"); new PerfectScrollbar(c) }
+                        //window.onload = function () {
+                        //    var e = window.innerWidth; e < 768 && (console.log("widthnya ", e), document.getElementById("sidebar").classList.remove("active"))
+                        //}, feather.replace()
+
+
+                    }]);
+
+                    //!function (e) {
+                    //    var t = {};
+                    //    function r(n) {
+                    //        if (t[n]) return t[n].exports;
+                    //        var o = t[n] = { i: n, l: !1, exports: {} };
+                    //        return e[n].call(o.exports, o, o.exports, r), o.l = !0, o.exports
+                    //    } r.m = e, r.c = t, r.d = function (e, t, n) { r.o(e, t) || Object.defineProperty(e, t, { enumerable: !0, get: n }) }, r.r = function (e) { "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, { value: "Module" }), Object.defineProperty(e, "__esModule", { value: !0 }) }, r.t = function (e, t) { if (1 & t && (e = r(e)), 8 & t) return e; if (4 & t && "object" == typeof e && e && e.__esModule) return e; var n = Object.create(null); if (r.r(n), Object.defineProperty(n, "default", { enumerable: !0, value: e }), 2 & t && "string" != typeof e) for (var o in e) r.d(n, o, function (t) { return e[t] }.bind(null, o)); return n }, r.n = function (e) { var t = e && e.__esModule ? function () { return e.default } : function () { return e }; return r.d(t, "a", t), t }, r.o = function (e, t) { return Object.prototype.hasOwnProperty.call(e, t) }, r.p = "/", r(r.s = 2)
+                    //}([, , function (e, t, r) { e.exports = r(3) }, function (e, t) {
+                    //    for (var r = document.querySelectorAll(".sidebar-item.has-sub"), n = function () {
+                    //        var e = r[o]; r[o].querySelector(".sidebar-link").addEventListener("click", (function (t) {
+                    //        t.preventDefault(); var r = e.querySelector(".submenu");
+                    //        r.classList.contains("active") ? r.classList.remove("active") : r.classList.add("active")
+                    //    }))
+                    //    }, o = 0; o < r.length; o++) n();
+                    //    var i = document.querySelectorAll(".sidebar-toggler");
+                    //    for (o = 0; o < i.length; o++)
+                    //    {
+                    //        i[o].addEventListener("click", (function () {
+                    //            var e = document.getElementById("sidebar"); e.classList.contains("active") ? e.classList.remove("active") : e.classList.add("active")
+                    //        }))
+                    //    } if ("function" == typeof PerfectScrollbar) { var c = document.querySelector(".sidebar-wrapper"); new PerfectScrollbar(c) }
+                    //    window.onload = function () {
+                    //        var e = window.innerWidth; e < 768 && (console.log("widthnya ", e), document.getElementById("sidebar").classList.remove("active"))
+                    //    }, feather.replace()
+                    //}]);
+
+                    //!function (e) { var t = {}; function r(n) { if (t[n]) return t[n].exports; var o = t[n] = { i: n, l: !1, exports: {} }; return e[n].call(o.exports, o, o.exports, r), o.l = !0, o.exports } r.m = e, r.c = t, r.d = function (e, t, n) { r.o(e, t) || Object.defineProperty(e, t, { enumerable: !0, get: n }) }, r.r = function (e) { "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, { value: "Module" }), Object.defineProperty(e, "__esModule", { value: !0 }) }, r.t = function (e, t) { if (1 & t && (e = r(e)), 8 & t) return e; if (4 & t && "object" == typeof e && e && e.__esModule) return e; var n = Object.create(null); if (r.r(n), Object.defineProperty(n, "default", { enumerable: !0, value: e }), 2 & t && "string" != typeof e) for (var o in e) r.d(n, o, function (t) { return e[t] }.bind(null, o)); return n }, r.n = function (e) { var t = e && e.__esModule ? function () { return e.default } : function () { return e }; return r.d(t, "a", t), t }, r.o = function (e, t) { return Object.prototype.hasOwnProperty.call(e, t) }, r.p = "/", r(r.s = 2) }([, , function (e, t, r) { e.exports = r(3) }, function (e, t) { for (var r = document.querySelectorAll(".sidebar-item.has-sub"), n = function () { var e = r[o]; r[o].querySelector(".sidebar-link").addEventListener("click", (function (t) { t.preventDefault(); var r = e.querySelector(".submenu"); r.classList.contains("active") ? r.classList.remove("active") : r.classList.add("active") })) }, o = 0; o < r.length; o++) n(); var i = document.querySelectorAll(".sidebar-toggler"); for (o = 0; o < i.length; o++) { i[o].addEventListener("click", (function () { var e = document.getElementById("sidebar"); e.classList.contains("active") ? e.classList.remove("active") : e.classList.add("active") })) } if ("function" == typeof PerfectScrollbar) { var c = document.querySelector(".sidebar-wrapper"); new PerfectScrollbar(c) } window.onload = function () { var e = window.innerWidth; e < 768 && (console.log("widthnya ", e), document.getElementById("sidebar").classList.remove("active")) }, feather.replace() }]);
+                    //$(".submenu ul").hide();
+                    //$('ul').on('click', function () {
+                    //    $(this).classList.contains("active") ? $(this).classList.remove("active") : $(this).classList.add("active")
+                    //});
+
+                    //                    !function (e) { var t = {}; function r(n) { if (t[n]) return t[n].exports; var o = t[n] = { i: n, l: !1, exports: {} }; return e[n].call(o.exports, o, o.exports, r), o.l = !0, o.exports } r.m = e, r.c = t, r.d = function (e, t, n) { r.o(e, t) || Object.defineProperty(e, t, { enumerable: !0, get: n }) }, r.r = function (e) { "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, { value: "Module" }), Object.defineProperty(e, "__esModule", { value: !0 }) }, r.t = function (e, t) { if (1 & t && (e = r(e)), 8 & t) return e; if (4 & t && "object" == typeof e && e && e.__esModule) return e; var n = Object.create(null); if (r.r(n), Object.defineProperty(n, "default", { enumerable: !0, value: e }), 2 & t && "string" != typeof e) for (var o in e) r.d(n, o, function (t) { return e[t] }.bind(null, o)); return n }, r.n = function (e) { var t = e && e.__esModule ? function () { return e.default } : function () { return e }; return r.d(t, "a", t), t }, r.o = function (e, t) { return Object.prototype.hasOwnProperty.call(e, t) }, r.p = "/", r(r.s = 2) }([, , function (e, t, r) { e.exports = r(3) }, function (e, t) { for (var r = document.querySelectorAll(".sidebar-item.has-sub"), n = function () { var e = r[o]; r[o].querySelector(".sidebar-link").addEventListener("click", (function (t) { t.preventDefault(); var r = e.querySelector(".submenu"); r.classList.contains("active") ? r.classList.remove("active") : r.classList.add("active") })) }, o = 0; o < r.length; o++) n(); var i = document.querySelectorAll(".sidebar-toggler"); for (o = 0; o < i.length; o++) { i[o].addEventListener("click", (function () { var e = document.getElementById("sidebar"); e.classList.contains("active") ? e.classList.remove("active") : e.classList.add("active") })) } if ("function" == typeof PerfectScrollbar) { var c = document.querySelector(".sidebar-wrapper"); new PerfectScrollbar(c) } window.onload = function () { var e = window.innerWidth; e < 768 && (console.log("widthnya ", e), document.getElementById("sidebar").classList.remove("active")) }, feather.replace() }]);
+
+                    //$('ul').on('click', function () {
+                    //    $(this).siblings('ul').remove("active");
+                    //    $(this).add("active");
+                    //});
+                },
+                failure: function (errMsg) {
+                    $('#errorMessage').text(errMsg);
+                }
+            });
+
+        }
+
+    </script>
+    <style>
+        @media screen and (min-width: 600px) {
+
+            html {
+                /*-moz-transform: scale(0.8, 0.8);*/
+                /*zoom: 0.7;
+                zoom: 70%;*/
+            }
+        }
+        /*// transform: scale(1,1);*/
+
+        /*@media screen and (min-width: 600px) {
+            body {
+                transform: scale(0.8,0.8);
+            }
+        }*/
+
+
+        #TrDetailGrouping label {
+            padding: 5px;
+        }
+
+        .active_li {
+            background-color: rgba(46,170,244,.5);
+        }
+    </style>
+
+    <style type="text/css">
+        /*@media screen and (min-width: 1300px) {
+            html {
+                transform: scale(1.1,1.1);
+            }
+        }*/
+
+        .GreetingText {
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: #afe222 1px 1px, #000 2px 2px, #000 3px 3px;
+            position: relative;
+            -moz-transition: all 0.3s ease-out;
+            -o-transition: all 0.3s ease-out;
+            -webkit-transition: all 0.3s ease-out;
+            transition: all 0.3s ease-out;
+        }
+
+        /*.HTmlBody {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            font-size: 100%;
+            font: inherit;
+            vertical-align: baseline;
+        }*/
+
+        .Mainbody {
+            font: 12px/21px "HelveticaNeue","Helvetica Neue",Helvetica,Arial,sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        #Mastermainmenu {
+            display: block;
+            position: relative;
+            font: 12px/21px "HelveticaNeue","Helvetica Neue",Helvetica,Arial,sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+
+            #Mastermainmenu, #Mastermainmenu ul {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                position: relative;
+            }
+
+                #Mastermainmenu ul a {
+                    float: left;
+                }
+
+                #Mastermainmenu ul ul a {
+                    float: none;
+                }
+
+                #Mastermainmenu .ms-mega-mn a {
+                    float: none;
+                    padding: 0;
+                }
+
+                #Mastermainmenu ul ul, #Mastermainmenu .ms-mega-mn, #Mastermainmenu .ms-mega-mn ol li {
+                    opacity: 0;
+                    visibility: hidden;
+                    display: none !important /9;
+                    -webkit-transition: opacity 150ms ease-in-out;
+                    -moz-transition: opacity 150ms ease-in-out;
+                    -o-transition: opacity 150ms ease-in-out;
+                    -ms-transition: opacity 150ms ease-in-out;
+                    transition: opacity 150ms ease-in-out;
+                }
+
+                #Mastermainmenu li:hover > ul, #Mastermainmenu li:hover > .ms-mega-mn, #Mastermainmenu li:hover > .ms-mega-mn ol li {
+                    opacity: 1;
+                    visibility: visible;
+                    display: block !important /9;
+                }
+
+                #Mastermainmenu ul:after {
+                    content: "";
+                    clear: both;
+                    display: block;
+                }
+
+                #Mastermainmenu ul li {
+                    float: left;
+                    -webkit-transition: all 150ms ease-in-out;
+                    -moz-transition: all 150ms ease-in-out;
+                    -o-transition: all 150ms ease-in-out;
+                    -ms-transition: all 150ms ease-in-out;
+                    transition: all 150ms ease-in-out;
+                }
+
+                #Mastermainmenu .arrow:after {
+                    content: "";
+                    float: right;
+                    text-align: right;
+                    width: 0;
+                    height: 0;
+                    display: block;
+                    border-left: 3px solid rgba(0,0,0,0);
+                    border-right: 3px solid rgba(0,0,0,0);
+                    border-top: 3px solid #fff;
+                    top: 9px;
+                    margin: 0 0 0 5px;
+                    position: relative;
+                    border-left: 3px solid transparent/9;
+                    border-right: 3px solid transparent/9;
+                }
+
+                #Mastermainmenu ul li ul li .arrow:after {
+                    border-top: 3px solid transparent;
+                    border-bottom: 3px solid transparent;
+                    border-left: 3px solid black;
+                    margin: -2px 0 0 5px;
+                }
+
+                #Mastermainmenu .right {
+                    float: right;
+                }
+
+                    #Mastermainmenu .right ul, #Mastermainmenu .right .ms-mega-mn {
+                        right: 0;
+                    }
+
+                #Mastermainmenu ul ul {
+                    background: #fff;
+                    border: 1px solid #e0e0e0;
+                    border-top: 0;
+                    border-bottom: 0;
+                    position: absolute;
+                    top: 100%;
+                    width: 170px;
+                    -webkit-box-shadow: 0 1px 1px rgba(0,0,0,.04);
+                    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+                }
+
+                    #Mastermainmenu ul ul ul {
+                        position: absolute;
+                        left: 100%;
+                        border-top: 1px solid #e0e0e0;
+                        top: -1px;
+                    }
+
+                    #Mastermainmenu ul ul li a {
+                        padding: 8px 12px;
+                        border-bottom: 1px solid #e4e4e4;
+                        color: #404040 !important;
+                        font-weight: bold !important;
+                        padding: 1px 11px 3px !important;
+                    }
+
+                    #Mastermainmenu ul ul li {
+                        float: none;
+                        position: relative;
+                        -webkit-transition: none;
+                        -moz-transition: none;
+                        -o-transition: none;
+                        -ms-transition: none;
+                        transition: none;
+                        background: #F3F5F9 !important;
+                    }
+
+                        #Mastermainmenu ul ul li a:active, #Mastermainmenu ul ul li:hover {
+                            background: #f5f5f5 !important;
+                        }
+
+        .Divstyle-1#Mastermainmenu, .Divstyle-1#Mastermainmenu ul li {
+            background-color: #5A8DEE;
+            background-image: linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -o-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -moz-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -webkit-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+            background-image: -ms-linear-gradient(bottom,rgba(0,0,0,0) 50%,rgba(255,255,255,0.04) 0%);
+        }
+
+            .Divstyle-1#Mastermainmenu ul li:hover {
+                background-color: #F3F5F9;
+            }
+
+        #Mastermainmenu ul li a {
+            display: block;
+            padding: 4px 11px 7px !important;
+            color: #FFF;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .dropbtn {
+            color: #39C;
+            font-size: 12px;
+            border: medium none;
+            cursor: pointer;
+            padding: 0px;
+        }
+
+        .MasterUserProfile {
+            position: relative;
+            display: inline-block;
+        }
+
+        .MasterUserProfile-content a {
+            color: #000;
+            text-decoration: none;
+            display: block;
+            padding: 3px 11px;
+            font-size: 12px;
+        }
+
+        .MasterUserProfile:hover .MasterUserProfile-content {
+            display: block;
+        }
+
+        .Ms-lblLogin {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 0px !important;
+            font-size: 11px !important;
+        }
+
+
+        .SubParent:hover {
+            background-color: #D6E2EA;
+        }
+
+        .SubClildHover:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .subchildparentchild:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .fillSubParentChild:hover {
+            background-color: #D6E2EA !important;
+        }
+
+        .Subparent1 {
+            background-color: #F3F5F9 !important;
+        }
+
+            .Subparent1 > a:hover {
+                background-color: wheat !important;
+            }
+
+        .Subparent2 > a:hover {
+            background-color: wheat !important;
+        }
+
+        .Subparent3 > a:hover {
+            background-color: wheat !important;
+        }
+
+        .MainParentAddcss a {
+            color: black !important;
+        }
+
+        #Mastermainmenu ul li a:hover {
+            background-color: #F3F5F9;
+        }
+
+        .ParentsubHeader {
+            background-color: transparent !important;
+            font-size: 11px !important;
+            padding: 0px 6px 1px !important;
+            color: #404040 !important;
+            display: block !important;
+            clear: both !important;
+            font-weight: normal !important;
+            line-height: 1.42857 !important;
+            color: #999 !important;
+            white-space: normal !important;
+        }
+
+        .liSubparent3 {
+            background-color: transparent !important;
+        }
+
+        .HeaderGrouping {
+            color: #428BCA !important;
+            font-size: 16px !important;
+            font-weight: bold !important;
+            padding-left: 0px !important;
+        }
+
+
+        .SubParentChildParent {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            right: 0;
+            margin-right: 135px;
+            /*margin-top: -118px;*/
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .SubParentChildParentLeft {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            left: 0;
+            margin-left: 135px;
+            /* margin-top: -93px;*/
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .SubParentChildParentEmb {
+            z-index: 99999;
+            position: absolute;
+            display: none;
+            width: 460px !important;
+            right: 0;
+            margin-right: 135px;
+            margin-top: -13px;
+            background-color: #F3F5F9 !important;
+            border-radius: 4px;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .OLEmbroidery > ol > li > a:hover {
+            background-color: wheat !important;
+        }
+
+        .OLEmbroidery > ol > li > a {
+            padding: 0px 11px 0px !important;
+            font-size: 10px !important;
+            font-family: "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+            color: #404040 !important;
+        }
+
+        /*.MasterAerro {
+            background: none repeat scroll 0% 0% #FFF;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #000;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+            display: none;
+            position: absolute;
+            right: 135px;
+            z-index: 9999;
+            height: auto;
+            margin-top: 3px;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+
+            .MasterAerro::before {
+                content: "";
+                border-bottom: 8px solid rgba(144, 20, 20, 0.2);
+                border-right: 8px solid transparent;
+                border-left: 8px solid transparent;
+                position: absolute;
+                top: -8px;
+                right: 12px;
+                z-index: 9999999;
+            }
+
+        .Masterpolaroid:hover {
+            border: 1px solid #E9DEDE;
+            cursor: pointer;
+        }
+
+        div.Masterpolaroid {
+            width: 110px;
+            background-color: white;
+            height: 85px;
+        }*/
+
+        .Mastertxtcontainer {
+            margin-top: 0px;
+        }
+
+            .Mastertxtcontainer > p {
+                text-align: center !important;
+            }
+
+        .dhtmlwindow {
+            z-index: 99999 !important;
+        }
+
+        #mask {
+            width: 1295px !important;
+        }
+
+        .Addmenu-mn {
+            position: absolute;
+            z-index: 9999999;
+        }
+
+        .ChangeLeftHcol-4 {
+            display: none;
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            left: 0;
+            margin-top: -28px;
+            margin-left: 162px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+            .ChangeLeftHcol-4 .col-1 {
+                float: left;
+                margin: 9px 9px;
+            }
+
+            .ChangeLeftHcol-4 .col-1 {
+                width: 200px;
+                min-height: 60px;
+            }
+
+            .ChangeLeftHcol-4 div h4 {
+                font-size: 14px;
+                font-weight: 700;
+                color: #404040;
+                border-bottom: 1px solid #e4e4e4;
+                padding: 0 0 8px 0;
+                margin: 0 0 10px 0;
+            }
+
+            .ChangeLeftHcol-4 ol {
+                list-style: none;
+                padding: 0;
+            }
+
+                .ChangeLeftHcol-4 ol li:hover {
+                    color: #777;
+                    font-size: 12px;
+                    padding: 0;
+                    font-weight: 400;
+                    background-color: #fff;
+                    background-image: none;
+                }
+
+                .ChangeLeftHcol-4 ol li {
+                    width: 100%;
+                }
+
+
+
+        .Hcol-4 {
+            display: none;
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            right: 0;
+            margin-top: -28px;
+            margin-right: 167px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+        .HRight {
+            position: absolute;
+            z-index: 99999;
+            width: 440px;
+            left: 0;
+            margin-top: -28px;
+            margin-left: -160px;
+            background-color: #F3F5F9 !important;
+            border-top-left-radius: 4px !important;
+            border-top-right-radius: 4px !important;
+            border: 2px solid rgba(0, 0, 0, 0.15) !important;
+            border-radius: 4px !important;
+            min-height: 80px;
+        }
+
+        .Hcol-4 .col-1 {
+            float: left;
+            margin: 9px 9px;
+        }
+
+        .Hcol-4 .col-1 {
+            width: 200px;
+            min-height: 60px;
+        }
+
+        .Hcol-4 div h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #404040;
+            border-bottom: 1px solid #e4e4e4;
+            padding: 0 0 8px 0;
+            margin: 0 0 10px 0;
+        }
+
+        .Hcol-4 ol {
+            list-style: none;
+            padding: 0;
+        }
+
+            .Hcol-4 ol li:hover {
+                color: #777;
+                font-size: 12px;
+                padding: 0;
+                font-weight: 400;
+                background-color: #fff;
+                background-image: none;
+            }
+
+            .Hcol-4 ol li {
+                width: 100%;
+            }
+
+        .col-1 > ol > li > a:hover {
+            background-color: wheat !important;
+        }
+
+        .MasterGlobalSearch {
+            width: 38px;
+            height: 38px;
+            float: right;
+            padding-right: 11px;
+            background-color: #12a1d1;
+            margin-right: 2px;
+            border-bottom-right-radius: 5px;
+            border-bottom-left-radius: 5px;
+        }
+
+
+
+        .GlobalMasterSearch {
+            width: 130px;
+            box-sizing: border-box;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: transparent;
+            background-image: url('searchicon.png');
+            background-position: 10px 10px;
+            background-repeat: no-repeat;
+            padding: 7px 20px 7px 40px;
+            -webkit-transition: width 0.4s ease-in-out;
+            transition: width 0.4s ease-in-out;
+        }
+
+            .GlobalMasterSearch:focus {
+                width: 100%;
+                background-color: white;
+            }
+
+        #TxtglobalSearch:focus {
+            width: 200px;
+        }
+
+        .loadinggif {
+            /*background: url('http://www.hsi.com.hk/HSI-Net/pages/images/en/share/ajax-loader.gif') no-repeat right center;*/
+            /*background: url('/images/loader.gif') no-repeat right center;*/
+            background: url('/images/loader.gif') no-repeat right center #C4EEFA;
+            /*background-color: #6DB3F2;*/
+            /*background-image: url('images/checked.png');*/
+        }
+
+        .ui-jqgrid .ui-jqgrid-htable th div {
+            overflow: hidden;
+            position: relative;
+            height: auto !important;
+            text-align: left;
+        }
+
+        #jqgh_JqGridStyleWise_Master_OrderQty, #jqgh_JqGridStyleWise_Master_ShippedQty {
+            text-align: right;
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <input type="hidden" id="MasterCountMainMenu" />
+        <input type="hidden" id="MasterUID" />
+        <input type="hidden" id="MasterLoginName" />
+        <input type="hidden" id="MasterUserProfile" />
+        <input type="hidden" id="MastermFlag" />
+        <input type="hidden" id="MasterPremisesR" />
+        <input type="hidden" id="MasterCookieConnection" />
+        <input type="hidden" id="MasterCompanyName" />
+        <input type="hidden" id="MasterCompanyID" />
+        <input type="hidden" id="MasterCompanyUnit" />
+        <input type="hidden" id="MasterPrmisesID" />
+        <input type="hidden" id="MasterGroupPremises" />
+        <input type="hidden" id="MasterFestival" />
+        <input type="hidden" id="MasterStyleID" />
+
+
+
+        <div id="app">
+            <div id="Mastermainmenu" class="Ms_menu_mn Divstyle-1" style="height: 32px !important; background-color: #5A8DEE; max-width: 1820px; width: 100%;" align="left">
+                <ul class="menu-mn" onmouseout="MenuChangeOT()" onmouseover="MenuChangeOV()" id="MasterMainParent" style="height: 32px;"></ul>
+            </div>
+
+            <div id="sidebar" class='active'>
+                <div class="sidebar-wrapper active">
+                    <div class="sidebar-header">
+                        <img src="assets/images/logo.png" alt="" srcset="" style="margin-left: -10px;">
+                    </div>
+                    <div class="sidebar-menu" id="Dv_Menu" style="margin-top: -60px;">
+                    </div>
+                    <%--    <button class="sidebar-toggler btn x"><i data-feather="x"></i></button>--%>
+                    <a class="sidebar-toggler  btn x" href="#"><i data-feather="x"></i></a>
+                </div>
+            </div>
+
+            <div id="main">
+                <nav class="navbar navbar-header navbar-expand navbar-light">
+
+                    <a class="sidebar-toggler slideleft" href="#" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-arrow-left-square-fill" viewBox="0 0 16 16">
+                            <path d="M16 14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12zm-4.5-6.5H5.707l2.147-2.146a.5.5 0 1 0-.708-.708l-3 3a.5.5 0 0 0 0 .708l3 3a.5.5 0 0 0 .708-.708L5.707 8.5H11.5a.5.5 0 0 0 0-1z" />
+                        </svg>
+                    </a>
+                    <a class="sidebar-toggler slideRight" href="#" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-arrow-right-square-fill" viewBox="0 0 16 16">
+                            <path d="M0 14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v12zm4.5-6.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5a.5.5 0 0 1 0-1z" />
+                        </svg>
+                    </a>
+
+                    <%--     <a class="sidebar-toggler" href="#"><span class="navbar-toggler-icon"></span></a>--%>
+                    <button class="btn navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+
+
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav d-flex align-items-center navbar-light ms-auto">
+                            <%--    <li>
+                                <input type="text" id="TxtglobalSearch" class="form-control square" style="display: none;" placeholder="Style Search" />
+                            </li>--%>
+                            <li>
+                                <a href="#" class="btn icon icon-left btn-primary " id="btnFillter" style="float: right;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                    Fillter</a>
+                            </li>
+                            <li class="dropdown nav-icon">
+                                <%--       <a href="#" data-bs-toggle="dropdown"
+                                    class="nav-link  dropdown-toggle nav-link-lg nav-link-user">
+                                    <div class="d-lg-inline-block">
+                                        <i data-feather="bell"></i>
+                                    </div>
+                                </a>--%>
+                                <%--<div class="dropdown-menu dropdown-menu-end dropdown-menu-large">
+                                    <h6 class='py-2 px-4'>Notifications</h6>
+                                    <ul class="list-group rounded-none">
+                                        <li class="list-group-item border-0 align-items-start">
+                                            <div class="avatar bg-success me-3">
+                                                <span class="avatar-content"><i data-feather="shopping-cart"></i></span>
+                                            </div>
+                                            <div>
+                                                <h6 class='text-bold'>New Order</h6>
+                                                <p class='text-xs'>
+                                                </p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>--%>
+                            </li>
+                            <li class="dropdown nav-icon me-2">
+                                <%--  <a href="#" data-bs-toggle="dropdown" style="display: none;"
+                                    class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                                    <div class="d-lg-inline-block">
+                                        <i data-feather="mail"></i>
+                                    </div>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end" style="display: none;">
+                                    <a class="dropdown-item" href="#"><i data-feather="user"></i>Account</a>
+                                    <a class="dropdown-item active" href="#"><i data-feather="mail"></i>Messages</a>
+                                    <a class="dropdown-item" href="#"><i data-feather="settings"></i>Settings</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="#"><i data-feather="log-out"></i>Logout</a>
+                                </div>--%>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" data-bs-toggle="dropdown" id="AChangeUser"
+                                    class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                                    <div class="avatar me-1">
+                                        <img src="assets/images/avatar/avatar-s-1.png" alt="" srcset="">
+                                        <select class="form-control" id="ddlChangeLogin">
+                                            <%--    <option value="DEVELOPER">DEVELOPER</option>--%>
+                                            <%--<option value="AJAYGUPTA">AJAY GUPTA</option>
+                                            <option value="NEERAJR">NEERAJR</option>
+                                            <option value="SHIPRA-JYOTI">SHIPRA-JYOTI</option>
+                                            <option value="LOGOUT">LOG OUT</option>--%>
+                                        </select>
+                                    </div>
+
+                                    <%--<div class="d-none d-md-block d-lg-inline-block" id="dvProfileName">Hi, Developer</div>--%>
+                                </a>
+                                <%--   <div class="dropdown-menu dropdown-menu-end">
+                                       <a class="dropdown-item" href="#"><i data-feather="user"></i>Account</a>
+                                    <a class="dropdown-item active" href="#"><i data-feather="mail"></i>Messages</a>
+                                    <a class="dropdown-item" href="#"><i data-feather="settings"></i>Settings</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="/Logout.aspx"><i data-feather="log-out"></i>Logout</a>
+                                </div>--%>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <div class="main-content container-fluid">
+                    <%--        <div class="row">
+                        <div class="col-md-10">
+                            <div class="page-title">
+                                <h3></h3>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                          
+                        </div>
+                    </div>--%>
+                    <section id="basic-vertical-layouts" style="display: none;">
+                        <div class="row match-height">
+                            <div class="col-md-12 col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4 class="card-title">Fillter</h4>
+                                    </div>
+
+                                    <div class="card-body">
+
+
+                                        <div class="row">
+                                            <div class="col-2" id="dvFrom_master">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical">From</label>
+                                                    <input type="text" id="txtFrom" class="form-control" name="contact" data-date-format="DD MMMM YYYY" />
+                                                </div>
+                                            </div>
+                                            <div class="col-2" id="dvTo_master">
+                                                <div class="form-group">
+                                                    <label for="email-id-vertical">To</label>
+                                                    <input type="text" id="txtTo" class="form-control" name="contact" data-date-format="DD MMMM YYYY" />
+                                                </div>
+                                            </div>
+                                            <div class="col-3" id="dvPremises_master">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical">Premises</label>
+                                                    <select id="ddlMasterPremises" multiple="multiple">
+                                                    </select>
+
+                                                    <%-- class="choices form-select multiple-remove" --%>
+                                                </div>
+                                            </div>
+                                            <div class="col-2">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical">PD Merchant</label>
+                                                    <select class="choices form-select" id="ddlMasterPDMerchant"
+                                                        multiple="multiple">
+                                                    </select>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-3">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical">Prod Merchant</label>
+                                                    <select class="choices form-select" id="ddlMasterProdMerchant"
+                                                        multiple="multiple">
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-3">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical">Buyer</label>
+                                                    <select class="choices form-select multiple-remove" id="ddlMasterBuyer"
+                                                        multiple="multiple">
+                                                        <option value="208">208</option>
+                                                        <option value="506">506</option>
+                                                        <option value="B-34">B-34</option>
+                                                        <option value="GI, MANESAR 25/4">GI, MANESAR 25/4</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-2">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical" style="width: 100px;">Brand</label>
+                                                    <select class="choices form-select" id="ddlMasterBrand"
+                                                        multiple="multiple">
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-2">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical">Division</label>
+                                                    <select class="choices form-select" id="ddlMasterDivision"
+                                                        multiple="multiple">
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-2">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical" style="width: 100px;">Season</label>
+                                                    <select class="choices form-select" id="ddlMasterSeason"
+                                                        multiple="multiple">
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-3">
+                                                <div class="form-group">
+                                                    <label for="contact-info-vertical" style="width: 100px;">Description</label>
+                                                    <select class="choices form-select" id="ddlMasterDesc"
+                                                        multiple="multiple">
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-10">
+                                                <div id="TrDetailGrouping" style="display: none;">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="form-group">
+                                                                <fieldset>
+                                                                    <legend style="font-size: 1rem;">Report With</legend>
+
+                                                                    <label style="float: left;">
+                                                                        <input type="radio" id="ChkWithValueRate" name="WithData" value="0" checked="checked" />
+                                                                        Without Value</label>
+
+                                                                    <label style="float: left;">
+                                                                        <input type="radio" id="ChkValue" name="WithData" value="1" />
+                                                                        With Value
+                                                                    </label>
+                                                                    <fieldset style="float: left; display: none" id="fld_value">
+                                                                        <label>
+                                                                            <input type="checkbox" id="ChkWithValue" checked name="WithDataVaue" value="1" />
+                                                                            USD</label>
+                                                                        <label>
+                                                                            <input type="checkbox" id="ChkWithINRValue" name="WithDataVaue" value="2" />
+                                                                            INR</label>
+                                                                    </fieldset>
+
+                                                                    <label style="float: left; padding-left: 50px;">
+                                                                        <input type="checkbox" id="ChkQC_Qty" name="QC_Qty" value="1" />
+                                                                        With QC Qty</label>
+
+                                                                    <label style="float: left;">
+                                                                        <input type="checkbox" id="ChkPremisesWiseReport" name="PremisesWiseReport" value="1" />
+                                                                        Premises Wise Report</label>
+
+                                                                    <label style="float: left;">
+                                                                        <input type="checkbox" id="ChkPremisesConsolidate" name="PremisesConsolidate" value="1" />
+                                                                        Premises Consolidate Report</label>
+
+                                                                </fieldset>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="form-group">
+                                                                <fieldset>
+                                                                    <legend style="font-size: 1rem;">Grouped By</legend>
+                                                                    <label>
+                                                                        <input type="checkbox" id="ChkGroupBuyer" name="GroupName" value="Alias" />
+                                                                        Buyer</label>
+                                                                    <label>
+                                                                        <input type="checkbox" id="ChkGroupPoNo" name="GroupName" value="Ponumber" />
+                                                                        PO#</label>
+                                                                    <label>
+                                                                        <input type="checkbox" id="ChkGroupPrintColour" name="GroupName" value="PrintColour" />
+                                                                        Print/Colour
+                                                                    </label>
+                                                                    <label>
+                                                                        <input type="checkbox" id="ChkGroupFabricType" name="GroupName" value="PurchaseType" />
+                                                                        Fabric Type
+                                                                    </label>
+                                                                </fieldset>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+
+                                            <div class="col-2">
+                                                <div class="form-group">
+                                                    <a href="#" class="btn icon icon-left btn-primary " id="btnExecute" style="float: right;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit">
+                                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                                        Execute</a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                    <iframe  style="min-height: 550px; width: 100%; height: auto;" width="100%" name="iframe" onchange="iframeChange()" onload="iframeLoad(this.contentWindow.location,this)">
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </iframe>
+ 
+
+                </div>
+
+
+                <footer>
+                    <div class="footer clearfix mb-0 text-muted">
+                        <div class="float-start">
+                            <p></p>
+                        </div>
+                        <div class="float-end">
+                            <p>© Richa Group. All rights reserved. </p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+
+        <%--        <script src="/JS/CommnUserControl/jquery-1.12.4.js"></script>--%>
+        <%--        <script src="/JS/CommnUserControl/grid.locale-en.js" type="text/javascript"></script>
+        <script src="/JS/CommnUserControl/jquery.jqGrid.min.js" type="text/javascript"></script>
+        <link href="/JS/CommnUserControl/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+        <script src="/JS/CommnUserControl/jquery-ui-1.9.2.custom.js" type="text/javascript"></script>
+        <link href="assets/css/JqGrid.css" rel="stylesheet" />--%>
+
+        <%--        <script src="assets/js/main.js"></script>--%>
+
+
+        <div id="DivStyle_Master" style="display: none">
+            <table style="margin-bottom: 3px;">
+                <tr>
+
+                    <td>
+                        <label style="font-weight: bold; font-size: 12px;">Style :</label>
+                        <input id="txtsearchstyle_Master" type="text" style="width: 120px; height: 28px; display: none;" class="textNormal" />
+                    </td>
+                    <td style="width: 72%"></td>
+                    <td>
+                        <input type="button" id="btnMasterSearchStyle" value="View" class="btnNew" style="width: 57px;" />
+                    </td>
+
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <table id="JqGridStyleWise_Master"></table>
+                        <div id="JqGridStyleWisePagging_Master"></div>
+                    </td>
+                </tr>
+            </table>
+
+
+        </div>
+
+
+        <%--     <script src="assets/vendors/choices.js/choices.min.js"></script>
+        <link href="assets/vendors/choices.js/choices.min.css" rel="stylesheet" />--%>
+        <%-- <link href="assets/vendors/perfect-scrollbar/perfect-scrollbar.css" rel="stylesheet" />--%>
+        <%--        <script src="assets/js/jquery-2.2.4.min.js"></script>--%>
+
+        <script src="assets/js/feather-icons/feather.min.js"></script>
+        <script src="assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+        <script src="assets/js/app.js"></script>
+        <script src="assets/vendors/chartjs/Chart.min.js"></script>
+        <script src="assets/vendors/apexcharts/apexcharts.min.js"></script>
+        <script src="assets/js/bootstrap.bundle-4.5.2.min.js"></script>
+        <link href="assets/js/bootstrap-4.5.2.min.css" rel="stylesheet" />
+        <link href="assets/js/bootstrap-multiselect.css" rel="stylesheet" />
+        <link href="assets/js/prettify.min.css" rel="stylesheet" />
+        <script src="assets/js/prettify.min.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                window.prettyPrint() && prettyPrint();
+            });
+        </script>
+        <script src="Multiselect/bootstrap-multiselect.js"></script>
+        <script src="assets/js/pages/dashboard-2.1.js"></script>
+        <script src="assets/js/main.js"></script>
+
+
+    </form>
+</body>
+</html>

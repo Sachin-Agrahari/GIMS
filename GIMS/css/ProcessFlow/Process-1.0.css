@@ -1,0 +1,84 @@
+﻿body {
+}
+
+table.gridtable {
+    font-family: verdana,arial,sans-serif;
+    font-size: 11px;
+    color: #333333;
+    border-width: 1px;
+    border-color: #666666;
+    border-collapse: collapse;
+}
+
+    table.gridtable th {
+        border-width: 1px;
+        padding: 8px;
+        border-style: solid;
+        border-color: #666666;
+        background-color: #dedede;
+    }
+
+    table.gridtable td {
+        border-width: 1px;
+        padding: 8px;
+        border-style: solid;
+        border-color: #666666;
+        background-color: #ffffff;
+    }
+
+
+.textBox {
+    width: 120px;
+    padding: 2px 2px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid gray;
+}
+
+.MDropDown {
+    width: 122px;
+    height: 25px;
+    font-size: 14px;
+    font-family: Calibri;
+    text-align: left;
+    padding-left: 1px;
+    border-radius: 3px;
+    border: 1px solid #CCC;
+    padding-bottom: 4px;
+}
+
+.Headingtext {
+    font-family: Calibri;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.FormatValues {
+    font-family: Calibri;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+
+.Button {
+    border-radius: 6px;
+    font-family: Arial;
+    color: #FFF;
+    font-size: 12px;
+    padding: 5px 5px 4px 9px;
+    text-decoration: none;
+    vertical-align: middle;
+    background: #B9C0C5 linear-gradient(to bottom, #A5ABB0, #3487BD) repeat scroll 0% 0%;
+}
+
+.DisableButton {
+    border-radius: 6px;
+    font-family: Arial;
+    color: #FFF;
+    font-size: 12px;
+    padding: 5px 5px 4px 9px;
+    text-decoration: none;
+    vertical-align: middle;
+    /*background: #B9C0C5 linear-gradient(to bottom, #A5ABB0, #3487BD) repeat scroll 0% 0%;*/
+}
+

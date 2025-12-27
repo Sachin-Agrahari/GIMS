@@ -1,0 +1,99 @@
+﻿<html lang="en" class="h-100">
+<head>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>Stitch</title>
+
+    @Styles.Render("~/bundles/bootstrap5.3")
+    @Scripts.Render("~/bundles/JSbootstrap5.3")
+    @Scripts.Render("~/bundles/jquery")
+    @Styles.Render("~/bundles/select2")
+
+    <script src="~/js/commnusercontrol/jquery-ui-1.9.2.custom.js"></script>
+    <link href="~/js/commnusercontrol/jquery-ui-1.9.2.custom.css" rel="stylesheet" />
+    @Scripts.Render("~/bundles/select2js")
+
+    <style>
+        .select2-results {
+            color: #141313 !important;
+        }
+
+        .select2 {
+            height: 38px;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 38px;
+        }
+
+        .header {
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+            box-shadow: inset 0px -3px 0px rgba(0, 0, 0, 0.2);
+            padding: 10px 10px;
+            font-size: 26px;
+            font-weight: 300;
+            color: #fff;
+            height: 100px;
+        }
+
+        hr {
+            margin: 1rem 0;
+            color: inherit;
+            background-color: #fd7014;
+            border: 0;
+            opacity: 0.25;
+        }
+
+        body {
+            font-family: var(--bs-body-font-family);
+            font-size: var(--bs-body-font-size);
+            font-weight: var(--bs-body-font-weight);
+            line-height: var(--bs-body-line-height);
+            color: #fd7014;
+            text-align: var(--bs-body-text-align);
+            -webkit-text-size-adjust: 100%;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+    <script src="~/Content/notifire/notij.js"></script>
+    <link href="~/Content/notifire/noti.css" rel="stylesheet" />
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">  <img src="~/images/Stitchlogo.png" /></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#"></a>
+                        </li>
+                    </ul>
+                    <div class="d-flex" role="search">
+                        @RenderSection("ExtraHeader", false)
+                    </div>
+                    @if (HttpContext.Current.Request.UrlReferrer != null)
+                    {
+                        if (HttpContext.Current.Request.UrlReferrer.ToString().Contains("Login"))
+                        {
+                            <a href="@HttpContext.Current.Request.UrlReferrer">Logout</a>
+                        }
+                    }
+                    </div>
+                </div>
+            </nav>
+
+        </header>
+        <main class="flex-shrink-0">
+
+            @RenderBody()
+
+        </main>
+    </body>
+</html>

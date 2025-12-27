@@ -1,0 +1,722 @@
+﻿
+@{
+    ViewBag.Title = "FabricWiseSupplier";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+ 
+
+<style>
+    .spPrintViewRemark {
+        display: none;
+    }
+
+    .select2-container .select2-selection--single {
+        width: 190px !important;
+    }
+
+    .loader {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .loader-spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+    }
+
+    .fixed-header-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .fixed-header-table thead th {
+        position: sticky;
+        top: 0;
+        /*background: #f2f2f2;*/
+        z-index: 2;
+    }
+
+    .fixed-header-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .fixed-header-table thead th {
+        position: sticky;
+        /*background: #f2f2f2;*/
+        z-index: 10;
+    }
+ 
+    #reportContainer {
+        max-height: 480px;
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+ 
+    .fixed-header-table thead tr:first-child th {
+        top: 0;
+    }
+
+    .fixed-header-table thead tr:nth-child(2) th {
+        top: 35px;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
+<div class="container-lg mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black">
+            <div class="row align-items-center">
+                <div class="col-md-6 col-sm-12">
+                    <h4 class="m-0">Fabric Wise Supplier Defect Report</h4>
+                </div>
+                <div class="col-md-6 col-sm-12 text-md-end text-sm-start mt-2 mt-md-0" style="font-size:15px;">
+                    <a href="#" class="btn btn-sm btn-danger me-2" onclick="BindReportData()"> <i class="fa-solid fa-street-view me-2"></i> Show</a>
+                    <a href="#" class="btn btn-sm btn-success" id="btnPrint" onclick="PrintReport()"> <i class="fa-solid fa-print me-2"></i> Print</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-2 col-sm-6 mb-2">
+                    <label class="form-label" style="font-size: 15px;">From Date</label>
+                    <input type="text" id="txtFromDate"  class="form-control date-format"  style="height: 30px; font-size: 14px;" />
+
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2">
+                    <label class="form-label" style="font-size: 15px;">To Date</label>
+                    <input type="text" id="txtToDate" class="form-control date-format" style="height: 30px; font-size: 14px;" />
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2">
+                    <label class="form-label" style="font-size: 15px;">Mat Type</label>
+                    <select class="form-control" onchange="MatTypeChange()" id="ddlMattype">
+                        <option value="">Select MatType</option>
+                        <option value="F">Fabric</option>
+                        <option value="A">Accessory</option>
+                    </select>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2" id="DvFabric">
+                    <label class="form-label" style="font-size: 15px;">Fabric</label>
+                    <select class="form-control" onchange="GetColor()" id="ddlFabric">
+                        <option value="0">--Select Fabric--</option>
+                    </select>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2" id="DvAccessory" style="display:none;">
+                    <label class="form-label" style="font-size: 15px;">Accessory</label>
+                    <select class="form-control" onchange="GetColor()" id="ddlAccessory">
+                        <option value="0">--Select Accessory--</option>
+                    </select>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2">
+                    <label class="form-label" style="font-size: 15px;">Color</label>
+                    <select class="form-control" id="ddlColor">
+                        <option value="0">--Select Color--</option>
+                    </select>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2" id="DvPrint">
+                    <label class="form-label" style="font-size: 15px;">Print</label>
+                    <select class="form-control" onchange="GetQuality()" id="ddlPrint">
+                        <option value="0">--Please Select Print--</option>
+                    </select>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2 " id="DvAcctype" style="display:none;">
+                    <label class="form-label" style="font-size: 15px;">Acc Type</label>
+                    <select class="form-control" onchange="GetSize()" id="ddlAcctype">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-3">
+               
+                <div class="col-md-2 col-sm-6 mb-2" id="DvQuality">
+                    <label class="form-label" style="font-size: 15px;">Quality</label>
+                    <select class="form-control" id="ddlQuality">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+                <div class="col-md-2 col-sm-6 mb-2" id="DvSize" style="display:none;">
+                    <label class="form-label" style="font-size: 15px;">Size</label>
+                    <select class="form-control" id="ddlSize">
+                        <option value="0">--Please Select--</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <hr />
+            <div class="row mb-3">
+                <div id="col-md-2 col-sm-12 divreport">
+                    <div id="reportContainer" class="table-responsive" style="height:480px">
+                        <table id="Tbl_defectTable" class="table table-bordered" style="width:100%;border-collapse:collapse;"></table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var CmpCode = '@Session["CookieConnection"]';
+    var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+
+    $(document).ready(function () {
+
+        $('#reportContainer').hide();
+        $('#btnPrint').hide();
+        $('#ddlFabric').select2();
+        $('#ddlColor').select2();
+        $('#ddlPrint').select2();
+        $('#ddlQuality').select2();
+        $('#ddlMattype').select2();
+        $('#ddlAccessory').select2();
+        $('#ddlAcctype').select2();
+        $('#ddlSize').select2();
+     
+        $('#dvPrintCutNumbringRpt').show();
+        $('#report').hide();
+        $("#ddlColor").change(function () {
+            var Mattype = $('#ddlMattype option:selected').val() || "0";
+
+            if (Mattype == "A") {
+                GetType();
+            }
+            else {
+                GetPrint();
+            }
+        })
+
+
+        $('.date-format').datepicker({
+            dateFormat: 'dd/M/yy'
+        }).datepicker("setDate", new Date()); 
+
+
+    })
+    
+
+
+    function GetFabric() {
+        $('#ddlFabric').empty();
+        var FromDate =  $('#txtFromDate').val();
+        var ToDate =  $('#txtToDate').val();
+
+        $('#dvPrintAfterWashCheckingRpt').hide();
+        $.ajax({
+            url: '/CuttingReport/GetFabricFourPointWise',
+            dataType: "json",
+            data: { FromDate: FromDate, ToDate: ToDate},
+            type: "GET",
+            success: function (data) {
+
+                var Data = JSON.parse(data);
+                var Options = '';
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlFabric').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "0") + '</option>';
+                    }
+                })
+                $('#ddlFabric').append(Options);
+
+                if (Data && Data.length > 0) {
+                    $('#ddlFabric').val(Data[0].DataValue).trigger('change');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function GetColor() {
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        var FromDate = $('#txtFromDate').val();
+        var ToDate = $('#txtToDate').val();
+
+        $('#ddlColor').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+
+        $.ajax({
+            url: '/CuttingReport/GetColorFourPointWise',
+            dataType: "json",
+            type: "GET",
+            data: { Fabric: Fabric, Accessory: Accessory, MatType: MatType, FromDate: FromDate, ToDate: ToDate },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlColor').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+
+                if (!data || data.length === 0) {
+                    $('#ddlColor').append('<option value="0">No data available</option>');
+                    return;
+                }
+
+                $.each(data, function (index, value) {
+                    Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "0") + '</option>';
+                })
+                $('#ddlColor').append(Options);
+
+                var firstOptionValue = data[0].DataValue;
+                var selectedValue = firstOptionValue;
+
+                if (firstOptionValue === "0" || firstOptionValue === 0 || firstOptionValue === null || firstOptionValue === "" || firstOptionValue === undefined) {
+                    if (data.length > 1) {
+                        selectedValue = data[1].DataValue;
+                    }
+                }
+
+                $('#ddlColor').val(selectedValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetPrint() {
+      
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var MatType = $('#ddlMattype option:selected').val() || "0";
+        var FromDate = $('#txtFromDate').val();
+        var ToDate = $('#txtToDate').val();
+
+        $('#ddlPrint').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+        $.ajax({
+            url: '/CuttingReport/GetPrintFourPointWise',
+            dataType: "json",
+            type: "GET",
+            data: { Fabric: Fabric, Color: Color, MatType: MatType, FromDate: FromDate, ToDate: ToDate },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlPrint').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlPrint').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + (value.DataValue || "0" ) + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlPrint').append(Options);
+                $('#ddlPrint').val(data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+
+    }
+
+    function GetQuality() {
+        
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var Print = $('#ddlPrint option:selected').val() || "0";
+        var MatType = $('#ddlMattype option:selected').val() || "0";
+        $('#ddlGRN').empty();
+        $('#ddlQuality').empty();
+        var FromDate = $('#txtFromDate').val();
+        var ToDate = $('#txtToDate').val();
+
+        $.ajax({
+            url: '/CuttingReport/GetQualityFourPointWise',
+            dataType: "json",
+            type: "GET",
+            data: { Fabric: Fabric, Color: Color, Print: Print, MatType: MatType, FromDate: FromDate, ToDate: ToDate },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlQuality').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlQuality').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlQuality').append(Options);
+                $('#ddlQuality').val(data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function MatTypeChange() {
+        var matType = $('#ddlMattype').val();
+        if (matType == "A") {
+            $('#DvAccessory').show();
+            $('#DvAcctype').show();
+            $('#DvSize').show();
+            $('#DvFabric').css('display', 'none');
+            $('#DvPrint').css('display', 'none');
+            $('#DvQuality').css('display', 'none');
+            GetAccessory();
+        }
+        else if (matType == "F") {
+            $('#DvAccessory').css('display', 'none');
+            $('#DvAcctype').css('display', 'none');
+            $('#DvSize').css('display', 'none');
+            $('#DvFabric').show();
+            $('#DvPrint').show();
+            $('#DvQuality').show();
+            GetFabric();
+        }
+    }
+
+    function GetAccessory() {
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlFabric').empty();
+        $('#dvPrintCutNumbringRpt').hide();
+        var FromDate = $('#txtFromDate').val();
+        var ToDate = $('#txtToDate').val();
+
+
+        $.ajax({
+            url: '/CuttingReport/GetAccessoryFourPointWise',
+            dataType: "json",
+            data: { FromDate: FromDate, ToDate: ToDate },
+            type: "GET",
+            success: function (data) {
+                $('#ddlAccessory').empty();
+                var Data = JSON.parse(data);
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlAccessory').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlAccessory').append(Options);
+                $('#ddlAccessory').val(Data[0].DataValue).trigger('change');
+                GetType();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetType() {
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Colour = $('#ddlColor option:selected').val();
+        var FromDate = $('#txtFromDate').val();
+        var ToDate = $('#txtToDate').val();
+
+
+        $.ajax({
+            url: '/CuttingReport/GetTypeFourPointWise',
+            dataType: "json",
+            type: "GET",
+            data: { Accessory: Accessory, Colour: Colour, FromDate: FromDate, ToDate: ToDate},
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlAcctype').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlAcctype').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + (item.DataValue == null ? 0 : item.DataValue) + '" >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlAcctype').append(Options);
+                $('#ddlAcctype').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetSize() {
+       
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var Colour = $('#ddlColor option:selected').val();
+        var FromDate = $('#txtFromDate').val();
+        var ToDate = $('#txtToDate').val();
+
+        $.ajax({
+            url: '/CuttingReport/GetSizeFourPointWise',
+            dataType: "json",
+            type: "GET",
+            data: { Accessory: Accessory, Type: Type, Colour: Colour, FromDate: FromDate, ToDate: ToDate },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlSize').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlSize').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value="' + (item.DataValue == null ? 0 : item.DataValue) + '" >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlSize').append(Options);
+                $('#ddlSize').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+   
+
+    function BindReportData() {
+       
+        var Fabric = $('#ddlFabric option:selected').val() || '0';
+        var Color = $('#ddlColor option:selected').val() || '0';
+        var Print = $('#ddlPrint option:selected').val() || '0';
+        var QualityID = $('#ddlQuality option:selected').val() || '0';
+        var MatType = $('#ddlMattype option:selected').val() || '';
+        var Acctype = $('#ddlAcctype option:selected').val() || '0';
+        var Size = $('#ddlSize option:selected').val() || '0';
+        var AccessoryID = $('#ddlAccessory option:selected').val() || '0';
+        var FromDate = $('#txtFromDate').val() || '';
+        var ToDate = $('#txtToDate').val() || '';
+
+        
+        if (MatType === '0' || MatType === '' || MatType === null) {
+            Swal.fire({ text: "Please select Mat Type", icon: "error" });
+            return;
+        }
+
+        $('#reportContainer').show();
+        $('#btnPrint').show();
+
+        $.ajax({
+            url: '/CuttingReport/FabricWiseSuppliers',
+            dataType: "json",
+            type: "GET",
+            data: {
+                Fabric: Fabric,
+                Color: Color,
+                Print: Print,
+                QualityID: QualityID,
+                MType: MatType,
+                AccessoryID: AccessoryID,
+                AccType: Acctype,
+                Size: Size,
+                FromDate: FromDate,
+                ToDate: ToDate
+            },
+            beforeSend: function () {
+                $('#Tbl_defectTable').html(`
+                <div id="loaderOverlay" style="
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    height:300px;
+                    text-align:center;
+                ">
+                    <div>
+                        <div class="spinner-border text-primary" role="status" style="width:3rem; height:3rem;">
+                          <span class="sr-only">Loading...</span>
+                        </div>
+                        <div class="mt-3 fs-5 text-muted">Please wait, loading data...</div>
+                    </div>
+                </div>
+            `);
+            },
+
+            success: function (response) {
+
+                var Data = JSON.parse(response);
+                
+                $("#Tbl_defectTable").empty();
+
+                if (!Data.length) return;
+
+                let first = Data[0];
+               // let CountDefect = parseFloat(Data[0].CountDefect || 0);
+
+                let ignoreKeys = ["Fabric", "Quality", "Supplier", "Recvd_qty", "PenaltiyPoints"];
+
+                
+
+                let defectColumns = Object.keys(first).filter(k => !ignoreKeys.includes(k));
+
+                let CountDefect = defectColumns.length;
+
+                let thead = `
+                        <thead>
+                            <tr>
+                                <th style="background-color:lightgrey; border:1px solid black; width:200px;" rowspan="2">Supplier</th>
+                                <th style="background-color:lightgrey; border:1px solid black; width:100px;" rowspan="2">Fabric Qty</th>
+                                <th style="background-color:lightgrey; border:1px solid black; text-align:center;padding: 2px;" colspan="${CountDefect}">Defects Count</th>
+                                <th style="background-color:lightgrey; border:1px solid black; width:120px;" rowspan="2">Penalty Point</th>
+                            </tr>
+                            <tr>
+                    `;
+
+                defectColumns.forEach(col => {
+                    thead += `<th style="background-color:lightgrey; border:1px solid black; width:50px; padding-left:10px">${col.toUpperCase()}</th>`;
+                });
+
+                thead += `</tr></thead>`;
+
+                $("#Tbl_defectTable").append(thead);
+
+                let tbody = "<tbody>";
+
+                let lastGroup = "";
+                
+                let totals = {
+                    Recvd_qty: 0,
+                    PenaltiyPoints: 0
+                };
+
+                defectColumns.forEach(col => totals[col] = 0);
+                
+                Data.forEach(row => {
+
+                    let groupName = row.Fabric + " " + row.Quality;
+
+                    
+                    if (groupName !== lastGroup) {
+                        tbody += `<tr style="font-weight:bold; font-size:16px">
+                            <td colspan="${3 + CountDefect}" style="border:1px solid black; text-align:left;">${groupName.includes("null") ? "" : groupName}</td>
+                      </tr>`;
+                        lastGroup = groupName;
+                    }
+
+                    
+                    totals.Recvd_qty += parseFloat(row.Recvd_qty || 0);
+                    totals.PenaltiyPoints += parseFloat(row.PenaltiyPoints || 0);
+
+                    defectColumns.forEach(col => {
+                        totals[col] += parseFloat(row[col] || 0);
+                    });
+
+                   
+                    tbody += `
+                            <tr>
+                                <td style="border:1px solid black; text-align:left; padding-left:5px;">${row.Supplier}</td>
+                                <td style="border:1px solid black; text-align:right; padding-right:5px;">${row.Recvd_qty > 0 ? row.Recvd_qty.toFixed(2) : ""}</td>
+                        `;
+
+                    defectColumns.forEach(col => {
+                        tbody += `<td style="border:1px solid black; text-align:right;">${row[col] || 0}</td>`;
+                    });
+
+                    tbody += `
+                        <td style="border:1px solid black; text-align:right; padding-right:5px;">${row.PenaltiyPoints > 0 ? row.PenaltiyPoints.toFixed(2) : ""}</td>
+                        </tr>
+                    `;
+                });
+
+                
+                tbody += `<tr style="font-weight:bold; background-color:#f0f0f0;">
+                            <td style="border:1px solid black; text-align:left;">TOTAL</td>
+                            <td style="border:1px solid black; text-align:right; padding-right:5px;">${totals.Recvd_qty > 0 ? totals.Recvd_qty.toFixed(2) : ""}</td>
+                `;
+
+                defectColumns.forEach(col => {
+                    tbody += `<td style="border:1px solid black; text-align:right;">${totals[col]}</td>`;
+                });
+
+                tbody += `
+                        <td style="border:1px solid black; text-align:right; padding-right:5px;">${totals.PenaltiyPoints.toFixed(2)}</td>
+                    </tr>`;
+
+                
+                tbody += "</tbody>";
+
+                $("#Tbl_defectTable").append(tbody);
+            }
+
+        });
+    }
+
+    function PrintReport() {
+        if ($('#reportContainer').html().trim() === '' || $('#reportContainer').html().indexOf('Report will show here') > -1) {
+            alert('Please generate the report first by clicking the "View" button.');
+            return;
+        }
+
+        var printContents = document.getElementById('reportContainer').innerHTML;
+        var printWindow = window.open('', '_blank', 'width=1500,height=1000');
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Fabric Wise Supplier Defect Report</title>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 20px;
+                    }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        border: 2px solid black;
+                        text-align: center;
+                    }
+                    th, td {
+                        border: 1px solid black !important;
+                        padding: 5px;
+                        print-color-adjust: exact;
+                    }
+                    
+                    @@media print {
+                        body { margin: 0; }
+                        table, th, td {
+                            border: 1px solid black !important;
+                            print-color-adjust: exact;
+                        }
+                    }
+                </style>
+            </head>
+            <body>
+                <h2 style="text-align: center; margin-bottom: 20px;">Fabric Wise Supplier Defect Report</h2>
+                ${printContents}
+            </body>
+            </html>
+        `);
+
+        printWindow.document.close();
+        printWindow.onload = function () {
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        };
+    }
+     
+</script>

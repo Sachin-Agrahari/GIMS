@@ -1,0 +1,134 @@
+﻿
+@model EntityClass.Ol_CutParts
+@{
+    /**/
+
+    ViewBag.Title = "AddCutParts";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    .form-check-input {
+        width: 2rem;
+        height: 1rem;
+        transform: scale(1.5);
+    }
+</style>
+
+<form action="/CutParts/SaveCutParts" method="post">
+    <div class="container-sm mt-4 m-12" >
+        <div class="d-flex justify-content-center">
+            <div class="col-12 col-md-6">
+                <div class="card">
+                    <div class="card-header ">
+                        <h4>CUT PARTS</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-horizontal">
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <div class="form-group">
+                                @Html.LabelFor(x => x.PartsName, new { @class = "control-label col-md-4 fs-5" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(x => x.PartsName, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => x.PartsName, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group mt-3">
+                                @Html.LabelFor(x => x.Active, new { @class = "control-label col-md-2 fs-5"})
+                                <div class="col-md-10">
+                                    <div class="form-check form-switch mt-2 mx-2">
+                                        @Html.CheckBoxFor(x => x.Active, new { @class = "form-check-input", role = "switch", id = "Active" })
+                                    </div>
+                                    @Html.ValidationMessageFor(x => x.Active, "", new { @class = "text-danger" })
+                                </div>
+                                <input type="hidden" id="hdnid" />
+                            </div>
+
+                            <div class="form-group mt-4">
+                                <div class="d-flex justify-content-end text-right">
+                                    <input id="btnsubmit" type="button" value="Save" onclick="SubmitParts();" style="background-color: #12A1D1;" class="btn mx-2 text-white" />
+                                    <a href="@Url.Action("CutParts")" class="btn ml-2 text-white" style="background-color: #12A1D1;">Back</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        $('#showdiv').hide();
+        var urlParams = new URLSearchParams(window.location.search);
+        var cutPartId = urlParams.get("ID");
+        if (cutPartId != null) {
+            SetData(cutPartId);
+        }
+        else {
+            $('#Active').prop('checked', true);
+        }
+        $('#PartsName').on('keypress', function (e) {
+            var regex = /^[A-Za-z0-9\s=#$%\-]+$/; 
+            var key = String.fromCharCode(e.which);
+            if (!regex.test(key)) {
+                e.preventDefault();
+                alert('Special characters and spaces are not allowed.');
+            }
+        });
+
+    });
+
+    function SubmitParts() {
+        var obj = {
+            PartsName: $('#PartsName').val(),
+            Active: $('#Active').is(':checked') ? 1 : 0,
+            CutPartid: $('#hdnid').val()
+        }
+        $.ajax({
+            url: "/CutParts/InsertData",
+            datatype: "json",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(obj),
+            success: function (res) {
+                if (res != null && res == "Record Saved") {
+                    SavedAlertSwalWitFunction(res, '/CutParts/CutParts');
+                }
+                else if (res == "Duplicate Record") {
+                    AlertSwal(res);
+                    window.location.reload();  
+                }
+                else if (res == "Record Update") {
+                    SavedAlertSwalWitFunction(res, '/CutParts/CutParts');
+                }
+                else {
+                    AlertSwal('Something Went Wrong !!');
+
+                }
+            },
+            error: function () {
+                alert("Error in saving data.");
+            }
+        });
+    }
+    function SetData(CutPartid) {
+        $.ajax({
+            url: "/CutParts/GetData",
+            datatype: "json",
+            type: "POST",
+            data: { CutPartid: CutPartid },
+            success: function (res) {
+                $('#PartsName').val(res.PartsName);
+                $('#hdnid').val(res.CutPartid);
+                if (res.Active === true) {
+                        $('#Active').prop('checked', true);
+                    } else {
+                        $('#Active').prop('checked', false);
+                }
+                $('#btnsubmit').val('Update');
+            }
+           
+        });
+    }
+</script>

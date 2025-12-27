@@ -1,0 +1,331 @@
+﻿@model List<GIMS.Controllers.FabricInspectionController.Defect>
+@{
+    ViewBag.Title = "PartyMaster";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+
+
+
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black d-flex justify-content-between align-items-center">
+            <h3>Fabric Inspection Report</h3>
+            <button onclick="printChart()" class="btn text-white " style="background-color: #12A1D1;">Print</button>
+        </div>
+        @*<div class="card-body col-sm-12 row">
+                <div class="col-sm-12 row ">
+                    <div class="col-sm-3">
+                        <label for="ddlFabric" class="form-label">Grn No.</label>
+                        <input type="text" class="form-control" oninput="GetGrnNo()" onblur="HideUL()" id="txtGrnNo" placeholder="Enter Your Grn NO" />
+                        <ul id="autocomplete-results" class="autocomplete-list hidden"></ul>
+                    </div>
+                </div>
+            </div>*@
+
+        <div class="card-body col-sm-12 row" style="width:1100px;" id="report">
+            <div class="col-sm-12 row mb-2 text-center">
+                <span style="font-weight:bold;font-size:17px;" >Roll No. : <label id="lblRollNo"></label></span>
+            </div>
+            <div class="col-sm-12 row">
+                @*<canvas id="fabricChart" style="height:1500px;"></canvas>*@
+                <canvas id="fabricChart" style="height:500px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+    var grnNo = new URLSearchParams(window.location.search).get('GRN_No');
+    var fabricRollNum = new URLSearchParams(window.location.search).get('Fabric_RollNum');
+    var refNo = new URLSearchParams(window.location.search).get('RefNo');
+    var styleId = new URLSearchParams(window.location.search).get('StyleId');
+    var lotNo = new URLSearchParams(window.location.search).get('LotNo');
+    var baleId = new URLSearchParams(window.location.search).get('bale_id');
+    var grnWise = new URLSearchParams(window.location.search).get('grnWise');
+
+    $(document).ready(function () {
+        SetGraphdetails();
+    })
+   
+    
+
+    function getRandomColor() {
+        const letters = '0123456789ABCDEF';
+        let color = '#';
+        for (let i = 0; i < 6; i++) {
+            color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+    }
+
+    var xStep = 5;
+    var xMax = 20;
+    var yStep = 5;
+    var yMax = 20;
+
+
+
+    //function SetGraphdetails() {
+    //    $.ajax({
+    //        url: BaseURL + `/FabricPoints/GetFabric4PointList?GRN_No=${grnNo}&Fabric_RollNum=${fabricRollNum}&RefNo=${refNo}&StyleId=${styleId}&LotNo=${lotNo}&bale_id=${baleId}&grnWise=${grnWise}`,
+    //        dataType: "json",
+    //        type: "GET",
+    //        success: function (data) {
+
+    //        },
+    //        error: function (xhr, status, error) {
+    //            console.error("Error fetching key data:", error);
+    //        }
+    //    });
+    //}
+
+    
+    //Chart.register({
+    //    id: 'permanentLabel',
+    //    afterDatasetsDraw: function (chart, args, options) {
+    //        var ctx = chart.ctx;
+    //        chart.data.datasets.forEach(function (dataset, i) {
+    //            var meta = chart.getDatasetMeta(i);
+    //            if (meta.type === 'scatter') {
+    //                meta.data.forEach(function (element, index) {
+    //                    const label = dataset.data[index].label;
+    //                    if (label) {
+    //                        ctx.textAlign = 'left';
+    //                        ctx.textBaseline = 'middle';
+    //                        var position = element.getProps(['x', 'y'], true);
+    //                        ctx.fillText(label, position.x, position.y - (dataset.data[index].radius || 0) - 10);
+    //                    } else {
+    //                        console.log("Label is undefined at index:", index);
+    //                    }
+    //                });
+    //            }
+    //        });
+    //    },
+    //});
+
+    
+    //const data = {
+    //    datasets: defects.map(defect => ({
+    //        label: `${defect.ID}, ${defect.Name}`,
+    //        data: [{ x: defect.X, y: defect.Y, label: `${defect.ID}, ${defect.Name}` }],
+    //        backgroundColor: getRandomColor(),
+    //        radius: defect.Size
+    //    }))
+    //};
+
+    //const options = {
+    //    scales: {
+    //        y: {
+    //            title: {
+    //                display: true,
+    //                text: "Length ( " + yMax + " m)",
+    //                color: 'black'
+    //            },
+    //            max: yMax,
+    //            min: 0,
+    //            reverse: true,
+    //            padding: 20,
+    //            ticks: {
+    //                stepSize: yStep,
+    //                callback: function (value) {
+    //                    return value;
+    //                },
+    //                color: 'black'
+    //            },
+    //            grid: {
+    //                color: 'black'
+    //            },
+    //            border: {
+    //                color: 'black'
+    //            }
+    //        },
+    //        x: {
+    //            position: 'top',
+    //            title: {
+    //                display: true,
+    //                text: "Width ( " + xMax + " m)",
+    //                color: 'black'
+    //            },
+    //            ticks: {
+    //                stepSize: xStep,
+    //                color: 'black'
+    //            },
+    //            max: xMax,
+    //            min: 0,
+    //            grid: {
+    //                color: 'black'
+    //            },
+    //            border: {
+    //                color: 'black'
+    //            }
+    //        }
+    //    },
+
+    //    plugins: {
+    //        legend: {
+    //            position: 'right',
+    //            align: 'start',
+    //            labels: {
+    //                usePointStyle: true,
+    //                boxWidth: 10,
+    //                padding: 20,
+    //                color: 'black'
+    //            }
+    //        },
+    //        permanentLabel: {} 
+    //    },
+    //    responsive: true,
+    //    maintainAspectRatio: false
+    //};
+    
+    //const ctx = document.getElementById('fabricChart').getContext('2d');
+    //new Chart(ctx, {
+    //    type: 'scatter',
+    //    data: data,
+    //    options: options
+    //});
+
+    let fabricChart = null;
+
+    function SetGraphdetails() {
+        $.ajax({
+            url: BaseURL + `/FabricPoints/GetFabric4PointList?GRN_No=${grnNo}&Fabric_RollNum=${fabricRollNum}&RefNo=${refNo}&StyleId=${styleId}&LotNo=${lotNo}&bale_id=${baleId}&grnWise=${grnWise}`,
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                console.log(data);
+                if (!Array.isArray(data)) {
+                    console.error("Data format invalid", data);
+                    return;
+                }
+
+                $('#lblRollNo').text(data[0].Bale_no);
+
+                const dataset = data.map(defect => ({
+                    label: `${defect.Fabric_Point_Name}`,
+                    data: [{
+                        x: defect.Defect_Location_Length,
+                        y: defect.Defect_Location_Width,
+                        label: `${defect.Fabric_Point_Name}`
+                    }],
+                    backgroundColor: getRandomColor(),
+                    radius: `${defect.Defect_Location_Length}`,
+                    pointStyle: 'circle'  
+                }));
+
+                const chartData = {
+                    datasets: dataset
+                };
+
+                const chartOptions = {
+                    scales: {
+                        y: {
+                            max: yMax,
+                            min: 0,
+                            reverse: true,
+                            padding: 20,
+                            ticks: {
+                                stepSize: yStep,
+                                color: 'black'
+                            },
+                            grid: {
+                                color: 'black'
+                            },
+                            border: {
+                                color: 'black'
+                            }
+                        },
+                        x: {
+                            position: 'top',
+                            ticks: {
+                                stepSize: xStep,
+                                color: 'black'
+                            },
+                            max: xMax,
+                            min: 0,
+                            grid: {
+                                color: 'black'
+                            },
+                            border: {
+                                color: 'black'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            align: 'start',
+                            labels: {
+                                usePointStyle: true,
+                                pointStyle: 'rect',
+                                boxWidth: 10,
+                                padding: 20,
+                                color: 'black'
+                            }
+                        },
+                        permanentLabel: {}
+                    },
+                    elements: {
+                        point: {
+                            pointStyle: 'circle',
+                            radius: 5
+                        }
+                    },
+                    responsive: true,
+                    maintainAspectRatio: false
+                };
+
+                const ctx = document.getElementById('fabricChart').getContext('2d');
+                if (fabricChart) {
+                    fabricChart.data = chartData;
+                    fabricChart.options = chartOptions;
+                    fabricChart.update();
+                } else {
+                    fabricChart = new Chart(ctx, {
+                        type: 'scatter',
+                        data: chartData,
+                        options: chartOptions
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+
+
+
+    function printChart() {
+        const chartCanvas = document.getElementById('fabricChart');
+        const image = chartCanvas.toDataURL();
+        const printWindow = window.open('', '', '');
+        printWindow.document.write('<html><head><title>Print Chart</title></head><body>');
+        printWindow.document.write('<img src="' + image + '" width="100%" id="chartImage" />');
+        printWindow.document.write('</body></html>');
+        printWindow.document.close();
+        printWindow.document.getElementById('chartImage').onload = function () {
+            printWindow.print();
+        };
+    }
+
+
+</script>

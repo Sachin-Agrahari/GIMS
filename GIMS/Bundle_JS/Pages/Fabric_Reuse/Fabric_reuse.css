@@ -1,0 +1,87 @@
+body,html{
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.overlay_sub-grid{
+    height: 100vh;
+    width: 100vw;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background-color: rgba(247, 247, 247, 0.568);
+    border-radius: 5px;
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    display: none;
+}
+
+
+.grid-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fabric-reuse-sub-iframe-container{
+    position: absolute;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(255, 255, 255, 0.795);
+    backdrop-filter: blur(10px);
+    display: none;
+    top: 0;
+    left:0;
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+#fabric-reuse-sub-iframe-close-btn{
+    font-size: 2.5rem;
+    position: absolute;
+    top: .5%;
+    right: .5%;
+    color: rgb(2, 2, 2);
+    cursor: pointer;
+    padding: 0 8px;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.fabric-reuse-sub-iframe-container> iframe {
+    height:90%;
+    width: 80%;
+}
+
+.fabric-main-show-btn{
+    cursor: pointer;
+}
+
+.ui-jqgrid{
+    font-size: .65rem;
+    font-family:"Raleway"
+}
+
+.ui-state-default, .ui-widget-content .ui-state-default{
+    background: #dfeffc;
+    color: black;
+
+}
+.jqgrow.ui-row-ltr.ui-widget-content.ui-state-hover{
+    background:#dfeffc !important;
+    color: black !important;
+
+}
+.ui-state-highlight{
+    background:#dfeffc !important;
+    color: black !important;
+}

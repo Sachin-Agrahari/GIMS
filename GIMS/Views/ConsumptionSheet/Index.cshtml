@@ -1,0 +1,233 @@
+﻿@{
+    ViewBag.Title = "Consumption/CAD Marker Entry";
+    Layout = "";
+}
+
+<title>@ViewBag.Title</title>
+
+
+@Styles.Render("~/bundles/theme")
+    @Styles.Render("~/bundles/DataTable")
+    @Styles.Render("~/bundles/ModelPopup")
+
+<style>
+    .dataTables_filter, .dataTables_info {
+        display: none;
+    }
+</style>
+
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-solid box-primary">
+                <div class="box-header">
+                    <h3 class="box-title">@ViewBag.Title</h3>
+                </div><!-- /.box-header -->
+                <div class="box-body table-responsive">
+                    <div class="margin">
+                        <div class="streaming-table">
+                            <span id="found" class="label label-info"></span>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-xs-2">
+                                    </div>
+                                    <div class="col-xs-1">
+
+                                    </div>
+
+                                    <div class="col-xs-2">
+                                        <input id="txtfromDate" type="text" data-date-format="DD MMMM YYYY" class="form-control" placeholder="From Date" style="display:none;" />
+                                    </div>
+                                    <div class="col-xs-2">
+                                        <input id="txtToDate" type="text" data-date-format="DD MMMM YYYY" class="form-control" placeholder="To Date" style="display:none;" />
+                                    </div>
+                                    <div class="col-xs-2">
+                                        <select id="ddlstatus" class="form-control">
+                                            <option value="0">Un Shipped</option>
+                                            <option value="1">Shipped</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-xs-1">
+                                        <button type="button" id="btnExecute" class="btn btn-primary" style="display:none;">Execute</button>
+                                    </div>
+                                    <div class="col-xs-2">
+                                        <input id="txtSearch" type="text" class="form-control" placeholder="Search" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <table id="tbConsumptionSheet" class="display nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th> Key#</th>
+                                            <th> Buyer  </th>
+                                            <th> Style  </th>
+                                            <th class="text-right"> Cut Order Qty  </th>
+                                            <th class="text-right"> Cut Rec Qty  </th>
+                                            <th> Bal Qty </th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/JSDataTable")
+@Scripts.Render("~/bundles/JSModelPopup")
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        //   $.datetimepicker.setLocale('en');
+
+        $('#txtfromDate').datetimepicker({
+            format: 'd-M-Y',
+            timepicker: false,
+        });
+
+        $('#txtToDate').datetimepicker({
+            format: 'd-M-Y',
+            timepicker: false,
+        });
+
+        $('#ddlstatus').change(function () {
+            var status = $("#ddlstatus").find("option:selected").val();
+            if (status == 0) {
+                $("#txtfromDate").hide();
+                $("#txtToDate").hide();
+            }
+            else {
+                $("#txtfromDate").show();
+                $("#txtToDate").show();
+            }
+
+            $("#btnExecute").show();
+
+        });
+
+        var oTableRoleUser = "";
+        //  var ControlerNameRoleUser = "/ExportOrder/Entry/Main/Default.aspx?FinId=1&ChangeMasterPage=true&key_Number";
+        var ControlerNameRoleUser = "/ConsumptionSheet/FabricView";
+        var FromDate = $("#txtfromDate").val();
+        var ToDate = $("#txtToDate").val();
+        var status = $("#ddlstatus").find("option:selected").val();
+
+
+        // debugger;
+        oTableRoleUser = $("#tbConsumptionSheet").dataTable({
+            "bRetrieve": true,
+            "bProcessing": true,
+            //"dom": 'lBfrtip',
+            "sAjaxSource": "/ConsumptionSheet/GetGridData?FromDate=" + FromDate + "&ToDate=" + ToDate + "&status=" + status,
+            //"buttons": [
+            //    'copyHtml5',
+            //    'excelHtml5',
+            //    'csvHtml5',
+            //    'pdfHtml5'
+            //],
+            //"pageLength": 10,
+            "bPaginate": false,
+            //"bFilter": false,
+            // searching: false,
+            "scrollY": "400px",
+            "scrollCollapse": true,
+            columnDefs: [
+                { targets: [3, 4, 5], className: "text-right" },
+            ],
+            //"lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+            "aoColumns": [{}, {}, {}, {}, {}, {}, {
+                "mRender": function (oObj, type, row) {
+                    //var buttons = "<a class=\"btn btn-social-icon btn-bitbucket\" href=" + ControlerNameRoleUser + "?Key_number=" + row[0] + "&StyleID=" + row[6] + "&StyleNo=" + row[2] + "><i class=\"fa fa-edit\"></i></a>"
+                    var buttons = "<a class=\"btn btn-social-icon btn-bitbucket\" href=" + ControlerNameRoleUser + "?Key_number=" + row[0] + "&StyleID=" + row[6] + "&StyleNo=" + row[2] + "><i class=\"fa fa-edit\"></i></a>"
+                    // var buttons = "<a class=\"btn btn-social-icon btn-dropbox\" href=" + ControlerNameRoleUser + "=" + row[0] + " data-ajax-update=\"#SkDetails\" data-ajax-success=\"openModalDialog('SkDetails', 'Details','1100')\" data-ajax-mode=\"replace\" data-ajax-method=\"GET\" data-ajax-failure=\"clearModalDialog('SkDetails');alert('Ajax call failed')\" data-ajax-begin=\"prepareModalDialog('SkDetails')\" data-ajax=\"true\"><i class=\"fa fa-info\"></i></a>";
+                    //var buttons = "<a class=\"btn btn-social-icon btn-google-plus\" href=" + ControlerNameRoleUser + "/Delete/" + row[0] + " data-ajax-update=\"#SkDelete\" data-ajax-success=\"openModalDialog('SkDelete', 'Delete','1100')\" data-ajax-mode=\"replace\" data-ajax-method=\"GET\" data-ajax-failure=\"clearModalDialog('SkDelete');alert('Ajax call failed')\" data-ajax-begin=\"prepareModalDialog('SkDelete')\" data-ajax=\"true\"><i class=\"fa fa-bitbucket\"></i></a>";
+
+                    //  buttons += " <button class=\"btn btn-primary btn-sm\"  onclick=\"printReport(1,'" + row[0] + "')\"  >CAD</button> ";
+
+
+                    return buttons;
+                }
+            }
+
+            ]
+
+        });
+        var table = $('#tbConsumptionSheet').DataTable();
+
+        $('a.toggle-vis').on('click', function (e) {
+            e.preventDefault();
+            var column = table.column($(this).attr('data-column'));
+            column.visible(!column.visible());
+        });
+
+        $('#txtSearch').keyup(function () {
+            table.search($(this).val()).draw();
+        })
+
+        $('#btnExecute').click(function () {
+            // $("#tbConsumptionSheet").dataTable('distroy', true);
+            // table.ajax.reload();
+            //table.sAjaxSource();
+            AutoReload();
+        });
+
+        Binddata();
+
+    });
+
+
+    function printReport(CAD, key_number) {
+        var page = "";
+
+        if (CAD == 1) {
+            page = "/ExportOrder/Entry/CAD/CAD_Marker.aspx?Key_Number=" + key_number + "";
+            window.open(page, 'popup_windkow322ippedDetaiChallan', 'width=900,height=600,left=100,top=200,resizable=yes,status=no,toolbar=no,menubar=no,location=no,scrollbars=1')
+        }
+
+
+
+    }
+
+    function RefreshTable(tableId, urlData) {
+        //oSettings.sAjaxSource?
+        $.getJSON(urlData,
+            null, function (json) {
+                table = $(tableId).dataTable();
+                oSettings = table.fnSettings();
+
+                table.fnClearTable(this);
+                for (var i = 0; i < json.aaData.length; i++) {
+                    table.oApi._fnAddData(oSettings, json.aaData[i]);
+                }
+                oSettings.aiDisplay = oSettings.aiDisplayMaster.slice();
+                table.fnDraw();
+            });
+    }
+    function AutoReload() {
+        var FromDate = $("#txtfromDate").val();
+        var ToDate = $("#txtToDate").val();
+        var status = $("#ddlstatus").find("option:selected").val();
+
+        RefreshTable('#tbConsumptionSheet', "/ConsumptionSheet/GetGridData?FromDate=" + FromDate + "&ToDate=" + ToDate + "&status=" + status);
+
+        setTimeout(function () { AutoReload(); }, 30000);
+    }
+
+    function Binddata() {
+
+
+    }
+</script>

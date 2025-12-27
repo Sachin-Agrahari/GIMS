@@ -1,0 +1,1904 @@
+﻿
+@{
+    ViewBag.Title = "FabricInspectionWorksheet";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<style>
+    .spPrintViewRemark {
+        display: none;
+    }
+
+    .select2-container .select2-selection--single {
+        width: 192px !important;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-black d-flex justify-content-between align-items-center col-sm-12">
+            <div class="col-sm-6">
+                <h5>Fabric Inspection Report</h5>
+            </div>
+            <div class="col-sm-6 text-end">
+                <input type="button" onclick="ViewReport()" value="View" class="btn text-white" style="background-color: #12A1D1;" />
+                <input type="button" onclick="printReport()" value="Print" class="btn text-white" style="background-color: #12A1D1;" />
+                <input type="button" onclick="exportToExcel()" value="Export Detail" class="btn text-white" style="background-color: #12A1D1;" />
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <div class=" col-sm-12 row">
+                <div class="col-sm-12 row pb-3">
+                    <div class="col-sm-2">
+                        <label for="ddlBuyer">Buyer</label>
+                        <select class="form-control" onchange="GetBuyerStyle()" id="ddlBuyer"><option value="0">--Select Buyer--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlStyle">Style</label>
+                        <select class="form-control" onchange="GetKeyNumberStyleWise()" id="ddlStyle"><option value="0">--Select Style--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlKeyno">Key No</label>
+                        <select class="form-control" id="ddlKeyno"><option value="">--Select keyNo--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>Mat Type</label>
+                        <select class="form-control" onchange="MatTypeChange()" id="ddlMattype">
+                            <option value="">Select MatType</option>
+                            <option value="F">Fabric</option>
+                            <option value="A">Accessory</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2" id="DvFabric">
+                        <label id="lblFabric">Fabric</label>
+                        <select class="form-control" onchange="GetColor()" id="ddlFabric"><option value="0">--Select Fabric--</option></select>
+                    </div>
+                    <div class="col-sm-2" id="DvAccessory" style="display:none">
+                        <label id="lblAccessory">Accessory</label>
+                        <select class="form-control" onchange="GetColor()" id="ddlAccessory"><option value="0">--Select Accessory--</option></select>
+                    </div>
+                    @*<div class="col-sm-2">
+                            <label for="ddlFabric">Fabric</label>
+                            <select class="form-control" onchange="GetColor()" id="ddlFabric"><option value="">--Select Fabric--</option></select>
+                        </div>*@
+                    @*<div class="col-sm-2">
+                            <label for="ddlColor">Color</label>
+                            <select class="form-control" onchange="GetPrint()" id="ddlColor"><option value="0">--Select Color--</option></select>
+                        </div>*@
+                    <div class="col-sm-2">
+                        <label id="lblonChangeColorLabel">Color</label>
+                        <select class="form-control" id="ddlColor"><option value="0">--Select Color--</option></select>
+                    </div>
+
+                </div>
+                <div class="col-sm-12 row pb-3">
+                    @*<div class="col-sm-2">
+                            <label for="ddlPrint">Print</label>
+                            <select class="form-control" onchange="GetQuality()" id="ddlPrint"><option value="0">--Select Print--</option></select>
+                        </div>*@
+                    <div class="col-sm-2" id="DvPrint">
+                        <label id="lblPrint">Print</label>
+                        <select onchange="GetQuality()" class="form-control" id="ddlPrint">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2" style="display:none;" id="DvAcctype">
+                        <label id="lblAcctype">Acc Type</label>
+                        <select onchange="GetSize()" class="form-control" id="ddlAcctype">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    @*<div class="col-sm-2">
+                            <label for="ddlQuality">Quality</label>
+                            <select class="form-control" onchange="GetBuyerGrn()" id="ddlQuality"><option value="">--Select Quality--</option></select>
+                        </div>*@
+                    <div class="col-sm-2" id="DvQuality">
+                        <label id="lblQuality">Quality</label>
+                        <select class="form-control" onchange="GetBuyerGrn()" id="ddlQuality">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2" id="DvSize" style="display:none">
+                        <label id="lblSize">Size</label>
+                        <select class="form-control" onchange="GetBuyerGrn()" id="ddlSize">
+                            <option value="0">--Please Select--</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlGRN">GRN</label>
+                        <select class="form-control" id="ddlGRN"><option value="">--Select GRN--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlRefno">RefNo</label>
+                        <select class="form-control" id="ddlRefno"><option value="0">--Select Ref--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlInspectiondate">Inspection Date</label>
+                        <select class="form-control" id="ddlInspectiondate"><option value="0">--Select Date--</option></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="ddlUserName">QC Name</label>
+                        <select class="form-control" id="ddlUserName"><option value="0">--Select QC Name--</option></select>
+                    </div>
+                </div>
+                <div style="max-height:550px; overflow-x:scroll">
+                    <div id="divreport">
+                        <hr />
+                        <div id="headerId">
+                            <table id="headertable" style="width:100%; ">
+                                <tr style="text-align: start;">
+                                    <td colspan="2" style="padding-left: 10px;">
+                                        @*<img src="~/images/RichacoLogo.png" style="height:40px;width:60%;" />*@
+                                        <label style="font-size: 25px; font-weight:bold">Richaco Exports Pvt. Ltd.</label><br />
+                                        <label id="lbladdress"></label>
+                                    </td>
+                                    <td style="text-align: start;">
+                                        <b>FABRIC INSPECTION WORKSHEET</b>
+                                    </td>
+                                    <td colspan="2" style="text-align: end;padding-right: 10px;font-weight:bold;vertical-align: bottom;">
+                                        @*<img src="~/images/Add.jpg" />*@
+                                        <label id="lblRefNo"></label>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding-left: 10px;max-width:450px;width:450px;">
+                                        <table style="width:100%; border-collapse: collapse;">
+                                            <tr>
+                                                <td colspan="2" style="border: 2px solid black; text-align: start; font-size:11px; padding-left:5px;">SUPLIER <b><span style="padding-left:52px;" id="tdSUPLIER"></span></b></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">BUYER <b><span style="padding-left:61px;" id="tdBUYER"></span></b></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">STYLE <b><span style="padding-left:65px;" id="tdSTYLE"></span></b></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">FABRIC NAME / QUALITY  <b><span style="padding-left:9px;" id="tdFabricName"></span></b> /<b><span style="padding-left:9px;" id="tdFABRICQLTY"></span></b> </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">COLOR / PRINT <b><span style="padding-left:20px;" id="tdCOLOR"></span></b></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">FABRIC WIDTH <b><span style="padding-left:22px;" id="tdFABRICWidth"></span></b></td>
+                                                <td style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">FDS GSM A/W <b><span style="padding-left:20px;" id="tdgsmAW"></span></b></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+
+                                    <td colspan="3" style="padding-left: 10px; padding-right: 11px;">
+                                        <table style="width:100%; border-collapse: collapse;">
+                                            <tr>
+                                                <td style="border: 2px solid black; width: 100%; text-align: start;font-size:11px; padding-left:5px;justify-content:space-between ">TOTAL RECEIVED QTY  <span id="tdTotalReceivedQty" style="float:right;font-weight:bold;padding-right:10px;"></span></td>
+                                                @*<td style="text-align: start;border: 2px solid black; border-right:none;font-size:11px; padding-left:5px;">TO AVAILABLE STD. <b><span style="padding-left:15px;" id="tdTovailableStd"></span></b></td>*@
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">RECEIVING DATE  <span style="float:right;font-weight:bold;padding-right:10px;" id="tdReceiveingDate"></span> </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">TOTAL INSPECTED QTY  <span style="float:right;font-weight:bold;padding-right:10px;" id="tdTotalInspectedQty"></span> </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">INSPECTED DATE  <span style="float:right;font-weight:bold;padding-right:10px;" id="tdInspectedDate"></span> </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid black; text-align: start;font-size:11px; padding-left:5px;">NO. OF ROLLS INSPECTED =  <span style="float:right;font-weight:bold;padding-right:10px;" id="tdNoOfRollsInspected"></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="4" style="border: 2px solid black;  text-align: start;font-size:11px; padding-left:5px;">Defect Type :- <b><span style="padding-left:15px;" id="txtDefecttypes"></span></b> </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+
+                                    <td style="border:2px solid black; width:150px;"></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div id="report">
+                            <table style="width:100%; ">
+                                <tr>
+                                    <td style="padding-left: 10px; padding-right:10px;">
+                                        <table style="width:100%; border-collapse: collapse; border:2px solid black; ">
+                                            <thead class="thead" id="thead" style="background-color:lightgray; height:10px; padding-bottom:20px;"></thead>
+                                            <tbody class="tbody" id="tbody"></tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+
+
+
+                        <div id="footerid">
+                            <table style="width:100%; ">
+                                <tr>
+                                    <td>
+                                        <table>
+                                            <tr>
+                                                @*<td style="font-size:11px; padding-left: 10px;">Total Point<br /><span style="border-top: 2px solid black;font-size:11px;">Actual Roll Length In Mtr</span> </td>
+                                                    <td style="padding-left:15px;font-size:11px;">x</td>
+                                                    <td style="padding-left:20px;font-size:11px;">10,000<br /><span style="border-top: 2px solid black; ">Fab Width In C.m.</span></td>
+                                                    <td style="padding-left:5px;font-size:11px;">=</td>*@
+                                                <td style="padding-left:20px;font-size:11px;" id="tdPenaltyPoint"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size:11px; padding-left: 20px;">
+                                                    <span id="spBowing"></span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    <td>
+                                        <table>
+                                            <tr>
+                                                @*<td style="font-size:11px;">Total Point<br /><span style="border-top: 2px solid black; font-size:11px;">Inspected Yard</span></td>
+                                                    <td style="padding-left:15px;font-size:11px;">x</td>
+                                                    <td style="padding-left:20px;font-size:11px;">3600<br /><span style="border-top: 2px solid black;font-size:11px; ">Fab Width In Inch</span></td>
+                                                    <td style="padding-left:5px;font-size:11px;">=</td>*@
+                                                <td style="padding-left:20px;font-size:11px;"></td>
+                                            </tr>@*Points Per / 100 SQ. Yard / 18 Point Accept*@
+                                            <tr>
+                                                <td style="font-size:11px; padding-left: 20px;">
+                                                    <span id="spBowingPrint"></span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <table style="margin-left: 10px; width:70%;border-collapse: collapse;">
+                                            <tr>
+                                                <td style="font-size:11px;border:2px solid black;width:40%;padding-left:5px;">CENTER TO SLEVEDGE VARIATION</td>
+                                                <td style="padding-left:5px;font-size:11px;border:2px solid black;width:10%;padding-left:5px;">OK <label id="lblOK"></label></td>
+                                                <td colspan="2" style="font-size:11px;border:2px solid black;width:10%;padding-left:5px;">NOT OK <label id="lblNotOK"></label></td>
+                                                @*<td style="padding-left:5px;font-size:11px;border:2px solid black;width:10%;"></td>*@
+                                            </tr>
+
+                                            <tr>
+                                                <td style="font-size:11px;width:40%;height:10px;border-right:none;"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size:11px;border:2px solid black;width:40%;border-right:none;padding-left:5px;">QUALITY ASSURANCE COMMENTS</td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;border-right:2px solid black;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size:11px;border:2px solid black;width:40%;border-right:none;padding-left:5px;">ACTION TAKEN</td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;border-right:2px solid black;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size:11px;border:2px solid black;width:40%;border-right:none;padding-left:5px;">RECOMMENDATION</td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;border-right:2px solid black;"></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    <td>
+                                        <table style="margin-left: 10px; width:95%;border-collapse: collapse;     margin-bottom: 10px;">
+                                            <tr>
+                                                <td colspan="4" style="font-size:11px;border:2px solid black;width:40%;text-align:center;padding-left:5px;">RESULTS</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size:11px;border:2px solid black;padding-left:5px;">ACCEPTED QTY.</td>
+                                                <td style="border-bottom:2px solid black; font-size:11px; text-align:center;" id="tdAcceptedQty"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;border-right:2px solid black;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size:11px;width:40%;height:10px;border:2px solid black;padding-left:5px;">FAIL QTY.</td>
+                                                <td style="border-bottom:2px solid black; font-size:11px; text-align:center;" id="tdFailQty"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;border-right:2px solid black;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size:11px;border:2px solid black;width:40%;padding-left:5px;">REJECTED QTY.</td>
+                                                <td style="border-bottom:2px solid black; font-size:11px; text-align:center;" id="tdRejectQty"></td>
+                                                <td style="border-bottom:2px solid black;"></td>
+                                                <td style="border-bottom:2px solid black;border-right:2px solid black;"></td>
+                                            </tr>
+                                            @*<tr>
+                                                    <td colspan="4" style="font-size:11px;width:20%;height:20px;border-right:none;"><b>C.O.W.  =  CUT ON WASTAGE</b></td>
+                                                <tr>
+                                                    <td colspan="4" style="font-size:11px;width:40%;border-right:none;"><b>LOT A  =  F.O.B.</b></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="4" style="font-size:11px;width:40%;border-right:none;"><b>C/S VARIATION</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="checkbox" /><b>OK</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="checkbox" /><b>NOT OK</b></td>
+                                                </tr>*@
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            @*<table style="margin-right: 10px; margin-bottom:20px; width:100%; border-collapse: collapse; text-align: right;">
+                                    <tr>
+                                        <td style="font-size:11px;"><b>FAB. INSPECTOR</b></td>
+                                        <td style="font-size:11px;"><b>FABRIC Q.A.</b></td>
+                                        <td style="font-size:11px;"><b>Q.A. MANAGER</b></td>
+                                        <td style="font-size:11px; padding-right:10px;"><b>FABRIC MANAGER</b></td>
+                                    </tr>
+                                </table>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="dvExportDetailsdata" style="display:none">
+
+</div>
+
+
+<script>
+    var CmpCode = '@Session["CookieConnection"]';
+    var BaseURL = "@System.Configuration.ConfigurationManager.AppSettings["ApiPort"]"
+    var Report = new URLSearchParams(window.location.search).get("Report") || 0;
+
+    $(document).ready(function () {
+        $('#ddlBuyer').select2();
+        $('#ddlStyle').select2();
+        $('#ddlGRN').select2();
+        $('#ddlFabric').select2();
+        $('#ddlColor').select2();
+        $('#ddlPrint').select2();
+        $('#ddlQuality').select2();
+        $('#ddlKeyno').select2();
+        $('#ddlRefno').select2();
+        $('#ddlMattype').select2();
+        $('#ddlAccessory').select2();
+        $('#ddlAcctype').select2();
+        $('#ddlSize').select2();
+        $('#ddlUserName').select2();
+        $('#ddlInspectiondate').select2();
+       // $('#ddlConfirmedByQa').select2();
+        GetBuyer();
+        $('#divreport').hide();
+
+        $("#ddlColor").change(function () {
+            var Mattype = $('#Mattype option:selected').val() || "0";
+
+            if (Mattype == "A") {
+                GetType();
+            }
+            else
+                GetPrint();
+        })
+    })
+
+    function GetFabricInspectionRPT() {
+        $('#divreport').hide();
+        var GRNNO = $('#ddlGRN option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var Styleid = $('#ddlStyle option:selected').val();
+        var RefNo = $('#ddlRefno option:selected').val();
+        var Accessory = $("#ddlAccessory option:selected").val();
+        var Size = $("#ddlSize option:selected").val();
+        var Type = $("#ddlType option:selected").val();
+        var MatType = $('#ddlMattype option:selected').val();
+        var Inspectiondate = $('#ddlInspectiondate option:selected').val();
+        var UserName = $('#ddlUserName option:selected').val();
+        let colSums = {};
+        if (RefNo != 0)
+            $("#lblRefNo").text("Ref No. " + RefNo);
+        $.ajax({
+            url: "/FabricInspection/GetFabricInspectionRPT",
+            type: "POST",
+            data: { StyleId: Styleid, GRNNO: GRNNO, Fabric: Fabric, Color: Color, Print: Print, Quality: Quality, RefNo: RefNo, Report: Report, Accessory: Accessory, Size: Size, Type: Type, MatType: MatType, Inspectiondate: Inspectiondate, UserName: UserName},
+            datatype: "JSON",
+            success: function (data) {
+                var Data = JSON.parse(data);
+                if (data == "{}") {
+                    AlertSwal("Data Not Available !!");
+                }
+
+                let SumTotalPoint = 0;
+                var TotalAcceptedReceivedQty = 0;
+                var TotalFailReceivedQty = 0;
+                var TotalRejectReceivedQty = 0;
+                var TotalInspectedQty = 0;
+                let RowsCount = 0;
+                let SumInCm = 0;
+                var TotalYDSvalue = 0;
+                var TotalFabricLength = 0;
+                var TotalActLength = 0;
+                var TotalWidthInch = 0;
+                var TotalGsmBW = 0;
+                var SumOfDefectCount = 0;
+                let SumOfBowing = 0;
+                let SumOfBowingPrint = 0;
+                let CountOfBowing = 0;
+                let CountOfBowingPrint = 0;
+
+                let MinBowing = 0;
+                let MaxBowing = 0;
+                let MinBowingPrint = 0;
+                let MaxBowingPrint = 0;
+
+                var UnitID = 0;
+
+                $.each(Data, function (index, value) {
+
+                    if (index === "Table") {
+                        $('#divreport').show();
+                        $.each(value, function (i, v) {
+                            $('#tdSUPLIER').text(v.Supplier || '');
+                            $('#tdBUYER').text(v.BuyerName || '');
+                            $('#tdSTYLE').text(v.STYLENO + '(' + v.Key_Number +')' || '');
+                            $('#tdFABRICQLTY').text(v.QUALITY || '');
+                            $('#tdFabricName').text(v.FABRIC  || '');
+                            $('#tdFABRICWidth').text(v.width || '');
+                            $('#tdgsmAW').text(v.GsmAw_Required || '');
+                            $('#tdCOLOR').text(v.ColorName || '');
+                            if (v.PrintName)
+                            $('#tdCOLOR').text($('#tdCOLOR').text() +' / '+ v.PrintName || '');
+
+                            //$('#tdTotalReceivedQty').text(v.Recvd_qty || ''); .
+                            $('#tdReceiveingDate').text(v.ReceivingDate || '');
+                            $('#tdInspectedDate').text(v.InspectedDate || '');
+                            $('#tdDate').text(v.InspectedDate || '');
+                            $('#lbladdress').text(v.add1 || '');
+                            $('#tdTotalInspectedQty').text(v.TotalInspectedQty.toFixed(2) || '');
+                            $('#tdTotalReceivedQty').text(v.TotalRecQty.toFixed(2) || '');
+                            $('#tdNoOfRollsInspected').text(v.NO_OF_ROLLS_INSPECTED.toFixed(2) + " %" || '');
+                            //$('#txtDefecttypes').text(v.DefectPoints || '');
+                        });
+                    }
+
+                    if (index === "Table1") {
+                        RowsCount = value.length;
+                        $('.tbody').empty();
+                        var newRow = '';
+                        var rowadd = '';
+                        var Theadrow = "";
+                        var LastRefNo = "";
+                        $('#lblOK').text('');
+                        $('#lblNotOK').text('');
+                        if (RowsCount != 0) {
+                            const filteredValues = value.filter(item => {
+                                let num = 0
+                                if (item.CSVariation != null) {
+                                    if (item.CSVariation.includes('/')) {
+                                       num = Number(item.CSVariation.split('/')[0]);
+                                    }
+                                    else
+                                    {
+                                        num = Number(item.CSVariation);
+                                    }
+                                }
+                                return !isNaN(num) && num !== 0;
+                            });
+                            let minCsVariation = 0;
+                            if (filteredValues.length > 0) {
+                                const variations = filteredValues.map(item => Number(item.CSVariation));
+                                minCsVariation = Math.min(...variations);
+                            }
+
+                            if (minCsVariation != 0) {
+                                if (minCsVariation >= 4) {
+                                    $('#lblOK').text('✔️');
+                                }
+                                else {
+                                    $('#lblNotOK').text('✔️');
+                                }
+                            }
+
+                            $.each(value, function (i, v) {
+                                let totalPoints = 0;
+
+                                //Start Table Thead
+                                if (Theadrow == "") {
+
+                                    Theadrow = '<tr>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:15px; height:5px;" rowspan="3">R/T No.</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:40px;" rowspan="3">Mtrs.</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:10px; padding-left:3px; padding-right:3px;" rowspan="3">C/S <br/>Varia-<br/>tion</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:10px; padding-left:3px; padding-right:3px;" rowspan="3">Yds.</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; width:13px; padding-left:3px; padding-right:3px;" rowspan="3">Lot No</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; width:10px; padding-left:3px; padding-right:3px;" colspan="1">Length</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:10px;" colspan="2">Width</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:10px;" rowspan="3">GSM<br>B/W</br></th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:10px;" rowspan="3">GSM<br>A/W</br></th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center;" colspan="' + (36) + '">DEFECT TYPES</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center;" rowspan="3" >No <br/>Of <br/>Defects</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:30px;" rowspan="2">Total Point</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:60px;" rowspan="2">Point Per/<br/>100 SQ YRD</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center;" colspan="2">Bowing</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:100px; padding-left:3px; padding-right:3px;" rowspan="2">Remarks</th>' +
+                                        '<th style="border:2px solid black; font-size:9px; text-align:center; width:20px; padding-left:3px; padding-right:3px;" rowspan="2">Result</th>' +
+                                        '</tr>' +
+                                        '<tr>' +
+                                        '<th style=" border:2px solid black; font-size:9px; text-align:center;  width:10px;" rowspan="2">Actual</th>' +
+                                        '<th style=" border:2px solid black; font-size:9px; text-align:center;  width:10px;">Inch.</th>' +
+                                        '<th style=" border:2px solid black; font-size:9px; text-align:center;  width:10px;">Cm.</th>';
+                                    var PointCount = 0;
+                                    var theadIndex = 0;
+                                    var theadval = [];
+                                    var Defectpointname = "";
+                                    var alreadySetTheadvals = new Set(); // Yeh set unique values store karega
+
+
+
+
+
+                                    $.each(v, function (thcol, tval) {
+                                        if (theadIndex >= 22) {
+                                            theadval = thcol.split('_');
+                                            if (theadval[0] != "Default" && !alreadySetTheadvals.has(theadval[0])) {
+                                                Theadrow += '<th style="border:2px solid black; font-size:9px; text-align:center;" colspan="4">' + theadval[0] + '</th>';
+                                                alreadySetTheadvals.add(theadval[0]);
+                                                PointCount += 1;
+                                                Defectpointname += (theadval[0] + ',');
+                                            }
+                                        }
+                                        theadIndex++;
+                                    });
+
+
+                                    
+    
+                                    $('#txtDefecttypes').text(Defectpointname);
+
+                                    for (var i = 1; i < 10 - PointCount; i++) {
+                                        Theadrow += '<th style=" border:2px solid black; font-size:9px; " colspan="4"> </th>';
+                                    }
+
+                                    //Theadrow += '<th style=" border:2px solid black; font-size:9px; text-align:center;" rowspan="1">Point Per/<br/>100 SQ MTR</th>' +
+                                        Theadrow +=    '<th style=" border:2px solid black; font-size:9px; text-align:center;  border-right:none">In</th>' +
+                                        '<th style=" border:2px solid black; font-size:9px; text-align:center;  border-left:none">Inch.</th>' +
+                                        '</tr>' +
+
+                                        '<tr>' +
+                                        '<th style=" border:2px solid black; font-size:9px; padding-left:3px; padding-right:3px; ">Max./Min.</th>' +
+                                        '<th style=" border:2px solid black; font-size:9px; padding-left:3px; padding-right:3px; ">Max./Min.</th>';
+
+                                    for (var i = 1; i < 10; i++) {
+
+                                        Theadrow += '<th style=" border:2px solid black; font-size:11px; font-weight: bold; text-align:center; padding-right:3px; ">1</th>' +
+                                            '<th style=" border:2px solid black; font-size:11px; font-weight:bold; text-align:center; padding-right:3px; ">2</th>' +
+                                            '<th style=" border:2px solid black; font-size:11px; font-weight:bold; text-align:center; padding-right:3px; ">3</th>' +
+                                            '<th style=" border:2px solid black;  font-size:11px; font-weight:bold; text-align:center; padding-right:3px; ">4</th>';
+                                    }
+                                    Theadrow += '<th style=" border:2px solid black; font-size:9px;"></th>' +
+                                        '<th style=" border:2px solid black; font-size:9px;">Point Per/<br/>100 SQ MTR</th>' +
+                                        '<th style=" border:2px solid black; font-size:9px; text-align:center; border-right:none">F</th>' +
+                                        '<th style=" border:2px solid black; font-size:9px; text-align:center; border-left:none">P</th>' +
+                                        '<th style=" border:2px solid black; font-size:9px;"></th>' +
+                                        '<th style=" border:2px solid black; font-size:9px;"></th>' +
+                                        '</tr>';
+                                        $('.thead').html(Theadrow);
+
+                                }
+
+                                //End Table Thead
+
+                                //Start Tbody data
+
+                                //$('#spBowing').text(v.Bowing != "" ? v.Bowing : '0');
+                                SumInCm = v.WidthInCm;
+                                //var currentLineNo = value.lineNo || "";
+
+                                //if (currentLineNo !== lastLineNo) {
+                                //    tbodyrows += '<tr class="table-group-header">' +
+                                //        '<td colspan="9" style="font-weight:bold; background:#f0f0f0;">' + currentLineNo + '</td>' +
+                                //        '</tr>';
+                                //    lastLineNo = currentLineNo;
+                                //}
+
+                                //var YdsVal = v.Fabric_length * 1.09361;
+
+                                if (LastRefNo != v.RefNo) {
+                                    newRow += '<tr  >' +
+                                        '<td colspan="53" style="border:1px solid black;font-weight:bold;"> Ref No.' + v.RefNo + ' </td>'
+                                    newRow += '</tr>'
+                                    LastRefNo = v.RefNo;
+                                }
+
+                                newRow += '<tr data-bale_no="' + v.bale_no + '">' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (v.bale_no != null ? v.bale_no : '') + '</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (v.ReceivedQty != null ? parseFloat(v.ReceivedQty).toFixed(2) : '') + '</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (v.CSVariation != null ? v.CSVariation : '')+'</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (v.YdsVal != null ? v.YdsVal.toFixed(2) : "") +'</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:center;">' + (v.Lot_No != null ? v.Lot_No  : "") + '</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (Number(v.Actlength) > 0 ? parseFloat(v.Actlength).toFixed(2) : '') +'</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (v.WidthInInch != 0 ? parseFloat(v.WidthInInch).toFixed(0) : '') + '</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (v.WidthInCm != 0 ? parseFloat(v.WidthInCm).toFixed(0) : '') + '</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (v.ActGSM != null ? v.ActGSM : '') + '</td>' +
+                                    '<td style="border:2px solid black;  font-size:11px; text-align:right;">' + (v.GSM_Aw != null ? v.GSM_Aw : '') +'</td>';
+                                TotalYDSvalue += parseFloat(v.YdsVal) || 0;
+                                TotalFabricLength += parseFloat(v.ReceivedQty) || 0;
+                                TotalActLength += parseFloat(v.Actlength) || 0;
+                                //TotalWidthInch += parseFloat(v.WidthInInch) || 0;
+                                //TotalGsmBW += parseFloat(v.ActGSM) || 0;
+                                var colIndex = 0;
+
+                                console.log(value)
+
+                                const filteredWidthInchValues = value.filter(item => {
+                                    const num = Number(item.WidthInInch);
+                                    return !isNaN(num) && num !== 0;
+                                });
+                                
+                                if (filteredWidthInchValues.length > 0) {
+                                    const WidthInch = filteredWidthInchValues.map(item => Number(item.WidthInInch));
+                                    TotalWidthInch = Math.max(...WidthInch);
+                                }
+                                const filteredGsmBWValues = value.filter(item => {
+                                    const num = Number(item.ActGSM);
+                                    return !isNaN(num) && num !== 0;
+                                });
+                                if (filteredGsmBWValues.length > 0) {
+                                    const gsmBw = filteredGsmBWValues.map(item => Number(item.ActGSM));
+                                    TotalGsmBW = Math.max(...gsmBw);
+                                }
+
+                                
+                                let DefectCount = 0;
+                                $.each(v, function (Col, val) {
+                                    tbodyCol = [];
+                                    tbodyCol = Col.split('_');
+                                    if (colIndex >= 22) {
+                                        newRow += '<td style="border:1px solid black; ' + ((tbodyCol[1] == 4 || tbodyCol[1] % 4 == 0) ? 'border-right:2px solid black;' : '') + ' font-size:11px; text-align:center;">' + (val || "") + '</td>';
+                                        DefectCount += parseFloat(val) || 0;
+                                        SumOfDefectCount += parseFloat(val) || 0;
+                                        totalPoints += Number(val) || 0;
+                                        if (!colSums[colIndex]) colSums[colIndex] = 0;
+                                        colSums[colIndex] += Number(val) || 0;
+                                    }
+                                    colIndex++;
+                                });
+
+
+
+                                //$.each(v, function (Col, val) {
+                                //    tbodyCol = [];
+                                //    tbodyCol = Col.split('_');
+                                //    if (colIndex >= 10) {
+                                //        newRow += '<td style="border:1px solid black; ' + ((tbodyCol[1] == 4 || tbodyCol[1] % 4 == 0) ? 'border-right:2px solid black;' : '') + ' font-size:11px; text-align:center;">' + (val || "") + '</td>';
+                                //        totalPoints += val;
+                                //    }
+                                //    colIndex++;
+                                //});
+
+
+
+
+                                var SqYRD = 0;
+                                if (UnitID == 0) {
+                                    UnitID = v.UnitId;
+                                }
+                                if (v.UnitId == 14) {
+                                    SqYRD = v.WidthInCm > 0 ? ((v.TotalDefect * 3600) / ((v.Actlength * 1.09361) * v.WidthInInch)) : 0;
+                                }
+                                else {
+                                    SqYRD = v.WidthInCm > 0 ? ((v.TotalDefect * 10000) / (v.Actlength * v.WidthInCm)) : 0;//* 1.09361
+                                }
+
+                                var remarksResult = "";
+                                if (v.Remark.includes('-')){
+                                    remarksResult = v.Remark.split('-');
+                                }
+
+
+
+
+                                if (v.Bowing != "" && v.Bowing != null) {
+                                    const filteredBowingValues = value.filter(item => {
+                                        const num = Number(item.Bowing);
+                                        return !isNaN(num) && num !== 0;
+                                    });
+
+                                    if (filteredBowingValues.length > 0) {
+                                        const Bowing = filteredBowingValues.map(item => Number(item.Bowing));
+                                        MinBowing = Math.min(...Bowing);
+                                        MaxBowing = Math.max(...Bowing);
+                                    }
+                                }
+
+                                if (v.Bowing_Print != "" && v.Bowing_Print != null) {
+                                    const filteredPrintBowingValues = value.filter(item => {
+                                        const num = Number(item.Bowing_Print);
+                                        return !isNaN(num) && num !== 0;
+                                    });
+
+                                    if (filteredPrintBowingValues.length > 0) {
+                                        const PrintBowing = filteredPrintBowingValues.map(item => Number(item.Bowing_Print));
+                                        MaxBowingPrint = Math.max(...PrintBowing);
+                                        MinBowingPrint = Math.min(...PrintBowing);
+                                    }
+
+                                }
+
+
+                                let Bowingval = 0;
+                                if (v.Bowing != "") {
+                                    Bowingval = (Number(v.Bowing) / v.WidthInInch / 2) * 100;
+                                    SumOfBowing += Bowingval;
+                                    CountOfBowing += 1;
+                                }
+
+                                let BowingPrintval = 0;
+                                if (v.Bowing_Print != "" && v.Bowing_Print != null) {
+                                    BowingPrintval = (Number(v.Bowing_Print) / v.WidthInInch / 2) * 100;
+                                    SumOfBowingPrint += BowingPrintval;
+                                    CountOfBowingPrint += 1;
+                                }
+                                newRow += '<td style="border:2px solid black; font-size:11px; text-align:right;">' + (DefectCount > 0 ? DefectCount : "")  +'</td>' +
+                                    '<td style="border:2px solid black; font-size:11px; text-align:right; padding-right:3px;">' + (v.TotalDefect > 0 ? v.TotalDefect : "") + '</td>' +
+                                    '<td style="border:2px solid black; font-size:11px; text-align:right;">' + (Number(v.TotalPoint) == 0 ? "" : Number(v.TotalPoint).toFixed(2)) + '</td>' +
+                                    '<td style="border:2px solid black; font-size:11px; text-align:right; border-right:none;">' + (Bowingval == 0.00 ? "" : Bowingval.toFixed(2)) + '</td>' +
+                                    '<td style="border:2px solid black; font-size:11px; text-align:right; border-left:none;">' + (BowingPrintval == 0.00 ? "" : BowingPrintval.toFixed(2)) + '</td>' + /*v.PrintRemark*/
+                                    '<td style="border:2px solid black; font-size:9px; text-align:center;"><span class="spPrintHideRemark" >' + v.Remark + '</span><span class="spPrintViewRemark" >' + v.Remark + '</span></td>' +
+                                    '<td style="border:2px solid black; font-size:11px; text-align:center;">' + (v.Passfail || "") + '<br/><span>' + (v.Passfail_QA != null ? "QA" : "") + '</span></td>';
+
+                                newRow += '</tr>';
+                                if (v.Passfail == "pass") {
+                                    TotalAcceptedReceivedQty += parseFloat(v.ReceivedQty) || 0;
+                                }
+                                else if (v.Passfail == "fail") {
+                                    TotalFailReceivedQty += parseFloat(v.ReceivedQty) || 0;
+                                }
+                                else if (v.Passfail && v.Passfail.toLowerCase() === "reject") {
+                                    TotalRejectReceivedQty += parseFloat(v.ReceivedQty) || 0;
+                                }
+
+                                TotalInspectedQty += parseFloat(v.CheckedLength) || 0;
+                                SumTotalPoint += parseFloat(v.TotalDefect) || 0;
+
+
+                            });
+
+                            console.log('RowCount', RowsCount, RowsCount % 17)
+                            //var missingRows = RowsCount > 17 ? 16 - (RowsCount % 25) : 17 - RowsCount ;
+                            var missingRows = RowsCount > 22 ? 19 - (RowsCount % 22) : 21 - RowsCount;
+                            if (missingRows > 0) {
+
+                                for (var i = 0; i < missingRows; i++) {
+                                    rowadd += '<tr>' +
+                                                '<td style="border:2px solid black;  font-size:10px;text-align:center; padding:7px;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:center;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:1px solid black; border-right:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right; padding-right:3px;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right; border-right:none;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right; border-left:none;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                                '<td style="border:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                                        '</tr>';
+                                }
+                                RowsCount += missingRows;
+                            }
+
+                        }
+
+                        else {
+                            if (RowsCount < 22) {
+                                var missingRows = 19 - RowsCount;
+                                for (var i = 0; i < missingRows; i++) {
+                                    newRow += '<tr>' +
+                                        '<td style="border:2px solid black; font-size:10px;text-align:center; padding:7px;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:center;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; border-right:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right; padding-right:3px;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right; border-right:none;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right; border-left:none;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                                        '</tr>';
+                                }
+                                RowsCount += missingRows;
+                            }
+                        }
+                        newRow += rowadd;
+                        newRow += '<tr>' +
+                            '<td style="border:2px solid black; font-size:10px;text-align:center;"><b>Total</b></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"><b><label id="tdTotalmtrs"></label></b></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"><b><label id="lblTotalYDS"></label></b></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"><b><label id="lblTotalFabricLength"></label></b></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>';
+
+                            for (let i = 22; i < 58; i++) {
+                                newRow += '<td style="border:2px solid black; font-size:11px;' +
+                                    ((i - 22 + 1) % 4 === 0 ? ' border-right:2px solid black;' : '') +
+                                    ' text-align:center;"><b><label>' + (colSums[i] || "") +'</label></b></td>';
+                            }
+
+                            //'<td style="border:1px solid black;border-bottom:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black;  font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            //'<td style="border:1px solid black;border-bottom:2px solid black; border-right:2px solid black;font-size:11px;text-align:right;"></td>' +
+                        newRow += '<td style="border:2px solid black; font-size:11px;text-align:right;"><b><span id="tdSumOfDefectCount"></span></b></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right; padding-right:3px;"><b><span id="tdSumTotalPoint"></span></b></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right; border-right:none;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right; border-left:none;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            '<td style="border:2px solid black; font-size:11px;text-align:right;"></td>' +
+                            '</tr>';
+                        $('.tbody').prepend(newRow);
+
+                    }
+
+
+                    if (index === "Table4") {
+                        var detailsrow = `<table id="table_ExportDetailsData" class="table table-bordered table-striped table-hover mt-2" style="border-collapse: collapse; table-layout: auto;width:100% "
+                           border="1" cellspacing="0" cellpadding="3" >
+                                        <thead style="position: sticky; top: 0; background: white;  z-index: 1; vertical-align:top;" ><tr>
+                                            <th>Style</th>
+                                            <th>Fabric</th>
+                                            <th>Colour</th>
+                                            <th>Print</th>
+                                            <th>Quality</th>
+                                            <th>BaleNo</th>
+                                            <th>LotNo</th>
+                                            <th>Refrence No</th>
+                                            <th>Defect Name</th>
+                                            <th>Defect Point</th>
+                                            <th>No of Defect</th>
+                                        </tr>
+                                          </thead><tbody id="tbody_ExportDetailsData" >`;
+
+                        $.each(value, function (i, v) {
+                            detailsrow += `<tr>
+                                    <td>${v.STYLENO}</td>
+                                    <td>${v.FABRIC || ""}</td>
+                                    <td>${v.Colour || ""}</td>
+                                    <td>${v.Print || ""}</td>
+                                    <td>${v.QUALITY || ""}</td>
+                                    <td>${v.bale_no}</td>
+                                    <td>${v.Lot_No || ""}</td>
+                                    <td>${v.RefNo}</td>
+                                    <td>${v.Fabric_Point_Name}</td>
+                                    <td>${v.DefectPoint}</td>
+                                    <td>${v.DefectCount}</td></tr>`;
+                        });
+                        detailsrow += `</tbody></table>`;
+                        $('#dvExportDetailsdata').append(detailsrow);
+                    }
+
+                    //$('#tdTotalReceivedQty').text((TotalReceivedQty.toFixed(2) || ''));
+                    //$('#tdTotalInspectedQty').text((TotalInspectedQty.toFixed(2) || ''));
+                    $('#tdAcceptedQty').text(TotalAcceptedReceivedQty == 0 ? "" :TotalAcceptedReceivedQty.toFixed(2) || '');
+                    $('#tdFailQty').text(TotalFailReceivedQty == 0 ? "" : TotalFailReceivedQty.toFixed(2) || '');
+                    $('#tdRejectQty').text(TotalRejectReceivedQty == 0 ? "" : TotalRejectReceivedQty.toFixed(2) || '');
+                    $('#tdTotalmtrs').text((TotalFabricLength.toFixed(2) || 0));
+                    $('#tdSumTotalPoint').text((SumTotalPoint || 0));
+                    $('#tdSumOfDefectCount').text((SumOfDefectCount || 0));
+                    $('#lblTotalYDS').text((TotalYDSvalue.toFixed(2) || 0));
+                    $('#lblTotalFabricLength').text((TotalActLength.toFixed(2) || 0));
+                   // let avgBowing = (SumOfBowing / CountOfBowing);
+
+
+                    if (MinBowing != 0 && MaxBowing != 0) {
+                        var returnTdBowing = 'BOWING Min/Max ='
+                        $('#spBowing').text(returnTdBowing +(isNaN(MinBowing) ? '' : MinBowing) + "/" + (isNaN(MaxBowing) ? '' : MaxBowing));                    }
+                   // let avgBowingPrint = (SumOfBowingPrint / CountOfBowingPrint);
+                    if (MinBowingPrint != 0 && MaxBowingPrint != 0) {
+                        var returnTdBowingPrint = 'BOWING PRINT Min/Max ='
+                        $('#spBowingPrint').text(returnTdBowingPrint + (isNaN(MinBowingPrint) ? '' : MinBowingPrint) + "/" + (isNaN(MaxBowingPrint) ? '' : MaxBowingPrint));
+                    }
+
+
+                    console.log('colSums', colSums);
+                });
+                GetPenaltyPoint(TotalActLength, TotalWidthInch, UnitID, SumTotalPoint, TotalGsmBW);
+            },
+            error: function (xhr, status, error) {
+                console.error("An error occurred: " + status + " " + error);
+            }
+        });
+    }
+
+    function GetBuyer() {
+        $('#divreport').hide();
+        $.ajax({
+            url: '/FabricInspection/GetBuyer',
+            datatype: "JSON",
+            type: "GET",
+            success: function (res) {
+                var Data = JSON.parse(res);
+                $('#ddlBuyer').empty();
+                var Options = '<option value="0">--Select Buyer--</option>';
+                $.each(Data, function (i, v) {
+                    Options += '<option value=' + v.id + ' >' + (v.Alias || "") + '</option>';
+                })
+                $('#ddlBuyer').append(Options);
+                $('#ddlBuyer').val(@ViewBag.BuyerID).trigger('change');
+            }
+        })
+    }
+
+    function GetBuyerStyle() {
+        $('#divreport').hide();
+        var BuyerID = $('#ddlBuyer option:selected').val();
+
+        $.ajax({
+            url: '/FabricInspection/GetBuyerStyleSearch',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlStyle').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlStyle').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.id + ' >' + item.STYLENO + '</option>';
+                });
+                $('#ddlStyle').append(Options);
+                $('#ddlStyle').val(@ViewBag.StyleID).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetKeyNumberStyleWise() {
+
+        $('#divreport').hide();
+        $('#ddlGRN').empty();
+        $('#ddlFabric').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlKeyno').empty();
+        var StyleId = $('#ddlStyle option:selected').val();
+        $.ajax({
+            url: `${BaseURL}ExportOrderDetail/BindKeyNumber?styleid=${StyleId}`,
+            dataType: "json",
+            type: "GET",
+            success: function (data) {
+                $('#ddlKeyno').empty();
+                var Options = '<option value="" >--Please Select--</option>'
+                if (!data || data.length === 0) {
+                    $('#ddlKeyno').append('<option value="">No data available</option>');
+                    return;
+                }
+                $.each(data, function (index, item) {
+                    Options += '<option value=' + item.DataID + ' >' + item.DataValue + '</option>';
+                });
+                $('#ddlKeyno').append(Options);
+                $('#ddlKeyno').val(data[0].DataID).trigger('change');
+                GetBuyerGrn();
+                MatTypeChange();
+                //GetRefNoByStyle();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetRefNoByStyle() {
+        $('#divreport').hide();
+        var StyleId = $('#ddlStyle option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var GrnNo = $('#ddlGRN option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var Size = $('#ddlSize option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+
+        $.ajax({
+            url: '/FabricInspection/GetRefNoByStyle',
+            dataType: "json",
+            type: "GET",
+            data: {
+                StyleId: StyleId, Fabric: Fabric, Color: Color, Print: Print, Quality: Quality, GrnNo: GrnNo, Accessory: Accessory, Type: Type
+                , Size: Size, MatType: MatType
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlRefno').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlRefno').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.RefNo + ' >' + item.RefNo + '</option>';
+                });
+                $('#ddlRefno').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function ViewReport() {
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var Size = $('#ddlSize option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        if (MatType == "F") {
+            if (Fabric != "" && Color != "" && Print != "" && Quality != "") {
+                GetFabricInspectionRPT();
+            }
+            else {
+                AlertSwal("All Field  Req!");
+            }
+        }
+        else if (MatType == "A") {
+            if (Accessory != "" && Color != "" && Type != "") {
+                GetFabricInspectionRPT();
+            }
+            else {
+                AlertSwal("All Field  Req!");
+            }
+        }
+
+
+    }
+
+    function GetFabric() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $('#ddlGRN').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlFabric').empty();
+        $('#divreport').hide();
+        $.ajax({
+            url: '/FabricInspection/GetFabricData',
+            dataType: "json",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo },
+            type: "GET",
+            success: function (data) {
+
+                var Data = JSON.parse(data);
+                var Options = '';// '<option value="0" >--Please Select--</option>'
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlFabric').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value="' + value.DataValue + '" >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlFabric').append(Options);
+
+                if (Data && Data.length > 0) {
+                    $('#ddlFabric').val(Data[0].DataValue).trigger('change');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetInspectiondate() {
+        $('#divreport').hide();
+        var StyleId = $('#ddlStyle option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var GrnNo = $('#ddlGRN option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var Size = $('#ddlSize option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        var RefNo = $('#ddlRefno option:selected').val();
+
+        $.ajax({
+            url: '/FabricInspection/GetInspectiondate',
+            dataType: "json",
+            type: "GET",
+            data: {
+                StyleId: StyleId, Fabric: Fabric, Color: Color, Print: Print, Quality: Quality, GrnNo: GrnNo, Accessory: Accessory, Type: Type
+                , Size: Size, MatType: MatType, RefNo: RefNo
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlInspectiondate').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlInspectiondate').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.DataText + ' >' + item.DataText + '</option>';
+                });
+                $('#ddlInspectiondate').append(Options);
+                GetQcName();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetQcName() {
+        $('#divreport').hide();
+        var StyleId = $('#ddlStyle option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Print = $('#ddlPrint option:selected').val();
+        var Quality = $('#ddlQuality option:selected').val();
+        var GrnNo = $('#ddlGRN option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var Size = $('#ddlSize option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        var RefNo = $('#ddlRefno option:selected').val();
+
+        $.ajax({
+            url: '/FabricInspection/GetEnterByName',
+            dataType: "json",
+            type: "GET",
+            data: {
+                StyleId: StyleId, Fabric: Fabric, Color: Color, Print: Print, Quality: Quality, GrnNo: GrnNo, Accessory: Accessory, Type: Type
+                , Size: Size, MatType: MatType, RefNo: RefNo
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlUserName').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlUserName').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + item.CODE  + ' >' + item.UserName + '</option>';
+                });
+                $('#ddlUserName').append(Options);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    //function GetFabric() {
+    //    var BuyerID = $('#ddlBuyer option:selected').val();
+    //    var StyleID = $('#ddlStyle option:selected').val();
+    //    var KeyNo = $('#ddlKeyno option:selected').val();
+    //    var MatType = $('#ddlMattype option:selected').val();
+
+
+    //    $('#ddlGRN').empty();
+    //    $('#ddlColor').empty();
+    //    $('#ddlPrint').empty();
+    //    $('#ddlQuality').empty();
+    //    $('#ddlFabric').empty();
+    //    $('#divreport').hide();
+
+    //    $.ajax({
+    //        url: `${BaseURL}BuyerOrder/GetBuyerStyleFabric`,
+    //        type: "GET",
+    //        dataType: "json",
+    //        data: {
+    //            BuyerID: BuyerID,
+    //            StyleID: StyleID,
+    //            KeyNo: KeyNo,
+    //            MatType: MatType
+    //        },
+    //        success: function (data) {
+    //            $('#ddlFabric').empty();
+    //            let options = '<option value="0">--Please Select--</option>';
+
+    //            if (!data || data.length === 0) {
+    //                options += '<option value="">No data available</option>';
+    //            } else {
+    //                $.each(data, function (index, value) {
+    //                    options += `<option value="${value.DataValue}">${value.DataText || ''}</option>`;
+    //                });
+    //            }
+
+    //            $('#ddlFabric').append(options);
+
+    //            if (data && data.length > 0) {
+    //                $('#ddlFabric').val(data[0].DataValue).trigger('change');
+    //            }
+    //        },
+    //        error: function (xhr, status, error) {
+    //            console.error("Error fetching fabric data:", error);
+    //        }
+    //    });
+    //}
+
+    function GetColor() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+        var Fabric = $('#ddlFabric option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var MatType = $('#ddlMattype option:selected').val();
+        $('#ddlGRN').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlColor').empty();
+        $('#divreport').hide();
+        $.ajax({
+            url: '/FabricInspection/GetColorData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Accessory: Accessory, MatType: MatType},
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlColor').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlColor').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + value.DataValue + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlColor').append(Options);
+                $('#ddlColor').val(data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetPrint() {
+        var BuyerID = $('#ddlBuyer option:selected').val() || "''";
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var KeyNo = $('#ddlKeyno option:selected').val() || "";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        $('#ddlGRN').empty();
+        $('#ddlQuality').empty();
+        $('#ddlPrint').empty();
+        $('#divreport').hide();
+        $.ajax({
+            url: '/FabricInspection/GetPrintData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Color: Color },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlPrint').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlPrint').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + (value.DataValue || "0" ) + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlPrint').append(Options);
+                $('#ddlPrint').val(data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+        GetBuyerGrn();
+    }
+
+    function GetQuality() {
+        var BuyerID = $('#ddlBuyer option:selected').val() || "''";
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var KeyNo = $('#ddlKeyno option:selected').val() || "''";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var Print = $('#ddlPrint option:selected').val() || "0";
+        $('#ddlGRN').empty();
+        $('#ddlQuality').empty();
+        $.ajax({
+            url: '/FabricInspection/GetQualityData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Color: Color, Print: Print },
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlQuality').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlQuality').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + value.DataValue + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlQuality').append(Options);
+                $('#ddlQuality').val(data[0].DataValue).trigger('change');
+                GetRefNoByStyle();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetBuyerGrn() {
+        var BuyerID = $('#ddlBuyer option:selected').val() || "''";
+        var StyleID = $('#ddlStyle option:selected').val() || "''";
+        var KeyNo = $('#ddlKeyno option:selected').val() || "''";
+        var Fabric = $('#ddlFabric option:selected').val() || "0";
+        var Color = $('#ddlColor option:selected').val() || "0";
+        var Print = $('#ddlPrint option:selected').val() || "0";
+        var Quality = $('#ddlQuality option:selected').val() || "0";
+
+        $('#ddlGRN').empty();
+        $.ajax({
+            url: '/FabricInspection/GetGrnData',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo, Fabric: Fabric, Color: Color, Print: Print, Quality: Quality},
+            success: function (Data) {
+                var data = JSON.parse(Data);
+                $('#ddlGRN').empty();
+                var Options = '<option value="" >--Please Select--</option>'
+                $.each(data, function (index, value) {
+                    if (!data || data.length === 0) {
+                        $('#ddlGRN').append('<option value="">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + value.DataValue + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlGRN').append(Options);
+                //$('#ddlGRN').val(data[0].DataValue).trigger('change');
+                GetRefNoByStyle();
+                GetInspectiondate();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+
+        //$('#divreport').hide();
+        //var StyleId = $('#ddlStyle option:selected').val() || "''";
+        //var FabricId = $('#ddlFabric option:selected').val() || "''";
+        //var Color = $('#ddlColor option:selected').val() || "''";
+        //var Print = $('#ddlPrint option:selected').val() || "''";
+        //var Quality = $('#ddlQuality option:selected').val() || "''";
+        //$('#ddlGRN').empty();
+
+        //$.ajax({
+        //    url: `${BaseURL}BuyerOrder/GetBuyerStyleGRN?StyleID=${StyleId}&FabricId=${FabricId}&ColorId=${Color}&PrintId=${Print}&QualityId=${Quality}`,
+        //    dataType: "json",
+        //    type: "GET",
+        //    success: function (data) {
+        //        $('#ddlGRN').empty();
+        //        var Options = '<option value="" >--Please Select--</option>'
+        //        if (!data || data.length === 0) {
+        //            $('#ddlGRN').append('<option value="">No data available</option>');
+        //            return;
+        //        }
+        //        $.each(data, function (index, item) {
+        //            Options += '<option value=' + item.Grn_no + ' >' + item.Grn_no + '</option>';
+        //        });
+        //        $('#ddlGRN').append(Options);
+        //        //$('#ddlGRN').val(data[0].Grn_no).trigger('change');
+        //    },
+        //    error: function (xhr, status, error) {
+        //        console.error("Error fetching key data:", error);
+        //    }
+        //});
+    }
+
+    function printReport() {
+        var content = document.getElementById('tbody').innerHTML;
+        var HeaderContent = document.getElementById('headerId').innerHTML;
+        var TheadContent = document.getElementById('thead').innerHTML;
+
+        var footerElement = document.getElementById('footerid');
+        var clonedFooter = footerElement.cloneNode(true);
+
+        var checkboxes = clonedFooter.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(function (checkbox) {
+            if (checkbox.checked) {
+                checkbox.setAttribute('checked', 'checked');
+            } else {
+                checkbox.removeAttribute('checked');
+            }
+        });
+
+        var FooterContent = clonedFooter.innerHTML;
+
+        var iframe = document.createElement('iframe');
+        iframe.style.position = 'absolute';
+        iframe.style.width = '0px';
+        iframe.style.height = '0px';
+        document.body.appendChild(iframe);
+
+        var doc = iframe.contentWindow.document;
+        doc.open();
+        doc.write(`
+            <html>
+                <head>
+                    <style>
+                        @@page {
+                            margin: 10px;
+
+                        }
+                        body {
+                            margin: 10px;
+                        }
+                        header {
+
+                            top: 0;
+                            width: 100%;
+                            z-index: 1000;
+                        }
+                        footer {
+
+                            padding-top: 0px;
+                            bottom: 0;
+                            width: 100%;
+                            z-index: 1000;
+                        }
+                        .content {
+                            padding-left: 12px;
+                        }
+                        .page-break {
+                            page-break-before: always;
+                        }
+                        .spPrintHideRemark{
+                            display:none;
+                        }
+                    </style>
+                </head>
+                <body>
+
+            `);
+        // .new- page {
+        //    margin - top: 170px;
+        //}
+                var rows = content.split('</tr>');
+                var rowsPerPage = 30;
+                var pages = Math.ceil(rows.length / rowsPerPage);
+                for (var i = 0; i < pages; i++) {
+                    doc.write(`<header>
+                                ${ HeaderContent }
+                            </header >
+                        <div class="content">`);
+
+                    if (i > 0) {
+                        doc.write('<div class="new-page"></div>');
+                    }
+                    doc.write('<table style="width:100%; border-collapse: collapse;  ">');
+                    doc.write(TheadContent);
+                    doc.write('<tbody>');
+                    for (var j = i * rowsPerPage; j < (i + 1) * rowsPerPage && j < rows.length; j++) {
+                        doc.write(rows[j]);//+ '</tr>'
+                    }
+                    doc.write('</tbody>');
+                    doc.write('</table>');
+
+
+
+                    if (i < pages - 1) {
+                        doc.write(' </div><div class="page-break"></div>');
+                    }
+                }
+
+                doc.write(`
+
+                            <footer>
+                                ${FooterContent}
+                            </footer>`);
+
+                  doc.write(`   </body>
+                    </html>
+                    `);
+
+            doc.close();
+
+            iframe.contentWindow.print();
+    }
+
+    function MatTypeChange() {
+        var matType = $('#ddlMattype').val();
+        if (matType == "A") {
+            $('#DvAccessory').show();
+            $('#DvAcctype').show();
+            $('#DvSize').show();
+            $('#DvFabric').css('display','none');
+            $('#DvPrint').css('display', 'none');
+            $('#DvQuality').css('display', 'none');
+            GetAccessory();
+        }
+        else if (matType == "F") {
+            $('#DvAccessory').css('display', 'none');
+            $('#DvAcctype').css('display', 'none');
+            $('#DvSize').css('display', 'none');
+            $('#DvFabric').show();
+            $('#DvPrint').show();
+            $('#DvQuality').show();
+            GetFabric();
+        }
+
+
+    }
+
+    function GetAccessory() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $('#ddlGRN').empty();
+        $('#ddlColor').empty();
+        $('#ddlPrint').empty();
+        $('#ddlQuality').empty();
+        $('#ddlFabric').empty();
+        $('#divreport').hide();
+        $.ajax({
+            url: '/FabricInspection/GetAccessoryData',
+            dataType: "json",
+            data: { BuyerID: BuyerID, StyleID: StyleID, KeyNo: KeyNo},
+            type: "GET",
+            success: function (data) {
+                $('#ddlAccessory').empty();
+                var Data = JSON.parse(data);
+                var Options = '<option value="0" >--Please Select--</option>'
+                $.each(Data, function (index, value) {
+                    if (!Data || Data.length === 0) {
+                        $('#ddlAccessory').append('<option value="0">No data available</option>');
+                        return;
+                    } else {
+                        Options += '<option value=' + value.DataValue + ' >' + (value.DataText || "") + '</option>';
+                    }
+                })
+                $('#ddlAccessory').append(Options);
+                $('#ddlAccessory').val(Data[0].DataValue).trigger('change');
+                GetType();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+    function GetType() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+
+        $.ajax({
+            url: '/FabricInspection/GetType',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, Accessory: Accessory, Color: Color,KeyNo: KeyNo},
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlAcctype').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlAcctype').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.DataValue == null ? 0 : item.DataValue) + ' >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlAcctype').append(Options);
+                $('#ddlAcctype').val(Data[0].DataValue).trigger('change');
+
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+    }
+
+
+    function GetSize() {
+        var BuyerID = $('#ddlBuyer option:selected').val();
+        var StyleID = $('#ddlStyle option:selected').val();
+        var Accessory = $('#ddlAccessory option:selected').val();
+        var Color = $('#ddlColor option:selected').val();
+        var Type = $('#ddlAcctype option:selected').val();
+        var KeyNo = $('#ddlKeyno option:selected').val();
+
+        $.ajax({
+            url: '/FabricInspection/GetSize',
+            dataType: "json",
+            type: "GET",
+            data: { BuyerID: BuyerID, StyleID: StyleID, Accessory: Accessory, KeyNo: KeyNo, Color: Color, Type: Type },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#ddlSize').empty();
+                var Options = '<option value="0" >--Please Select--</option>'
+                if (!Data || Data.length === 0) {
+                    $('#ddlSize').append('<option value="0">No data available</option>');
+                    return;
+                }
+                $.each(Data, function (index, item) {
+                    Options += '<option value=' + (item.DataValue == null ? 0 : item.DataValue) + ' >' + (item.DataText == null ? '' : item.DataText) + '</option>';
+                });
+                $('#ddlSize').append(Options);
+                $('#ddlSize').val(Data[0].DataValue).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching key data:", error);
+            }
+        });
+        GetBuyerGrn();
+    }
+
+    //function Print() {
+    //    var doc = window.open('', '', 'height=650,width=1200,scrollbars=1');
+
+    //    var content = document.getElementById('tbody').innerHTML;
+    //    var HeaderContent = document.getElementById('headerId').innerHTML;
+    //    var FooterContent = document.getElementById('footerid').innerHTML;
+    //    var TheadContent = document.getElementById('thead').innerHTML;
+
+
+
+
+    //    doc.write(`
+    //<html>
+    //    <head>
+    //        <style>
+    //            header {
+    //                position: fixed;
+    //                top: 0;
+    //                width: 100%;
+    //                z-index: 1000;
+    //            }
+    //            footer {
+    //                position: fixed;
+    //                padding-top: 0px;
+    //                bottom: 0;
+    //                width: 100%;
+    //                z-index: 1000;
+    //            }
+    //            .content {
+    //                padding-top: 140px;
+    //                padding-left:12px;
+    //            }
+    //            .page-break {
+    //                page-break-before: always;
+    //            }
+    //            .new-page {
+    //                margin-top: 140px;
+    //            }
+    //        </style>
+    //    </head>
+    //    <body>
+    //        <header>
+    //            ${HeaderContent}
+    //        </header>
+    //        <div class="content">
+    //`);
+
+    //    var rows = content.split('</tr>');
+    //    var rowsPerPage = 21;
+    //    var pages = Math.ceil(rows.length / rowsPerPage);
+    //    for (var i = 0; i < pages; i++) {
+    //        if (i > 0) {
+    //            doc.write('<div class="new-page"></div>');
+    //        }
+    //        doc.write('<table style="width:100%; border-collapse: collapse;">');
+    //        doc.write(TheadContent);
+    //        doc.write('<tbody>');
+    //        for (var j = i * rowsPerPage; j < (i + 1) * rowsPerPage && j < rows.length; j++) {
+    //            doc.write(rows[j] + '</tr>');
+    //        }
+    //        doc.write('</tbody>');
+    //        doc.write('</table>');
+
+    //        if (i < pages - 1) {
+    //            doc.write('<div class="page-break"></div>');
+    //        }
+    //    }
+
+    //    doc.write(`
+    //        </div>
+    //        <footer>
+    //            ${FooterContent}
+    //        </footer>
+    //    </body>
+    //</html>
+    //`);
+
+    //    printWindow.document.close();
+
+
+    //    printWindow.print();
+    //}
+
+    function GetPenaltyPoint(length, width, unitId, defectPoints, gsmBW, callback) {
+        var returnLable = '';
+        if (unitId == 2) {
+            returnLable = 'Points Per 100 SQ. Mtr / 20 Point Accept = ';
+        }
+        else {
+            returnLable = 'Points Per 100 SQ. Yard / 18 Point Accept = ';
+        }
+        $.ajax({
+            url: '/FabricInspection/GetPenaltyPoint',
+            dataType: "json",
+            type: "GET",
+            data: {
+                length: length,
+                width: width,
+                unitId: unitId,
+                defectPoints: defectPoints,
+                gsmBW: gsmBW
+            },
+            success: function (data) {
+                var Data = JSON.parse(data);
+                $('#tdPenaltyPoint').text(returnLable + Data[0].PenaltyPoint.toFixed(2));
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching penalty point:", error);
+            }
+        });
+    }
+
+    function exportToExcel() {
+        var originalTable = document.getElementById("table_ExportDetailsData");
+        var clonedTable = originalTable.cloneNode(true);
+        Array.from(clonedTable.querySelectorAll("a")).forEach(a => {
+            a.remove();
+        });
+        var ws = XLSX.utils.table_to_sheet(clonedTable);
+        var wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Details");
+        XLSX.writeFile(wb, "Details.xlsx");
+    }
+
+</script>

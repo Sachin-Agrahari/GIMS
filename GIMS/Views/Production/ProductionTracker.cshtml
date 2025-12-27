@@ -1,0 +1,170 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <title>ProductionTracker</title>
+    @Styles.Render("~/bundles/theme")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jquery")
+    <link href="~/Content/theme/dist/css/AdminLTE.css" rel="stylesheet" />
+    <script src="@Url.Content("~/Scripts/html5-qrcode.min.js")">
+    </script>
+    <style>
+        .form-box {
+            width: 360px;
+            margin: 0px auto 0 auto;
+        }
+
+            .form-box .header {
+                -webkit-border-top-left-radius: 4px;
+                -webkit-border-top-right-radius: 4px;
+                -webkit-border-bottom-right-radius: 0;
+                -webkit-border-bottom-left-radius: 0;
+                -moz-border-radius-topleft: 4px;
+                -moz-border-radius-topright: 4px;
+                -moz-border-radius-bottomright: 0;
+                -moz-border-radius-bottomleft: 0;
+                border-top-left-radius: 4px;
+                border-top-right-radius: 4px;
+                border-bottom-right-radius: 0;
+                border-bottom-left-radius: 0;
+                background: #3d9970;
+                box-shadow: inset 0px -3px 0px rgba(0, 0, 0, 0.2);
+                padding: 20px 10px;
+                text-align: center;
+                font-size: 26px;
+                font-weight: 300;
+                color: #fff;
+            }
+    </style>
+</head>
+<body class="bg-black">
+
+
+
+    <div class="form-box" id="login-box">
+        <div class="header">
+            Scan Line
+        </div>
+        <form action="../../index.html" method="post">
+
+            <div class="body bg-gray">
+                <div id="reader" style="height: 300px;">
+                    <script>
+                        //var html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 }, { facingMode: "environment" });
+
+                        //$(document).ready(function () {
+                        //    var ScanData = "Unit-236,Line-L1".toString().split(',');
+
+                        //    alert(ScanData[0].toString().split('-')[1]);
+                        //    alert(ScanData[1].toString().split('-')[1]);
+                        //})
+
+                        function onScanSuccess(decodedText, decodedResult) {
+                            // Handle on success condition with the decoded text or result.
+                            console.log('Scan result: ${decodedText}', decodedResult);
+                            // ...
+                            // alert(decodedText);
+
+                            var ScanData = decodedText.toString().split(',');
+
+                            //var ScanData = "Unit-236,Line-L1".toString().split(',');
+
+                            //alert(ScanData[0].toString().split('-')[1]);
+                            //alert(ScanData[1].toString().split('-')[1]);
+                           // alert('/Production/ProductionTracker?Unit=' + ScanData[0].toString().split('-')[1] + '&LineNo=' + ScanData[1].toString().split('-')[1]);
+                            window.open('/Production/ProdLineTracker?CompCode=' + ScanData[0].toString().split('-')[1]
+                                + '&LineNo=' + ScanData[1].toString().split('-')[1] + '&Department=' + ScanData[2].toString().split('-')[1], "_self");
+                            html5QrcodeScanner.clear();
+                            // ^ this will stop the scanner (video feed) and clear the scan area.
+                        }
+                        //  html5QrcodeScanner.render(onScanSuccess);
+
+
+                        const html5QrCode = new Html5Qrcode("reader");
+                        const config = { fps: 10, qrbox: { width: 250, height: 400 } };
+                        // If you want to prefer back camera
+                        html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess);
+
+                    </script>
+                </div>
+            </div>
+            <div class="header" style="height: 100px;">
+
+            </div>
+        </form>
+    </div>
+
+    @*<div class="col-md-12">
+            <!-- AREA CHART -->
+            <div class="box box-primary">
+                <div class="box-header">
+                    <h3 class="box-title">Scan Line</h3>
+                </div>
+                <div class="box-body chart-responsive">
+
+                </div><!-- /.box-body -->
+            </div><!-- /.box -->
+
+
+        </div>*@
+
+    @*<div class="col-12 text-center">
+            <h1>Scan Line</h1>
+        </div>
+        <div style="width: 400px" id="reader">
+
+        </div>*@
+
+    @*<div id="results">Your captured image will appear here...</div>
+
+        <h1>WebcamJS Test Page</h1>
+        <h3>Demonstrates simple 320x240 capture &amp; display</h3>
+
+        <div id="my_camera"></div>
+
+        <!-- First, include the Webcam.js JavaScript Library -->
+
+        <script src="@Url.Content("~/Scripts/webcam.min.js")">
+        </script>
+        <!-- Configure a few settings and attach camera -->
+        <script language="JavaScript">
+            Webcam.set({
+                width: 320,
+                height: 240,
+                image_format: 'jpeg',
+                jpeg_quality: 90
+            });
+            Webcam.set('constraints', {
+                facingMode: "environment"
+            });
+
+            Webcam.attach('#my_camera');
+        </script>
+
+        <!-- A button for taking snaps -->
+        <form>
+            <input type=button value="Take Snapshot" onclick="take_snapshot()">
+        </form>
+
+        <!-- Code to handle taking the snapshot and displaying it locally -->
+        <script language="JavaScript">
+            function take_snapshot() {
+                // take snapshot and get image data
+                Webcam.snap(function (data_uri) {
+                    // display results in page
+                    document.getElementById('results').innerHTML =
+                        '<h2>Here is your image:</h2>' +
+                        '<img src="' + data_uri + '"/>';
+                });
+            }
+        </script>*@
+
+</body>
+</html>

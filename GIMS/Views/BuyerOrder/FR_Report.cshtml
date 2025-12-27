@@ -1,0 +1,117 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>FR_Report</title>
+    @Styles.Render("~/bundles/theme")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jquery")
+
+    @Styles.Render("~/bundles/DataTable")
+    @Scripts.Render("~/bundles/JSDataTable")
+</head>
+<body>
+
+
+    <div class="container-fluid mt-3" id="login-box"  style="margin-top:5px">
+
+                <div class="form-group  has-success">
+                    <table id="tblFRStyleReport" class="table  table-bordered nowrap cell-border ">
+                        <thead>
+                            <tr>
+
+                                <th style='text-align: right; vertical-align: top;'>
+                                    Srno
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Buyer
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Key#
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>
+                                    Style
+                                </th>
+                                <th style='text-align: Left; vertical-align: top;'>FR Key# </th>
+                                <th style='text-align: Left; vertical-align: top;'>FR Style</th>
+                                <th style='text-align: Left; vertical-align: top;'>Ex Factory </th>
+                                <th style='text-align: Left; vertical-align: top;'>Ship. Date </th>
+                                <th style='text-align: Left; vertical-align: top;'>Status </th>
+                                <th style='text-align: Left; vertical-align: top;'>Order Qty. </th>
+                                <th style='text-align: Left; vertical-align: top;'>Shipped Qty. </th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                        <tfoot>
+                            <tr>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div><!-- /.box-body -->
+
+    </div>
+
+    <script>
+
+        $(document).ready(function () {
+           
+
+            GetData();
+        });
+
+
+        function GetData() {
+ 
+
+            var oTableRoleUser = "";
+            oTableRoleUser = $("#tblFRStyleReport").dataTable({
+                "bRetrieve": true,
+                "bProcessing": true,
+                "sAjaxSource": "/BuyerOrder/FR_ReportData?StyleID=@ViewBag.StyleID",
+                "bPaginate": false,
+                "dom":  'lBfrtip',
+                "bFilter": false,
+                "scrollCollapse": true,
+                "buttons": [
+                    'excelHtml5'
+                ],
+                columnDefs: [
+                   { targets: [0,9,10], className: "text-right" }
+                ],
+                "aoColumns": [
+                    {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+                ],
+               
+                scrollX: '100vh',
+                scrollY: '60vh',
+
+                "destroy": true,
+                'processing': true,
+                'language': {
+                    'loadingRecords': '&nbsp;',
+                    'processing': 'Loading...'
+                }
+            });
+        };
+
+
+    </script>
+</body>
+</html>
